@@ -146,6 +146,8 @@ export default function HuudWatchPage() {
 
   const myId = user?.id ? String(user.id) : '';
   const me = roster.data?.members.find((m) => String(typeof m.userId === 'object' ? m.userId._id : m.userId) === myId);
+  // "Leave" on the server means going off duty; the membership stays (2026-11-29).
+  const onDuty = me?.status === 'active';
   const homeVerified = !!mine.data?.homeVerified;
   const req = mine.data?.request;
 
@@ -168,7 +170,7 @@ export default function HuudWatchPage() {
           </p>
           {roster.data ? (
             <p className="mt-3 text-[14px] font-bold text-navy">
-              {roster.data.totalEnrolled} on watch here · {roster.data.activeOnDuty} on duty now
+              {roster.data.totalEnrolled} {roster.data.totalEnrolled === 1 ? 'watcher' : 'watchers'} here · {roster.data.activeOnDuty} on duty now
             </p>
           ) : null}
         </section>
@@ -178,13 +180,22 @@ export default function HuudWatchPage() {
             <div className="h-24 animate-pulse rounded-2xl bg-background motion-reduce:animate-none" aria-hidden />
           ) : me ? (
             <div className="flex flex-col gap-3">
-              <h2 className="font-heading text-base font-extrabold text-navy">You&apos;re on Huud Watch</h2>
+              <h2 className="font-heading text-base font-extrabold text-navy">
+                {onDuty ? "You're on duty" : "You're on Huud Watch, off duty"}
+              </h2>
               <p className="text-[14px] text-muted">
                 {me.callSign ? `Call sign ${me.callSign}. ` : ''}Patrol area {me.patrolRadiusMeters ?? 500} m.
+                {onDuty ? ' Other watchers can see you are on duty.' : ' Go on duty when you can keep an eye out.'}
               </p>
-              <Button variant="secondary" loading={busy === 'leave'} onClick={() => void run('leave', () => huudWatchService.leave(), 'You left Huud Watch')}>
-                Leave Huud Watch
-              </Button>
+              {onDuty ? (
+                <Button variant="secondary" loading={busy === 'leave'} onClick={() => void run('leave', () => huudWatchService.leave(), "You're off duty")}>
+                  Go off duty
+                </Button>
+              ) : (
+                <Button loading={busy === 'join'} onClick={() => void run('join', () => huudWatchService.join({ callSign: me.callSign, patrolRadiusMeters: me.patrolRadiusMeters }), "You're on duty")}>
+                  Go on duty
+                </Button>
+              )}
             </div>
           ) : homeVerified ? (
             <div className="flex flex-col gap-3">
@@ -239,7 +250,7 @@ export default function HuudWatchPage() {
           )}
         </section>
 
-        {me ? (
+        {me && onDuty ? (
           <section className={CARD}>
             <h2 className="font-heading text-base font-extrabold text-navy">Send a watch alert</h2>
             <p className="mt-1 text-[13px] text-muted">Goes to every watcher on duty here. Someone in danger right now? Use SOS.</p>
@@ -315,7 +326,7 @@ export default function HuudWatchPage() {
                 <li key={m._id} className="flex items-center justify-between gap-2 border-b border-line/60 py-2.5 last:border-0">
                   <span className="truncate text-[15px] font-bold text-navy">{memberName(m)}</span>
                   <span className={`rounded-full px-3 py-1 text-[12px] font-bold ${m.status === 'active' ? 'bg-green-soft text-brand-green-dark' : 'bg-background text-muted'}`}>
-                    {m.status === 'active' ? 'On duty' : m.status.replace('_', ' ')}
+                    {m.status === 'active' ? 'On duty' : m.status === 'off_duty' ? 'Off duty' : m.status.replace('_', ' ')}
                   </span>
                 </li>
               ))}
