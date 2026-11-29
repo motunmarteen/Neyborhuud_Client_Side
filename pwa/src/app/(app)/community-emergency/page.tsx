@@ -376,7 +376,8 @@ function CommunityEmergencyInner({
       const res = await contentService.getEmergencyFeed({ page: p, limit: 20 });
       // The feed answers { content: [...] }; reading feed/posts left this list always empty,
       // so it said "All clear" even right after you posted (live Sentinel test 2026-11-28).
-      const d = res.data?.data;
+      // apiClient.get already returns the body, so the payload is res.data.
+      const d = (res.data as { data?: unknown } | undefined)?.data && !Array.isArray((res.data as { content?: unknown })?.content) ? (res.data as any).data : (res.data as any);
       const raw: EmergencyPost[] = d?.content ?? d?.feed ?? d?.posts ?? (Array.isArray(d) ? d : []);
       const items = raw.filter((x, i, all) => all.findIndex((y) => y._id === x._id) === i);
       setPosts(prev => p === 1 ? items : [...prev, ...items.filter((x) => !prev.some((y) => y._id === x._id))]);
