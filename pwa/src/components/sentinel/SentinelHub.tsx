@@ -38,6 +38,7 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
       { id: 'circle', icon: '🫂', href: '/safety/manage#linkers' },
       { id: 'status', icon: '📡', href: '/safety/manage#status' },
       { id: 'alerts', icon: '🔔', href: '/safety/manage#alerts' },
+      { id: 'watch', icon: '👀', href: '/safety/huud-watch' },
     ],
   },
   {

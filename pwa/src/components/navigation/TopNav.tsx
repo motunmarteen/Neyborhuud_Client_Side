@@ -63,6 +63,7 @@ function getRouteTitle(pathname: string) {
       'how-it-works': 'How Sentinel works',
       help: 'Help them',
       'security-desks': 'Estate security',
+      'huud-watch': 'Huud Watch',
     };
     if (safety[parts[1]]) return safety[parts[1]];
   }
