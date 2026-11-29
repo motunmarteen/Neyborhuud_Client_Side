@@ -213,6 +213,17 @@ export function Providers({ children }: { children: React.ReactNode }) {
         }
       });
 
+      // Huud Watch alert from a fellow watcher (owner 2026-11-29: the app never showed these).
+      socketService.on('safety:watch_alert', (data: any) => {
+        const where = data?.locationText ? ` · ${data.locationText}` : '';
+        toast.warning(`🛡️ Huud Watch${where}`, {
+          description: `${data?.senderName ?? 'A watcher'}: ${data?.message ?? ''}`,
+          duration: data?.severity === 'critical' ? 15000 : 8000,
+          action: { label: 'Open', onClick: () => { window.location.href = '/safety/huud-watch'; } },
+        });
+        queryClient.invalidateQueries({ queryKey: ['huud-watch-alerts'] });
+      });
+
       // Emergency cancellation listener
       socketService.on('safety:emergency_cancelled', (data: any) => {
         queryClient.invalidateQueries({ queryKey: ['locationFeed'] });
@@ -286,6 +297,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         socketService.off('new-message');
         socketService.off('post-update');
         socketService.off('safety:emergency_post');
+        socketService.off('safety:watch_alert');
         socketService.off('safety:emergency_cancelled');
         socketService.off('safety:awareness_update');
         socketService.off('safety:nearby_update');

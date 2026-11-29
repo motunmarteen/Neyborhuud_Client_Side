@@ -21,6 +21,7 @@ export type WatchRoster = {
   vettedGuards: number;
   members: WatchMember[];
 };
+export type WatchAlertNote = { _id: string; title: string; body?: string; message?: string; createdAt: string };
 export type VouchRequest = {
   id: string;
   status: 'open' | 'verified' | 'cancelled';
@@ -36,6 +37,14 @@ export const huudWatchService = {
   roster: () => apiClient.get<WatchRoster>('/geo/huud-watch/roster'),
   join: (body: { callSign?: string; patrolRadiusMeters?: number }) => apiClient.post('/geo/huud-watch/join', body),
   leave: () => apiClient.post('/geo/huud-watch/leave', {}),
+  /** Send a watch alert to every active watcher in your community (active members only). */
+  sendAlert: (body: { message: string; severity: 'medium' | 'high' | 'critical'; locationText?: string }) =>
+    apiClient.post<{ dispatchedCount: number }>('/geo/huud-watch/broadcast', body),
+  /** Watch alerts you received (kept in your notifications). */
+  recentAlerts: () =>
+    apiClient.get<{ data?: WatchAlertNote[]; notifications?: WatchAlertNote[] } | WatchAlertNote[]>('/notifications', {
+      params: { page: 1, limit: 10, type: 'huud_watch_alert' },
+    }),
 
   myVouch: () => apiClient.get<{ homeVerified: boolean; request: VouchRequest | null }>('/geo/address-vouch/mine'),
   askVouch: () => apiClient.post<VouchRequest>('/geo/address-vouch/request', {}),

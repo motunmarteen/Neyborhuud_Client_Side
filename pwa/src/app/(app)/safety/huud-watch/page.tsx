@@ -106,15 +106,28 @@ export default function HuudWatchPage() {
   const [postcode, setPostcode] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
   const [verifyNote, setVerifyNote] = useState<string | null>(null);
+  const [alertText, setAlertText] = useState('');
+  const [alertWhere, setAlertWhere] = useState('');
+  const [alertLevel, setAlertLevel] = useState<'medium' | 'high' | 'critical'>('high');
 
   const roster = useQuery({ queryKey: ['huud-watch-roster'], queryFn: async () => (await huudWatchService.roster()).data, enabled: started && !!user, retry: false });
   const mine = useQuery({ queryKey: ['address-vouch-mine'], queryFn: async () => (await huudWatchService.myVouch()).data, enabled: started && !!user });
+  const alerts = useQuery({
+    queryKey: ['huud-watch-alerts'],
+    queryFn: async () => {
+      const d = (await huudWatchService.recentAlerts()).data as unknown;
+      const list = Array.isArray(d) ? d : ((d as { data?: unknown[] })?.data ?? (d as { notifications?: unknown[] })?.notifications ?? []);
+      return list as import('@/services/huudWatch.service').WatchAlertNote[];
+    },
+    enabled: started && !!user,
+  });
   const requests = useQuery({ queryKey: ['address-vouch-requests'], queryFn: async () => (await huudWatchService.vouchRequests()).data, enabled: started && !!user });
 
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ['huud-watch-roster'] });
     void qc.invalidateQueries({ queryKey: ['address-vouch-mine'] });
     void qc.invalidateQueries({ queryKey: ['address-vouch-requests'] });
+    void qc.invalidateQueries({ queryKey: ['huud-watch-alerts'] });
   };
   const run = async (key: string, fn: () => Promise<unknown>, ok?: string) => {
     setBusy(key);
@@ -225,6 +238,59 @@ export default function HuudWatchPage() {
             </div>
           )}
         </section>
+
+        {me ? (
+          <section className={CARD}>
+            <h2 className="font-heading text-base font-extrabold text-navy">Send a watch alert</h2>
+            <p className="mt-1 text-[13px] text-muted">Goes to every watcher on duty here. Someone in danger right now? Use SOS.</p>
+            <label className={`${glassLabel} mt-3 block`} htmlFor="alert-text">What&apos;s happening</label>
+            <textarea id="alert-text" className={glassField} rows={3} maxLength={500} value={alertText} onChange={(e) => setAlertText(e.target.value)} placeholder="e.g. Strange car parked by the school gate, 2 men inside" />
+            <label className={`${glassLabel} mt-2 block`} htmlFor="alert-where">Where (optional)</label>
+            <input id="alert-where" className={glassField} maxLength={120} value={alertWhere} onChange={(e) => setAlertWhere(e.target.value)} placeholder="e.g. Market road junction" />
+            <div className="mt-3 flex flex-wrap gap-2">
+              {([['medium', 'Heads up'], ['high', 'Serious'], ['critical', 'Urgent']] as const).map(([v, label]) => (
+                <FilterChip key={v} active={alertLevel === v} onClick={() => setAlertLevel(v)}>
+                  {label}
+                </FilterChip>
+              ))}
+            </div>
+            <Button
+              className="mt-3"
+              fullWidth
+              loading={busy === 'alert'}
+              disabled={alertText.trim().length < 5}
+              onClick={() =>
+                void run(
+                  'alert',
+                  async () => {
+                    const r = await huudWatchService.sendAlert({ message: alertText.trim(), severity: alertLevel, locationText: alertWhere.trim() || undefined });
+                    setAlertText('');
+                    setAlertWhere('');
+                    const n = (r.data as { dispatchedCount?: number } | undefined)?.dispatchedCount ?? 0;
+                    toast.success(n > 0 ? `Sent to ${n} watcher${n === 1 ? '' : 's'}` : 'Sent. No other watchers are on duty right now.');
+                  },
+                )
+              }
+            >
+              Send watch alert
+            </Button>
+          </section>
+        ) : null}
+
+        {(alerts.data?.length ?? 0) > 0 ? (
+          <section className={CARD}>
+            <h2 className="font-heading text-base font-extrabold text-navy">Recent watch alerts</h2>
+            <ul className="mt-1">
+              {alerts.data!.map((a) => (
+                <li key={a._id} className="border-b border-line/60 py-2.5 last:border-0">
+                  <p className="text-[14px] font-bold text-navy">{a.title}</p>
+                  <p className="text-[14px] text-muted">{a.body || a.message}</p>
+                  <p className="text-[12px] text-muted">{new Date(a.createdAt).toLocaleString('en-NG', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' })}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {requests.data?.canVouch && requests.data.requests.length > 0 ? (
           <section className={CARD}>
