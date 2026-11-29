@@ -269,7 +269,9 @@ export const geoService = {
         lga: string;
         district: string;
         residentCount: number;
-      };
+      } | null;
+      /** Our own open Plus Code for the home (set when verified without NIPOST). */
+      homePlusCode?: string | null;
       addressProofLevel: number;
     }>('/geo/building/verify-user', payload);
   },
