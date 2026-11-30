@@ -9,6 +9,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { BrowseTabStrip } from '@/components/layout/BrowseTabStrip';
 import { TripsActivePanel } from '@/components/sentinel/trips/TripsActivePanel';
+import { RideCard } from '@/components/ride/RideCard';
 import { TripsAutoSosBanner } from '@/components/sentinel/trips/TripsAutoSosBanner';
 import { TripsEscalationBanner } from '@/components/sentinel/trips/TripsEscalationBanner';
 import { TripsFloatingSosButton } from '@/components/sentinel/trips/TripsFloatingSosButton';
@@ -125,6 +126,7 @@ function SafeTripsInner() {
               ) : null}
 
               {hasActiveTrip && state.trip ? (
+                <>
                 <TripsActivePanel
                   trip={state.trip}
                   tracking={state.tracking}
@@ -137,6 +139,8 @@ function SafeTripsInner() {
                   onResume={() => void resumeTrip()}
                   onActivate={() => void activatePlannedTrip(state.trip!._id)}
                 />
+                {state.trip.ride ? <RideCard ride={state.trip.ride} tripId={state.trip._id} editable className="mt-3" /> : null}
+                </>
               ) : !state.loading ? (
                 <div className="mod-card rounded-2xl p-4 text-center">
                   <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>

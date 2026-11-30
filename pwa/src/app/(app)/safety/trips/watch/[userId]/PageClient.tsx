@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
 import { SentinelSubpageLayout } from '@/components/sentinel/SentinelSubpageLayout';
 import { tripService, type Trip } from '@/services/trip.service';
+import { RideCard } from '@/components/ride/RideCard';
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
@@ -138,6 +139,8 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
           </p>
         </div>
       )}
+
+      {trip.ride ? <RideCard ride={trip.ride} /> : null}
 
       {/* Status header */}
       <div

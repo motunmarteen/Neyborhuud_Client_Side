@@ -12,6 +12,7 @@
  */
 
 import Link from 'next/link';
+import { RideCard } from '@/components/ride/RideCard';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -168,6 +169,8 @@ export default function SosHelpPage() {
           </div>
         ) : null}
       </section>
+
+      {v.ride ? <RideCard ride={v.ride} /> : null}
 
       {/* 2. The two main actions */}
       {!ended ? (

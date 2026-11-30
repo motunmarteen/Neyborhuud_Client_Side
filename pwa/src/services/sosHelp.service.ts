@@ -3,6 +3,7 @@
  * Server: NeyborHuud-ServerSide/src/modules/safety/securityDesk.controller.ts
  */
 import apiClient from '@/lib/api-client';
+import type { Ride } from '@/lib/ride';
 
 export type SosHelpView = {
   sosEventId: string;
@@ -19,6 +20,8 @@ export type SosHelpView = {
   youCalled112: boolean;
   securityDesks: { id: string; name: string; kindLabel: string; phone: string }[];
   securityDesksAlertedAt: string | null;
+  /** Ride Shield: the car they were in, if a ride was running. */
+  ride?: Ride | null;
 };
 
 export type DeskKind = 'estate_security' | 'vigilante' | 'community_watch' | 'police_division';

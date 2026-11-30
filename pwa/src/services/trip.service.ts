@@ -4,6 +4,7 @@
  */
 
 import apiClient from "@/lib/api-client";
+import type { Ride } from '@/lib/ride';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -53,6 +54,8 @@ export interface Trip {
   guardiansNotified?: string[];
   currentLocation?: TripLocation;
   lastLocationUpdate?: string;
+  /** Ride Shield: the car (owner 2026-11-30). */
+  ride?: Ride;
   createdAt: string;
   updatedAt: string;
 }
@@ -74,6 +77,7 @@ export interface StartTripPayload {
   destinationLocation?: TripLocation;
   routePoints?: RoutePoint[];
   notes?: string;
+  ride?: Ride;
 }
 
 export interface LocationUpdateResult {
@@ -138,6 +142,11 @@ export const tripService = {
   /** Resume check-in monitoring */
   async resumeTrip(tripId: string) {
     return apiClient.post<{ trip: Trip }>(`/safety/trips/${tripId}/resume`);
+  },
+
+  /** Ride Shield: save the car (plate seen on the car, photo). The server decides if plates match. */
+  async updateRide(tripId: string, ride: Ride) {
+    return apiClient.patch<{ trip: Trip }>(`/safety/trips/${tripId}/ride`, ride);
   },
 
   /** Get the user's current planned/active/escalated trip */

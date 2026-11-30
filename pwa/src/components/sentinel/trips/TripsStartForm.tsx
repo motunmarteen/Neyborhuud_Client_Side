@@ -4,6 +4,8 @@ import { useCallback, useState, type FormEvent } from 'react';
 import type { StartTripPayload } from '@/services/trip.service';
 import { fetchNominatimReverse, fetchNominatimSearch } from '@/lib/nominatimClient';
 import { getGeolocation } from '@/lib/nativeGeolocation';
+import { RideFields } from '@/components/ride/RideFields';
+import type { Ride } from '@/lib/ride';
 
 type TripsStartFormProps = {
   onStart: (payload: StartTripPayload) => Promise<void>;
@@ -35,6 +37,8 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
   const [err, setErr] = useState<string | null>(null);
   /** "now" starts monitoring immediately; "later" creates a planned trip you activate when ready. */
   const [mode, setMode] = useState<'now' | 'later'>('now');
+  /** Ride Shield: the car, when you're getting into one. */
+  const [ride, setRide] = useState<Ride | null>(null);
 
   const handleUseMyLocation = useCallback(() => {
     const geo = getGeolocation();
@@ -104,6 +108,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         expectedArrival: new Date(expectedArrival).toISOString(),
         checkInIntervalMinutes: form.checkInIntervalMinutes,
         notes: form.notes.trim() || undefined,
+        ...(ride ? { ride: Object.fromEntries(Object.entries(ride).filter(([, v]) => v !== '' && v != null)) as Ride } : {}),
         ...(originCoords && {
           originLocation: {
             latitude: originCoords.latitude,
@@ -262,6 +267,8 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
             interval you can realistically keep up with.
           </p>
         </div>
+
+        <RideFields value={ride} onChange={setRide} />
 
         <textarea
           value={form.notes}
