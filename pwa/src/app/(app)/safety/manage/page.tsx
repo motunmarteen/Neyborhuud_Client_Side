@@ -94,13 +94,16 @@ function SafetyDashboardInner() {
         }
       >
         <div className="space-y-5">
-          <SentinelDashboardHero
-            acceptedGuardians={dash.acceptedGuardianCount}
-            pendingIncoming={dash.pendingIncoming}
-            activeEmergencyCount={dash.activeEmergencyCount}
-            sosPhase={sos.phase}
-            alertCount={alerts.length}
-          />
+          {/* The summary card only on Overview, so My people and the rest start at the top (merge 2). */}
+          {tab === 'overview' && (
+            <SentinelDashboardHero
+              acceptedGuardians={dash.acceptedGuardianCount}
+              pendingIncoming={dash.pendingIncoming}
+              activeEmergencyCount={dash.activeEmergencyCount}
+              sosPhase={sos.phase}
+              alertCount={alerts.length}
+            />
+          )}
 
           {dash.error && (
             <div className="mod-card rounded-2xl border border-brand-red/30 px-4 py-3 text-sm text-brand-red">
