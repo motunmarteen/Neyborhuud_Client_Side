@@ -120,6 +120,8 @@ const en: Record<string, string> = {
     'sentinel.tool.fakecall': 'Fake call',
     'sentinel.tool.fakecall.sub': 'Escape a bad situation',
     'sentinel.tool.tell': 'Tell neighbours',
+    'sentinel.tool.practice': 'Practice',
+    'sentinel.tool.practice.sub': 'Try it, nothing real is sent',
     'sentinel.tool.tell.sub': 'Happening now, or report it',
     'sentinel.someoneElse': 'Someone else needs help',
     'sentinel.someoneElse.sub': 'Fire, crash, attack, someone hurt or unwell',

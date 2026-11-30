@@ -59,6 +59,7 @@ function getRouteTitle(pathname: string) {
       'fake-call': 'Fake call',
       emergency: 'Get them help',
       'tell-neighbours': 'Tell neighbours',
+      practice: 'Practice',
       sentinel: parts[2] === 'settings' ? 'Alert settings' : 'Threat alerts',
       incident: 'Incident recap',
       'how-it-works': 'How Sentinel works',

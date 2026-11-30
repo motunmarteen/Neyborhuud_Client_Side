@@ -18,9 +18,8 @@ import { SosGuardianIncomingAlerts } from '@/components/sentinel/sos/SosGuardian
 import { SosGuardiansFeed } from '@/components/sentinel/sos/SosGuardiansFeed';
 import { SosGuardiansNotifiedCard } from '@/components/sentinel/sos/SosGuardiansNotifiedCard';
 import { SosHowItWorks } from '@/components/sentinel/sos/SosHowItWorks';
-import { SosLongPressTip } from '@/components/sentinel/sos/SosLongPressTip';
+import { SilentSosCard } from '@/components/sentinel/sos/SilentSosCard';
 import { SosPageHero } from '@/components/sentinel/sos/SosPageHero';
-import { SosPanicPinBanner } from '@/components/sentinel/sos/SosPanicPinBanner';
 import { SosQuickActions } from '@/components/sentinel/sos/SosQuickActions';
 import { SosRecentHistory } from '@/components/sentinel/sos/SosRecentHistory';
 import { SosTriggerCard } from '@/components/sentinel/sos/SosTriggerCard';
@@ -104,14 +103,13 @@ export default function SosPage() {
               ) : null}
               <SosGuardiansNotifiedCard notifyMeta={sos.notifyMeta} phase={sos.phase} />
               {showTrigger ? <SosTriggerCard sos={sos} /> : null}
-              <SosLongPressTip />
+              <SilentSosCard className="mx-4 mt-3" />
               <SosHowItWorks />
             </>
           )}
 
           {tab === 'prepare' && (
             <>
-              <SosPanicPinBanner />
               <section className="space-y-0">
                 <div className="px-6 py-4">
                   <SentinelSectionHeader
@@ -121,7 +119,7 @@ export default function SosPage() {
                 </div>
                 <SosQuickActions />
               </section>
-              <SosLongPressTip />
+              <SilentSosCard className="mx-4 mt-3" />
             </>
           )}
 
