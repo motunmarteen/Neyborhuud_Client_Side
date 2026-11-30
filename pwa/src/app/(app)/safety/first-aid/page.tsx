@@ -28,7 +28,7 @@ export default function FirstAidPage() {
 
         <Link href="/safety/first-aid/cpr" className={`${CARD} flex items-center gap-4 no-underline`}>
           <div className="w-28 shrink-0">
-            <FirstAidVisual visual="cpr-adult" />
+            <FirstAidVisual visual="cpr-adult" thumb />
           </div>
           <div className="min-w-0">
             <p className="font-heading text-[17px] font-extrabold text-[#B3261E]">CPR coach</p>
@@ -44,7 +44,7 @@ export default function FirstAidPage() {
                 <li key={l.slug} className="border-b border-line/60 last:border-0">
                   <Link href={`/safety/first-aid/${l.slug}`} className="flex items-center gap-3 py-3 no-underline">
                     <div className="w-16 shrink-0">
-                      <FirstAidVisual visual={l.visual} />
+                      <FirstAidVisual visual={l.visual} thumb />
                     </div>
                     <div className="min-w-0">
                       <p className="text-[15px] font-bold text-navy">{l.title}</p>

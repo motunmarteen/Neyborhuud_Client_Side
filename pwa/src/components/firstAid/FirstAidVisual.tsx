@@ -72,8 +72,9 @@ function CprHands({ x, small = false }: { x: number; small?: boolean }) {
   );
 }
 
-export function FirstAidVisual({ visual, className = '' }: { visual: Visual; className?: string }) {
-  const box = `overflow-hidden rounded-2xl ${className}`;
+/** `thumb`: small list picture, no caption text and no motion. */
+export function FirstAidVisual({ visual, className = '', thumb = false }: { visual: Visual; className?: string; thumb?: boolean }) {
+  const box = `overflow-hidden rounded-2xl ${thumb ? '[&_text]:hidden [&_*]:![animation:none]' : ''} ${className}`;
   switch (visual) {
     case 'cpr-adult':
       return (
