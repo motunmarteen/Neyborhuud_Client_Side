@@ -10,7 +10,9 @@
  */
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useGuardianAlerts } from '@/contexts/GuardianAlertsContext';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { Call112Button } from '@/components/safety/Call112Button';
 import { SosAlertsReadiness } from '@/components/safety/SosAlertsReadiness';
@@ -55,6 +57,11 @@ export default function AlertsPage() {
   const { user } = useAuth();
   const sos = useSos();
   const shownSos = sos.phase !== 'idle' && sos.activeSos?.visibilityMode !== 'silent';
+  const { refresh } = useGuardianAlerts();
+  // Ask the server on open, so an SOS that started earlier shows (sockets only bring new ones).
+  useEffect(() => {
+    if (user) void refresh();
+  }, [user, refresh]);
 
   const { data: live = [], isLoading: liveLoading } = useQuery({
     queryKey: ['alerts', 'live'],

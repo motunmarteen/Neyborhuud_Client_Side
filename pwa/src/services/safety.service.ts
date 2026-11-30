@@ -498,6 +498,11 @@ export const safetyService = {
     }>(`/safety/emergency/${emergencyId}/escalate`);
   },
 
+  /** Active SOSes of the people who made me their guardian (Alerts screen, merge 7). */
+  async getGuardianActiveSos() {
+    return apiClient.get<{ alerts: Array<Record<string, unknown>> }>("/safety/sos/guardian-active");
+  },
+
   async getActiveEmergencies() {
     return apiClient.get<{ emergencies: Emergency[] }>("/safety/emergency/active");
   },

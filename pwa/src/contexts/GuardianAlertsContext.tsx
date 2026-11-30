@@ -81,11 +81,19 @@ export function GuardianAlertsProvider({ children }: { children: ReactNode }) {
     if (!apiClient.isAuthenticated()) return;
     setLoading(true);
     try {
-      const res = await safetyService.getActiveEmergencies();
-      const incoming = (res.data?.emergencies ?? [])
-        .map(emergencyToGuardianAlert)
+      const [res, mine] = await Promise.all([
+        safetyService.getActiveEmergencies().catch(() => null),
+        // SOSes that started before this screen opened (merge 7): sockets only bring new ones.
+        safetyService.getGuardianActiveSos().catch(() => null),
+      ]);
+      const fromServer = ((mine?.data?.alerts ?? []) as Record<string, unknown>[])
+        .map(normalizeSocketPayload)
+        .filter((a): a is GuardianEmergencyAlert => !!a);
+      const incoming = [...(res?.data?.emergencies ?? []).map(emergencyToGuardianAlert), ...fromServer]
         .filter((a) => !dismissedRef.current.has(a.emergencyId));
-      setAlerts((prev) => dedupeAlerts([...incoming, ...prev]));
+      // Anything no longer active on the server drops off, so a resolved SOS doesn't linger.
+      const live = new Set(fromServer.map((a) => a.emergencyId));
+      setAlerts((prev) => dedupeAlerts([...incoming, ...prev.filter((p) => !p.sosEventId || live.has(p.emergencyId) || !mine)]));
     } catch {
       // guardians may have no active emergencies — keep socket-fed alerts
     } finally {
