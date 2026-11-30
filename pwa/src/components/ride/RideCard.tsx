@@ -88,6 +88,24 @@ export function RideCard({
                 Check the car
               </button>
             ) : null}
+            <button
+              type="button"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  await tripService.reportReckless(tripId);
+                  toast.success('Your guardians were told about the driving.');
+                } catch {
+                  toast.error("Couldn't send it. Try again.");
+                } finally {
+                  setBusy(false);
+                }
+              }}
+              className="h-10 rounded-full bg-background px-4 text-[13px] font-bold text-[#B42318] disabled:opacity-60"
+            >
+              Reckless driving? Tell my guardians
+            </button>
             {!ride.photoUrl ? (
               <label className="inline-flex h-10 cursor-pointer items-center rounded-full bg-background px-4 text-[13px] font-bold text-navy">
                 Add a photo

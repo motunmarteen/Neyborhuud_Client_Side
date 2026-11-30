@@ -49,8 +49,11 @@ random code; the page never shows your name beyond your first name.
 
 ## Part 4: Speed warning (no outside service needed)
 
-From GPS speed between pings. Over 100 km/h in town or 130 km/h anywhere: "Your driver is going very
-fast." One tap files a "reckless driving" report with the plate (a lasting report, Report it).
+From GPS speed between pings. Two pings in a row at 120 km/h or more: "Your driver is going very
+fast" (to the rider only, at most every 10 minutes). One tap tells your guardians, with the car.
+
+Changed while building (2026-11-30): the report stays private (on the trip and to guardians). A public
+report naming a plate is the same legal risk as plate history, so it waits for the lawyer's review.
 
 ## Part 5: Before you go (needs a routing service with traffic)
 

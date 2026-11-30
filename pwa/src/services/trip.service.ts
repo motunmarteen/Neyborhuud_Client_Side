@@ -186,6 +186,11 @@ export const tripService = {
     return apiClient.delete(`/safety/trips/${tripId}/share`);
   },
 
+  /** Ride Shield part 4: private "reckless driving" report to my guardians (never public). */
+  async reportReckless(tripId: string) {
+    return apiClient.post(`/safety/trips/${tripId}/reckless`, {});
+  },
+
   /** Public: what family see from the link (no account). */
   async rideLink(token: string) {
     return apiClient.get<RideLinkView>(`/safety/ride-links/${encodeURIComponent(token)}`);

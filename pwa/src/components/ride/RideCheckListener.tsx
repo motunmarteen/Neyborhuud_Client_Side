@@ -13,6 +13,7 @@ import socketService from '@/lib/socket';
 import { useAuth } from '@/hooks/useAuth';
 import { imOkMessage } from '@/lib/imOk';
 import { safetyService, type ImOkResult } from '@/services/safety.service';
+import { tripService } from '@/services/trip.service';
 
 export function RideCheckListener() {
   const { user } = useAuth();
@@ -46,8 +47,37 @@ export function RideCheckListener() {
         },
       });
     };
-    const bind = () => socketService.getSocket()?.on('trip:are_you_ok', onAsk);
-    const unbind = () => socketService.getSocket()?.off('trip:are_you_ok', onAsk);
+    // Ride Shield part 4: the driver is going very fast. Only you are told; reporting goes to your guardians.
+    const onSpeed = (p: { tripId?: string; message?: string }) => {
+      toast.warning('Very fast driving', {
+        id: 'ride-speed',
+        description: p.message ?? 'Your driver is going very fast. Ask them to slow down.',
+        duration: 30_000,
+        action: p.tripId
+          ? {
+              label: 'Tell my guardians',
+              onClick: async () => {
+                try {
+                  await tripService.reportReckless(p.tripId!);
+                  toast.success('Your guardians were told.');
+                } catch {
+                  toast.error("Couldn't send it. Try from the trip screen.");
+                }
+              },
+            }
+          : undefined,
+      });
+    };
+    const bind = () => {
+      const s = socketService.getSocket();
+      s?.on('trip:are_you_ok', onAsk);
+      s?.on('trip:speed_warning', onSpeed);
+    };
+    const unbind = () => {
+      const s = socketService.getSocket();
+      s?.off('trip:are_you_ok', onAsk);
+      s?.off('trip:speed_warning', onSpeed);
+    };
     bind();
     const socket = socketService.getSocket();
     socket?.on('connect', bind);
