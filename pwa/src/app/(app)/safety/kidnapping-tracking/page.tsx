@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 /**
  * /safety/kidnapping-tracking — Live tracking (Huud Score / Sentinel template).
  * Tabs: Live · Start · Trail · Circle
@@ -15,14 +16,9 @@ import { LiveTrackingDuringSessionTips } from '@/components/sentinel/tracking/Li
 import { LiveTrackingGuardianPanel } from '@/components/sentinel/tracking/LiveTrackingGuardianPanel';
 import { LiveTrackingHowItWorks } from '@/components/sentinel/tracking/LiveTrackingHowItWorks';
 import { LiveTrackingPageHero } from '@/components/sentinel/tracking/LiveTrackingPageHero';
-import { LiveTrackingStartPanel } from '@/components/sentinel/tracking/LiveTrackingStartPanel';
 import { LiveTrackingTrailPanel } from '@/components/sentinel/tracking/LiveTrackingTrailPanel';
-import { useAuth } from '@/hooks/useAuth';
 import { isSessionLive } from '@/lib/liveTrackingFormat';
-import { getLiveTrackingBlockers } from '@/lib/safetyEligibility';
-import { extractApiError } from '@/lib/safetyLocation';
 import { useLiveTrackingPage } from '@/hooks/useLiveTrackingPage';
-import type { KidnappingEmergencyType } from '@/services/safety.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,10 +47,6 @@ function tabFromHash(): TrackingTab {
 function LiveTrackingInner() {
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<TrackingTab>('live');
-  const [startError, setStartError] = useState<string | null>(null);
-  const [starting, setStarting] = useState(false);
-  const { user } = useAuth();
-  const eligibilityIssues = getLiveTrackingBlockers(user);
 
   useEffect(() => {
     void queryClient.invalidateQueries({ queryKey: ['currentUser'] });
@@ -68,7 +60,6 @@ function LiveTrackingInner() {
     setWsAlert,
     wsConnected,
     tracking,
-    refreshActiveSession,
     loadHistory,
     historyLoading,
     historyError,
@@ -121,23 +112,6 @@ function LiveTrackingInner() {
       toast.error(result.error || 'Could not load summary');
     }
   }, [tracking]);
-
-  const handleStart = async (opts: {
-    emergencyType: KidnappingEmergencyType;
-    intervalSeconds: number;
-  }) => {
-    setStartError(null);
-    setStarting(true);
-    try {
-      await tracking.startTracking(opts);
-      setTabWithHash('live');
-      await refreshActiveSession();
-    } catch (err: unknown) {
-      setStartError(tracking.error || extractApiError(err, 'Failed to start live tracking'));
-    } finally {
-      setStarting(false);
-    }
-  };
 
   return (
     <AppBrowseLayout
@@ -197,13 +171,9 @@ function LiveTrackingInner() {
                     <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
                       Start live tracking when you need guardians to follow your path in real time.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setTabWithHash('start')}
-                      className="mt-3 rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white"
-                    >
-                      Start session
-                    </button>
+                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline">
+                      Start it from SOS
+                    </Link>
                   </div>
                 )}
               </>
@@ -227,12 +197,13 @@ function LiveTrackingInner() {
                     </button>
                   </div>
                 ) : (
-                  <LiveTrackingStartPanel
-                    onStart={handleStart}
-                    busy={starting || tracking.isTracking}
-                    error={startError}
-                    eligibilityIssues={eligibilityIssues}
-                  />
+                  <div className="mod-card rounded-2xl p-4 text-sm">
+                    <p className="font-bold text-navy">Emergency tracking now starts inside SOS</p>
+                    <p className="mt-1 text-muted">Press SOS, then turn on Keep tracking me. Your guardians follow you until you stop it.</p>
+                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline">
+                      Open SOS
+                    </Link>
+                  </div>
                 )}
                 <LiveTrackingHowItWorks />
               </>

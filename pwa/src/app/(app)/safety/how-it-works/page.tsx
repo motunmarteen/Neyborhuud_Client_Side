@@ -64,11 +64,11 @@ const GROUPS: { title: string; sections: Section[] }[] = [
       {
         id: 'live-tracking',
         icon: '📡',
-        title: 'Live Tracking',
+        title: 'Keep tracking me (inside SOS)',
         what: 'For very dangerous moments, like someone taking you somewhere against your will: your phone sends its location to your guardians again and again.',
         steps: [
-          'Start a session, choose the type of danger and how often your phone should send its location.',
-          'Your guardians watch your location update on a map until you stop the session.',
+          'Press SOS, then turn on Keep tracking me and choose what is happening (kidnapping, robbery or other danger).',
+          'Your guardians watch your location update on a map every 30 seconds until you turn it off, even after the SOS ends.',
           'If your phone stops sending (3 missed updates), guardians see “lost signal” so they know to act.',
         ],
         know: [
@@ -76,7 +76,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
           'Emergency services are not alerted automatically. Guardians are.',
           'Updates sent while offline are kept and sent when the network comes back.',
         ],
-        open: { href: '/safety/kidnapping-tracking', label: 'Open Live Tracking' },
+        open: { href: '/sos', label: 'Open SOS' },
       },
       {
         id: 'fake-call',

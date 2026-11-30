@@ -28,7 +28,6 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
     id: 'protect',
     items: [
       { id: 'trips', icon: '🚗', href: '/safety/trips' },
-      { id: 'tracking', icon: '📍', href: '/safety/kidnapping-tracking' },
       { id: 'zones', icon: '🗺️', href: '/safety/geofences' },
       { id: 'checkins', icon: '✅', href: '/safety/manage#checkins' },
     ],

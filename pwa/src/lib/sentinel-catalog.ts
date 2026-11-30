@@ -43,11 +43,11 @@ export const SENTINEL_FEATURES: SentinelFeature[] = [
     id: 'tracking',
     icon: 'my_location',
     label: 'Live tracking',
-    href: '/safety/kidnapping-tracking',
+    href: '/sos',
     tab: 'protect',
     accent: 'primary',
     tagline: 'Continuous location sharing for high-risk moments.',
-    howTo: 'Start a session when you need guardians to follow your path in real time.',
+    howTo: 'Press SOS, then turn on Keep tracking me so guardians follow your path.',
   },
   {
     id: 'geofences',

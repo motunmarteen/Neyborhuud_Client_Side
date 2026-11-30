@@ -34,8 +34,8 @@ const TOOLS = [
     icon: 'my_location',
     label: 'Emergency tracking',
     tagline: 'High-frequency GPS for critical events.',
-    howTo: 'Use when in immediate danger; guardians see trail.',
-    href: '/safety/kidnapping-tracking',
+    howTo: 'Inside SOS: turn on Keep tracking me. Guardians see your trail.',
+    href: '/sos',
     accent: 'text-brand-red bg-brand-red/10',
   },
 ] as const;

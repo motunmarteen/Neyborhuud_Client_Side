@@ -25,6 +25,7 @@ import { SosQuickActions } from '@/components/sentinel/sos/SosQuickActions';
 import { SosRecentHistory } from '@/components/sentinel/sos/SosRecentHistory';
 import { SosTriggerCard } from '@/components/sentinel/sos/SosTriggerCard';
 import { SosResponders } from '@/components/sentinel/sos/SosResponders';
+import { KeepTrackingMe } from '@/components/sentinel/sos/KeepTrackingMe';
 import { SentinelSectionHeader } from '@/components/sentinel/SentinelSectionHeader';
 import { useSos } from '@/hooks/useSos';
 
@@ -93,6 +94,10 @@ export default function SosPage() {
                   isDrill={isDrill}
                   silent={sos.activeSos.visibilityMode === 'silent'}
                 />
+              ) : null}
+              {/* Emergency tracking lives inside SOS now (merge 5). */}
+              {sos.phase === 'active' && !isDrill && !sosNotSentYet ? (
+                <KeepTrackingMe className="mx-4 mt-3" sosEventId={sos.activeSos?._id} />
               ) : null}
               {!isDrill && (sos.phase === 'pending' || sos.phase === 'active' || sos.offlineQueueStatus === 'queued' || sos.offlineQueueStatus === 'failed') ? (
                 <SosTextGuardians className="mx-4 mt-3" />
