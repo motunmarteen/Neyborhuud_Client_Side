@@ -20,6 +20,7 @@ import { SosGuardianIncomingAlerts } from '@/components/sentinel/sos/SosGuardian
 import { SosGuardiansFeed } from '@/components/sentinel/sos/SosGuardiansFeed';
 import { RedZoneAlertsList } from '@/components/sentinel/RedZoneAlertsList';
 import { useAuth } from '@/hooks/useAuth';
+import { useStarted } from '@/hooks/useStarted';
 import { useSos } from '@/hooks/useSos';
 import { POLICE_TEXT_NUMBER } from '@/lib/emergency';
 import { contentService } from '@/services/content.service';
@@ -54,9 +55,13 @@ function Row({ href, icon, title, sub, urgent }: { href: string; icon: string; t
 }
 
 export default function AlertsPage() {
-  const { user } = useAuth();
+  const { user: rawUser } = useAuth();
+  // The sign-in lives on the phone, so the server can't draw the signed-in parts; wait until the page
+  // has started to show them (else React hydration error #418, live test 2026-11-30).
+  const started = useStarted();
+  const user = started ? rawUser : null;
   const sos = useSos();
-  const shownSos = sos.phase !== 'idle' && sos.activeSos?.visibilityMode !== 'silent';
+  const shownSos = started && sos.phase !== 'idle' && sos.activeSos?.visibilityMode !== 'silent';
   const { refresh } = useGuardianAlerts();
   // Ask the server on open, so an SOS that started earlier shows (sockets only bring new ones).
   useEffect(() => {
