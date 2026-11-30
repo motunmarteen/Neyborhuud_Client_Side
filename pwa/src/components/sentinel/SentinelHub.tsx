@@ -36,7 +36,7 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
     id: 'network',
     items: [
       { id: 'people', icon: '👥', href: '/safety/manage#people' },
-      { id: 'alerts', icon: '🔔', href: '/safety/manage#alerts' },
+      { id: 'alerts', icon: '🔔', href: '/alert' },
       { id: 'watch', icon: '👀', href: '/safety/huud-watch' },
     ],
   },

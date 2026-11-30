@@ -1,243 +1,185 @@
 'use client';
 
 /**
- * /alert — Community Safety Alerts & Sentinel Overview
- *
- * Built with the NeyborHuud Design Kit & AppBrowseLayout template.
- * Displays active red zones, verified safety signals, emergency hotlines,
- * and quick-action links to report threats or view incident maps.
+ * Alerts (Sentinel merge 7, owner 2026-11-30): the one screen for everything that needs your eyes.
+ * Before, this was spread over /alert, the Alerts tab of the safety dashboard and the SOS Circle tab.
+ *   1. For you: people you guard who pressed SOS, and how your people are.
+ *   2. Happening now near you: live neighbour alerts (they expire in hours).
+ *   3. Reports near you: lasting reports neighbours confirm.
+ * Plus the 112 card and a way to tell neighbours.
  */
 
-import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import {
-  ShieldAlert,
-  AlertTriangle,
-  Siren,
-  Phone,
-  Activity,
-  Plus,
-  ArrowRight,
-  ShieldCheck,
-  MapPin,
-  ExternalLink,
-} from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { Call112Button } from '@/components/safety/Call112Button';
-import { POLICE_TEXT_NUMBER } from '@/lib/emergency';
-import { useSos } from '@/hooks/useSos';
+import { SosAlertsReadiness } from '@/components/safety/SosAlertsReadiness';
+import { SosGuardianIncomingAlerts } from '@/components/sentinel/sos/SosGuardianIncomingAlerts';
+import { SosGuardiansFeed } from '@/components/sentinel/sos/SosGuardiansFeed';
+import { RedZoneAlertsList } from '@/components/sentinel/RedZoneAlertsList';
 import { useAuth } from '@/hooks/useAuth';
-import { useHuudDisplayName } from '@/hooks/useHuudDisplayName';
+import { useSos } from '@/hooks/useSos';
+import { POLICE_TEXT_NUMBER } from '@/lib/emergency';
+import { contentService } from '@/services/content.service';
+import { incidentService } from '@/services/incident.service';
+import { formatTimeAgo } from '@/utils/timeAgo';
 
-const QUICK_FILTERS = [
-  { id: 'all', label: 'All Alerts' },
-  { id: 'security', label: 'Security & Watch' },
-  { id: 'hazard', label: 'Hazards & Fire' },
-  { id: 'hotlines', label: 'Hotlines' },
-] as const;
+const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 
-type FilterId = (typeof QUICK_FILTERS)[number]['id'];
+type Live = { _id: string; title?: string; body?: string; emergencyType?: string; severity?: string; createdAt: string; location?: { lga?: string; address?: string } };
+type Rep = { _id: string; title: string; category?: string; severity?: string; createdAt: string; location?: { lga?: string; address?: string }; status?: string };
 
-export default function SafetyAlertsHubPage() {
-  const router = useRouter();
+const ICON: Record<string, string> = {
+  crime: '⚠️', danger: '🚧', missing_person: '🧍', fire: '🔥', accident: '🚗', suspicious_activity: '👀', suspicious: '👀',
+  flood: '🌊', public_health: '🩺', infrastructure: '🕳️', utility: '💡', environmental: '🗑️', other: '📌',
+};
+
+function Row({ href, icon, title, sub, urgent }: { href: string; icon: string; title: string; sub: string; urgent?: boolean }) {
+  return (
+    <li>
+      <Link href={href} className="flex min-h-14 items-center gap-3 py-2 no-underline">
+        <span aria-hidden className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg ${urgent ? 'bg-red-soft' : 'bg-background'}`}>
+          {icon}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className={`block truncate text-[14px] font-bold ${urgent ? 'text-[#B42318]' : 'text-navy'}`}>{title}</span>
+          <span className="block truncate text-[12px] text-muted">{sub}</span>
+        </span>
+        <span aria-hidden className="text-muted">›</span>
+      </Link>
+    </li>
+  );
+}
+
+export default function AlertsPage() {
   const { user } = useAuth();
-  const huudName = useHuudDisplayName(user);
-  const { phase: sosPhase, triggerSos } = useSos();
-  const [filter, setFilter] = useState<FilterId>('all');
+  const sos = useSos();
+  const shownSos = sos.phase !== 'idle' && sos.activeSos?.visibilityMode !== 'silent';
 
-  const isSosActive = sosPhase !== 'idle';
+  const { data: live = [], isLoading: liveLoading } = useQuery({
+    queryKey: ['alerts', 'live'],
+    queryFn: async (): Promise<Live[]> => {
+      const res = await contentService.getEmergencyFeed({ page: 1, limit: 10 });
+      const r = res as unknown as { data?: Record<string, unknown> } & Record<string, unknown>;
+      const d = (r.data && !Array.isArray((r.data as { content?: unknown }).content) && (r.data as { data?: unknown }).data ? (r.data as { data: unknown }).data : r.data ?? r) as Record<string, unknown>;
+      const raw = (d?.content ?? d?.feed ?? d?.posts ?? (Array.isArray(d) ? d : [])) as Live[];
+      return raw.filter((x, i, all) => all.findIndex((y) => y._id === x._id) === i);
+    },
+    staleTime: 60_000,
+    enabled: !!user,
+  });
+  const { data: reports = [], isLoading: repLoading } = useQuery({
+    queryKey: ['alerts', 'reports'],
+    queryFn: async (): Promise<Rep[]> => {
+      const res = await incidentService.list({ page: 1, limit: 10 });
+      return ((res as { data?: { data?: { incidents?: Rep[] } } })?.data?.data?.incidents ?? []) as Rep[];
+    },
+    staleTime: 60_000,
+  });
 
   return (
-    <AppBrowseLayout
-      maxWidth="680"
-      header={
-        <div className="flex flex-col gap-3 pt-2">
-          {/* Top Banner / Hero */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D2433] to-[#0B0E11] p-5 text-white shadow-sm">
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/20 px-2.5 py-0.5 text-[13px] font-bold text-red-400 border border-red-500/30">
-                  <span className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
-                  Live Safety Radar
-                </span>
-                <h1 className="font-heading text-xl font-black text-white">
-                  {huudName ? `${huudName} Safety Hub` : 'Neighborhood Safety Hub'}
-                </h1>
-                <p className="text-xs font-medium text-white/70">
-                  Real-time security signals, active hazard bulletins, and official rapid responders.
-                </p>
-              </div>
-              <Link
-                href="/sentinel"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
-                aria-label="Open Sentinel Security Suite"
-              >
-                <Siren size={20} className="text-red-400" />
-              </Link>
+    <AppBrowseLayout maxWidth="680">
+      <div className="flex flex-col gap-4">
+        <section className={CARD}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h1 className="font-heading text-[20px] font-extrabold text-navy">Alerts</h1>
+              <p className="mt-1 text-[14px] text-muted">For you first, then what is happening near you.</p>
             </div>
-
-            {/* Quick Actions Row */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Link
-                href="/community-emergency"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E5484D] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-red-600 active:scale-95 transition-transform"
-              >
-                <Plus size={14} strokeWidth={2.5} />
-                Post Alert
-              </Link>
-              <Link
-                href="/incident-reports"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/25 active:scale-95 transition-transform"
-              >
-                Incident Log <ArrowRight size={13} />
-              </Link>
-              <Link
-                href="/sentinel"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-xs font-bold text-white/80 hover:bg-white/20 active:scale-95 transition-transform"
-              >
-                Sentinel Suite
-              </Link>
-            </div>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar" role="tablist">
-            {QUICK_FILTERS.map((item) => (
-              <button
-                key={item.id}
-                role="tab"
-                aria-selected={filter === item.id}
-                onClick={() => setFilter(item.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 ${
-                  filter === item.id
-                    ? 'bg-[#00B82E] text-white shadow-xs'
-                    : 'bg-white border border-[#DDE3EC] text-[#5B6478] hover:bg-gray-50'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      }
-    >
-      <div className="space-y-4 pt-1">
-        {/* SOS Alert Active Warning if currently triggered */}
-        {isSosActive && (
-          <div className="rounded-2xl border-2 border-red-500 bg-red-50 p-4 text-red-950 shadow-md">
-            <div className="flex items-center gap-3">
-              <Siren size={28} className="text-red-600 animate-bounce shrink-0" />
-              <div>
-                <h2 className="text-sm font-black text-red-950">Emergency SOS Currently Active</h2>
-                <p className="text-xs text-red-800">
-                  Guardians and estate security have been alerted to your position.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/sos"
-              className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-red-600 py-2 text-xs font-bold text-white shadow-sm hover:bg-red-700"
-            >
-              Open Active SOS View →
+            <Link href="/safety/tell-neighbours" className="inline-flex h-10 shrink-0 items-center rounded-full bg-[#B3261E] px-4 text-[13px] font-bold text-white no-underline">
+              Tell neighbours
             </Link>
           </div>
-        )}
+        </section>
 
-        {/* 1. Official Nigerian Rapid Response Hotlines */}
-        {(filter === 'all' || filter === 'hotlines') && (
-          <div className="rounded-3xl border border-[#DDE3EC] bg-white p-4 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-emerald-50 text-[#00B82E]">
-                  <Phone size={15} strokeWidth={2.5} />
-                </span>
-                <h2 className="text-sm font-black text-[#1D2433]">Emergency number</h2>
-              </div>
-              <span className="text-[11px] font-bold text-[#5B6478]">Tap to call</span>
+        {shownSos ? (
+          <Link href="/sos" className="rounded-[22px] border-2 border-[#E5484D] bg-red-soft p-4 no-underline">
+            <p className="text-[15px] font-extrabold text-[#B42318]">Your SOS is on</p>
+            <p className="text-[13px] text-navy">Your guardians are being alerted. Open SOS to see who is coming.</p>
+          </Link>
+        ) : null}
+
+        {user ? (
+          <section aria-labelledby="for-you" className="flex flex-col gap-3">
+            <h2 id="for-you" className="px-1 text-[13px] font-bold text-muted">For you</h2>
+            <SosAlertsReadiness />
+            <SosGuardianIncomingAlerts />
+            <SosGuardiansFeed />
+            <div>
+              <p className="px-1 text-[14px] font-extrabold text-navy">Sentinel warnings near your home or work</p>
+              <RedZoneAlertsList />
             </div>
+          </section>
+        ) : null}
 
-            <Call112Button />
-            <a
-              href={`sms:${POLICE_TEXT_NUMBER}`}
-              className="flex min-h-12 items-center justify-between rounded-2xl border border-line bg-white px-3 hover:bg-background"
-            >
-              <span>
-                <span className="block text-[14px] font-bold text-navy">Text the police</span>
-                <span className="block text-[12px] text-muted">{POLICE_TEXT_NUMBER} · SMS or WhatsApp, for written details</span>
-              </span>
-              <Phone size={16} className="text-muted" />
-            </a>
+        <section className={CARD} aria-labelledby="now-h">
+          <div className="flex items-center justify-between">
+            <h2 id="now-h" className="font-heading text-base font-extrabold text-navy">Happening now near you</h2>
+            <Link href="/community-emergency" className="text-[13px] font-bold text-brand-green-dark">See all</Link>
           </div>
-        )}
+          {!user ? (
+            <p className="mt-2 text-[14px] text-muted">Sign in to see live alerts in your area.</p>
+          ) : liveLoading ? (
+            <div className="mt-3 h-14 animate-pulse rounded-2xl bg-background" />
+          ) : live.length === 0 ? (
+            <p className="mt-2 text-[14px] text-muted">Nothing happening near you right now.</p>
+          ) : (
+            <ul className="mt-1 divide-y divide-line">
+              {live.map((a) => (
+                <Row
+                  key={a._id}
+                  href={`/feed/${a._id}`}
+                  icon={ICON[a.emergencyType ?? ''] ?? '🚨'}
+                  title={a.title || a.body || 'Alert'}
+                  sub={[a.location?.address || a.location?.lga, formatTimeAgo(a.createdAt)].filter(Boolean).join(' · ')}
+                  urgent={a.severity === 'critical'}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
 
-        {/* 2. Hub Status & Quick Links */}
-        {(filter === 'all' || filter === 'security') && (
-          <div className="rounded-3xl border border-[#DDE3EC] bg-white p-4 shadow-sm space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-blue-50 text-blue-600">
-                <ShieldCheck size={16} strokeWidth={2.5} />
-              </span>
-              <h2 className="text-sm font-black text-[#1D2433]">Community Watch & Sentinel Units</h2>
-            </div>
-
-            <p className="text-xs text-[#5B6478] leading-relaxed">
-              Volunteer night patrol, gate guards, and verified responders look out for our street.
-              All active reports are mapped with differential privacy coordinates.
-            </p>
-
-            <div className="flex flex-col gap-2">
-              <Link
-                href="/community-emergency"
-                className="flex items-center justify-between rounded-2xl border border-[#DDE3EC] p-3 hover:bg-gray-50 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-full bg-red-100 text-red-700">
-                    <Siren size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-[#1D2433]">Community Emergency Posts</p>
-                    <p className="text-[11px] text-[#5B6478]">Browse active alerts reported by neighbors</p>
-                  </div>
-                </div>
-                <ArrowRight size={15} className="text-[#5B6478]" />
-              </Link>
-
-              <Link
-                href="/incident-reports"
-                className="flex items-center justify-between rounded-2xl border border-[#DDE3EC] p-3 hover:bg-gray-50 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-amber-800">
-                    <AlertTriangle size={18} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-[#1D2433]">Incident Reports & Threat Radar</p>
-                    <p className="text-[11px] text-[#5B6478]">Vetted crime, prowler, and utility hazard reports</p>
-                  </div>
-                </div>
-                <ArrowRight size={15} className="text-[#5B6478]" />
-              </Link>
-            </div>
+        <section className={CARD} aria-labelledby="rep-h">
+          <div className="flex items-center justify-between">
+            <h2 id="rep-h" className="font-heading text-base font-extrabold text-navy">Reports near you</h2>
+            <Link href="/incident-reports" className="text-[13px] font-bold text-brand-green-dark">See all</Link>
           </div>
-        )}
+          {repLoading ? (
+            <div className="mt-3 h-14 animate-pulse rounded-2xl bg-background" />
+          ) : reports.length === 0 ? (
+            <p className="mt-2 text-[14px] text-muted">No reports near you yet.</p>
+          ) : (
+            <ul className="mt-1 divide-y divide-line">
+              {reports.map((r) => (
+                <Row
+                  key={r._id}
+                  href={`/incident-reports/${r._id}`}
+                  icon={ICON[r.category ?? ''] ?? '📌'}
+                  title={r.title}
+                  sub={[r.location?.address || r.location?.lga, formatTimeAgo(r.createdAt)].filter(Boolean).join(' · ')}
+                  urgent={r.severity === 'critical'}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
 
-        {/* 3. Safety Best Practices Card */}
-        <div className="rounded-3xl border border-[#DDE3EC] bg-gradient-to-r from-emerald-50/60 via-teal-50/40 to-white p-4 shadow-sm">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-[#00B82E] text-white text-[11px] font-black">
-              ✓
+        <section className={CARD} aria-labelledby="num-h">
+          <h2 id="num-h" className="font-heading text-base font-extrabold text-navy">Emergency number</h2>
+          <Call112Button className="mt-3" />
+          <a href={`sms:${POLICE_TEXT_NUMBER}`} className="mt-2 flex min-h-12 items-center justify-between rounded-2xl border border-line bg-white px-3 no-underline hover:bg-background">
+            <span>
+              <span className="block text-[14px] font-bold text-navy">Text the police</span>
+              <span className="block text-[12px] text-muted">{POLICE_TEXT_NUMBER} · SMS or WhatsApp, for written details</span>
             </span>
-            <h3 className="text-[13px] font-extrabold text-[#0E8A3E]">
-              Hyperlocal Safety Tip
-            </h3>
-          </div>
-          <p className="text-xs text-[#1D2433] leading-relaxed font-medium">
-            When meeting neighbors for Marketplace transactions, always arrange handovers during daylight
-            hours in public spots (such as your estate gate or main security post). NeyborHuud never holds
-            escrow funds—inspect items thoroughly before any bank transfer.
-          </p>
-        </div>
+            <span aria-hidden className="text-muted">›</span>
+          </a>
+        </section>
+
+        <p className="px-2 text-[12px] leading-relaxed text-muted">
+          Tip: meet marketplace buyers and sellers in daylight at a public spot, like your estate gate. Check items before you pay;
+          NeyborHuud never holds money for you.
+        </p>
       </div>
     </AppBrowseLayout>
   );

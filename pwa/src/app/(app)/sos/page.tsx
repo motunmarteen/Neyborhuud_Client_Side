@@ -3,7 +3,7 @@
 /**
  * /sos — SOS command center (Huud Score design template).
  *
- * Tabs: Now · Prepare · History · Circle
+ * Tabs: Now · Prepare · History (what was the Circle tab is on the Alerts screen, merge 7)
  * Long-press the bottom-nav SOS tab anywhere for silent alert.
  */
 
@@ -13,9 +13,6 @@ import { BrowseTabStrip } from '@/components/layout/BrowseTabStrip';
 import SosCountdownOverlay from '@/components/safety/SosCountdownOverlay';
 import { Call112Button } from '@/components/safety/Call112Button';
 import { SosTextGuardians } from '@/components/safety/SosTextGuardians';
-import { SosAlertsReadiness } from '@/components/safety/SosAlertsReadiness';
-import { SosGuardianIncomingAlerts } from '@/components/sentinel/sos/SosGuardianIncomingAlerts';
-import { SosGuardiansFeed } from '@/components/sentinel/sos/SosGuardiansFeed';
 import { SosGuardiansNotifiedCard } from '@/components/sentinel/sos/SosGuardiansNotifiedCard';
 import { SosHowItWorks } from '@/components/sentinel/sos/SosHowItWorks';
 import { SilentSosCard } from '@/components/sentinel/sos/SilentSosCard';
@@ -30,13 +27,12 @@ import { useSos } from '@/hooks/useSos';
 
 export const dynamic = 'force-dynamic';
 
-type SosTab = 'now' | 'prepare' | 'history' | 'circle';
+type SosTab = 'now' | 'prepare' | 'history';
 
 const TABS: { id: SosTab; label: string; icon: string }[] = [
   { id: 'now', label: 'Now', icon: 'emergency' },
   { id: 'prepare', label: 'Prepare', icon: 'shield' },
   { id: 'history', label: 'History', icon: 'history' },
-  { id: 'circle', label: 'Circle', icon: 'groups' },
 ];
 
 export default function SosPage() {
@@ -125,13 +121,6 @@ export default function SosPage() {
 
           {tab === 'history' && <SosRecentHistory />}
 
-          {tab === 'circle' && (
-            <>
-              <SosAlertsReadiness className="mx-4 mt-3" />
-              <SosGuardianIncomingAlerts />
-              <SosGuardiansFeed />
-            </>
-          )}
         </div>
       </AppBrowseLayout>
     </>

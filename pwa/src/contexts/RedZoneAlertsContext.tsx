@@ -158,7 +158,7 @@ export function RedZoneAlertsProvider({ children }: { children: ReactNode }) {
         action: {
           label: 'View',
           onClick: () => {
-            window.location.href = '/safety/sentinel';
+            window.location.href = '/alert';
           },
         },
       });
