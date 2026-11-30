@@ -20,6 +20,7 @@ import { tripService, type Trip, type StartTripPayload, type TripLocation } from
 import { useAuth } from "@/hooks/useAuth";
 import { useOfflineQueue } from "@/hooks/useOfflineQueue";
 import { getGeolocation } from "@/lib/nativeGeolocation";
+import { safetyService } from "@/services/safety.service";
 import apiClient from "@/lib/api-client";
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -512,7 +513,9 @@ export function useTripMonitor(): UseTripMonitor {
         return;
       }
 
-      const res = await tripService.checkIn(tripId, location);
+      // One "I'm OK" (merge 1): the same tap also clears a due check-in and tells your people.
+      await safetyService.imOk(location);
+      const res = await tripService.getActiveTrip();
       if (res.data?.trip) {
         setTrip(res.data.trip);
         setState((s) => ({ ...s, escalationAlert: null }));

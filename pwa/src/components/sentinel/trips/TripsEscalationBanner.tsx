@@ -33,7 +33,7 @@ export function TripsEscalationBanner({ alert, onDismiss, onCheckIn }: TripsEsca
         onClick={onCheckIn}
         className="mt-3 rounded-full bg-status-warning px-4 py-2.5 text-sm font-bold text-white"
       >
-        I&apos;m safe — check in now
+        I&apos;m OK
       </button>
     </div>
   );

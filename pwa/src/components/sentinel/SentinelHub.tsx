@@ -19,6 +19,8 @@ import { extractUserHomeCoords } from '@/lib/mapUserLocation';
 import { useSos } from '@/hooks/useSos';
 import { SentinelOrb } from '@/components/map/Pins';
 import { useTranslation } from '@/lib/i18n';
+import { ImOkButton } from '@/components/safety/ImOkButton';
+import { imOkDue } from '@/lib/imOk';
 
 // Text lives in src/locales (sentinel.*): tool.<id> and tool.<id>.sub.
 const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] }[] = [
@@ -152,6 +154,33 @@ function SosHoldCard({ guardians }: { guardians: number }) {
   );
 }
 
+/** Shown only when a check-in or trip timer is due within 10 minutes, or was missed (merge 1). */
+function ImOkDueCard({
+  checkIn,
+  trip,
+}: {
+  checkIn: { nextCheckInDue?: string; missedCheckIns?: number } | null;
+  trip: { nextCheckInDue?: string; missedCheckIns?: number; status?: string } | null;
+}) {
+  const started = useStarted();
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => tick((n) => n + 1), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const missed = (checkIn?.missedCheckIns ?? 0) > 0 || (trip?.missedCheckIns ?? 0) > 0 || trip?.status === 'escalated';
+  if (!started || !imOkDue({ checkInDue: checkIn?.nextCheckInDue, tripDue: trip?.nextCheckInDue, missed })) return null;
+  const what = checkIn && trip ? 'Your check-in and trip timer' : checkIn ? 'Your check-in' : 'Your trip timer';
+  return (
+    <div className={`flex flex-col gap-3 rounded-[22px] p-4 ${missed ? 'bg-[#FFF4E5]' : 'bg-green-soft'}`}>
+      <p className="text-[15px] font-extrabold text-navy">
+        {missed ? `${what}: missed. Your people were told.` : `${what} is due soon.`}
+      </p>
+      <ImOkButton size="big" />
+    </div>
+  );
+}
+
 export function SentinelHub({ user, areaName }: { user: unknown; areaName?: string | null }) {
   const { t } = useTranslation();
   const started = useStarted();
@@ -174,7 +203,20 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
     queryKey: ['sentinel', 'trip'],
     queryFn: async () => {
       const r = await tripService.getActiveTrip();
-      return ((r as { data?: { trip?: unknown } })?.data?.trip ?? null) as { _id?: string; status?: string } | null;
+      return ((r as { data?: { trip?: unknown } })?.data?.trip ?? null) as
+        | { _id?: string; status?: string; nextCheckInDue?: string; missedCheckIns?: number }
+        | null;
+    },
+    staleTime: 30_000,
+    enabled: !!user,
+  });
+  const { data: checkIn = null } = useQuery({
+    queryKey: ['sentinel', 'checkin'],
+    queryFn: async () => {
+      const r = await safetyService.getActiveWellnessCheckIn();
+      return ((r as { data?: { schedule?: unknown } })?.data?.schedule ?? null) as
+        | { status?: string; nextCheckInDue?: string; missedCheckIns?: number }
+        | null;
     },
     staleTime: 30_000,
     enabled: !!user,
@@ -228,6 +270,11 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
           {summary}
         </p>
       </div>
+
+      <ImOkDueCard
+        checkIn={checkIn?.status === 'active' ? checkIn : null}
+        trip={trip?.status === 'active' || trip?.status === 'escalated' ? trip : null}
+      />
 
       <SosHoldCard guardians={guardians} />
 

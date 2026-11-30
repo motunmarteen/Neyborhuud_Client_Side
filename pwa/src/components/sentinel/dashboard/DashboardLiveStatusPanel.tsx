@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ImOkButton } from '@/components/safety/ImOkButton';
 import { useCallback, useEffect, useState } from 'react';
 import { SentinelSectionHeader } from '@/components/sentinel/SentinelSectionHeader';
 import { BrowseSelect } from '@/components/ui/BrowseSelect';
@@ -181,6 +182,10 @@ export function DashboardLiveStatusPanel({
           </p>
         ) : null}
 
+        <div className="flex flex-wrap items-center gap-3">
+          <ImOkButton onDone={() => { void onRefresh(); void loadMyStatus(); }} />
+          <span className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>One tap: safe status, plus any check-in or trip timer.</span>
+        </div>
         <div className="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-3">
           <BrowseSelect
             ariaLabel="Current status"

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { safetyService, type WellnessCheckIn } from '@/services/safety.service';
 import socketService from '@/lib/socket';
+import { ImOkButton } from '@/components/safety/ImOkButton';
 
 const INTERVAL_OPTIONS = [
   { label: '30 min', minutes: 30 },
@@ -180,14 +181,7 @@ export function DashboardCheckInsPanel() {
           <div className="flex flex-wrap gap-2">
             {schedule.status === 'active' && (
               <>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => run(() => safetyService.submitWellnessCheckIn())}
-                  className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
-                >
-                  I&apos;m okay
-                </button>
+                <ImOkButton onDone={() => void load()} />
                 <button
                   type="button"
                   disabled={busy}

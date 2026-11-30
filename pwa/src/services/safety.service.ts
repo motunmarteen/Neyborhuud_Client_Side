@@ -350,6 +350,11 @@ export const safetyService = {
     return apiClient.get<{ schedule: WellnessCheckIn | null }>("/safety/checkins/active");
   },
 
+  /** One "I'm OK" (merge 1): checks in, resets a running trip timer, sets status to safe. */
+  async imOk(location?: { latitude: number; longitude: number; address?: string }) {
+    return apiClient.post<ImOkResult>("/safety/im-ok", location ? { location } : {});
+  },
+
   async submitWellnessCheckIn() {
     return apiClient.post<{ schedule: WellnessCheckIn }>("/safety/checkins/checkin");
   },
@@ -585,6 +590,9 @@ export const safetyService = {
 export type KidnappingEmergencyType = "kidnapping" | "armed_robbery" | "other_critical";
 export type TrackingSessionStatus = "active" | "ended" | "lost_signal";
 export type LocationSource = "gps" | "network_estimate" | "network" | "carrier" | "triangulation";
+
+/** What one "I'm OK" tap covered. */
+export type ImOkResult = { checkIn: boolean; trip: boolean; status: boolean };
 
 export interface WellnessCheckIn {
   _id: string;

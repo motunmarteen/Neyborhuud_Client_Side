@@ -25,7 +25,7 @@ export function TripsAutoSosBanner({ onCheckIn }: TripsAutoSosBannerProps) {
           onClick={onCheckIn}
           className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
         >
-          I&apos;m safe — check in
+          I&apos;m OK
         </button>
         <Link
           href="/sos"

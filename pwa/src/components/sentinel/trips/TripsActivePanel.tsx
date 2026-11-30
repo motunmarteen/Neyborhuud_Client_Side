@@ -182,7 +182,7 @@ export function TripsActivePanel({
               onClick={onCheckIn}
               className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
             >
-              Check in
+              I&apos;m OK
             </button>
             {isPaused ? (
               <button type="button" onClick={onResume} className="mod-chip rounded-full px-4 py-2.5 text-sm font-bold text-primary">
