@@ -36,9 +36,7 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
   {
     id: 'network',
     items: [
-      { id: 'guardians', icon: '👥', href: '/safety/manage#guardians' },
-      { id: 'circle', icon: '🫂', href: '/safety/manage#linkers' },
-      { id: 'status', icon: '📡', href: '/safety/manage#status' },
+      { id: 'people', icon: '👥', href: '/safety/manage#people' },
       { id: 'alerts', icon: '🔔', href: '/safety/manage#alerts' },
       { id: 'watch', icon: '👀', href: '/safety/huud-watch' },
     ],
@@ -143,7 +141,7 @@ function SosHoldCard({ guardians }: { guardians: number }) {
           ) : (
             <>
               {t('sentinel.sosNoGuardians')}{' '}
-              <Link href="/safety/manage#guardians" className="font-bold text-[#B42318] underline">
+              <Link href="/safety/manage#people" className="font-bold text-[#B42318] underline">
                 {t('sentinel.addGuardian')}
               </Link>
             </>
@@ -190,12 +188,6 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
   const { data: guardians = 0 } = useQuery({
     queryKey: ['sentinel', 'guardians'],
     queryFn: async () => countOf(await safetyService.getGuardians('accepted'), 'guardians'),
-    staleTime: 60_000,
-    enabled: !!user,
-  });
-  const { data: circle = 0 } = useQuery({
-    queryKey: ['sentinel', 'circle'],
-    queryFn: async () => countOf(await safetyService.getMyCircle(), 'members'),
     staleTime: 60_000,
     enabled: !!user,
   });
@@ -279,11 +271,8 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
       <SosHoldCard guardians={guardians} />
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/safety/manage#guardians" className="inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-extrabold text-navy shadow-sm">
-          👥 {t('sentinel.guardians', { count: guardians })}
-        </Link>
-        <Link href="/safety/manage#linkers" className="inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-extrabold text-navy shadow-sm">
-          🫂 {t('sentinel.circle', { count: circle })}
+        <Link href="/safety/manage#people" className="inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-extrabold text-navy shadow-sm">
+          👥 {t('sentinel.people', { count: guardians })}
         </Link>
         <span className={`inline-flex h-8 items-center rounded-full px-3 text-xs font-extrabold ${trip ? 'bg-navy text-white' : 'bg-white text-muted shadow-sm'}`}>
           🚗 {trip ? t('sentinel.tripOn') : t('sentinel.tripOff')}

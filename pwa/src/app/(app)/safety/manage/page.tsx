@@ -11,11 +11,9 @@ import { BrowseTabStrip } from '@/components/layout/BrowseTabStrip';
 import SosCountdownOverlay from '@/components/safety/SosCountdownOverlay';
 import { DashboardActiveSosPanel } from '@/components/sentinel/dashboard/DashboardActiveSosPanel';
 import { DashboardCheckInsPanel } from '@/components/sentinel/dashboard/DashboardCheckInsPanel';
-import { DashboardCirclePanel } from '@/components/sentinel/dashboard/DashboardCirclePanel';
-import { DashboardGuardiansPanel } from '@/components/sentinel/dashboard/DashboardGuardiansPanel';
 import { DashboardHowItWorks } from '@/components/sentinel/dashboard/DashboardHowItWorks';
 import { DashboardLiveStatusPanel } from '@/components/sentinel/dashboard/DashboardLiveStatusPanel';
-import { GuardianVsCircleExplainer } from '@/components/sentinel/dashboard/GuardianVsCircleExplainer';
+import { MyPeoplePanel } from '@/components/sentinel/dashboard/MyPeoplePanel';
 import { DashboardToolLinks } from '@/components/sentinel/dashboard/DashboardToolLinks';
 import { SentinelDashboardHero } from '@/components/sentinel/dashboard/SentinelDashboardHero';
 import { SosGuardianIncomingAlerts } from '@/components/sentinel/sos/SosGuardianIncomingAlerts';
@@ -26,21 +24,22 @@ import { useSos } from '@/hooks/useSos';
 
 export const dynamic = 'force-dynamic';
 
-type DashboardTab = 'overview' | 'guardians' | 'circle' | 'checkins' | 'alerts' | 'tools';
+type DashboardTab = 'overview' | 'people' | 'checkins' | 'alerts' | 'tools';
 
 const TABS: { id: DashboardTab; label: string; icon: string }[] = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
-  { id: 'guardians', label: 'Guardians', icon: 'group' },
-  { id: 'circle', label: 'Circle', icon: 'share_location' },
+  { id: 'people', label: 'My people', icon: 'group' },
   { id: 'checkins', label: 'Check-ins', icon: 'check_circle' },
   { id: 'alerts', label: 'Alerts', icon: 'notifications' },
   { id: 'tools', label: 'Tools', icon: 'handyman' },
 ];
 
 const HASH_TO_TAB: Record<string, DashboardTab> = {
-  guardians: 'guardians',
-  linkers: 'circle',
-  status: 'circle',
+  // Guardians and circle are one list now (merge 2); old links land there.
+  people: 'people',
+  guardians: 'people',
+  linkers: 'people',
+  status: 'people',
   checkins: 'checkins',
   alerts: 'alerts',
   history: 'alerts',
@@ -68,11 +67,9 @@ function SafetyDashboardInner() {
   const setTabWithHash = (id: DashboardTab) => {
     setTab(id);
     const hash =
-      id === 'guardians'
-        ? '#guardians'
-        : id === 'circle'
-          ? '#status'
-          : id === 'checkins'
+      id === 'people'
+        ? '#people'
+        : id === 'checkins'
             ? '#checkins'
             : id === 'alerts'
               ? '#alerts'
@@ -130,12 +127,11 @@ function SafetyDashboardInner() {
               {dash.pendingIncoming > 0 && (
                 <button
                   type="button"
-                  onClick={() => setTabWithHash('guardians')}
+                  onClick={() => setTabWithHash('people')}
                   className="mod-card w-full rounded-2xl border border-primary/25 bg-primary/5 p-4 text-left"
                 >
                   <p className="text-sm font-bold text-primary">
-                    {dash.pendingIncoming} incoming guardian request
-                    {dash.pendingIncoming === 1 ? '' : 's'}
+                    {dash.pendingIncoming === 1 ? '1 person is asking you' : `${dash.pendingIncoming} people are asking you`}
                   </p>
                   <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
                     Tap to review and accept
@@ -145,35 +141,14 @@ function SafetyDashboardInner() {
             </>
           )}
 
-          {tab === 'guardians' && (
+          {tab === 'people' && (
             <div className="space-y-5">
-              <GuardianVsCircleExplainer />
-              <DashboardGuardiansPanel
-                guardians={dash.guardians}
-                incomingRequests={dash.incomingRequests}
-                statusFilter={dash.statusFilter}
-                onStatusFilterChange={dash.setStatusFilter}
-                linkers={dash.linkers}
-                linkersLoading={dash.linkersLoading}
-                linkersLoaded={dash.linkersLoaded}
-                linkersMessage={dash.linkersMessage}
-                onLoadLinkers={() => void dash.loadLinkers()}
-                onRefresh={dash.fetchData}
-                onError={dash.setError}
-                loading={dash.loading}
-              />
-            </div>
-          )}
-
-          {tab === 'circle' && (
-            <div className="space-y-5">
-              <GuardianVsCircleExplainer />
+              <MyPeoplePanel />
               <DashboardLiveStatusPanel
                 statusFeed={dash.statusFeed}
                 onRefresh={dash.fetchData}
                 onError={dash.setError}
               />
-              <DashboardCirclePanel />
             </div>
           )}
 
