@@ -27,6 +27,6 @@ export function signupHref(): string {
 /** Pages a visitor may open without signing in. */
 /** /desk: links we text to security desks, who usually have no account (owner 2026-11-27). */
 // First aid is open to everyone, signed in or not: a bystander may need it right now (2026-11-30).
-export const VISITOR_ROUTES = ['/huud', '/alert', '/marketplace', '/desk', '/safety/first-aid'];
+export const VISITOR_ROUTES = ['/huud', '/alert', '/marketplace', '/desk', '/safety/first-aid', '/ride'];
 /** Inside a visitor route, these still need an account. */
 export const MEMBER_ONLY_ROUTES = ['/marketplace/create', '/marketplace/my-deals', '/marketplace/my-listings'];

@@ -70,6 +70,32 @@ export interface TripListResult {
   pages: number;
 }
 
+/** "Share my ride" public view (Ride Shield part 3). */
+export type RideLinkView =
+  | { ended: true; arrived: boolean; firstName: string; destinationText: string; endedAt: string | null }
+  | {
+      ended: false;
+      firstName: string;
+      originText: string;
+      destinationText: string;
+      expectedArrival: string;
+      estimatedArrival: string | null;
+      progressPercent: number;
+      location: { lat: number; lng: number } | null;
+      lastSeenAt: string | null;
+      alert: boolean;
+      ride: {
+        kind: Ride['kind'];
+        plate: string | null;
+        bookedPlate: string | null;
+        plateMatch: boolean | null;
+        colour: string | null;
+        model: string | null;
+        driverName: string | null;
+        photoUrl: string | null;
+      } | null;
+    };
+
 export interface StartTripPayload {
   originText: string;
   destinationText: string;
@@ -149,6 +175,20 @@ export const tripService = {
   /** Ride Shield: save the car (plate seen on the car, photo). The server decides if plates match. */
   async updateRide(tripId: string, ride: Ride) {
     return apiClient.patch<{ trip: Trip }>(`/safety/trips/${tripId}/ride`, ride);
+  },
+
+  /** Ride Shield part 3: make (or reuse) the private family link. */
+  async shareTrip(tripId: string) {
+    return apiClient.post<{ token: string }>(`/safety/trips/${tripId}/share`, {});
+  },
+
+  async stopShareTrip(tripId: string) {
+    return apiClient.delete(`/safety/trips/${tripId}/share`);
+  },
+
+  /** Public: what family see from the link (no account). */
+  async rideLink(token: string) {
+    return apiClient.get<RideLinkView>(`/safety/ride-links/${encodeURIComponent(token)}`);
   },
 
   /** Get the user's current planned/active/escalated trip */

@@ -11,6 +11,7 @@ import { BrowseTabStrip } from '@/components/layout/BrowseTabStrip';
 import { TripsActivePanel } from '@/components/sentinel/trips/TripsActivePanel';
 import { RideCard } from '@/components/ride/RideCard';
 import { ImOkButton } from '@/components/safety/ImOkButton';
+import { ShareRideButton } from '@/components/ride/ShareRideButton';
 import { TripsAutoSosBanner } from '@/components/sentinel/trips/TripsAutoSosBanner';
 import { TripsEscalationBanner } from '@/components/sentinel/trips/TripsEscalationBanner';
 import { TripsFloatingSosButton } from '@/components/sentinel/trips/TripsFloatingSosButton';
@@ -151,6 +152,7 @@ function SafeTripsInner() {
                   onActivate={() => void activatePlannedTrip(state.trip!._id)}
                 />
                 {state.trip.ride ? <RideCard ride={state.trip.ride} tripId={state.trip._id} editable className="mt-3" /> : null}
+                {state.trip.status !== 'planned' ? <ShareRideButton tripId={state.trip._id} className="mt-3" /> : null}
                 </>
               ) : !state.loading ? (
                 <div className="mod-card rounded-2xl p-4 text-center">
