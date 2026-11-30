@@ -174,7 +174,7 @@ function ImOkDueCard({
   return (
     <div className={`flex flex-col gap-3 rounded-[22px] p-4 ${missed ? 'bg-[#FFF4E5]' : 'bg-green-soft'}`}>
       <p className="text-[15px] font-extrabold text-navy">
-        {missed ? `${what}: missed. Your people were told.` : `${what} is due soon.`}
+        {missed ? `${what}: missed. Your people were told.` : `${what} ${checkIn && trip ? 'are' : 'is'} due soon.`}
       </p>
       <ImOkButton size="big" />
     </div>
