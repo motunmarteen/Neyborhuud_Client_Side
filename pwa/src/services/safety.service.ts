@@ -355,6 +355,11 @@ export const safetyService = {
     return apiClient.post<ImOkResult>("/safety/im-ok", location ? { location } : {});
   },
 
+  /** Ride Shield "Before you go": route with live traffic and reports along it. */
+  async beforeYouGo(payload: { from: { latitude: number; longitude: number }; to: { latitude: number; longitude: number }; arriveBy?: string }) {
+    return apiClient.post<BeforeYouGoResult>("/safety/before-you-go", payload);
+  },
+
   async submitWellnessCheckIn() {
     return apiClient.post<{ schedule: WellnessCheckIn }>("/safety/checkins/checkin");
   },
@@ -595,6 +600,21 @@ export const safetyService = {
 export type KidnappingEmergencyType = "kidnapping" | "armed_robbery" | "other_critical";
 export type TrackingSessionStatus = "active" | "ended" | "lost_signal";
 export type LocationSource = "gps" | "network_estimate" | "network" | "carrier" | "triangulation";
+
+/** "Before you go" answer (Ride Shield part 5). */
+export type BeforeYouGoResult = {
+  source: "live" | "shared" | "estimate";
+  noTraffic?: "resting" | "saving" | "person_limit" | "trip_limit" | "no_key" | "error";
+  travelMin: number;
+  delayMin: number;
+  lengthKm: number;
+  points: { lat: number; lng: number }[];
+  slow: { at: { lat: number; lng: number }; delayS: number; speedKmh: number | null; kind: string; magnitude: number; fromKm: number }[];
+  reports: { id: string; source: "alert" | "report"; kind: string; title: string; severity: string | null; at: { lat: number; lng: number }; fromKm: number; createdAt: string; url: string }[];
+  night: boolean;
+  saferRoute: { travelMin: number; reportsAvoided: number; points: { lat: number; lng: number }[] } | null;
+  leaveBy: string | null;
+};
 
 /** What one "I'm OK" tap covered. */
 export type ImOkResult = { checkIn: boolean; trip: boolean; status: boolean };

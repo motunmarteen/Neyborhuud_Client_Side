@@ -110,6 +110,8 @@ const pcm: Record<string, string> = {
     'sentinel.tool.fakecall.sub': 'Comot from bad situation',
     'sentinel.tool.tell': 'Tell neighbours',
     'sentinel.tool.practice': 'Practice',
+    'sentinel.tool.beforeyougo': 'Before you go',
+    'sentinel.tool.beforeyougo.sub': 'Traffic and wahala for your road',
     'sentinel.tool.practice.sub': 'Try am, nothing real go send',
     'sentinel.tool.tell.sub': 'Wetin dey happen, or report am',
     'sentinel.someoneElse': 'Person wey no be you need help?',

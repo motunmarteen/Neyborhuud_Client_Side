@@ -68,15 +68,21 @@ export function RideCheckListener() {
           : undefined,
       });
     };
+    // Ride Shield part 5: traffic ahead, a faster way, or a neighbour's report ahead on the route.
+    const onTraffic = (p: { title?: string; message?: string; kind?: string }) => {
+      toast(p.title ?? 'On your route', { id: `ride-traffic-${p.kind ?? 'x'}`, description: p.message, duration: 15_000 });
+    };
     const bind = () => {
       const s = socketService.getSocket();
       s?.on('trip:are_you_ok', onAsk);
       s?.on('trip:speed_warning', onSpeed);
+      s?.on('trip:traffic', onTraffic);
     };
     const unbind = () => {
       const s = socketService.getSocket();
       s?.off('trip:are_you_ok', onAsk);
       s?.off('trip:speed_warning', onSpeed);
+      s?.off('trip:traffic', onTraffic);
     };
     bind();
     const socket = socketService.getSocket();
