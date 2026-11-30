@@ -10,7 +10,9 @@
  * which the server refuses).
  */
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { nhToast } from '@/lib/toast';
 import { getGeolocation } from '@/lib/nativeGeolocation';
@@ -96,6 +98,10 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
   const [sending, setSending] = useState(false);
 
   const now = mode === 'now';
+  const { user } = useAuth();
+  const u = user as { emailVerified?: boolean; isEmailVerified?: boolean } | null;
+  // Lasting reports need a verified email (server rule against fake reports); say so before typing.
+  const needsVerify = !now && !!u && !(u.emailVerified || u.isEmailVerified);
 
   const send = async () => {
     const t = title.trim();
@@ -177,6 +183,13 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
           ? 'For danger right now. It reaches neighbours nearby and the Huud Watch, then expires in a few hours. Up to 3 an hour. If anyone is hurt, call 112 first.'
           : 'For something neighbours should know about and can confirm: a break-in last night, a broken road, no light on the street.'}
       </p>
+
+      {needsVerify ? (
+        <p className="rounded-xl bg-amber-soft px-3 py-2 text-[13px] font-semibold text-navy">
+          Verify your email first to save a lasting report. This keeps fake reports out.{' '}
+          <Link href="/verify-email" className="font-bold text-brand-green-dark underline">Verify now</Link>
+        </p>
+      ) : null}
 
       <div>
         <p className="mb-2 text-[14px] font-bold text-navy">What is it?</p>
