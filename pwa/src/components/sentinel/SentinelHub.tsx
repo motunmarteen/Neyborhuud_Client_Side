@@ -156,7 +156,7 @@ function ImOkDueCard({
   trip,
 }: {
   checkIn: { nextCheckInDue?: string; missedCheckIns?: number } | null;
-  trip: { nextCheckInDue?: string; missedCheckIns?: number; status?: string } | null;
+  trip: { nextCheckInDue?: string; missedCheckIns?: number; status?: string; rideCheck?: { askedAt?: string } } | null;
 }) {
   const started = useStarted();
   const [, tick] = useState(0);
@@ -165,12 +165,15 @@ function ImOkDueCard({
     return () => window.clearInterval(id);
   }, []);
   const missed = (checkIn?.missedCheckIns ?? 0) > 0 || (trip?.missedCheckIns ?? 0) > 0 || trip?.status === 'escalated';
-  if (!started || !imOkDue({ checkInDue: checkIn?.nextCheckInDue, tripDue: trip?.nextCheckInDue, missed })) return null;
+  const asked = !!trip?.rideCheck?.askedAt;
+  if (!started || !imOkDue({ checkInDue: checkIn?.nextCheckInDue, tripDue: trip?.nextCheckInDue, missed, asked })) return null;
   const what = checkIn && trip ? 'Your check-in and trip timer' : checkIn ? 'Your check-in' : 'Your trip timer';
   return (
     <div className={`flex flex-col gap-3 rounded-[22px] p-4 ${missed ? 'bg-[#FFF4E5]' : 'bg-green-soft'}`}>
       <p className="text-[15px] font-extrabold text-navy">
-        {missed ? `${what}: missed. Your people were told.` : `${what} ${checkIn && trip ? 'are' : 'is'} due soon.`}
+        {asked
+          ? 'Your ride check is asking: are you OK? No answer and your guardians get a silent SOS.'
+          : missed ? `${what}: missed. Your people were told.` : `${what} ${checkIn && trip ? 'are' : 'is'} due soon.`}
       </p>
       <ImOkButton size="big" />
     </div>
@@ -194,7 +197,7 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
     queryFn: async () => {
       const r = await tripService.getActiveTrip();
       return ((r as { data?: { trip?: unknown } })?.data?.trip ?? null) as
-        | { _id?: string; status?: string; nextCheckInDue?: string; missedCheckIns?: number }
+        | { _id?: string; status?: string; nextCheckInDue?: string; missedCheckIns?: number; rideCheck?: { askedAt?: string } }
         | null;
     },
     staleTime: 30_000,

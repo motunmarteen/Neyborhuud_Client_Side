@@ -56,6 +56,8 @@ export interface Trip {
   lastLocationUpdate?: string;
   /** Ride Shield: the car (owner 2026-11-30). */
   ride?: Ride;
+  /** Ride Shield: an open "Are you OK?" from the ride check. */
+  rideCheck?: { askedAt?: string; reason?: 'long_stop' | 'off_route' };
   createdAt: string;
   updatedAt: string;
 }

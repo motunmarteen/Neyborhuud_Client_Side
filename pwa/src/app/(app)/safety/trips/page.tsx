@@ -10,6 +10,7 @@ import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { BrowseTabStrip } from '@/components/layout/BrowseTabStrip';
 import { TripsActivePanel } from '@/components/sentinel/trips/TripsActivePanel';
 import { RideCard } from '@/components/ride/RideCard';
+import { ImOkButton } from '@/components/safety/ImOkButton';
 import { TripsAutoSosBanner } from '@/components/sentinel/trips/TripsAutoSosBanner';
 import { TripsEscalationBanner } from '@/components/sentinel/trips/TripsEscalationBanner';
 import { TripsFloatingSosButton } from '@/components/sentinel/trips/TripsFloatingSosButton';
@@ -59,6 +60,7 @@ function SafeTripsInner() {
     resumeTrip,
     dismissEscalationAlert,
     triggerManualSos,
+    refreshTrip,
   } = useTripMonitor();
 
   const hasActiveTrip = state.trip !== null && isLiveTripStatus(state.trip.status);
@@ -127,6 +129,15 @@ function SafeTripsInner() {
 
               {hasActiveTrip && state.trip ? (
                 <>
+                {state.trip.rideCheck?.askedAt ? (
+                  <div className="mb-3 flex flex-col gap-3 rounded-[22px] border-2 border-[#E8A33D] bg-[#FFF4E5] p-4" role="alert">
+                    <p className="text-[16px] font-extrabold text-navy">Are you OK?</p>
+                    <p className="text-[14px] text-navy">
+                      {state.trip.rideCheck.reason === 'off_route' ? 'Your ride has left the route.' : 'Your ride has stopped for a while.'} No answer in 2 minutes and your guardians get a silent SOS.
+                    </p>
+                    <ImOkButton size="big" onDone={() => void refreshTrip()} />
+                  </div>
+                ) : null}
                 <TripsActivePanel
                   trip={state.trip}
                   tracking={state.tracking}

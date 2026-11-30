@@ -13,11 +13,11 @@ export function imOkMessage(r: Partial<ImOkResult> | null | undefined): string {
 
 /** Is something waiting for an "I'm OK"? A check-in or trip timer due within `soonMs`, or already missed. */
 export function imOkDue(
-  opts: { checkInDue?: string | null; tripDue?: string | null; missed?: boolean },
+  opts: { checkInDue?: string | null; tripDue?: string | null; missed?: boolean; asked?: boolean },
   now = Date.now(),
   soonMs = 10 * 60_000,
 ): boolean {
-  if (opts.missed) return true;
+  if (opts.missed || opts.asked) return true;
   return [opts.checkInDue, opts.tripDue].some((d) => {
     const t = d ? Date.parse(d) : NaN;
     return Number.isFinite(t) && t - now <= soonMs;
