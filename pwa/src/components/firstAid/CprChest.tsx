@@ -22,14 +22,14 @@ const PUSH = `${(60 / 110).toFixed(3)}s`;
 const TX = 106;
 const TY = 80;
 
-function Body() {
+function Body({ baby = false }: { baby?: boolean }) {
   return (
     <g>
       {/* arms resting beside the body */}
-      <rect x="66" y="22" width="112" height="15" rx="7.5" fill={SKIN} />
-      <rect x="66" y="123" width="112" height="15" rx="7.5" fill={SKIN} />
-      <ellipse cx="184" cy="29.5" rx="9" ry="7" fill={SKIN_SHADE} />
-      <ellipse cx="184" cy="130.5" rx="9" ry="7" fill={SKIN_SHADE} />
+      <rect x="58" y="31" width="120" height="15" rx="7.5" fill={SKIN} />
+      <rect x="58" y="114" width="120" height="15" rx="7.5" fill={SKIN} />
+      <ellipse cx="183" cy="38.5" rx="9" ry="7" fill={SKIN_SHADE} />
+      <ellipse cx="183" cy="121.5" rx="9" ry="7" fill={SKIN_SHADE} />
       {/* trousers, legs run off the edge */}
       <path d="M186 54 L240 50 L240 110 L186 106 Z" fill={TROUSERS} />
       <line x1="214" y1="80" x2="240" y2="80" stroke="#145A38" strokeWidth="2" />
@@ -62,13 +62,15 @@ function Body() {
         <path d="M150 70 L170 90" />
         <path d="M170 70 L150 90" />
       </g>
-      {/* neck and head, face up */}
+      {/* neck and head, face up (a baby's head is bigger for its body) */}
+      <g transform={baby ? 'translate(40 80) scale(1.35) translate(-40 -80)' : undefined}>
       <rect x="44" y="72" width="16" height="16" rx="5" fill={SKIN_SHADE} />
       <ellipse cx="32" cy="80" rx="17" ry="20" fill={SKIN} />
       <path d="M17 70 Q14 80 17 90 Q12 80 17 70 Z M16 66 Q20 58 30 60 L22 80 L30 100 Q20 102 16 94 Q10 80 16 66 Z" fill="#1B1B1B" />
       <ellipse cx="38" cy="73" rx="1.8" ry="2.6" fill={INK} />
       <ellipse cx="38" cy="87" rx="1.8" ry="2.6" fill={INK} />
       <path d="M45 76 Q47 80 45 84" stroke={BONE} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      </g>
     </g>
   );
 }
@@ -120,9 +122,9 @@ function Hands({ mode }: { mode: Mode }) {
 }
 
 const CAPTION: Record<Mode, string> = {
-  adult: 'Two hands · middle of the chest · 5–6 cm · 110 a minute',
-  child: 'One hand · middle of the chest · about 5 cm · 110 a minute',
-  infant: 'Two fingers · middle of the chest · about 4 cm · 110 a minute',
+  adult: 'Two hands · 5–6 cm deep · 110 a minute',
+  child: 'One hand · about 5 cm deep · 110 a minute',
+  infant: 'Two fingers · about 4 cm deep · 110 a minute',
 };
 
 const LABEL: Record<Mode, string> = {
@@ -148,7 +150,7 @@ export function CprChest({ mode }: { mode: Mode }) {
       <rect x="0" y="0" width="240" height="168" rx="16" fill="#EEF4F0" />
       <g transform={around}>
         <g className="nh-give">
-          <Body />
+          <Body baby={mode === 'infant'} />
         </g>
         <circle className="nh-ring" cx={TX} cy={TY} r="9" fill="none" stroke={RED} strokeWidth="2.5" />
         <g className="nh-press">
