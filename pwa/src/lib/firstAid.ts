@@ -176,7 +176,7 @@ export const LESSONS: Lesson[] = [
       { title: 'Cover loosely', detail: 'Cling film laid on top (not wrapped tight) or a clean, non-fluffy cloth.' },
       { title: 'Keep them warm', detail: 'Cool the burn, not the whole person.' },
     ],
-    doNot: ['No oil, butter, toothpaste, egg, palm oil or herbs.', 'Don\'t burst blisters.', 'Don\'t use ice.'],
+    doNot: ['No oil, butter, toothpaste, eggs, palm oil or herbs.', 'Don\'t burst blisters.', 'Don\'t use ice.'],
   },
   {
     slug: 'road-crash',

@@ -7,6 +7,7 @@
  */
 
 import type { Visual } from '@/lib/firstAid';
+import { CprChest } from './CprChest';
 
 const SKIN = '#8D5524';
 const SKIN_DARK = '#6B3F1A';
@@ -51,63 +52,16 @@ function LyingPerson({ scale = 1, x = 0 }: { scale?: number; x?: number }) {
   );
 }
 
-function CprHands({ x, small = false }: { x: number; small?: boolean }) {
-  return (
-    <g className="nh-push">
-      {small ? (
-        <>
-          <rect x={x} y="56" width="8" height="34" rx="4" fill={SKIN_DARK} />
-          <rect x={x + 10} y="56" width="8" height="34" rx="4" fill={SKIN_DARK} />
-        </>
-      ) : (
-        <>
-          <rect x={x - 6} y="34" width="14" height="52" rx="7" fill={SKIN_DARK} />
-          <rect x={x + 10} y="34" width="14" height="52" rx="7" fill={SKIN_DARK} />
-          <ellipse cx={x + 9} cy="88" rx="16" ry="7" fill={SKIN_DARK} />
-        </>
-      )}
-      <path d={`M${x + 9} 20 v10`} stroke={RED} strokeWidth="3" strokeLinecap="round" />
-      <path d={`M${x + 3} 26 l6 6 l6 -6`} stroke={RED} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  );
-}
-
 /** `thumb`: small list picture, no caption text and no motion. */
 export function FirstAidVisual({ visual, className = '', thumb = false }: { visual: Visual; className?: string; thumb?: boolean }) {
   const box = `overflow-hidden rounded-2xl ${thumb ? '[&_text]:hidden [&_*]:![animation:none]' : ''} ${className}`;
   switch (visual) {
     case 'cpr-adult':
-      return (
-        <div className={box}>
-          <Frame label="Two hands pushing hard in the middle of the chest, about two pushes a second">
-            <LyingPerson />
-            <CprHands x={94} />
-            <text x="120" y="142" textAnchor="middle" fontSize="10" fill={LINE}>Push 5–6 cm · 110 a minute</text>
-          </Frame>
-        </div>
-      );
     case 'cpr-child':
-      return (
-        <div className={box}>
-          <Frame label="One hand pushing in the middle of a child's chest">
-            <LyingPerson scale={0.8} x={22} />
-            <g className="nh-push">
-              <rect x="96" y="44" width="14" height="44" rx="7" fill={SKIN_DARK} />
-              <ellipse cx="103" cy="90" rx="12" ry="6" fill={SKIN_DARK} />
-              <path d="M103 26 v10 M97 32 l6 6 l6 -6" stroke={RED} strokeWidth="3" fill="none" strokeLinecap="round" />
-            </g>
-            <text x="120" y="142" textAnchor="middle" fontSize="10" fill={LINE}>One hand · about 5 cm · 110 a minute</text>
-          </Frame>
-        </div>
-      );
     case 'cpr-infant':
       return (
         <div className={box}>
-          <Frame label="Two fingers pushing in the middle of a baby's chest">
-            <LyingPerson scale={0.55} x={58} />
-            <CprHands x={104} small />
-            <text x="120" y="142" textAnchor="middle" fontSize="10" fill={LINE}>Two fingers · about 4 cm · 110 a minute</text>
-          </Frame>
+          <CprChest mode={visual === 'cpr-adult' ? 'adult' : visual === 'cpr-child' ? 'child' : 'infant'} />
         </div>
       );
     case 'recovery':

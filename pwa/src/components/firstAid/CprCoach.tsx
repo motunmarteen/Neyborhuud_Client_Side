@@ -7,6 +7,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Call112Button } from '@/components/safety/Call112Button';
 import { COACH, beatMs, type CoachAge } from '@/lib/firstAid';
 import { FirstAidVisual } from '@/components/firstAid/FirstAidVisual';
@@ -30,6 +31,36 @@ function tick(ctx: AudioContext | null, accent: boolean) {
   } catch {
     /* sound not available */
   }
+}
+
+/**
+ * While pushing, the coach fills the whole screen (owner 2026-11-30: the bottom menu jumped on every
+ * beat and Stop was hard to find). It sits above the menu, the page can't scroll under it, and every
+ * line has a fixed height so nothing moves except the count.
+ */
+function RunningScreen({ children }: { children: React.ReactNode }) {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setHost(document.body);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+  if (!host) return null;
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="CPR coach running"
+      className="fixed inset-0 z-[1000] flex flex-col items-center gap-3 overflow-hidden bg-[#B3261E] px-5 text-white"
+      style={{ paddingTop: 'calc(var(--safe-top, 0px) + 16px)', paddingBottom: 'calc(var(--safe-bottom, 0px) + 16px)' }}
+    >
+      <div className="mx-auto flex h-full w-full max-w-md flex-col gap-3">{children}</div>
+    </div>,
+    host,
+  );
 }
 
 export function CprCoach({ initialAge = 'adult' }: { initialAge?: CoachAge }) {
@@ -153,35 +184,55 @@ export function CprCoach({ initialAge = 'adult' }: { initialAge?: CoachAge }) {
           <p className="mt-2 text-center text-[12px] text-muted">Turn your sound up. The phone buzzes on every push.</p>
         </section>
       ) : (
-        <section className="flex flex-col items-center gap-4 rounded-[22px] bg-[#B3261E] p-6 text-white" aria-live="polite">
-          <p className="text-[15px] font-bold text-white/85">
-            {mm}:{ss} {swapDue ? '· Swap with someone if you can' : ''}
-          </p>
-          {phase === 'push' ? (
-            <>
-              <div
-                className={`grid h-48 w-48 place-items-center rounded-full bg-white/15 transition-transform duration-100 motion-reduce:transition-none ${beat ? 'scale-95' : 'scale-100'}`}
-                aria-hidden
-              >
-                <span className="font-heading text-[64px] font-extrabold tabular-nums">{handsOnly ? count : Math.min(count, cfg.pushes)}</span>
-              </div>
-              <p className="text-center text-[18px] font-extrabold">{handsOnly ? 'Push with every beat' : `Push with every beat, ${cfg.pushes - Math.min(count, cfg.pushes)} to go`}</p>
-            </>
-          ) : (
-            <>
-              <p className="text-center font-heading text-[26px] font-extrabold">Give 2 breaths</p>
-              <p className="max-w-xs text-center text-[15px] text-white/90">
-                {age === 'infant' ? 'Cover the baby\'s mouth and nose with your mouth.' : 'Tilt the head back, lift the chin, pinch the nose.'} Watch the chest rise.
-              </p>
-              <button type="button" onClick={runPushes} className="min-h-[56px] w-full max-w-xs rounded-full bg-white text-[18px] font-extrabold text-[#B3261E]">
-                Done, keep pushing
-              </button>
-            </>
-          )}
-          <button type="button" onClick={stop} className="min-h-11 text-[15px] font-semibold text-white/85">
-            Stop (they&apos;re breathing or help has taken over)
+        <RunningScreen>
+          <div className="flex w-full items-center justify-between gap-3">
+            <p className="text-[17px] font-extrabold tabular-nums text-white/90">
+              {mm}:{ss}
+            </p>
+            <a href="tel:112" className="flex h-11 items-center rounded-full bg-white px-5 text-[15px] font-extrabold text-[#B3261E] no-underline">
+              Call 112
+            </a>
+          </div>
+          <p className="h-6 text-center text-[15px] font-bold text-white/90">{swapDue ? 'Swap with someone if you can' : ''}</p>
+
+          <div className="flex flex-1 flex-col items-center justify-center gap-5" aria-live="polite">
+            {phase === 'push' ? (
+              <>
+                <div
+                  className={`grid h-56 w-56 place-items-center rounded-full bg-white/15 transition-transform duration-100 motion-reduce:transition-none ${beat ? 'scale-95' : 'scale-100'}`}
+                  aria-hidden
+                >
+                  <span className="font-heading text-[80px] font-extrabold leading-none tabular-nums">{handsOnly ? count : Math.min(count, cfg.pushes)}</span>
+                </div>
+                <p className="h-14 text-center text-[20px] font-extrabold leading-tight">
+                  Push with every beat
+                  <span className="block text-[16px] font-bold text-white/85">
+                    {handsOnly ? 'Hard and fast, middle of the chest' : `${cfg.pushes - Math.min(count, cfg.pushes)} to go, then 2 breaths`}
+                  </span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-center font-heading text-[30px] font-extrabold">Give 2 breaths</p>
+                <p className="max-w-xs text-center text-[16px] text-white/90">
+                  {age === 'infant' ? "Cover the baby's mouth and nose with your mouth." : 'Tilt the head back, lift the chin, pinch the nose.'} Watch the chest rise.
+                </p>
+                <button type="button" onClick={runPushes} className="min-h-[60px] w-full max-w-xs rounded-full bg-white text-[19px] font-extrabold text-[#B3261E]">
+                  Done, keep pushing
+                </button>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={stop}
+            className="min-h-[60px] w-full rounded-full border-2 border-white bg-black/20 text-[19px] font-extrabold text-white"
+          >
+            Stop
           </button>
-        </section>
+          <p className="text-center text-[13px] text-white/80">Stop only if they start breathing normally, or help takes over.</p>
+        </RunningScreen>
       )}
     </div>
   );
