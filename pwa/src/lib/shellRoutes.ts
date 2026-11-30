@@ -29,6 +29,7 @@ export const PAGE_OWNED_TOP_NAV_PREFIXES = [
   '/desk',
   // Ride Shield "Share my ride" page for family (AppBrowseLayout).
   '/ride',
+  '/lost-found',
 ] as const;
 
 function normalizePath(pathname: string): string {

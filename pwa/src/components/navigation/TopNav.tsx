@@ -1,5 +1,6 @@
 'use client';
 import { rememberRef, signupHref } from '@/lib/visitor';
+import { registerPageTopNav } from '@/lib/pageTopNav';
 
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -273,6 +274,8 @@ export function TopBar({
 
 export default function TopNav({ origin = 'page' }: { origin?: TopNavOrigin }) {
   const pathname = usePathname();
+  // A page's own bar tells the app-wide one to step aside (no double bars).
+  useEffect(() => (origin === 'global' ? undefined : registerPageTopNav()), [origin]);
   const router = useRouter();
   const title = useMemo(() => (pathname ? getRouteTitle(pathname) : 'Huud Feed'), [pathname]);
   const { user } = useAuth();
