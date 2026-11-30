@@ -106,6 +106,8 @@ const pcm: Record<string, string> = {
     'sentinel.tool.status.sub': 'Show how you dey',
     'sentinel.tool.alerts': 'Guardian alerts',
     'sentinel.tool.alerts.sub': 'When your people need you',
+    'sentinel.tool.firstaid': 'Save a life',
+    'sentinel.tool.firstaid.sub': 'CPR coach and first-aid lessons',
     'sentinel.tool.watch': 'Huud Watch',
     'sentinel.tool.watch.sub': 'Neighbours wey dey watch di street',
     'sentinel.tool.panic': 'Panic PIN',

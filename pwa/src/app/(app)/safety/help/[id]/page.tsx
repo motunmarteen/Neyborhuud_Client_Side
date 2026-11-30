@@ -11,6 +11,7 @@
  * It refreshes every 10 seconds while the SOS is live.
  */
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -205,6 +206,17 @@ export default function SosHelpPage() {
           <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-navy">{sosHelpScript(v)}</p>
           <p className="mt-2 text-[13px] text-muted">If 112 doesn&apos;t answer, call the security desks below or a neighbour close to them.</p>
         </section>
+      ) : null}
+
+      {/* When you reach them: first aid while you wait (owner 2026-11-30) */}
+      {!ended && !v.isDrill ? (
+        <Link href="/safety/first-aid" className={`${CARD} flex items-center justify-between gap-3 no-underline`}>
+          <span>
+            <span className="block text-[15px] font-bold text-navy">When you reach them: first aid</span>
+            <span className="block text-[13px] text-muted">CPR coach, bleeding, choking and more, while you wait for help.</span>
+          </span>
+          <span className="material-symbols-outlined text-[22px] text-[#B3261E]" aria-hidden>favorite</span>
+        </Link>
       ) : null}
 
       {/* 3. Call them / desks */}

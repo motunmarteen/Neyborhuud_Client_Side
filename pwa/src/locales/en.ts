@@ -117,6 +117,8 @@ const en: Record<string, string> = {
     'sentinel.tool.status.sub': 'Share how you dey',
     'sentinel.tool.alerts': 'Guardian alerts',
     'sentinel.tool.alerts.sub': 'When your people need you',
+    'sentinel.tool.firstaid': 'Save a life',
+    'sentinel.tool.firstaid.sub': 'CPR coach and first-aid lessons',
     'sentinel.tool.watch': 'Huud Watch',
     'sentinel.tool.watch.sub': 'Neighbours watching the street',
     'sentinel.tool.panic': 'Panic PIN',

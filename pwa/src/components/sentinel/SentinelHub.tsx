@@ -44,6 +44,7 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
   {
     id: 'tools',
     items: [
+      { id: 'firstaid', icon: '❤️', href: '/safety/first-aid' },
       { id: 'panic', icon: '🔢', href: '/safety/panic-pin' },
       { id: 'fakecall', icon: '📞', href: '/safety/fake-call' },
       { id: 'emergency', icon: '🆘', href: '/safety/emergency' },

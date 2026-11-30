@@ -64,6 +64,7 @@ function getRouteTitle(pathname: string) {
       help: 'Help them',
       'security-desks': 'Estate security',
       'huud-watch': 'Huud Watch',
+      'first-aid': parts[2] === 'cpr' ? 'CPR coach' : 'Save a life',
     };
     if (safety[parts[1]]) return safety[parts[1]];
   }
