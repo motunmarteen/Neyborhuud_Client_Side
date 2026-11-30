@@ -27,6 +27,8 @@ export const PAGE_OWNED_TOP_NAV_PREFIXES = [
   '/info/nigeria-postal-codes',
   '/chat',
   '/desk',
+  // Ride Shield "Share my ride" page for family (AppBrowseLayout).
+  '/ride',
 ] as const;
 
 function normalizePath(pathname: string): string {
