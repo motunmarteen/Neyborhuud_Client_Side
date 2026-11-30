@@ -72,7 +72,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
           'If your phone stops sending (3 missed updates), guardians see “lost signal” so they know to act.',
         ],
         know: [
-          'You need a verified email to start a session. This stops people misusing it to track others.',
+          'Anyone signed in can turn it on. It is never locked behind email checks, because a person being taken must be able to use it.',
           'Emergency services are not alerted automatically. Guardians are.',
           'Updates sent while offline are kept and sent when the network comes back.',
         ],
