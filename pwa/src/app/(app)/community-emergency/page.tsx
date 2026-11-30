@@ -11,7 +11,6 @@
 
 'use client';
 
-import { nhToast } from '@/lib/toast';
 import { useState, useEffect, useCallback, useRef, Suspense, type Dispatch, type SetStateAction } from 'react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { BrowseEmptyState } from '@/components/layout/BrowseEmptyState';
@@ -26,6 +25,7 @@ import { formatTimeAgo } from '@/utils/timeAgo';
 import { toast } from 'sonner';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
+import { TellNeighbours } from '@/components/safety/TellNeighbours';
 
 // ── Types (inline — mirrors CreateCommunityEmergencyPayload) ──────────────────
 
@@ -81,166 +81,6 @@ function getExpiryCountdown(expiresAt?: string): string {
   const hrs = Math.floor(mins / 60);
   if (hrs > 0) return `Expires in ${hrs}h ${mins % 60}m`;
   return `Expires in ${mins}m`;
-}
-
-// ── Create Form ───────────────────────────────────────────────────────────────
-
-function CreateEmergencyForm({ onSuccess }: { onSuccess: () => void }) {
-  const [title, setTitle] = useState('');
-  const [body, setBody] = useState('');
-  const [emergencyType, setEmergencyType] = useState<EmergencyType>('danger');
-  const [severity, setSeverity] = useState<Severity>('medium');
-  const [address, setAddress] = useState('');
-  const [lga, setLga] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!body.trim() || body.trim().length < 10) {
-      toast.error('Please describe the emergency (at least 10 characters)');
-      return;
-    }
-    setSubmitting(true);
-    try {
-      await contentService.createEmergencyPost({
-        title: title.trim() || undefined as any,
-        body: body.trim(),
-        severity,
-        emergencyType,
-        location: {
-          address: address.trim() || undefined,
-          lga: lga.trim() || undefined,
-        },
-      });
-      nhToast.thanks({ emoji: '🚨', title: 'Alert sent. Your neighbours go see am', sub: 'They can confirm it, mark safe, or say they are nearby.' });
-      onSuccess();
-    } catch (err: any) {
-      const msg = err?.response?.data?.message ?? 'Failed to post alert';
-      toast.error(msg);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      {/* Warning header */}
-      <div className="flex items-start gap-2 p-3 rounded-2xl bg-status-danger/8 border border-status-danger/20">
-        <span className="material-symbols-outlined text-brand-red text-xl flex-shrink-0 mt-0.5">warning</span>
-        <p className="text-xs" style={{ color: 'var(--neu-text)' }}>
-          This will immediately alert your community. Only post real emergencies — up to 3 per hour.
-        </p>
-      </div>
-
-      {/* Emergency type */}
-      <div>
-        <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--neu-text)' }}>
-          Emergency Type <span className="text-brand-red">*</span>
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {(Object.entries(EMERGENCY_TYPE_META) as [EmergencyType, typeof EMERGENCY_TYPE_META[EmergencyType]][]).map(([key, meta]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setEmergencyType(key)}
-              className={`flex flex-col items-center gap-1 p-3 rounded-2xl text-xs font-semibold transition-all ${
-                emergencyType === key ? 'mod-chip mod-chip-active text-primary' : 'neu-socket'
-              }`}
-              style={emergencyType !== key ? { color: 'var(--neu-text-muted)' } : {}}
-            >
-              <span className={`material-symbols-outlined text-xl ${emergencyType === key ? '' : meta.color}`}>
-                {meta.icon}
-              </span>
-              {meta.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Severity */}
-      <div>
-        <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--neu-text)' }}>
-          Severity <span className="text-brand-red">*</span>
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {(Object.entries(SEVERITY_META) as [Severity, typeof SEVERITY_META[Severity]][]).map(([key, meta]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setSeverity(key)}
-              className={`py-2.5 rounded-2xl text-xs font-bold transition-all border ${
-                severity === key
-                  ? `${meta.bg} ${meta.text} ${meta.border}`
-                  : 'neu-socket border-transparent'
-              }`}
-              style={severity !== key ? { color: 'var(--neu-text-muted)' } : {}}
-            >
-              {meta.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Title (optional) */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          Title <span className="text-xs font-normal" style={{ color: 'var(--neu-text-muted)' }}>(optional)</span>
-        </label>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          placeholder="Brief headline"
-          maxLength={200}
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-      </div>
-
-      {/* Body */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          Description <span className="text-brand-red">*</span>
-        </label>
-        <textarea
-          value={body}
-          onChange={e => setBody(e.target.value)}
-          placeholder="Describe the emergency — what's happening, where, any details that help the community stay safe..."
-          rows={4}
-          maxLength={2000}
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm resize-none"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-        <p className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>{body.length}/2000</p>
-      </div>
-
-      {/* Location */}
-      <div className="flex gap-2">
-        <input
-          value={address}
-          onChange={e => setAddress(e.target.value)}
-          placeholder="Address / area"
-          className="flex-1 px-3 py-2.5 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-        <input
-          value={lga}
-          onChange={e => setLga(e.target.value)}
-          placeholder="LGA"
-          className="w-28 px-3 py-2.5 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-      </div>
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full py-4 rounded-2xl mod-chip mod-chip-active font-bold text-primary text-sm transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
-      >
-        <span className="material-symbols-outlined text-xl">campaign</span>
-        {submitting ? 'Posting Alert...' : 'Post Emergency Alert'}
-      </button>
-    </form>
-  );
 }
 
 // ── Emergency Card ────────────────────────────────────────────────────────────
@@ -436,10 +276,15 @@ function CommunityEmergencyInner({
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
           <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
-            Post emergency alert
+            Tell neighbours
           </h2>
-          <CreateEmergencyForm
-            onSuccess={() => {
+          <TellNeighbours
+            initialMode="now"
+            onSuccess={(m) => {
+              if (m !== 'now') {
+                window.location.assign('/incident-reports');
+                return;
+              }
               setShowCreate(false);
               loadPosts(1);
             }}

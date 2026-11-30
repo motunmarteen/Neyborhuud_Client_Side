@@ -5,7 +5,6 @@
 
 'use client';
 
-import { nhToast } from '@/lib/toast';
 import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
@@ -25,12 +24,12 @@ import {
   INCIDENT_CATEGORY_META,
   INCIDENT_SEVERITY_META,
   INCIDENT_STATUS_META,
-  CreateIncidentPayload,
 } from '@/types/incident';
 import { formatTimeAgo } from '@/utils/timeAgo';
 import { toast } from 'sonner';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
+import { TellNeighbours } from '@/components/safety/TellNeighbours';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -38,214 +37,6 @@ function getReporterName(reporter: IncidentReport['reporterId'], isAnonymous: bo
   if (isAnonymous) return 'Anonymous';
   if (typeof reporter === 'string') return 'Resident';
   return [reporter.firstName, reporter.lastName].filter(Boolean).join(' ') || reporter.username || 'Resident';
-}
-
-// ── Create Form ───────────────────────────────────────────────────────────────
-
-function CreateIncidentForm({ onSuccess }: { onSuccess: () => void }) {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState<IncidentCategory>('crime');
-  const [severity, setSeverity] = useState<IncidentSeverity>('medium');
-  const [incidentDate, setIncidentDate] = useState(new Date().toISOString().slice(0, 16));
-  const [isAnonymous, setIsAnonymous] = useState(false);
-  const [address, setAddress] = useState('');
-  const [lga, setLga] = useState('');
-  const [landmark, setLandmark] = useState('');
-  const [tags, setTags] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || title.length < 5) {
-      toast.error('Title must be at least 5 characters');
-      return;
-    }
-    if (!description.trim() || description.length < 20) {
-      toast.error('Description must be at least 20 characters');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const payload: CreateIncidentPayload = {
-        title: title.trim(),
-        description: description.trim(),
-        category,
-        severity,
-        incidentDate: new Date(incidentDate).toISOString(),
-        isAnonymous,
-        location: {
-          address: address.trim() || undefined,
-          lga: lga.trim() || undefined,
-          landmark: landmark.trim() || undefined,
-        },
-        tags: tags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean),
-      };
-      await incidentService.create(payload);
-      nhToast.thanks({ emoji: '📝', title: 'Thank you! Your report is in', sub: 'Neighbours and moderators can now see it.' });
-      onSuccess();
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'Failed to file report');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      {/* Title */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          Title <span className="text-brand-red">*</span>
-        </label>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          placeholder="Brief title of the incident"
-          maxLength={200}
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-      </div>
-
-      {/* Category + Severity */}
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-            Category <span className="text-brand-red">*</span>
-          </label>
-          <select
-            value={category}
-            onChange={e => setCategory(e.target.value as IncidentCategory)}
-            className="w-full px-3 py-3 neu-input rounded-2xl text-sm"
-            style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-          >
-            {(Object.keys(INCIDENT_CATEGORY_META) as IncidentCategory[]).map(cat => (
-              <option key={cat} value={cat}>
-                {INCIDENT_CATEGORY_META[cat].label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-            Severity <span className="text-brand-red">*</span>
-          </label>
-          <select
-            value={severity}
-            onChange={e => setSeverity(e.target.value as IncidentSeverity)}
-            className="w-full px-3 py-3 neu-input rounded-2xl text-sm"
-            style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-          >
-            {(Object.keys(INCIDENT_SEVERITY_META) as IncidentSeverity[]).map(s => (
-              <option key={s} value={s}>{INCIDENT_SEVERITY_META[s].label}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Description */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          Description <span className="text-brand-red">*</span>
-        </label>
-        <textarea
-          value={description}
-          onChange={e => setDescription(e.target.value)}
-          placeholder="Describe what happened in detail (minimum 20 characters)"
-          rows={5}
-          maxLength={5000}
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm resize-none"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-        <p className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>
-          {description.length}/5000
-        </p>
-      </div>
-
-      {/* Incident date */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          When did it happen? <span className="text-brand-red">*</span>
-        </label>
-        <input
-          type="datetime-local"
-          value={incidentDate}
-          max={new Date().toISOString().slice(0, 16)}
-          onChange={e => setIncidentDate(e.target.value)}
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-      </div>
-
-      {/* Location */}
-      <div className="neu-card-sm rounded-2xl p-4 flex flex-col gap-3">
-        <p className="text-sm font-semibold" style={{ color: 'var(--neu-text)' }}>
-          <span className="material-symbols-outlined text-base align-middle mr-1">location_on</span>
-          Location (optional but helpful)
-        </p>
-        <input
-          value={address}
-          onChange={e => setAddress(e.target.value)}
-          placeholder="Street address or area"
-          className="w-full px-3 py-2.5 neu-input rounded-xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-        <div className="grid grid-cols-2 gap-2">
-          <input
-            value={lga}
-            onChange={e => setLga(e.target.value)}
-            placeholder="LGA"
-            className="px-3 py-2.5 neu-input rounded-xl text-sm"
-            style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-          />
-          <input
-            value={landmark}
-            onChange={e => setLandmark(e.target.value)}
-            placeholder="Landmark"
-            className="px-3 py-2.5 neu-input rounded-xl text-sm"
-            style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-          />
-        </div>
-      </div>
-
-      {/* Tags */}
-      <div>
-        <label className="block text-sm font-semibold mb-1" style={{ color: 'var(--neu-text)' }}>
-          Tags (comma-separated)
-        </label>
-        <input
-          value={tags}
-          onChange={e => setTags(e.target.value)}
-          placeholder="e.g. robbery, night, victoria-island"
-          className="w-full px-4 py-3 neu-input rounded-2xl text-sm"
-          style={{ color: 'var(--neu-text)', background: 'var(--neu-bg)' }}
-        />
-      </div>
-
-      {/* Anonymous */}
-      <label className="flex items-center gap-3 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={isAnonymous}
-          onChange={e => setIsAnonymous(e.target.checked)}
-          className="w-4 h-4 rounded"
-        />
-        <span className="text-sm" style={{ color: 'var(--neu-text)' }}>
-          File anonymously (your name will be hidden)
-        </span>
-      </label>
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full py-3.5 mod-chip mod-chip-active rounded-2xl font-bold text-primary text-sm transition-all active:scale-95 disabled:opacity-50"
-      >
-        {submitting ? 'Filing Report...' : 'File Incident Report'}
-      </button>
-    </form>
-  );
 }
 
 // ── Incident Card ─────────────────────────────────────────────────────────────
@@ -531,10 +322,15 @@ function IncidentReportsInner() {
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
           <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
-            File a new report
+            Tell neighbours
           </h2>
-          <CreateIncidentForm
-            onSuccess={() => {
+          <TellNeighbours
+            initialMode="report"
+            onSuccess={(m) => {
+              if (m !== 'report') {
+                window.location.assign('/community-emergency');
+                return;
+              }
               setShowCreate(false);
               load(1, true);
             }}

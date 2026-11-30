@@ -47,9 +47,7 @@ const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] 
       { id: 'firstaid', icon: '❤️', href: '/safety/first-aid' },
       { id: 'panic', icon: '🔢', href: '/safety/panic-pin' },
       { id: 'fakecall', icon: '📞', href: '/safety/fake-call' },
-      { id: 'emergency', icon: '🆘', href: '/safety/emergency' },
-      { id: 'community', icon: '📣', href: '/community-emergency' },
-      { id: 'incidents', icon: '🚨', href: '/incident-reports' },
+      { id: 'tell', icon: '📣', href: '/safety/tell-neighbours' },
       { id: 'history', icon: '🕘', href: '/safety/trips/history' },
     ],
   },
@@ -269,6 +267,18 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
       />
 
       <SosHoldCard guardians={guardians} />
+      {/* One emergency door (merge 3): SOS is for you; this is for someone else. */}
+      <Link
+        href="/safety/emergency"
+        className="flex min-h-14 items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_2px_10px_rgba(29,36,51,0.06)]"
+      >
+        <span aria-hidden className="text-2xl">🆘</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-extrabold text-[#B42318]">{t('sentinel.someoneElse')}</span>
+          <span className="block text-[13px] text-muted">{t('sentinel.someoneElse.sub')}</span>
+        </span>
+        <span aria-hidden className="text-muted">›</span>
+      </Link>
 
       <div className="flex flex-wrap gap-2">
         <Link href="/safety/manage#people" className="inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-extrabold text-navy shadow-sm">

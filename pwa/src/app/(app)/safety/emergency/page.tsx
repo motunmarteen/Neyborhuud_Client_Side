@@ -1,9 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState, Suspense } from 'react';
-import Link from 'next/link';
-import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
+import { useCallback, useEffect, useState } from 'react';
 import { SentinelSubpageLayout } from '@/components/sentinel/SentinelSubpageLayout';
+import { WitnessReport } from '@/components/safety/WitnessReport';
 import {
   safetyService,
   type Emergency,
@@ -14,7 +13,6 @@ import {
 } from '@/services/safety.service';
 import type { IncidentReplay } from '@/types/api';
 import { toast } from 'sonner';
-import { getGeolocation } from '@/lib/nativeGeolocation';
 import socketService from '@/lib/socket';
 
 // Force dynamic rendering
@@ -70,16 +68,6 @@ const DISPATCH_BADGE: Record<DispatchStatus, string> = {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function EmergencyPage() {
-  // Form state
-  const [type, setType]             = useState<EmergencyType>('crime');
-  const [severity, setSeverity]     = useState<'low' | 'medium' | 'high' | 'critical'>('high');
-  const [description, setDesc]      = useState('');
-  const [contact, setContact]       = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitted, setSubmitted]   = useState<Emergency | null>(null);
-  const [submittedContact, setSubmittedContact] = useState<{ agency: string; number: string; note: string } | null>(null);
-
   // History
   const [history, setHistory]         = useState<Emergency[]>([]);
   const [historyLoading, setHLoading] = useState(false);
@@ -122,8 +110,6 @@ export default function EmergencyPage() {
       setReplayLoading((prev) => ({ ...prev, [emergencyId]: false }));
     }
   }, [replayLoading]);
-
-  const selectedType = EMERGENCY_TYPES.find((t) => t.value === type)!;
 
   const loadHistory = useCallback(async () => {
     setHLoading(true);
@@ -185,7 +171,6 @@ export default function EmergencyPage() {
 
       setActive((prev) => prev.map(patch));
       setHistory((prev) => prev.map(patch));
-      setSubmitted((prev) => (prev ? patch(prev) : prev));
     };
 
     const bind = () => socketService.getSocket()?.on('safety:emergency_dispatch_update', onDispatchUpdate);
@@ -199,54 +184,6 @@ export default function EmergencyPage() {
       clearTimeout(t);
     };
   }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitError(null);
-    setSubmitting(true);
-
-    const geo = getGeolocation();
-    if (!geo) {
-      setSubmitError('Geolocation is not supported on this device.');
-      setSubmitting(false);
-      return;
-    }
-
-    geo.getCurrentPosition(
-      async (pos) => {
-        try {
-          const res = await safetyService.reportEmergency({
-            type,
-            severity,
-            description: description.trim() || undefined,
-            latitude: pos.coords.latitude,
-            longitude: pos.coords.longitude,
-            reporterContact: contact.trim() || undefined,
-            deviceInfo: {
-              userAgent: navigator.userAgent,
-              accuracy: pos.coords.accuracy,
-              triggeredAt: new Date().toISOString(),
-            },
-          });
-          setSubmitted(res.data?.report ?? null);
-          setSubmittedContact(res.data?.agencyContact ?? null);
-          setDesc('');
-          setContact('');
-          loadHistory();
-          loadActive();
-        } catch (err: any) {
-          setSubmitError(err?.response?.data?.message || err?.message || 'Failed to report emergency');
-        } finally {
-          setSubmitting(false);
-        }
-      },
-      (err) => {
-        setSubmitError(err.message || 'Unable to get your location. Please enable GPS.');
-        setSubmitting(false);
-      },
-      { enableHighAccuracy: true, timeout: 12000 },
-    );
-  };
 
   const handleEscalate = async (emergencyId: string) => {
     setEscalating(emergencyId);
@@ -303,17 +240,13 @@ export default function EmergencyPage() {
   return (
     <SentinelSubpageLayout
       maxWidth="920"
-      pageTitle="Emergency report"
-      pageSubtitle="Log an emergency and get the right number to call — automatic agency dispatch isn't connected yet."
+      pageTitle="Someone else needs help"
+      pageSubtitle="For you, use SOS. This is for helping someone else."
       icon="local_police"
       iconAccent="red"
     >
-      <SentinelHowItWorks guide="emergency-report">
-        Choose the emergency type and severity. We&apos;ll show you the correct number for your
-        situation and location, with a ready message: one tap calls or texts them. <strong>Automatic notification of NPF, NEMA, DSS, or Fire
-        Service is not yet connected</strong> — call the number shown yourself for anything urgent.
-        You can still replay location history and keep a record here.
-      </SentinelHowItWorks>
+      {/* One emergency door (merge 3): the witness screen first, your past reports below. */}
+      <WitnessReport onReported={() => { loadHistory(); loadActive(); }} />
 
             {/* Active Emergencies panel */}
             {(activeLoading || active.length > 0) && (
@@ -391,141 +324,6 @@ export default function EmergencyPage() {
                 ) : null}
               </div>
             )}
-
-            {/* Success banner */}
-            {submitted && (
-              <div className="rounded-2xl border border-status-success/40 bg-status-success/8 p-4">
-                <p className="font-semibold text-primary">✅ Emergency logged</p>
-                <p className="mt-1 text-sm text-primary">
-                  Assigned agency (for your records): <strong>{submitted.assignedAgency || '—'}</strong>
-                </p>
-                {submittedContact ? (
-                  <p className="mt-2 rounded-lg bg-status-success/10 px-3 py-2 text-sm text-primary">
-                    <strong>This has not been sent to any agency automatically.</strong> Call{' '}
-                    <a href={`tel:${submittedContact.number}`} className="font-bold underline">
-                      {submittedContact.number}
-                    </a>{' '}
-                    ({submittedContact.agency}) yourself right now if this is urgent.
-                    <span className="mt-0.5 block text-xs opacity-80">{submittedContact.note}</span>
-                  </p>
-                ) : (
-                  <p className="mt-2 rounded-lg bg-status-success/10 px-3 py-2 text-sm text-primary">
-                    <strong>This has not been sent to any agency automatically</strong> — automatic dispatch isn&apos;t connected yet. For anything urgent, call 112 (national emergency line) yourself.
-                  </p>
-                )}
-                <p className="mt-1 text-xs text-primary">Emergency ID: {submitted._id}</p>
-                <button
-                  className="mt-2 text-xs text-primary underline"
-                  onClick={() => {
-                    setSubmitted(null);
-                    setSubmittedContact(null);
-                  }}
-                >
-                  Dismiss
-                </button>
-              </div>
-            )}
-
-            {/* Report form */}
-            <div className="neu-card-sm rounded-2xl p-5">
-              <h2 className="mb-4 font-heading text-lg font-extrabold text-navy">Report an emergency</h2>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-
-                {/* Type selector */}
-                <div>
-                  <label className="mb-2 block text-sm font-bold text-navy">
-                    What is happening?
-                  </label>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {EMERGENCY_TYPES.map((t) => (
-                      <button
-                        key={t.value}
-                        type="button"
-                        onClick={() => setType(t.value)}
-                        className={`flex items-center gap-2 min-h-11 rounded-xl border px-3 py-2 text-left text-sm font-semibold transition-colors ${
-                          type === t.value
-                            ? 'border-brand-blue bg-brand-blue/15 text-brand-blue'
-                            : 'border-transparent bg-background text-navy hover:bg-[#E6EAF0]'
-                        }`}
-                      >
-                        <span>{t.icon}</span>
-                        <span className="leading-tight">{t.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-xs text-[var(--neu-text-muted)]">
-                    Assigned to (for your records): <strong className="text-brand-blue">{selectedType.agency}</strong> — not automatically contacted
-                  </p>
-                </div>
-
-                {/* Severity */}
-                <div>
-                  <label className="mb-2 block text-sm font-bold text-navy">
-                    Severity
-                  </label>
-                  <div className="flex gap-2">
-                    {SEVERITY_LEVELS.map((s) => (
-                      <button
-                        key={s.value}
-                        type="button"
-                        onClick={() => setSeverity(s.value)}
-                        className={`min-h-11 flex-1 rounded-xl border px-1 py-2 text-sm font-bold transition-colors ${
-                          severity === s.value ? s.bg + ' ' + s.color : 'border-transparent bg-background text-navy'
-                        }`}
-                      >
-                        {s.label}
-                      </button>
-                    ))}
-                  </div>
-                  {(severity === 'high' || severity === 'critical') && (
-                    <p className="mt-1 text-xs text-brand-red">
-                      ⚡ This is a {severity}-severity report — automatic agency notification isn&apos;t connected yet, so please also call the number shown after submitting.
-                    </p>
-                  )}
-                </div>
-
-                {/* Description */}
-                <div>
-                  <label className="mb-1 block text-sm font-bold text-navy">
-                    Description <span className="text-[var(--neu-text-muted)]">(optional)</span>
-                  </label>
-                  <textarea
-                    value={description}
-                    onChange={(e) => setDesc(e.target.value)}
-                    rows={3}
-                    maxLength={500}
-                    placeholder="Brief description of the situation…"
-                    className="w-full rounded-xl border border-black/[0.08] bg-background px-3 py-2 text-[15px] text-navy placeholder:text-muted focus:border-brand-blue focus:outline-none"
-                  />
-                </div>
-
-                {/* Reporter contact */}
-                <div>
-                  <label className="mb-1 block text-sm font-bold text-navy">
-                    Your phone number <span className="text-[var(--neu-text-muted)]">(optional, shared with agency)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder="+234 800 000 0000"
-                    className="w-full rounded-xl border border-black/[0.08] bg-background px-3 py-2 text-[15px] text-navy placeholder:text-muted focus:border-brand-blue focus:outline-none"
-                  />
-                </div>
-
-                {submitError && (
-                  <p className="rounded-xl bg-brand-red/80/30 px-3 py-2 text-sm text-brand-red">{submitError}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full rounded-full bg-brand-red py-3 font-semibold text-white transition-colors hover:bg-brand-red disabled:opacity-50 min-h-12"
-                >
-                  {submitting ? '📡 Getting location & reporting…' : '🚨 Report Emergency'}
-                </button>
-              </form>
-            </div>
 
             {/* Recent emergencies */}
             <div className="neu-card-sm rounded-2xl p-5">
