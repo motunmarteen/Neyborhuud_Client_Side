@@ -268,8 +268,8 @@ export function BuyerIntentActions({
     if (layout === "compact") {
       return (
         <div className="flex w-full gap-2" aria-busy="true" aria-label="Loading account">
-          <div className="min-h-10 flex-1 animate-pulse rounded-full bg-background" />
-          <div className="min-h-10 flex-1 animate-pulse rounded-full bg-background" />
+          <div className="min-h-9 flex-1 animate-pulse rounded-full bg-background" />
+          <div className="min-h-9 flex-1 animate-pulse rounded-full bg-background" />
         </div>
       );
     }
@@ -291,7 +291,7 @@ export function BuyerIntentActions({
             e.stopPropagation();
             router.push("/login");
           }}
-          className="min-h-10 w-full rounded-full bg-green-soft text-center text-[13px] font-bold text-brand-green-dark transition-transform hover:bg-[#D6F1DE] motion-safe:active:scale-[0.97]"
+          className="min-h-9 w-full rounded-full bg-green-soft text-center text-[13px] font-bold text-brand-green-dark transition-transform hover:bg-[#D6F1DE] motion-safe:active:scale-[0.97]"
         >
           Log in to buy
         </button>
@@ -416,7 +416,7 @@ export function BuyerIntentActions({
               void handleBuyNow();
             }}
             disabled={busy}
-            className="relative flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-full bg-primary px-2 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-transform hover:bg-brand-green-dark motion-safe:active:scale-[0.97] disabled:opacity-45"
+            className="relative flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-full bg-primary px-2 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-transform hover:bg-brand-green-dark motion-safe:active:scale-[0.97] disabled:opacity-45"
           >
             {createOrder.isPending ? (
               <span className="material-symbols-outlined animate-spin shrink-0 text-[18px]">progress_activity</span>
@@ -434,7 +434,7 @@ export function BuyerIntentActions({
                 handleOffer();
               }}
               disabled={busy}
-              className="order-last flex min-h-10 min-w-0 basis-full items-center justify-center gap-1 rounded-full bg-green-soft px-2 text-[13px] font-bold text-brand-green-dark transition-transform hover:bg-[#D6F1DE] motion-safe:active:scale-[0.97] disabled:opacity-45"
+              className="order-last flex min-h-9 min-w-0 basis-full items-center justify-center gap-1 rounded-full bg-green-soft px-2 text-[13px] font-bold text-brand-green-dark transition-transform hover:bg-[#D6F1DE] motion-safe:active:scale-[0.97] disabled:opacity-45"
             >
               <span className="material-symbols-outlined shrink-0 text-[16px]">sell</span>
               <span className="truncate">Price am</span>

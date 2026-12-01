@@ -79,7 +79,7 @@ function EditMessageSheetInner({ msg, onCancel, onSave }: Props & { msg: ChatMes
             type="button"
             onClick={() => void save()}
             disabled={!trimmed || unchanged || saving}
-            className="rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white disabled:opacity-40"
+            className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

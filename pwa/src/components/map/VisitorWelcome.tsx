@@ -46,7 +46,7 @@ export function VisitorWelcome({ area, lga, neighbours, joinHref, onTour, onShow
           type="button"
           onClick={onShowMyArea}
           disabled={locating}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-background text-[15px] font-bold text-navy disabled:opacity-60"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-background text-[15px] font-bold text-navy disabled:opacity-60"
         >
           <span aria-hidden className="material-symbols-outlined text-[20px]">my_location</span>
           {locating ? 'Finding your area…' : 'Show my area'}
@@ -55,14 +55,14 @@ export function VisitorWelcome({ area, lga, neighbours, joinHref, onTour, onShow
       <div className="flex gap-2">
         <Link
           href={joinHref}
-          className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-[15px] font-bold text-white"
+          className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-[15px] font-bold text-white"
         >
           Join free
         </Link>
         <button
           type="button"
           onClick={onTour}
-          className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-3 text-[15px] font-bold text-navy"
+          className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-3 text-[15px] font-bold text-navy"
         >
           Show me around
         </button>

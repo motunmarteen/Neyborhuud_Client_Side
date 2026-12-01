@@ -302,7 +302,7 @@ export default function HelpRequestDetailPage() {
                 {/* Target Amount + Progress — always shown for help_request */}
                 <div className="rounded-xl p-3 flex flex-col gap-2" style={{ background: 'var(--neu-socket)' }}>
                   <div className="flex justify-between items-center text-[12px]">
-                    <span className="font-semibold uppercase tracking-wide" style={{ color: 'var(--neu-text-muted)' }}>Funding Goal</span>
+                    <span className="font-semibold tracking-wide" style={{ color: 'var(--neu-text-muted)' }}>Funding Goal</span>
                     {targetAmount && targetAmount > 0 ? (
                       <span className="font-bold text-[14px]" style={{ color: 'var(--neu-text)' }}>{formatNaira(targetAmount)}</span>
                     ) : (

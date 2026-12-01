@@ -108,7 +108,7 @@ export function MarketplaceShareSheet({ open, onClose, productId, title }: Marke
             <button
               type="button"
               onClick={() => void nativeShare()}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-primary/35 bg-[#00B82E]/15 py-3 text-sm font-bold text-[#0E8A3E]  shadow-[0_8px_24px_rgba(0,184,46,0.2)] transition-transform active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-primary/35 bg-[#00B82E]/15 py-2 text-sm font-bold text-[#0E8A3E]  shadow-[0_8px_24px_rgba(0,184,46,0.2)] transition-transform active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[20px]">ios_share</span>
               Share…
@@ -117,7 +117,7 @@ export function MarketplaceShareSheet({ open, onClose, productId, title }: Marke
           <button
             type="button"
             onClick={() => void copyLink()}
-            className="btn-ghost flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-transform active:scale-[0.98]"
+            className="btn-ghost flex w-full items-center justify-center gap-2 rounded-full py-2 text-sm font-semibold transition-transform active:scale-[0.98]"
             style={{ color: "var(--neu-text)" }}
           >
             <span className="material-symbols-outlined text-[20px]" style={{ color: "var(--neu-text-secondary)" }}>

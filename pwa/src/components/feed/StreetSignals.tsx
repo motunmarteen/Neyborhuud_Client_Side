@@ -40,7 +40,7 @@ export function StreetSignals({ className = '' }: { className?: string }) {
             key={c.id}
             type="button"
             onClick={() => setOpen(c.id)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy transition-colors hover:bg-background"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy transition-colors hover:bg-background"
           >
             <span aria-hidden>{c.emoji}</span>
             {t(`home.signals.${c.id}`)}

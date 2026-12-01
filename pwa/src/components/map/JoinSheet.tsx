@@ -228,7 +228,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
               type="button"
               onClick={onLocate}
               disabled={locating}
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy disabled:opacity-60"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy disabled:opacity-60"
             >
               <span aria-hidden className="material-symbols-outlined text-[20px]">
                 my_location
@@ -239,7 +239,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
               type="button"
               onClick={pickStreet}
               disabled={!map || zoom < HOME_ZOOM}
-              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
+              className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
             >
               This is my street
             </button>
@@ -264,7 +264,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             Join your neighbours{areaName ? ` in ${area?.lga}` : ''}
           </h2>
         </div>
-        <button type="button" onClick={() => setStep('street')} className="min-h-10 rounded-full bg-background px-3 text-sm font-bold text-navy">
+        <button type="button" onClick={() => setStep('street')} className="min-h-9 rounded-full bg-background px-3 text-sm font-bold text-navy">
           ← Street
         </button>
       </div>
@@ -352,7 +352,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         </span>
       </label>
 
-      <button type="submit" disabled={!ready} className="min-h-12 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50">
+      <button type="submit" disabled={!ready} className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50">
         {busy ? 'Joining…' : 'Join free'}
       </button>
       {hint ? (

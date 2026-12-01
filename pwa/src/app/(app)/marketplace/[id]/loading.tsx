@@ -13,7 +13,7 @@ export default function ProductLoading() {
         </div>
         <Skeleton className="h-3 w-full rounded-full" />
         <Skeleton className="h-3 w-5/6 rounded-full" />
-        <Skeleton className="mt-2 h-12 w-full rounded-full" />
+        <Skeleton className="mt-2 h-10 w-full rounded-full" />
       </div>
     </SkeletonPage>
   );

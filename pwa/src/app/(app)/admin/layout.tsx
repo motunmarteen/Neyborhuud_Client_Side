@@ -47,7 +47,7 @@ export default function AdminLayout({
       <aside className="hidden w-56 shrink-0 flex-col border-r border-white/10 bg-[#13132a] lg:flex">
         <div className="flex h-16 items-center gap-2 border-b border-white/10 px-5">
           <span className="material-symbols-outlined text-[20px] text-primary">admin_panel_settings</span>
-          <span className="text-sm font-black uppercase tracking-widest text-white">Admin</span>
+          <span className="text-sm font-black tracking-widest text-white">Admin</span>
         </div>
         <nav className="flex-1 space-y-1 px-3 py-4">
           {adminNavItems.map((item) => {
@@ -84,7 +84,7 @@ export default function AdminLayout({
       <div className="flex flex-1 flex-col overflow-hidden">
         <div className="flex h-14 items-center gap-3 border-b border-white/10 bg-[#13132a] px-4 lg:hidden">
           <span className="material-symbols-outlined text-primary">admin_panel_settings</span>
-          <span className="text-sm font-black uppercase tracking-widest">Admin</span>
+          <span className="text-sm font-black tracking-widest">Admin</span>
           <div className="ml-auto flex gap-1">
             {adminNavItems.map((item) => (
               <Link

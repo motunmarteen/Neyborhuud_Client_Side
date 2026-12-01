@@ -46,7 +46,7 @@ function resolveGeocodeEndpoints() {
         return `${NOMINATIM_ORIGIN}/reverse?${u}`;
       },
       search: (q: string) => {
-        const u = new URLSearchParams({ format: 'json', q, limit: '1' });
+        const u = new URLSearchParams({ format: 'json', q, limit: '5', addressdetails: '1', countrycodes: 'ng' });
         return `${NOMINATIM_ORIGIN}/search?${u}`;
       },
       direct: true as const,
@@ -95,6 +95,8 @@ export type NominatimSearchResult = {
   lat: string;
   lon: string;
   display_name?: string;
+  name?: string;
+  address?: NominatimAddress;
 };
 
 /** Forward geocode via our Next.js API (server proxies Nominatim). */

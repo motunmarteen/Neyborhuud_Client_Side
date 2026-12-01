@@ -41,8 +41,8 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
         <span className="material-symbols-outlined relative mb-1 text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>
           sos
         </span>
-        <span className="relative text-base font-black uppercase tracking-widest">
-          {silent ? 'Silent SOS' : 'Trigger SOS'}
+        <span className="relative text-base font-black tracking-widest">
+          {silent ? 'Silent SOS' : 'Press for SOS'}
         </span>
         {!silent && (
           <span className="relative mt-0.5 text-[10px] font-semibold opacity-90">

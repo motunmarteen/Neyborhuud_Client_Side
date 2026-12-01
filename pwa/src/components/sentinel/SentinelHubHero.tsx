@@ -81,7 +81,7 @@ export function SentinelHubHero({
             {incidentHref ? (
               <Link
                 href={incidentHref}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline shadow-[0_4px_14px_rgba(220,38,38,0.35)]"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white no-underline shadow-[0_4px_14px_rgba(220,38,38,0.35)]"
               >
                 View incident
               </Link>
@@ -89,7 +89,7 @@ export function SentinelHubHero({
             <button
               type="button"
               onClick={onResolveSos}
-              className="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
+              className="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
             >
               I&apos;m safe
             </button>
@@ -98,7 +98,7 @@ export function SentinelHubHero({
           <button
             type="button"
             onClick={onCancelSos}
-            className="w-full rounded-full border border-primary/30 bg-[var(--neu-bg)] px-4 py-2.5 text-sm font-semibold text-primary"
+            className="w-full rounded-full border border-primary/30 bg-[var(--neu-bg)] px-4 py-2 text-sm font-semibold text-primary"
           >
             Cancel SOS
           </button>

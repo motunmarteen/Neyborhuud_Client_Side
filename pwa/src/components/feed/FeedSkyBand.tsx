@@ -110,7 +110,7 @@ export function FeedSkyBand() {
         </div>
         <Link
           href="/huud"
-          className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-white/90 px-3 text-xs font-extrabold text-navy shadow-sm"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white/90 px-3 text-xs font-extrabold text-navy shadow-sm"
           aria-label={t('feed.mapAria')}
         >
           <span aria-hidden className="material-symbols-outlined text-[16px]">

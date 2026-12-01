@@ -668,7 +668,7 @@ export default function EventDetailPage() {
             {/* Long-form content lives outside the 90vh hero so layout matches the Events feed */}
             <div className="mt-5 space-y-4 pb-2">
               <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-                <h2 className="text-sm font-black uppercase tracking-wide text-slate-900">About</h2>
+                <h2 className="text-sm font-black tracking-wide text-slate-900">About</h2>
                 <p className="mt-3 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-700">
                   {event.description || "No description provided."}
                 </p>
@@ -676,7 +676,7 @@ export default function EventDetailPage() {
 
               {Array.isArray(event.tags) && event.tags.length > 0 && (
                 <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-                  <h2 className="text-sm font-black uppercase tracking-wide text-slate-900">Tags</h2>
+                  <h2 className="text-sm font-black tracking-wide text-slate-900">Tags</h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {event.tags.map((tag: string) => (
                       <span

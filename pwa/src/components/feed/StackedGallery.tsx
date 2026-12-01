@@ -138,7 +138,7 @@ export const StackedGallery: React.FC<StackedGalleryProps> = ({ images }) => {
                     <span className="text-xs font-black tracking-widest text-charcoal  cursor-pointer hover:text-brand-blue  transition-colors">
                         {topCard.id + 1} <span className="text-charcoal/30 ">/</span> {images.length}
                     </span>
-                    <span className="text-[8px] font-light uppercase tracking-widest text-charcoal/40  cursor-pointer">
+                    <span className="text-[8px] font-light tracking-widest text-charcoal/40 cursor-pointer">
                         View Grid
                     </span>
                 </div>

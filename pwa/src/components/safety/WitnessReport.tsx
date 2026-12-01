@@ -171,7 +171,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
                 {done.fromHome ? ' We used your home area because your location was off.' : ''}
               </p>
               <p className="mt-1 text-[13px] text-muted">We can&apos;t reach the police or fire service for you yet. Call 112.</p>
-              <button type="button" onClick={() => { setKind(null); setDone(null); setNote(''); setPlace(''); }} className="mt-3 h-10 rounded-full bg-background px-4 text-sm font-bold text-navy">
+              <button type="button" onClick={() => { setKind(null); setDone(null); setNote(''); setPlace(''); }} className="mt-3 h-9 rounded-full bg-background px-4 text-sm font-bold text-navy">
                 Report something else
               </button>
             </section>
@@ -197,7 +197,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
                 type="button"
                 disabled={sending}
                 onClick={() => void send()}
-                className="min-h-14 rounded-full bg-[#B3261E] text-[17px] font-extrabold text-white disabled:opacity-60"
+                className="min-h-11 rounded-full bg-[#B3261E] text-[15px] font-extrabold text-white disabled:opacity-60"
               >
                 {sending ? 'Sending…' : tell ? 'Send and tell neighbours' : 'Send'}
               </button>

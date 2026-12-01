@@ -164,7 +164,7 @@ export const PremiumTextArea: React.FC<PremiumTextAreaProps> = ({
                 {getStatusIcon()}
             </div>
             {message && (
-                <span className={`text-[10px] ml-4 font-bold uppercase tracking-tighter ${message.color}`}>
+                <span className={`text-[10px] ml-4 font-bold tracking-tighter ${message.color}`}>
                     {message.text}
                 </span>
             )}

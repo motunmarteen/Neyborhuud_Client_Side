@@ -342,7 +342,7 @@ function KidnappingCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const statusColor = status === 'resolved' ? 'text-green-700' : status === 'suspected' ? 'text-amber-600' : 'text-red-700';
   return (
     <CardShell icon="🚨" label="Kidnapping Alert" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
-      {status && <p className={`text-xs font-bold uppercase ${statusColor}`}>{status}</p>}
+      {status && <p className={`text-xs font-bold ${statusColor}`}>{status}</p>}
       {sessionRef && <p className="text-[10px] text-gray-400 font-mono mt-0.5">Session: {sessionRef}</p>}
       <p className="text-sm text-gray-700 mt-0.5">{msg.content}</p>
     </CardShell>
@@ -355,7 +355,7 @@ function SOSCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const sevColor = sev === 'critical' ? 'text-red-700' : sev === 'high' ? 'text-red-600' : sev === 'medium' ? 'text-amber-600' : 'text-blue-600';
   return (
     <CardShell icon="🆘" label="SOS" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
-      <p className={`text-xs font-bold uppercase ${sevColor}`}>Severity: {sev}</p>
+      <p className={`text-xs font-bold ${sevColor}`}>Severity: {sev}</p>
       {msg.emergencyRef && <p className="text-[10px] text-gray-400 font-mono mt-0.5">Ref: {msg.emergencyRef}</p>}
       <p className="text-sm text-gray-700 mt-0.5">{msg.content}</p>
     </CardShell>
@@ -506,7 +506,7 @@ function TripShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
       <p className="text-sm font-semibold text-gray-900">{origin ?? '?'} → {destination ?? '?'}</p>
       <div className="mt-1 flex items-center gap-2">
         {status && (
-          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-700">{status}</span>
+          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">{status}</span>
         )}
         {expectedArrival && (
           <span className="text-[10px] text-gray-500">
@@ -526,7 +526,7 @@ function EmergencyShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) 
     <CardShell icon="🚨" label="Emergency Report" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
       <p className="text-sm font-semibold capitalize text-gray-900">{type ?? 'Emergency'}</p>
       <div className="mt-1 flex flex-wrap items-center gap-2">
-        {severity && <span className={`text-[10px] font-bold uppercase ${sevColor}`}>{severity}</span>}
+        {severity && <span className={`text-[10px] font-bold ${sevColor}`}>{severity}</span>}
         {status && <span className="text-[10px] text-gray-500 capitalize">{status}</span>}
       </div>
       {reportedAt && (

@@ -94,7 +94,7 @@ export function LensItemSheet({ item, onClose }: { item: { it: LensItem; lens: L
         <div className="flex flex-col gap-3 pb-2">
           {it.sub ? <p className="text-sm text-navy">{it.sub}</p> : null}
           {it.href ? (
-            <Link href={it.href} className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary text-[15px] font-bold text-white">
+            <Link href={it.href} className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary text-[15px] font-bold text-white">
               {item?.lens === 'businesses' ? 'See the business' : item?.lens === 'birthdays' ? 'Wish them happy birthday' : 'See profile'}
             </Link>
           ) : null}

@@ -57,7 +57,7 @@ export function StandingCard({ standing }: { standing: Standing }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-5 text-sm font-bold text-navy transition-colors hover:bg-background"
+        className="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-sm font-bold text-navy transition-colors hover:bg-background"
       >
         {open ? 'Hide how levels work' : 'How levels work'}
       </button>

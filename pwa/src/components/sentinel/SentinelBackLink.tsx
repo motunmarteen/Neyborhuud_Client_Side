@@ -16,7 +16,7 @@ type SentinelBackLinkProps = {
 };
 
 const linkClass =
-  'tap-target inline-flex min-h-10 w-fit items-center gap-1 rounded-full bg-white pl-2 pr-4 text-sm font-bold text-navy no-underline shadow-[0_2px_8px_rgba(29,36,51,0.08)] hover:bg-[#F6F8FB]';
+  'tap-target inline-flex min-h-9 w-fit items-center gap-1 rounded-full bg-white pl-2 pr-4 text-sm font-bold text-navy no-underline shadow-[0_2px_8px_rgba(29,36,51,0.08)] hover:bg-[#F6F8FB]';
 
 const fallbackDefault: SentinelBackTarget = { href: '/sentinel', label: 'Sentinel' };
 

@@ -114,7 +114,7 @@ export function LocalHuudHubPrimaryAction({
   icon = 'add',
 }: LocalHuudHubPrimaryActionProps) {
   const className =
-    'tap-target inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full bg-primary pl-2.5 pr-3.5 text-[13px] font-extrabold text-white transition-colors hover:bg-brand-green-dark';
+    'tap-target inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full bg-primary pl-2.5 pr-3.5 text-[13px] font-extrabold text-white transition-colors hover:bg-brand-green-dark';
 
   const inner = (
     <>

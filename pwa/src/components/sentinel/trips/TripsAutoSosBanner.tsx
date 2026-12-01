@@ -23,13 +23,13 @@ export function TripsAutoSosBanner({ onCheckIn }: TripsAutoSosBannerProps) {
         <button
           type="button"
           onClick={onCheckIn}
-          className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
+          className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
         >
           I&apos;m OK
         </button>
         <Link
           href="/sos"
-          className="inline-flex items-center rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline"
+          className="inline-flex items-center rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white no-underline"
         >
           View SOS status
         </Link>

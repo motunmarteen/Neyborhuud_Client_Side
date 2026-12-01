@@ -337,7 +337,7 @@ export default function EditEventPage() {
                 <button
                   type="button"
                   onClick={addTag}
-                  className="rounded-full bg-white px-4 py-3 font-bold text-navy ring-1 ring-inset ring-line transition-colors hover:bg-[#F6F8FB]"
+                  className="rounded-full bg-white px-4 py-2 font-bold text-navy ring-1 ring-inset ring-line transition-colors hover:bg-[#F6F8FB]"
                 >
                   Add
                 </button>
@@ -367,7 +367,7 @@ export default function EditEventPage() {
             <button
               type="submit"
               disabled={updateEvent.isPending}
-              className="flex min-h-12 w-full items-center justify-center rounded-full bg-primary font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:bg-primary/40 disabled:shadow-none"
+              className="flex min-h-10 w-full items-center justify-center rounded-full bg-primary font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:bg-primary/40 disabled:shadow-none"
             >
               {updateEvent.isPending ? "Saving…" : "Save Changes"}
             </button>

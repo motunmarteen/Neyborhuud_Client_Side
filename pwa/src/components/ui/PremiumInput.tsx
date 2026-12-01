@@ -218,7 +218,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
               ${IconComp ? 'ml-[2.75rem]' : prefix ? 'ml-[3rem]' : 'ml-3.5'}
               ${
                 isFloating
-                  ? 'top-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#9AA3B1]'
+                  ? 'top-1.5 text-[10px] font-extrabold tracking-wider text-[#9AA3B1]'
                   : 'top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5B6478]'
               }
               ${isFocused && isFloating ? 'text-[#0E8A3E]' : ''}

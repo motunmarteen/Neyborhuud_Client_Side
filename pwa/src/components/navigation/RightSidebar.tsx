@@ -97,7 +97,7 @@ export default function RightSidebar() {
                   className="p-3 rounded-2xl bg-white border border-black/[0.08] hover:border-[#0E8A3E]/50 transition-all flex gap-3 cursor-pointer shadow-xs group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex flex-col items-center justify-center shrink-0 text-[#0E8A3E]">
-                    <span className="text-[10px] font-black uppercase leading-none">{month}</span>
+                    <span className="text-[10px] font-black leading-none">{month}</span>
                     <span className="text-base font-black leading-tight">{day}</span>
                   </div>
                   <div className="flex flex-col min-w-0 justify-center">

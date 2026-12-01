@@ -35,6 +35,7 @@ import {
 } from '@/services/safety.service';
 import { io, type Socket } from 'socket.io-client';
 import { getGeolocation } from '@/lib/nativeGeolocation';
+import { extractUserHomeCoords } from '@/lib/mapUserLocation';
 
 // ─── Lazy-load map (SSR-incompatible) ─────────────────────────────────────────
 const GeofenceMap = dynamicImport(() => import('@/components/safety/GeofenceMap'), {
@@ -85,8 +86,9 @@ function getSocketBaseUrl(): string {
 
 const DEFAULT_FORM: CreateGeofencePayload = {
   label: '',
-  latitude: 6.5244,
-  longitude: 3.3792,
+  // Set from your location (or a tap on the map) when you start a zone. Never a Lagos default.
+  latitude: Number.NaN,
+  longitude: Number.NaN,
   radiusMeters: 200,
   type: 'safe_zone',
   notifyOnEntry: true,
@@ -162,6 +164,32 @@ export default function GeofencesPage() {
 
   // ── Map click: prefill lat/lng in the form ────────────────────────────
 
+  // Where the map opens: your home area (the map itself then follows your pin).
+  const home = user ? extractUserHomeCoords(user as Parameters<typeof extractUserHomeCoords>[0]) : null;
+  const [locating, setLocating] = useState(false);
+
+  /** Put the pin where you are now (falls back to your home area). */
+  const pinHere = useCallback(() => {
+    const geo = getGeolocation();
+    const fallback = () => {
+      if (home) setForm((p) => ({ ...p, latitude: home.lat, longitude: home.lng }));
+      else setError('Turn on your location, or tap the map where the zone should be.');
+    };
+    if (!geo) return fallback();
+    setLocating(true);
+    geo.getCurrentPosition(
+      (pos) => {
+        setLocating(false);
+        setForm((p) => ({ ...p, latitude: pos.coords.latitude, longitude: pos.coords.longitude }));
+      },
+      () => {
+        setLocating(false);
+        fallback();
+      },
+      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
+    );
+  }, [home]);
+
   const handleMapClick = useCallback((lat: number, lng: number) => {
     setForm((prev) => ({ ...prev, latitude: lat, longitude: lng }));
     setShowForm(true);
@@ -174,6 +202,10 @@ export default function GeofencesPage() {
     async (e: FormEvent) => {
       e.preventDefault();
       if (!form.label.trim()) return;
+      if (!Number.isFinite(form.latitude) || !Number.isFinite(form.longitude)) {
+        setError('Place the pin first: tap the map, or use where you are now.');
+        return;
+      }
 
       setSubmitting(true);
       setError(null);
@@ -242,9 +274,11 @@ export default function GeofencesPage() {
         <button
           type="button"
           onClick={() => {
-            setShowForm((v) => !v);
+            const opening = !showForm;
+            setShowForm(opening);
             setEditingId(null);
             setForm(DEFAULT_FORM);
+            if (opening) pinHere();
           }}
           className="w-full rounded-2xl bg-primary py-2.5 text-sm font-bold text-white"
         >
@@ -306,7 +340,8 @@ export default function GeofencesPage() {
             <GeofenceMap
               geofences={geofences}
               onMapClick={handleMapClick}
-              pendingPin={showForm && !editingId ? { lat: form.latitude!, lng: form.longitude! } : null}
+              pendingPin={showForm && !editingId && Number.isFinite(form.latitude) && Number.isFinite(form.longitude) ? { lat: form.latitude!, lng: form.longitude! } : null}
+              startAt={home}
               pendingRadius={form.radiusMeters ?? 200}
               pendingType={form.type ?? 'safe_zone'}
             />
@@ -315,7 +350,7 @@ export default function GeofencesPage() {
       {showForm && (
         <form onSubmit={handleSubmit} className="mod-card space-y-4 rounded-2xl p-5">
           <p className="text-[13px] font-bold text-primary">
-            {editingId ? 'Edit geofence' : 'New geofence'}
+            {editingId ? 'Edit zone' : 'New zone'}
           </p>
 
               {/* Label */}
@@ -333,55 +368,22 @@ export default function GeofencesPage() {
                 />
               </div>
 
-              {/* Coordinates (readonly — set by map click or GPS) */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs text-[var(--neu-text-muted)] mb-1">Latitude</label>
-                  <input
-                    type="number"
-                    step="any"
-                    title="Latitude coordinate"
-                    placeholder="6.5244"
-                    value={form.latitude}
-                    onChange={(e) => setForm((p) => ({ ...p, latitude: parseFloat(e.target.value) }))}
-                    className="mod-inset w-full rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  style={{ color: 'var(--neu-text)' }}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs text-[var(--neu-text-muted)] mb-1">Longitude</label>
-                  <input
-                    type="number"
-                    step="any"
-                    title="Longitude coordinate"
-                    placeholder="3.3792"
-                    value={form.longitude}
-                    onChange={(e) => setForm((p) => ({ ...p, longitude: parseFloat(e.target.value) }))}
-                    className="mod-inset w-full rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  style={{ color: 'var(--neu-text)' }}
-                  />
-                </div>
+              {/* Where the zone is: set from your location or a tap on the map (no number boxes). */}
+              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-background px-3 py-2">
+                <span className="min-w-0 flex-1 text-[13px] text-navy">
+                  {Number.isFinite(form.latitude) && Number.isFinite(form.longitude)
+                    ? 'Pin placed. Tap the map to move it.'
+                    : 'Tap the map where the zone should be.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={pinHere}
+                  disabled={locating}
+                  className="h-8 shrink-0 rounded-full bg-white px-3 text-[12px] font-bold text-primary shadow-sm disabled:opacity-60"
+                >
+                  {locating ? 'Finding you…' : '📍 Use where I am now'}
+                </button>
               </div>
-
-              {/* Use my current location */}
-              <button
-                type="button"
-                onClick={() => {
-                  getGeolocation()?.getCurrentPosition(
-                    (pos) =>
-                      setForm((p) => ({
-                        ...p,
-                        latitude: pos.coords.latitude,
-                        longitude: pos.coords.longitude,
-                      })),
-                    () => setError('Could not get location'),
-                  );
-                }}
-                className="text-xs text-primary hover:text-primary underline"
-              >
-                📍 Use my current location
-              </button>
-
               {/* Radius */}
               <div>
                 <label className="block text-xs text-[var(--neu-text-muted)] mb-1">
@@ -496,7 +498,7 @@ export default function GeofencesPage() {
             No safety zones yet
           </p>
           <p className="mt-1 text-sm" style={{ color: 'var(--neu-text-muted)' }}>
-            Tap &quot;+ New zone&quot; or click the map to draw your first boundary.
+            Tap &quot;+ New zone&quot; or tap the map where you want one.
           </p>
         </div>
       ) : (

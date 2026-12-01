@@ -45,7 +45,7 @@ export default function EditProductPage() {
           <button
             type="button"
             onClick={handleCancel}
-            className="rounded-full border border-[var(--border-light)] bg-white px-5 py-2 text-sm font-bold text-brand-black shadow-sm   "
+            className="rounded-full border border-[var(--border-light)] bg-white px-4 py-2 text-sm font-bold text-brand-black shadow-sm   "
           >
             Go back
           </button>

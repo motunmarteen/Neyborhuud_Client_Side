@@ -65,7 +65,7 @@ export function CreateSheet({ open, onClose, sub: forcedSub, onSubClosed }: { op
                   onClick={async () => {
                     if (await send(s)) onClose();
                   }}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy transition-colors hover:bg-background disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy transition-colors hover:bg-background disabled:opacity-60"
                 >
                   {busy ? <Loader2 size={16} className="motion-safe:animate-spin" aria-hidden /> : <span aria-hidden>{s.emoji}</span>}
                   {s.short}

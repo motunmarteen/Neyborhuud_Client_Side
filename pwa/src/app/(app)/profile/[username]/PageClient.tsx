@@ -500,7 +500,7 @@ export default function ProfilePage() {
                 isMissing ? (
                   <Link
                     href="/explore"
-                    className="inline-flex items-center justify-center rounded-full bg-primary text-white hover:bg-brand-green-dark px-6 py-2 text-xs font-bold shadow-sm transition"
+                    className="inline-flex items-center justify-center rounded-full bg-primary text-white hover:bg-brand-green-dark px-4 py-2 text-xs font-bold shadow-sm transition"
                   >
                     Explore NeyborHuud
                   </Link>
@@ -508,7 +508,7 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => refetch()}
-                    className="inline-flex items-center justify-center rounded-full bg-primary text-white hover:bg-brand-green-dark px-6 py-2 text-xs font-bold shadow-sm transition"
+                    className="inline-flex items-center justify-center rounded-full bg-primary text-white hover:bg-brand-green-dark px-4 py-2 text-xs font-bold shadow-sm transition"
                   >
                     Try again
                   </button>
@@ -778,19 +778,19 @@ export default function ProfilePage() {
             <div className="mt-4 flex gap-2">
               {isOwnProfile ? (
                 <>
-                  <Link href="/settings/profile" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white">
+                  <Link href="/settings/profile" className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white">
                     Edit profile
                   </Link>
-                  <button type="button" onClick={() => void handleShareProfile()} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-white text-[15px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB]">
+                  <button type="button" onClick={() => void handleShareProfile()} className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-white text-[15px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB]">
                     Share
                   </button>
                 </>
               ) : isBlocked ? (
-                <button type="button" onClick={() => toggleBlock()} disabled={isBlockPending} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-red-soft text-[15px] font-bold text-brand-red">
+                <button type="button" onClick={() => toggleBlock()} disabled={isBlockPending} className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-red-soft text-[15px] font-bold text-brand-red">
                   {isBlockPending ? 'Unblocking…' : 'Unblock'}
                 </button>
               ) : isBlockedByThem ? (
-                <p className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-background text-[14px] font-bold text-muted">You can't follow or message this person</p>
+                <p className="flex min-h-10 flex-1 items-center justify-center rounded-full bg-background text-[14px] font-bold text-muted">You can't follow or message this person</p>
               ) : (
                 <>
                   <button
@@ -807,7 +807,7 @@ export default function ProfilePage() {
                     type="button"
                     onClick={() => void handleStartChat()}
                     disabled={startingChat || !currentUser}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-white text-[15px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB] disabled:opacity-60"
+                    className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-white text-[15px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB] disabled:opacity-60"
                   >
                     {startingChat ? 'Opening…' : 'Message'}
                   </button>
@@ -835,7 +835,7 @@ export default function ProfilePage() {
                 { href: '/profile/passport', label: '🪪 Passport' },
                 { href: '/avatar', label: '🧍 3D avatar' },
               ].map((l) => (
-                <Link key={l.href} href={l.href} prefetch={false} className="tap-target inline-flex h-9 shrink-0 items-center rounded-full bg-white px-3.5 text-[13px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB]">
+                <Link key={l.href} href={l.href} prefetch={false} className="tap-target inline-flex h-8 shrink-0 items-center rounded-full bg-white px-3.5 text-[13px] font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB]">
                   {l.label}
                 </Link>
               ))}
@@ -1257,7 +1257,7 @@ export default function ProfilePage() {
                         icon="military_tech"
                         title="No badges earned yet"
                         action={
-                          <Link href="/huud-economy" className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-5 py-2 text-xs font-bold hover:bg-slate-800 transition no-underline">
+                          <Link href="/huud-economy" className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-4 py-2 text-xs font-bold hover:bg-slate-800 transition no-underline">
                             Earn your first badge
                           </Link>
                         }
@@ -1403,7 +1403,7 @@ export default function ProfilePage() {
                               {job.type?.replace('-', ' ')} · {job.workMode ?? '—'} · {job.location?.lga ?? job.location?.state ?? ''}
                             </p>
                           </div>
-                          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${job.status === 'open' ? 'bg-emerald-50 border border-emerald-100 text-emerald-600' : 'bg-gray-50 border border-gray-100 text-gray-400'}`}>
+                          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${job.status === 'open' ? 'bg-emerald-50 border border-emerald-100 text-emerald-600' : 'bg-gray-50 border border-gray-100 text-gray-400'}`}>
                             {job.status ?? 'open'}
                           </span>
                         </Link>
@@ -1556,7 +1556,7 @@ export default function ProfilePage() {
                         <button
                           type="button"
                           onClick={handleCreatePost}
-                          className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-5 py-2 text-xs font-bold hover:bg-slate-800 transition"
+                          className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-4 py-2 text-xs font-bold hover:bg-slate-800 transition"
                         >
                           Create your first post
                         </button>

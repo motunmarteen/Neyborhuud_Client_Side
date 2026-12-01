@@ -100,7 +100,7 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
       <button
         type="submit"
         disabled={!id.trim() || !pw || isLoggingIn}
-        className="min-h-12 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
+        className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
       >
         {isLoggingIn ? t('auth.login.busy') : t('auth.login.submit')}
       </button>

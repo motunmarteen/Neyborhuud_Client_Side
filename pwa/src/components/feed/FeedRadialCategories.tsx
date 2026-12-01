@@ -96,7 +96,7 @@ export function FeedRadialCategories() {
                     fontSize: '0.65rem',
                     fontWeight: 700,
                     letterSpacing: '0.15em',
-                    textTransform: 'uppercase',
+                    
                     pointerEvents: 'none',
                     whiteSpace: 'nowrap',
                     transition: 'all 300ms cubic-bezier(0.175, 0.885, 0.32, 1.1)',

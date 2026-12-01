@@ -125,7 +125,7 @@ function WayFinder() {
                 <ArrowDownUp size={16} aria-hidden />
               </button>
             </div>
-            <button type="submit" disabled={to.trim().length < 2 || loading} className="min-h-12 rounded-full bg-primary text-[15px] font-extrabold text-white disabled:opacity-50">
+            <button type="submit" disabled={to.trim().length < 2 || loading} className="min-h-10 rounded-full bg-primary text-[15px] font-extrabold text-white disabled:opacity-50">
               {loading ? <Loader2 size={18} className="mx-auto animate-spin motion-reduce:animate-none" aria-hidden /> : t('way.find')}
             </button>
           </form>
@@ -146,17 +146,17 @@ function WayFinder() {
                 <p className="mt-1 font-bold text-navy">{t('way.noneTitle', { from: from || t('way.yourArea'), to })}</p>
                 <p className="mt-1 text-sm text-muted">{t('way.noneBody')}</p>
                 <div className="mt-3 flex flex-col gap-2">
-                  <button type="button" disabled={asked || !from.trim()} onClick={() => void ask()} className="min-h-11 rounded-full bg-primary px-4 text-sm font-extrabold text-white disabled:opacity-50">
+                  <button type="button" disabled={asked || !from.trim()} onClick={() => void ask()} className="min-h-10 rounded-full bg-primary px-4 text-sm font-extrabold text-white disabled:opacity-50">
                     {asked ? t('way.askedShort') : t('way.askRiders')}
                   </button>
-                  <Link href={addHref(from, to)} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line">
+                  <Link href={addHref(from, to)} className="inline-flex min-h-10 items-center justify-center rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line">
                     {t('way.iKnow')}
                   </Link>
                 </div>
               </div>
             )}
             {routes.length ? (
-              <Link href={addHref(from, to)} className="inline-flex min-h-11 items-center justify-center gap-1.5 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark">
+              <Link href={addHref(from, to)} className="inline-flex min-h-10 items-center justify-center gap-1.5 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark">
                 <Plus size={16} aria-hidden /> {t('way.addAnother')}
               </Link>
             ) : null}
@@ -174,7 +174,7 @@ function WayFinder() {
                     <span className="block truncate text-[15px] font-bold text-navy">{q.from} → {q.to}</span>
                     <span className="block text-xs text-muted">{t(q.askers === 1 ? 'way.askers_one' : 'way.askers_other', { n: q.askers })}</span>
                   </span>
-                  <Link href={addHref(q.from, q.to, q.id)} className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-primary px-3.5 text-xs font-extrabold text-white">
+                  <Link href={addHref(q.from, q.to, q.id)} className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-primary px-3.5 text-xs font-extrabold text-white">
                     {t('way.iKnowShort')}
                   </Link>
                 </li>

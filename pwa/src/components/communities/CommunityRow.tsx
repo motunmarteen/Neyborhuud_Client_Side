@@ -35,7 +35,7 @@ export function CommunityRow({ community: c, onJoin, joinPending = false }: Comm
         <Link
           href={c.conversationId ? `/chat/${c.conversationId}` : `/communities/${c.id}`}
           prefetch={false}
-          className="tap-target inline-flex min-h-10 shrink-0 items-center rounded-full bg-green-soft px-4 text-[13px] font-bold text-brand-green-dark transition-colors hover:bg-[#D6F1DE]"
+          className="tap-target inline-flex min-h-9 shrink-0 items-center rounded-full bg-green-soft px-4 text-[13px] font-bold text-brand-green-dark transition-colors hover:bg-[#D6F1DE]"
         >
           {t('comm.chat')}
         </Link>

@@ -94,7 +94,7 @@ export default function MyEventsPage() {
                 {tab === "organizing" && (
                   <button
                     onClick={() => setBoostingEventId(event._id ?? event.id)}
-                    className="tap-target inline-flex min-h-10 items-center justify-center gap-1 rounded-full bg-amber-soft px-3 text-[13px] font-bold text-amber-ink transition-colors hover:bg-amber-soft/70"
+                    className="tap-target inline-flex min-h-9 items-center justify-center gap-1 rounded-full bg-amber-soft px-3 text-[13px] font-bold text-amber-ink transition-colors hover:bg-amber-soft/70"
                   >
                     🚀 Boost
                     {event.isBoosted && event.boostedUntil && (

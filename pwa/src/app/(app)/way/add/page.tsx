@@ -177,7 +177,7 @@ function AddRoute() {
           ))}
         </ol>
 
-        <button type="button" onClick={addLeg} disabled={legs.length >= 8} className="inline-flex min-h-11 items-center justify-center gap-1.5 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark disabled:opacity-50">
+        <button type="button" onClick={addLeg} disabled={legs.length >= 8} className="inline-flex min-h-10 items-center justify-center gap-1.5 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark disabled:opacity-50">
           <Plus size={16} aria-hidden /> {t('way.add.addLeg')}
         </button>
 
@@ -188,7 +188,7 @@ function AddRoute() {
 
         <p className="rounded-2xl bg-amber-soft/60 p-3 text-[13px] font-semibold text-navy">🪙 {t('way.add.reward')}</p>
 
-        <button type="button" onClick={() => void submit()} disabled={!ready || busy} className="min-h-12 rounded-full bg-primary text-[15px] font-extrabold text-white disabled:opacity-50">
+        <button type="button" onClick={() => void submit()} disabled={!ready || busy} className="min-h-10 rounded-full bg-primary text-[15px] font-extrabold text-white disabled:opacity-50">
           {busy ? <Loader2 size={18} className="mx-auto animate-spin motion-reduce:animate-none" aria-hidden /> : t('way.add.submit')}
         </button>
       </div>

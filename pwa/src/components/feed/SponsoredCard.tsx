@@ -17,7 +17,7 @@ import { CTA_LABELS, countAd, openAdTarget, type Ad } from '@/lib/adsApi';
 const viewedThisVisit = new Set<string>();
 
 const BTN =
-  'inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+  'inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 
 export function SponsoredCard({ ad, onHide, preview = false }: { ad: Ad; onHide?: (id: string) => void; preview?: boolean }) {
   const router = useRouter();

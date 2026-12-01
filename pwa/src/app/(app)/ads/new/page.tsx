@@ -51,11 +51,11 @@ const HuudMap = dynamic(() => import('@/components/map/HuudMap').then((m) => m.H
 
 const CARD = 'rounded-[22px] bg-white shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 const MAIN_BTN =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:cursor-not-allowed disabled:opacity-50';
 const INPUT =
   'min-h-12 w-full rounded-[14px] border border-line bg-white px-4 text-[15px] text-navy placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30';
 const LABEL = 'text-sm font-bold text-navy';
-const CHIP = 'min-h-11 rounded-full border px-4 text-sm font-bold transition-colors';
+const CHIP = 'min-h-10 rounded-full border px-4 text-sm font-bold transition-colors';
 const chipClass = (on: boolean) => `${CHIP} ${on ? 'border-navy bg-navy text-white' : 'border-line bg-white text-navy hover:bg-background'}`;
 
 const KINDS: AdKind[] = ['billboard', 'plot', 'sponsored_pin', 'feed_post'];

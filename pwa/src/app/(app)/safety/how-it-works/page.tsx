@@ -361,7 +361,7 @@ export default function SafetyHowItWorksPage() {
                 {s.open ? (
                   <Link
                     href={s.open.href}
-                    className="inline-flex min-h-11 items-center justify-center self-start rounded-full bg-primary px-5 text-sm font-bold text-white"
+                    className="inline-flex min-h-10 items-center justify-center self-start rounded-full bg-primary px-4 text-sm font-bold text-white"
                   >
                     {s.open.label}
                   </Link>

@@ -211,7 +211,7 @@ export function ProfileBrowseHero({
               type="button"
               onClick={onMessage}
               disabled={messaging}
-              className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white hover:bg-slate-800 px-5 py-2 text-xs font-bold shadow-sm transition disabled:opacity-50"
+              className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white hover:bg-slate-800 px-4 py-2 text-xs font-bold shadow-sm transition disabled:opacity-50"
             >
               {messaging ? 'Opening…' : 'Message'}
             </button>

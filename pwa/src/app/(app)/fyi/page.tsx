@@ -236,10 +236,10 @@ function FYIPageInner() {
         title={t('fyi.deleteTitle')}
         footer={
           <div className="flex gap-2">
-            <button type="button" onClick={() => setDeletingPostId(null)} className="min-h-12 flex-1 rounded-full bg-white text-sm font-extrabold text-navy ring-1 ring-line">
+            <button type="button" onClick={() => setDeletingPostId(null)} className="min-h-10 flex-1 rounded-full bg-white text-sm font-extrabold text-navy ring-1 ring-line">
               {t('common.cancel')}
             </button>
-            <button type="button" onClick={handleDeletePost} className="min-h-12 flex-1 rounded-full bg-brand-red text-sm font-extrabold text-white">
+            <button type="button" onClick={handleDeletePost} className="min-h-10 flex-1 rounded-full bg-brand-red text-sm font-extrabold text-white">
               {t('fyi.delete')}
             </button>
           </div>

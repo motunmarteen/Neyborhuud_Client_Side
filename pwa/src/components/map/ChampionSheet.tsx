@@ -48,7 +48,7 @@ export function ChampionSheet({ champion: c, onClose, onShare, isMember, joinHre
             {isMember && c.username && !c.isMe ? (
               <Link
                 href={`/profile/${encodeURIComponent(c.username)}`}
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
+                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
               >
                 See profile
               </Link>
@@ -57,7 +57,7 @@ export function ChampionSheet({ champion: c, onClose, onShare, isMember, joinHre
               <button
                 type="button"
                 onClick={() => onShare(c)}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-[15px] font-bold text-white"
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-[15px] font-bold text-white"
               >
                 <span aria-hidden>📲</span> Share
               </button>
@@ -65,7 +65,7 @@ export function ChampionSheet({ champion: c, onClose, onShare, isMember, joinHre
             {!isMember ? (
               <Link
                 href={joinHref}
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white"
+                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white"
               >
                 Join free and help your area
               </Link>

@@ -236,7 +236,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                                     type="button"
                                     onClick={() => insertEmoji(emoji)}
                                     disabled={isCreating}
-                                    className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[20px] leading-none transition-transform hover:bg-black/5 active:scale-90 disabled:opacity-50 "
+                                    className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[16px] leading-none transition-transform hover:bg-black/5 active:scale-90 disabled:opacity-50 "
                                     aria-label={`Add ${emoji}`}
                                 >
                                     {emoji}

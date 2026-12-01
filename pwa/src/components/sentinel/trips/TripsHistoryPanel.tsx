@@ -21,10 +21,10 @@ function statusChip(status: Trip['status']) {
     completed: 'Completed',
     cancelled: 'Cancelled',
     escalated: 'Escalated',
-    panic: 'Safety Alert',
+    panic: 'Safety alert',
   };
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${styles[status] ?? styles.cancelled}`}>
+    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${styles[status] ?? styles.cancelled}`}>
       {labels[status] ?? status}
     </span>
   );
@@ -61,20 +61,20 @@ function TripHistoryCard({ trip }: { trip: Trip }) {
       {expanded ? (
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="mod-inset rounded-xl p-2">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
               Progress
             </p>
             <p className="mt-0.5 text-sm font-semibold">{trip.progressPercent ?? 0}%</p>
           </div>
           <div className="mod-inset rounded-xl p-2">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
-              Escalation
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+              Alerts to guardians
             </p>
-            <p className="mt-0.5 text-sm font-semibold">Level {trip.escalationLevel}</p>
+            <p className="mt-0.5 text-sm font-semibold">{trip.escalationLevel ? `Yes (step ${trip.escalationLevel} of 3)` : 'None'}</p>
           </div>
           {trip.status === 'cancelled' && trip.cancellationReason ? (
             <div className="col-span-2 mod-inset rounded-xl p-2">
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
                 Cancellation reason
               </p>
               <p className="mt-0.5 text-sm">{trip.cancellationReason}</p>
@@ -142,7 +142,7 @@ export function TripsHistoryPanel({ compact }: { compact?: boolean }) {
           title="No trips yet"
           description="Start your first safe trip to build history here."
           action={
-            <Link href="/safety/trips#start" className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white no-underline">
+            <Link href="/safety/trips#start" className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white no-underline">
               Start a trip
             </Link>
           }

@@ -128,7 +128,7 @@ function UserRow({ user }: { user: User }) {
 
         {/* Role */}
         <td className="hidden px-4 py-3 sm:table-cell">
-          <span className={`inline-block rounded-lg px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ${ROLE_COLORS[user.role] ?? ROLE_COLORS.user}`}>
+          <span className={`inline-block rounded-lg px-2 py-0.5 text-[11px] font-black tracking-wide ${ROLE_COLORS[user.role] ?? ROLE_COLORS.user}`}>
             {user.role}
           </span>
         </td>
@@ -200,7 +200,7 @@ function UserRow({ user }: { user: User }) {
 
                   {/* Change role */}
                   <div className="border-t border-white/10 px-4 py-2">
-                    <p className="mb-1.5 text-[10px] font-black uppercase tracking-wider text-white/30">Change Role</p>
+                    <p className="mb-1.5 text-[10px] font-black tracking-wider text-white/30">Change Role</p>
                     <div className="flex flex-wrap gap-1.5">
                       {(['user', 'moderator', 'admin'] as const).filter((r) => r !== user.role).map((r) => (
                         <button
@@ -345,12 +345,12 @@ export default function AdminUsersPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30">User</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 sm:table-cell">Role</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 md:table-cell">Email Verified</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 md:table-cell">Status</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 lg:table-cell">Joined</th>
-                  <th className="px-4 py-3 text-right text-[10px] font-black uppercase tracking-widest text-white/30">Actions</th>
+                  <th className="px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30">User</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 sm:table-cell">Role</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 md:table-cell">Email Verified</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 md:table-cell">Status</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 lg:table-cell">Joined</th>
+                  <th className="px-4 py-3 text-right text-[10px] font-black tracking-widest text-white/30">Actions</th>
                 </tr>
               </thead>
               <tbody>

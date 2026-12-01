@@ -54,11 +54,11 @@ export function ShareRideButton({ tripId, firstName, className = '' }: { tripId:
       <p className="text-[15px] font-extrabold text-navy">Share my ride</p>
       <p className="text-[13px] text-muted">A private link for family without the app. It stops working when you arrive.</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={() => void share()} className="h-10 rounded-full bg-primary px-4 text-[13px] font-bold text-white disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={() => void share()} className="h-9 rounded-full bg-primary px-4 text-[13px] font-bold text-white disabled:opacity-60">
           {link ? 'Share again' : 'Share link'}
         </button>
         {link ? (
-          <button type="button" disabled={busy} onClick={() => void stop()} className="h-10 rounded-full bg-background px-4 text-[13px] font-bold text-navy disabled:opacity-60">
+          <button type="button" disabled={busy} onClick={() => void stop()} className="h-9 rounded-full bg-background px-4 text-[13px] font-bold text-navy disabled:opacity-60">
             Stop sharing
           </button>
         ) : null}

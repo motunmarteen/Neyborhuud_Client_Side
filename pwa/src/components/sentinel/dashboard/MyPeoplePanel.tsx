@@ -75,7 +75,7 @@ function PermRow({
         </p>
       </div>
       {state === 'asked' ? (
-        <button type="button" disabled={busy} onClick={onCancel} className="h-9 rounded-full bg-background px-3 text-[13px] font-bold text-navy disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={onCancel} className="h-8 rounded-full bg-background px-3 text-[13px] font-bold text-navy disabled:opacity-50">
           Cancel ask
         </button>
       ) : (
@@ -193,6 +193,7 @@ export function MyPeoplePanel() {
     .filter((l) => !q || `${l.firstName} ${l.lastName} ${l.username}`.toLowerCase().includes(q));
 
   const alertCount = people.filter((p) => p.sos === 'on').length;
+  const askedCount = people.filter((p) => p.sos === 'asked').length;
 
   return (
     <div className="flex flex-col gap-4">
@@ -209,10 +210,10 @@ export function MyPeoplePanel() {
                     : 'You see "safe" or "on the move". Never their location.'}
                 </p>
                 <div className="flex gap-2">
-                  <button type="button" disabled={busy === a.requestId} onClick={() => void answer(a, true)} className="h-10 rounded-full bg-primary px-5 text-sm font-bold text-white disabled:opacity-50">
+                  <button type="button" disabled={busy === a.requestId} onClick={() => void answer(a, true)} className="h-9 rounded-full bg-primary px-4 text-sm font-bold text-white disabled:opacity-50">
                     Accept
                   </button>
-                  <button type="button" disabled={busy === a.requestId} onClick={() => void answer(a, false)} className="h-10 rounded-full bg-background px-5 text-sm font-bold text-navy disabled:opacity-50">
+                  <button type="button" disabled={busy === a.requestId} onClick={() => void answer(a, false)} className="h-9 rounded-full bg-background px-4 text-sm font-bold text-navy disabled:opacity-50">
                     Decline
                   </button>
                 </div>
@@ -227,10 +228,14 @@ export function MyPeoplePanel() {
           <div>
             <h2 id="people-h" className="font-heading text-base font-extrabold text-navy">My people</h2>
             <p className="text-[13px] text-muted">
-              {alertCount ? `${alertCount} ${alertCount === 1 ? 'person gets' : 'people get'} your SOS alerts.` : 'No one gets your SOS alerts yet. Add at least one person.'}
+              {alertCount
+                ? `${alertCount} ${alertCount === 1 ? 'person gets' : 'people get'} your SOS alerts.`
+                : askedCount
+                  ? `${askedCount} asked, waiting to accept. Until someone accepts, no one gets your SOS alerts.`
+                  : 'No one gets your SOS alerts yet. Add at least one person.'}
             </p>
           </div>
-          <button type="button" onClick={() => void openAdd()} className="h-10 shrink-0 rounded-full bg-primary px-4 text-sm font-bold text-white">
+          <button type="button" onClick={() => void openAdd()} className="h-9 shrink-0 rounded-full bg-primary px-4 text-sm font-bold text-white">
             {adding ? 'Close' : 'Add someone'}
           </button>
         </div>
@@ -257,17 +262,21 @@ export function MyPeoplePanel() {
                   const name = `${l.firstName ?? ''} ${l.lastName ?? ''}`.trim() || `@${l.username}`;
                   const p = inList.get(l._id);
                   return (
-                    <li key={l._id} className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-2">
-                      <Avatar name={name} url={l.avatarUrl} />
-                      <span className="min-w-0 flex-1 truncate text-[14px] font-bold text-navy">{name}</span>
-                      <button type="button" disabled={busy === l._id} onClick={() => void askSos(l._id, name)} className="h-9 rounded-full bg-primary px-3 text-[13px] font-bold text-white disabled:opacity-50">
-                        SOS alerts
-                      </button>
-                      {!p ? (
-                        <button type="button" disabled={busy === l._id} onClick={() => void askStatus(l._id, name)} className="h-9 rounded-full bg-background px-3 text-[13px] font-bold text-navy disabled:opacity-50">
-                          Status only
+                    <li key={l._id} className="flex flex-col gap-2 rounded-xl bg-white p-2.5">
+                      <span className="flex items-center gap-2">
+                        <Avatar name={name} url={l.avatarUrl} />
+                        <span className="min-w-0 flex-1 text-[14px] font-bold text-navy">{name}</span>
+                      </span>
+                      <span className="flex flex-wrap gap-2 pl-12">
+                        <button type="button" disabled={busy === l._id} onClick={() => void askSos(l._id, name)} className="h-8 rounded-full bg-primary px-3 text-[12px] font-bold text-white disabled:opacity-50">
+                          SOS alerts
                         </button>
-                      ) : null}
+                        {!p ? (
+                          <button type="button" disabled={busy === l._id} onClick={() => void askStatus(l._id, name)} className="h-8 rounded-full bg-background px-3 text-[12px] font-bold text-navy disabled:opacity-50">
+                            Status only
+                          </button>
+                        ) : null}
+                      </span>
                     </li>
                   );
                 })}

@@ -105,7 +105,7 @@ export function AreaBoard() {
         ) : isError || !data ? (
           <div className="flex items-center justify-between gap-2 p-4">
             <p className="text-sm font-semibold text-muted">Could not load the board.</p>
-            <button type="button" onClick={() => void refetch()} className="min-h-10 rounded-full border border-line px-4 text-sm font-bold text-navy">
+            <button type="button" onClick={() => void refetch()} className="min-h-9 rounded-full border border-line px-4 text-sm font-bold text-navy">
               Try again
             </button>
           </div>

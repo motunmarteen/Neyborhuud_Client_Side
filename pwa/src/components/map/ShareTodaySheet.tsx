@@ -83,7 +83,7 @@ export function ShareTodaySheet({ open, onClose, card, link, title: titleProp, t
     }
   };
 
-  const BTN = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-[15px] font-bold';
+  const BTN = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-[15px] font-bold';
   return (
     <AppBottomSheet open={open} onClose={onClose} title="Share am">
       <div className="flex flex-col gap-4 pb-2">

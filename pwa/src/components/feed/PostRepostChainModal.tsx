@@ -173,10 +173,10 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
                                                             <span className="text-[10px] text-primary font-bold">@{username}</span>
                                                         </Link>
                                                         {isOrigin && (
-                                                            <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#00B82E]/15 text-[#00B82E] font-black uppercase tracking-wider scale-90">Originator</span>
+                                                            <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#00B82E]/15 text-[#00B82E] font-black tracking-wider scale-90">Originator</span>
                                                         )}
                                                         {isLast && !isOrigin && (
-                                                            <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-primary/20 text-brand-green-dark  font-black uppercase tracking-wider scale-90">Current</span>
+                                                            <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-primary/20 text-brand-green-dark font-black tracking-wider scale-90">Current</span>
                                                         )}
                                                     </div>
                                                 </div>

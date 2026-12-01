@@ -97,7 +97,7 @@ export default function RideLinkPage() {
               {v.location ? (
                 <>
                   <p className="mt-1 text-[13px] text-muted">{v.lastSeenAt ? `Last updated ${time(v.lastSeenAt)}` : 'Location from their phone'}</p>
-                  <a href={mapsUrl(v.location.lat, v.location.lng)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-[14px] font-bold text-white no-underline">
+                  <a href={mapsUrl(v.location.lat, v.location.lng)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center rounded-full bg-navy px-4 text-[14px] font-bold text-white no-underline">
                     Open in Maps
                   </a>
                 </>

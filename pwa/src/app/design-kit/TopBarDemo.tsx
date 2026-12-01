@@ -16,7 +16,7 @@ export function TopBarDemo() {
     <div className="flex flex-col gap-4">
       {STATES.map((s, i) => (
         <div key={s.label} className="relative" style={{ zIndex: STATES.length - i }}>
-          <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-faint">{s.label}</p>
+          <p className="mb-1.5 text-xs font-bold tracking-wider text-faint">{s.label}</p>
           {/* A map-coloured strip so the floating shadow shows the way it does on the home screen. */}
           <div className="relative left-1/2 w-screen -translate-x-1/2 bg-[#D3E6BE] py-3">
             <TopBar {...s.props} avatarUrl={null} onBack={noop} onSearch={noop} onMe={noop} />

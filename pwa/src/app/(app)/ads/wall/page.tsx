@@ -19,7 +19,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 const CARD = 'rounded-[22px] bg-white shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 const MAIN_BTN =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
+  'inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
 
 export default function AdWallPage() {
   const router = useRouter();

@@ -55,14 +55,14 @@ function OwnerButtons({ product, onBoost }: { product: Product; onBoost: (b: Boo
       <div className="flex gap-2">
         <Link
           href={`/marketplace/${id}/edit`}
-          className="tap-target inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-background text-[13px] font-bold text-navy hover:bg-[#E6EAF0]"
+          className="tap-target inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-background text-[13px] font-bold text-navy hover:bg-[#E6EAF0]"
         >
           <Pencil size={15} aria-hidden /> Edit
         </Link>
         <button
           type="button"
           onClick={() => onBoost({ id, title: product.title, isBoosted, boostedUntil: until })}
-          className="tap-target inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-green-soft text-[13px] font-bold text-brand-green-dark hover:bg-[#D6F1DE]"
+          className="tap-target inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-green-soft text-[13px] font-bold text-brand-green-dark hover:bg-[#D6F1DE]"
         >
           <Rocket size={15} aria-hidden /> {boostActive ? "Extend" : "Boost"}
         </button>

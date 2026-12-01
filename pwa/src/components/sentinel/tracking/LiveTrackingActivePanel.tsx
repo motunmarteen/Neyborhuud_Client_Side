@@ -69,7 +69,7 @@ export function LiveTrackingActivePanel({
               type="button"
               onClick={handleStopClick}
               disabled={tracking.stopping}
-              className="touch-manipulation rounded-full border border-brand-red/40 bg-brand-red/10 px-4 py-2.5 text-xs font-bold text-brand-red disabled:opacity-50"
+              className="touch-manipulation rounded-full border border-brand-red/40 bg-brand-red/10 px-4 py-2 text-xs font-bold text-brand-red disabled:opacity-50"
             >
               {tracking.stopping ? 'Stopping…' : 'Stop tracking'}
             </button>
@@ -78,13 +78,13 @@ export function LiveTrackingActivePanel({
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
               Interval
             </p>
             <p className="mt-0.5 text-sm font-semibold">{session.intervalSeconds}s</p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
               Missed pings
             </p>
             <p className={`mt-0.5 text-sm font-semibold ${session.missedPings > 0 ? 'text-brand-red' : ''}`}>
@@ -92,13 +92,13 @@ export function LiveTrackingActivePanel({
             </p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
               Activated
             </p>
             <p className="mt-0.5 text-xs font-semibold capitalize">{session.activatedBy}</p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
               Last ping
             </p>
             <p className="mt-0.5 text-xs font-semibold">
@@ -122,7 +122,7 @@ export function LiveTrackingActivePanel({
 
         {latest ? (
           <div className="mod-inset rounded-xl p-3 text-xs">
-            <p className="font-bold uppercase tracking-wide" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="font-bold tracking-wide" style={{ color: 'var(--neu-text-muted)' }}>
               Latest ping
             </p>
             <p className="mt-1 font-mono text-sm" style={{ color: 'var(--neu-text)' }}>
@@ -140,19 +140,19 @@ export function LiveTrackingActivePanel({
         {summary ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <div className="mod-inset rounded-xl p-2">
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
                 Distance
               </p>
               <p className="text-sm font-semibold">{formatTrackingDistance(summary.totalDistanceMeters)}</p>
             </div>
             <div className="mod-inset rounded-xl p-2">
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
                 Points
               </p>
               <p className="text-sm font-semibold">{summary.totalPoints}</p>
             </div>
             <div className="mod-inset rounded-xl p-2">
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
                 Duration
               </p>
               <p className="text-sm font-semibold">{formatTrackingDuration(summary.durationSeconds)}</p>
@@ -164,7 +164,7 @@ export function LiveTrackingActivePanel({
               type="button"
               onClick={() => void onRefreshSummary()}
               disabled={tracking.summaryLoading}
-              className="touch-manipulation w-full rounded-full border border-primary/30 bg-primary/10 py-3 text-sm font-bold text-primary disabled:opacity-50"
+              className="touch-manipulation w-full rounded-full border border-primary/30 bg-primary/10 py-2 text-sm font-bold text-primary disabled:opacity-50"
             >
               {tracking.summaryLoading ? 'Loading summary…' : 'Load session summary'}
             </button>

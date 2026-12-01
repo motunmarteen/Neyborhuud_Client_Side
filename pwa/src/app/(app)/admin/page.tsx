@@ -52,7 +52,7 @@ function StatCard({
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-      <div className={`flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] ${color} opacity-70`}>
+      <div className={`flex items-center gap-2 text-xs font-black tracking-[0.14em] ${color} opacity-70`}>
         <span className="material-symbols-outlined text-[15px]">{icon}</span>
         {label}
       </div>
@@ -112,7 +112,7 @@ export default function AdminDashboardPage() {
 
       {/* Engagement row */}
       <div>
-        <h2 className="mb-3 text-[11px] font-black uppercase tracking-widest text-white/40">Engagement</h2>
+        <h2 className="mb-3 text-[11px] font-black tracking-widest text-white/40">Engagement</h2>
         <div className="grid grid-cols-3 gap-3">
           <StatCard label="Likes"    value={stats.engagement?.likes ?? 0}    icon="thumb_up"  color="text-pink-400" />
           <StatCard label="Comments" value={stats.engagement?.comments ?? 0} icon="comment"   color="text-brand-blue" />
@@ -123,7 +123,7 @@ export default function AdminDashboardPage() {
       {/* Trend sparkline */}
       {Array.isArray(stats.trends) && stats.trends.length > 0 && (
         <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-          <p className="mb-4 text-[11px] font-black uppercase tracking-widest text-white/40">Activity Trend</p>
+          <p className="mb-4 text-[11px] font-black tracking-widest text-white/40">Activity Trend</p>
           <Sparkline data={stats.trends} />
           <div className="mt-2 flex justify-between text-[10px] text-white/30">
             <span>{stats.trends[0]?.date}</span>

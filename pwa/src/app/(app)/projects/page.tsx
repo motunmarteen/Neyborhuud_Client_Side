@@ -50,7 +50,7 @@ function ProjectCard({ p, onBack }: { p: Project; onBack: (p: Project) => void }
         {p.doneNote ? <p className="text-xs font-semibold text-muted">{p.doneNote}</p> : null}
       </div>
       {p.status === 'open' ? (
-        <button type="button" onClick={() => onBack(p)} className="min-h-12 rounded-full bg-primary text-[15px] font-bold text-white">
+        <button type="button" onClick={() => onBack(p)} className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white">
           Put in HuudCredit
         </button>
       ) : null}
@@ -147,7 +147,7 @@ export default function ProjectsPage() {
                   },
                 )
               }
-              className="min-h-12 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
+              className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
             >
               Put in 🪙 {amount}
             </button>

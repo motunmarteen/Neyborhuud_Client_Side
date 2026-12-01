@@ -54,7 +54,7 @@ export function ProfileRecognition({
             {isOwnProfile ? (
               <>
                 <p className="text-sm font-bold text-gray-800">{avatarPortrait ? 'Your 3D avatar' : 'Make your 3D avatar'}</p>
-                <Link href="/avatar" className="inline-flex min-h-10 w-fit items-center rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm">
+                <Link href="/avatar" className="inline-flex min-h-9 w-fit items-center rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm">
                   {avatarPortrait ? 'Change my look' : 'Start, from a selfie'}
                 </Link>
               </>
@@ -100,7 +100,7 @@ export function ProfileRecognition({
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm hover:bg-gray-50"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm hover:bg-gray-50"
             >
               <span aria-hidden>📣</span> Give {firstName} a shout-out
             </button>
@@ -174,7 +174,7 @@ function ShoutoutSheet({ open, onClose, toUserId, firstName }: { open: boolean; 
         <button
           type="submit"
           disabled={text.trim().length < 3 || send.isPending}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-bold text-white disabled:opacity-50"
+          className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
         >
           {send.isPending ? 'Sending…' : `Send for 🪙 ${SHOUTOUT_PRICE}`}
         </button>

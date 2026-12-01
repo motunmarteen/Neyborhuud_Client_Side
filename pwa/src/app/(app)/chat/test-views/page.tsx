@@ -77,7 +77,7 @@ function Phase3TestViews() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-extrabold text-slate-900">Phase 3 Live Test Lab</h1>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black uppercase text-emerald-800">
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800">
                   Daylight
                 </span>
               </div>

@@ -55,7 +55,7 @@ export function TripsActivePanel({
               {trip.originText} → {trip.destinationText}
             </h2>
           </div>
-          <span className="mod-chip mod-chip-active shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase text-primary">
+          <span className="mod-chip mod-chip-active shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold text-primary">
             {trip.status}
           </span>
         </div>
@@ -138,14 +138,14 @@ export function TripsActivePanel({
             <button
               type="button"
               onClick={onActivate}
-              className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
+              className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
             >
               Activate trip now
             </button>
             <button
               type="button"
               onClick={() => setShowCancel((p) => !p)}
-              className="mod-chip rounded-full px-4 py-2.5 text-sm font-bold text-brand-red"
+              className="mod-chip rounded-full px-4 py-2 text-sm font-bold text-brand-red"
             >
               Cancel plan
             </button>
@@ -180,26 +180,26 @@ export function TripsActivePanel({
             <button
               type="button"
               onClick={onCheckIn}
-              className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
+              className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
             >
               I&apos;m OK
             </button>
             {isPaused ? (
-              <button type="button" onClick={onResume} className="mod-chip rounded-full px-4 py-2.5 text-sm font-bold text-primary">
+              <button type="button" onClick={onResume} className="mod-chip rounded-full px-4 py-2 text-sm font-bold text-primary">
                 Resume
               </button>
             ) : (
-              <button type="button" onClick={onPause} className="mod-chip rounded-full px-4 py-2.5 text-sm font-semibold">
+              <button type="button" onClick={onPause} className="mod-chip rounded-full px-4 py-2 text-sm font-semibold">
                 Pause
               </button>
             )}
-            <button type="button" onClick={onComplete} className="mod-chip rounded-full px-4 py-2.5 text-sm font-bold text-brand-blue">
+            <button type="button" onClick={onComplete} className="mod-chip rounded-full px-4 py-2 text-sm font-bold text-brand-blue">
               Arrived safely
             </button>
             <button
               type="button"
               onClick={() => setShowCancel((p) => !p)}
-              className="mod-chip rounded-full px-4 py-2.5 text-sm font-bold text-brand-red"
+              className="mod-chip rounded-full px-4 py-2 text-sm font-bold text-brand-red"
             >
               Cancel trip
             </button>

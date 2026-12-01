@@ -24,9 +24,18 @@ const LIVE_STATUS_OPTIONS: UserStatus['currentStatus'][] = [
   'need_attention',
 ];
 
+const STATUS_WORDS: Record<string, string> = {
+  safe: "I'm safe",
+  on_the_move: 'On the move',
+  in_transit: 'On a trip',
+  heading_home: 'Heading home',
+  arrived: 'Arrived',
+  unsafe: "I don't feel safe",
+  need_attention: 'I need help',
+};
 const STATUS_SELECT_OPTIONS = LIVE_STATUS_OPTIONS.map((s) => ({
   value: s,
-  label: s.replace(/_/g, ' '),
+  label: STATUS_WORDS[s] ?? s.replace(/_/g, ' '),
 }));
 
 type DashboardLiveStatusPanelProps = {
@@ -214,7 +223,7 @@ export function DashboardLiveStatusPanel({
           type="button"
           onClick={() => void onUpdateStatus()}
           disabled={busy || loadingStatus}
-          className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+          className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
         >
           {busy ? 'Updating…' : 'Update live status'}
         </button>
@@ -248,7 +257,7 @@ export function DashboardLiveStatusPanel({
                     <p className="text-sm font-bold capitalize" style={{ color: 'var(--neu-text)' }}>
                       {String(s.currentStatus).replace(/_/g, ' ')}
                       <span
-                        className={`ml-2 text-[10px] font-bold uppercase ${isLive ? 'text-primary' : ''}`}
+                        className={`ml-2 text-[10px] font-bold ${isLive ? 'text-primary' : ''}`}
                         style={isLive ? undefined : { color: 'var(--neu-text-muted)' }}
                       >
                         {isLive ? 'live' : 'last seen'}

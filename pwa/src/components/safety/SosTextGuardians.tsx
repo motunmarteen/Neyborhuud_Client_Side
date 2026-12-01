@@ -124,7 +124,7 @@ export function SosTextGuardians({ className = '' }: { className?: string }) {
             href={`https://wa.me/${c.phone.replace('+', '')}?text=${encodeURIComponent(body)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1 rounded-full bg-green-soft px-3 text-[13px] font-bold text-brand-green-dark"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-green-soft px-3 text-[13px] font-bold text-brand-green-dark"
           >
             WhatsApp {c.name}
           </a>

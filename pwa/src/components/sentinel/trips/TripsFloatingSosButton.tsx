@@ -10,7 +10,7 @@ export function TripsFloatingSosButton({ onClick }: TripsFloatingSosButtonProps)
       type="button"
       onClick={onClick}
       aria-label="Trigger SOS emergency"
-      className="fixed z-[60] flex items-center gap-2 rounded-full bg-brand-red px-4 py-3 text-sm font-bold text-white shadow-2xl"
+      className="fixed z-[60] flex items-center gap-2 rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white shadow-2xl"
       style={{
         bottom: '80px',
         right: '16px',

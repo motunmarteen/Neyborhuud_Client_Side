@@ -353,7 +353,7 @@ export default function CreateJobForm() {
         <button
           type="submit"
           disabled={createJob.isPending}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:bg-primary/40 disabled:shadow-none"
+          className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:bg-primary/40 disabled:shadow-none"
         >
           {createJob.isPending ? (
             <span className="flex items-center justify-center gap-2">

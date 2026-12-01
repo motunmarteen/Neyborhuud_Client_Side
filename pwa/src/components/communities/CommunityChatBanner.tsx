@@ -69,7 +69,7 @@ export function CommunityChatBanner({ conversationId }: CommunityChatBannerProps
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href={`/communities/${hub.id}`}
-            className="tap-target inline-flex min-h-10 items-center rounded-full bg-background px-4 text-xs font-bold text-navy"
+            className="tap-target inline-flex min-h-9 items-center rounded-full bg-background px-4 text-xs font-bold text-navy"
           >
             About
           </Link>
@@ -78,7 +78,7 @@ export function CommunityChatBanner({ conversationId }: CommunityChatBannerProps
               type="button"
               disabled={joinMutation.isPending}
               onClick={() => void handleJoin()}
-              className="tap-target inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-xs font-bold text-white disabled:opacity-50"
+              className="tap-target inline-flex min-h-9 items-center rounded-full bg-primary px-4 text-xs font-bold text-white disabled:opacity-50"
             >
               {joinMutation.isPending ? 'Joining…' : 'Join'}
             </button>

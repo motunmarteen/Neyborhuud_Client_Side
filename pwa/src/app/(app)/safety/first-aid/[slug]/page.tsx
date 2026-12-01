@@ -39,7 +39,7 @@ export default function FirstAidLessonPage() {
         {lesson.coach ? (
           <Link
             href={`/safety/first-aid/cpr?age=${lesson.coach}`}
-            className="flex min-h-[56px] items-center justify-center rounded-full bg-[#B3261E] text-[17px] font-extrabold text-white no-underline"
+            className="flex min-h-11 items-center justify-center rounded-full bg-[#B3261E] text-[15px] font-extrabold text-white no-underline"
           >
             Start the CPR coach
           </Link>

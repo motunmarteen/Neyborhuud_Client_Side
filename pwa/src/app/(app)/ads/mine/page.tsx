@@ -171,7 +171,7 @@ function AdRow({ ad }: { ad: Ad }) {
             type="button"
             onClick={pay}
             disabled={busy}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-bold text-white disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-sm font-bold text-white disabled:opacity-50"
           >
             {busy ? 'Please wait…' : `Pay now (spot held ${Math.max(1, Math.ceil(holdLeft / 60_000))} min more)`}
           </button>

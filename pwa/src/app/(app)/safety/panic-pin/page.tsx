@@ -126,12 +126,11 @@ export default function PanicPinPage() {
       iconAccent="red"
     >
       <SentinelHowItWorks guide="panic-pin">
-        When you (or someone forcing you) enter this PIN at <code>/safety/panic-pin/enter</code>,
-        that screen behaves like an ordinary PIN gate — but a <strong>silent SOS</strong> fires in
-        the background and your guardians are notified. Use a PIN you will remember under stress,
-        but <strong>different from your everyday unlock PIN</strong>. Bookmark that page under an
-        unremarkable name (not "Panic PIN") — the safety of this feature depends on that URL not
-        being obviously labeled anywhere an attacker could browse to it.
+        If someone forces you to open NeyborHuud, type your Panic PIN on the secret unlock screen. It
+        opens like a normal app, but your guardians quietly get a <strong>silent SOS</strong>. Choose a
+        PIN you will remember under stress, <strong>different from your phone&apos;s PIN</strong>. Save
+        the secret unlock screen to your home screen under a dull name, like &quot;Notes&quot;, so nobody
+        can tell what it is.
       </SentinelHowItWorks>
 
       {loading ? (
@@ -178,11 +177,9 @@ export default function PanicPinPage() {
 
           {pinSet ? (
             <div className="rounded-xl border border-brand-red/20 bg-brand-red/5 px-3 py-2 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
-              The <strong>real</strong> entry screen lives at a separate, unlisted address
-              (<code>/safety/panic-pin/enter</code>) that is not linked from anywhere in this app's
-              normal navigation — reach it only by typing/bookmarking that address directly, under an
-              unremarkable bookmark name. Typing your real PIN into the <strong>Practice</strong> link
-              above is always safe; it never reaches the real entry screen or the server.
+              The secret unlock screen isn&apos;t linked anywhere in the app, so nobody stumbles on it.
+              Open it once, save it to your home screen under a dull name, and use that icon when forced.
+              Practising your PIN above is always safe: nothing is sent.
             </div>
           ) : null}
 

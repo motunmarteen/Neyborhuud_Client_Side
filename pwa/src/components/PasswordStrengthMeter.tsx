@@ -75,7 +75,7 @@ export function PasswordStrengthMeter({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-zinc-500 ">
+          <p className="text-[0.65rem] font-semibold tracking-wide text-zinc-500">
             Password strength
           </p>
           <p className={cx("mt-0.5 text-sm font-medium", labelClass)} aria-live="polite">

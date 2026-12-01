@@ -194,7 +194,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                 {details.content.targetAudience && (details.content.targetAudience.ageRange || details.content.targetAudience.gender || (details.content.targetAudience.interests && details.content.targetAudience.interests.length > 0)) && (
                                     <div className="flex flex-wrap items-center gap-1.5 mb-3">
                                         <Users size={14} style={{ color: 'var(--neu-text-muted)' }} />
-                                        <span className="text-[11px] font-bold uppercase" style={{ color: 'var(--neu-text-muted)' }}>Audience:</span>
+                                        <span className="text-[11px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>Audience:</span>
                                         {details.content.targetAudience.ageRange && (details.content.targetAudience.ageRange.min || details.content.targetAudience.ageRange.max) && (
                                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-brand-green-dark/10 text-brand-green-dark font-medium">
                                                 {details.content.targetAudience.ageRange.min || '?'}-{details.content.targetAudience.ageRange.max || '?'} yrs
@@ -230,7 +230,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <div className="mb-3 p-3 rounded-xl bg-brand-blue/5 border border-brand-blue/10">
                                         <label className="flex items-center gap-1.5 mb-2">
                                             <Edit3 size={16} className="text-brand-blue" />
-                                            <span className="text-xs font-bold text-brand-blue uppercase">Update Status</span>
+                                            <span className="text-xs font-bold text-brand-blue">Update Status</span>
                                         </label>
                                         <select
                                             className="w-full text-sm rounded-lg px-3 py-2 border border-white/10 bg-black/20 focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
@@ -277,7 +277,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <div className="mb-3 p-3 rounded-xl bg-primary/5 border border-emerald-500/10">
                                         <div className="flex items-center gap-1.5 mb-2">
                                             <CheckCircle2 size={16} className="text-primary" />
-                                            <span className="text-xs font-bold text-primary uppercase">Authority Endorsed</span>
+                                            <span className="text-xs font-bold text-primary">Authority Endorsed</span>
                                         </div>
                                         {details.content.endorsements.map((e: any, i: number) => (
                                             <div key={i} className="text-xs mb-1" style={{ color: 'var(--neu-text-muted)' }}>

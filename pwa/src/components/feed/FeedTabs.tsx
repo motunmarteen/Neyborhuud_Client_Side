@@ -23,7 +23,7 @@ export const FEED_TABS: { id: string; label: string; type?: string; href?: strin
   { id: 'news', label: '📰 News', href: '/local-news' },
 ];
 
-const CHIP = 'inline-flex min-h-10 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const CHIP = 'inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 
 export function FeedComposer({ initial, onOpen }: { initial: string; onOpen: () => void }) {
   return (

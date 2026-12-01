@@ -171,7 +171,7 @@ function LiveTrackingInner() {
                     <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
                       Start live tracking when you need guardians to follow your path in real time.
                     </p>
-                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline">
+                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white no-underline">
                       Start it from SOS
                     </Link>
                   </div>
@@ -200,7 +200,7 @@ function LiveTrackingInner() {
                   <div className="mod-card rounded-2xl p-4 text-sm">
                     <p className="font-bold text-navy">Emergency tracking now starts inside SOS</p>
                     <p className="mt-1 text-muted">Press SOS, then turn on Keep tracking me. Your guardians follow you until you stop it.</p>
-                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white no-underline">
+                    <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white no-underline">
                       Open SOS
                     </Link>
                   </div>

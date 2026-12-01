@@ -53,7 +53,7 @@ export default function PageClient() {
         <p className="text-sm font-semibold text-muted">
           It is no longer active, so please don&apos;t forward it again. Open NeyborHuud to see what is happening now.
         </p>
-        <Link href="/huud" className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white">
+        <Link href="/huud" className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white">
           See what is happening now
         </Link>
       </div>
@@ -94,10 +94,10 @@ export default function PageClient() {
         ) : null}
         <a href="tel:112" className="text-sm font-bold text-brand-red underline">In danger? Call 112, free from any network.</a>
         <div className="flex flex-col gap-2">
-          <Link href={mapHref} className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white">
+          <Link href={mapHref} className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white">
             See the area live on the map
           </Link>
-          <Link href={joinHref} className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy">
+          <Link href={joinHref} className="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy">
             Join free to get alerts for your street
           </Link>
         </div>

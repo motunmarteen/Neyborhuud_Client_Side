@@ -294,7 +294,7 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
       </div>
       <Link
         href="/safety/trips"
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary text-[15px] font-bold text-white"
+        className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary text-[15px] font-bold text-white"
       >
         {trip ? t('sentinel.seeTrip') : t('sentinel.startTrip')}
       </Link>

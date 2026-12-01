@@ -97,12 +97,14 @@ function SafeTripsInner() {
         }
       >
         <div className="space-y-5 pb-20">
-          <TripsPageHero
-            trip={state.trip}
-            tracking={state.tracking}
-            checkInCountdown={state.checkInCountdown}
-            autoSosTriggered={state.autoSosTriggered}
-          />
+          {tab === 'trip' ? (
+            <TripsPageHero
+              trip={state.trip}
+              tracking={state.tracking}
+              checkInCountdown={state.checkInCountdown}
+              autoSosTriggered={state.autoSosTriggered}
+            />
+          ) : null}
 
           {state.error ? (
             <div className="mod-card rounded-2xl border border-brand-red/30 px-4 py-3 text-sm text-brand-red">
@@ -165,7 +167,7 @@ function SafeTripsInner() {
                   <button
                     type="button"
                     onClick={() => setTabWithHash('start')}
-                    className="mt-3 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
+                    className="mt-3 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
                   >
                     Start a trip
                   </button>

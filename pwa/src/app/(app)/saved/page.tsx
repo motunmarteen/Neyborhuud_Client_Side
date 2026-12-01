@@ -67,7 +67,7 @@ function SavedToolbarSkeleton() {
           <div key={i} className="h-9 w-20 animate-pulse rounded-full bg-white motion-reduce:animate-none" />
         ))}
       </div>
-      <div className="h-11 animate-pulse rounded-full bg-white motion-reduce:animate-none" />
+      <div className="h-9 animate-pulse rounded-full bg-white motion-reduce:animate-none" />
     </div>
   );
 }
@@ -197,7 +197,7 @@ export default function SavedPage() {
           action={
             <Link
               href="/huud?login=1&next=/saved"
-              className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-extrabold text-white"
+              className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white"
             >
               {t('saved.signIn')}
             </Link>
@@ -218,7 +218,7 @@ export default function SavedPage() {
           action={
             <Link
               href="/feed"
-              className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-extrabold text-white"
+              className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white"
             >
               {t('saved.goFeed')}
             </Link>

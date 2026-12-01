@@ -110,7 +110,7 @@ export function FeedNewsCarouselBlock() {
                     fallbackIcon="newspaper"
                     fallbackGradient="linear-gradient(135deg, #1a2a3a 0%, #2a3a5a 100%)"
                     topBadge={
-                      <span className="rounded-none bg-brand-red/80 px-2 py-0.5 text-[8px] font-black uppercase text-white/90 backdrop-blur-sm shadow-sm">
+                      <span className="rounded-none bg-brand-red/80 px-2 py-0.5 text-[8px] font-black text-white/90 backdrop-blur-sm shadow-sm">
                         {art.region === 'international' ? 'Global' : 'Nigeria'} • {art.sourceName || art.source || 'News'}
                       </span>
                     }

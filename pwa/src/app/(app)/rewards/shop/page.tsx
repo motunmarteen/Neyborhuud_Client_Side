@@ -108,7 +108,7 @@ export default function ShopPage() {
                                     onError: (err) => toast.error(getErrorMessage(err)),
                                   })
                                 }
-                                className="mt-auto min-h-10 rounded-full bg-primary text-sm font-bold text-white disabled:opacity-50"
+                                className="mt-auto min-h-9 rounded-full bg-primary text-sm font-bold text-white disabled:opacity-50"
                               >
                                 🪙 {i.price}
                               </button>

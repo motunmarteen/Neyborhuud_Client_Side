@@ -74,9 +74,9 @@ const SkyMap = dynamic(() => import('@/components/map/SkyMap').then((m) => m.Sky
 });
 
 const MAIN_BTN =
-  'inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-5 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
+  'inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
 const SOFT_BTN =
-  'inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line bg-white px-5 text-[15px] font-bold text-navy transition-colors hover:bg-background';
+  'inline-flex min-h-10 flex-1 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy transition-colors hover:bg-background';
 /** Every kind is always loaded; the chips only choose what is drawn. */
 const ALL_LAYERS = LAYERS.map((l) => l.key);
 /** SOS and the ⋯ buttons sit above the card, but never higher than this share of the screen. */
@@ -763,7 +763,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
 
           <Link
             href="/ask?focus=1"
-            className="flex min-h-12 items-center gap-2.5 rounded-full bg-background px-2 text-[15px] font-semibold text-muted transition-colors hover:bg-[#E9EDF3]"
+            className="flex min-h-10 items-center gap-2.5 rounded-full bg-background px-2 text-[15px] font-semibold text-muted transition-colors hover:bg-[#E9EDF3]"
           >
             <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand-green-dark text-white">
               <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
@@ -774,10 +774,10 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           {/* Quiet street (mockup): nothing reported yet, so the useful next steps instead. */}
           {quiet ? (
             <div className="flex gap-2 [@media(max-height:720px)]:hidden">
-              <button type="button" onClick={() => void inviteNeighbours()} className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-sm font-bold text-white">
+              <button type="button" onClick={() => void inviteNeighbours()} className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-sm font-bold text-white">
                 {t('map.invite')}
               </button>
-              <Link href="/communities?create=1" className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-3 text-sm font-bold text-navy">
+              <Link href="/communities?create=1" className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-3 text-sm font-bold text-navy">
                 {t('map.addEstate')}
               </Link>
             </div>
@@ -797,7 +797,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           <button
             type="button"
             onClick={() => setCardOpen(true)}
-            className="pointer-events-auto inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-extrabold text-navy shadow-[0_4px_14px_rgba(29,36,51,0.18)]"
+            className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-extrabold text-navy shadow-[0_4px_14px_rgba(29,36,51,0.18)]"
           >
             <span aria-hidden className="material-symbols-outlined text-[18px]">
               expand_less

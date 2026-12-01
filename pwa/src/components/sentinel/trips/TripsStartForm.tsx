@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { StartTripPayload } from '@/services/trip.service';
-import { fetchNominatimReverse, fetchNominatimSearch } from '@/lib/nominatimClient';
+import { fetchNominatimReverse, fetchNominatimSearch, type NominatimSearchResult } from '@/lib/nominatimClient';
+import { shortPlaceName } from '@/lib/placeName';
 import { getGeolocation } from '@/lib/nativeGeolocation';
 import { RideFields } from '@/components/ride/RideFields';
 import type { Ride } from '@/lib/ride';
@@ -33,6 +34,11 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsError, setGpsError] = useState<string | null>(null);
   const [geocodingDest, setGeocodingDest] = useState(false);
+  /** Places matching what was typed; the first is chosen, the rest can be picked (owner 2026-12-01). */
+  const [destMatches, setDestMatches] = useState<NominatimSearchResult[]>([]);
+  const [destName, setDestName] = useState('');
+  const [destNotFound, setDestNotFound] = useState(false);
+  const [pickOpen, setPickOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   /** "now" starts monitoring immediately; "later" creates a planned trip you activate when ready. */
@@ -55,9 +61,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         setOriginCoords({ latitude, longitude });
 
         const data = await fetchNominatimReverse(latitude, longitude);
-        const address =
-          data?.display_name ||
-          [data?.address?.road, data?.address?.suburb, data?.address?.city].filter(Boolean).join(', ');
+        const address = shortPlaceName(data as Parameters<typeof shortPlaceName>[0]);
         setForm((p) => ({
           ...p,
           originText: address || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,
@@ -76,14 +80,25 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
     );
   }, []);
 
+  const askedGps = useRef(false);
+  useEffect(() => {
+    if (askedGps.current || form.originText) return;
+    askedGps.current = true;
+    handleUseMyLocation();
+  }, [form.originText, handleUseMyLocation]);
+
   const handleDestinationBlur = useCallback(async () => {
     const q = form.destinationText.trim();
     if (!q || q.length < 3) return;
     setGeocodingDest(true);
     try {
       const results = await fetchNominatimSearch(q);
+      setDestMatches(results);
+      setDestNotFound(results.length === 0);
+      setPickOpen(false);
       if (results.length > 0) {
         setDestCoords({ latitude: parseFloat(results[0].lat), longitude: parseFloat(results[0].lon) });
+        setDestName(shortPlaceName(results[0]) || results[0].display_name || q);
       }
     } finally {
       setGeocodingDest(false);
@@ -210,6 +225,8 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
             onChange={(e) => {
               setForm((p) => ({ ...p, destinationText: e.target.value }));
               setDestCoords(null);
+              setDestName('');
+              setDestNotFound(false);
             }}
             onBlur={handleDestinationBlur}
             placeholder="Going to (e.g. Work, Bodija)"
@@ -223,7 +240,42 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
             </span>
           ) : null}
           {destCoords && !geocodingDest ? (
-            <p className="text-xs text-primary">Location found for destination</p>
+            <p className="text-xs text-primary">
+              On the map: <strong>{destName}</strong>
+              {destMatches.length > 1 ? (
+                <>
+                  {' '}
+                  <button type="button" onClick={() => setPickOpen((v) => !v)} className="font-bold underline">
+                    {pickOpen ? 'Close' : 'Not this place?'}
+                  </button>
+                </>
+              ) : null}
+            </p>
+          ) : null}
+          {pickOpen ? (
+            <ul className="flex flex-col gap-1">
+              {destMatches.map((m) => (
+                <li key={`${m.lat},${m.lon}`}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDestCoords({ latitude: parseFloat(m.lat), longitude: parseFloat(m.lon) });
+                      setDestName(shortPlaceName(m) || m.display_name || '');
+                      setPickOpen(false);
+                    }}
+                    className="w-full rounded-xl bg-background px-3 py-2 text-left text-[13px] text-navy"
+                  >
+                    {m.display_name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {destNotFound && !geocodingDest ? (
+            <p className="text-xs text-[#B42318]">
+              We couldn&apos;t find that place on the map. Try a landmark or area name. Without it, your guardians still see the name,
+              but we can&apos;t tell when you arrive.
+            </p>
           ) : null}
         </div>
 
@@ -285,7 +337,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         <button
           type="submit"
           disabled={submitting || disabled}
-          className="rounded-full bg-primary px-5 py-3 text-sm font-bold text-white disabled:opacity-60"
+          className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
         >
           {submitting
             ? mode === 'later'

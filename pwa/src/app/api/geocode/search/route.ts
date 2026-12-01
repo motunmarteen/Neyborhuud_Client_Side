@@ -23,6 +23,8 @@ export async function GET(request: NextRequest) {
     upstream.searchParams.set('q', q);
     upstream.searchParams.set('limit', limit);
     upstream.searchParams.set('countrycodes', 'ng');
+    // Street, area and town for short names (lib/placeName.ts).
+    upstream.searchParams.set('addressdetails', '1');
 
     const response = await fetch(upstream.toString(), {
       headers: {

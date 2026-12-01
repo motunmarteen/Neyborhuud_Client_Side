@@ -763,7 +763,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
               <button
                 onClick={handleSaveNotifications}
                 disabled={saving}
-                className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-3.5 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
+                className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-2.5 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
               >
                 {saving ? 'Saving…' : 'Save notification settings'}
               </button>
@@ -815,7 +815,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                     !newUsernameDraft.trim() ||
                     usernameChangePolicy?.canChangeUsername === false
                   }
-                  className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-3 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
+                  className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-2 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
                   onClick={async () => {
                     setUsernameSaving(true);
                     try {
@@ -881,7 +881,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                   </div>
                   <button
                     type="button"
-                    className="w-full rounded-full border border-gray-200 bg-white hover:bg-gray-50 py-3 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(0,0,0,0.01)] transition-all duration-200"
+                    className="w-full rounded-full border border-gray-200 bg-white hover:bg-gray-50 py-2 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(0,0,0,0.01)] transition-all duration-200"
                     onClick={() => {
                       const url = `${window.location.origin}/signup?ref=${encodeURIComponent(String(user.username))}`;
                       void navigator.clipboard.writeText(url);
@@ -1078,7 +1078,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
               <button
                 onClick={handleSavePrivacy}
                 disabled={saving}
-                className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-3.5 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
+                className="w-full rounded-full bg-primary hover:bg-brand-green-dark text-white py-2.5 text-sm font-bold shadow-sm transition-all duration-200 disabled:opacity-50"
               >
                 {saving ? 'Saving…' : 'Save privacy settings'}
               </button>

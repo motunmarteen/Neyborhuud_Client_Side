@@ -163,7 +163,7 @@ export default function FollowerMilestoneCelebration({ milestone, onDismiss }: P
         <div className="text-7xl mb-3 animate-bounce">{milestone.emoji}</div>
 
         {/* Tier label */}
-        <p className={`text-sm font-semibold uppercase tracking-widest mb-1 ${style.sub}`}>
+        <p className={`text-sm font-semibold tracking-widest mb-1 ${style.sub}`}>
           {TIER_LABELS[milestone.celebrationTier]}
         </p>
 

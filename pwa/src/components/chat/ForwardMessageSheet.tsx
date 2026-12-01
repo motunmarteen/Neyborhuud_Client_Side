@@ -156,7 +156,7 @@ export function ForwardMessageSheet({ msg, currentConversationId, onClose }: Pro
             type="button"
             onClick={() => void send()}
             disabled={!selected.length || sending}
-            className="w-full rounded-full bg-emerald-600 py-3 text-sm font-bold text-white disabled:opacity-40"
+            className="w-full rounded-full bg-emerald-600 py-2 text-sm font-bold text-white disabled:opacity-40"
           >
             {sending ? 'Forwarding…' : selected.length ? `Forward to ${selected.length}` : 'Choose chats'}
           </button>

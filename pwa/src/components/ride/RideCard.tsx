@@ -77,14 +77,14 @@ export function RideCard({
         checking ? (
           <div className="mt-3 flex flex-col gap-2">
             <PlateCheck booked={ride.bookedPlate} seen={seen} onSeen={setSeen} />
-            <button type="button" disabled={busy} onClick={() => void save({ seenPlate: seen })} className="h-11 rounded-full bg-navy text-[14px] font-bold text-white disabled:opacity-60">
+            <button type="button" disabled={busy} onClick={() => void save({ seenPlate: seen })} className="h-9 rounded-full bg-navy text-[14px] font-bold text-white disabled:opacity-60">
               {busy ? 'Saving…' : 'Save'}
             </button>
           </div>
         ) : (
           <div className="mt-3 flex flex-wrap gap-2">
             {ride.bookedPlate && ride.plateMatch === undefined ? (
-              <button type="button" onClick={() => setChecking(true)} className="h-10 rounded-full bg-navy px-4 text-[13px] font-bold text-white">
+              <button type="button" onClick={() => setChecking(true)} className="h-9 rounded-full bg-navy px-4 text-[13px] font-bold text-white">
                 Check the car
               </button>
             ) : null}
@@ -102,12 +102,12 @@ export function RideCard({
                   setBusy(false);
                 }
               }}
-              className="h-10 rounded-full bg-background px-4 text-[13px] font-bold text-[#B42318] disabled:opacity-60"
+              className="h-9 rounded-full bg-background px-4 text-[13px] font-bold text-[#B42318] disabled:opacity-60"
             >
               Reckless driving? Tell my guardians
             </button>
             {!ride.photoUrl ? (
-              <label className="inline-flex h-10 cursor-pointer items-center rounded-full bg-background px-4 text-[13px] font-bold text-navy">
+              <label className="inline-flex h-9 cursor-pointer items-center rounded-full bg-background px-4 text-[13px] font-bold text-navy">
                 Add a photo
                 <input
                   type="file"

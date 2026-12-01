@@ -75,7 +75,7 @@ export default function RewardsPage() {
           ) : null}
           <Link
             href="/huud-economy/wallet?tab=transactions"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-bold text-navy transition-colors hover:bg-background"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy transition-colors hover:bg-background"
           >
             See your history
           </Link>

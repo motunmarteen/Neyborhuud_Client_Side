@@ -55,12 +55,12 @@ function MissionRow({ m }: { m: Mission }) {
             maxLength={8}
             autoCapitalize="characters"
             placeholder="Code from the sponsor"
-            className="min-h-11 min-w-0 flex-1 rounded-full border border-line px-4 text-sm font-bold tracking-widest text-navy outline-none focus:border-primary"
+            className="min-h-10 min-w-0 flex-1 rounded-full border border-line px-4 text-sm font-bold tracking-widest text-navy outline-none focus:border-primary"
           />
           <button
             type="submit"
             disabled={code.trim().length < 4 || complete.isPending}
-            className="min-h-11 rounded-full bg-primary px-5 text-sm font-bold text-white disabled:opacity-50"
+            className="min-h-10 rounded-full bg-primary px-4 text-sm font-bold text-white disabled:opacity-50"
           >
             Done it
           </button>

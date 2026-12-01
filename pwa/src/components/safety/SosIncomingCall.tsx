@@ -174,7 +174,7 @@ export function SosIncomingCall() {
       style={{ paddingTop: 'calc(var(--safe-top, 0px) + 56px)', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 32px)' }}
     >
       <div className="flex flex-col items-center text-center">
-        <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-white/80">{ring.drill ? 'Practice SOS' : 'SOS call'}</p>
+        <p className="text-[14px] font-bold tracking-[0.12em] text-white/80">{ring.drill ? 'Practice SOS' : 'SOS call'}</p>
         <div className="relative mt-8 grid h-32 w-32 place-items-center">
           <span className="absolute inset-0 animate-ping rounded-full bg-white/25 motion-reduce:animate-none" aria-hidden />
           <span className="absolute inset-3 rounded-full bg-white/20" aria-hidden />

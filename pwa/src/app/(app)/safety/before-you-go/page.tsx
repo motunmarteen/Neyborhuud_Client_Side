@@ -15,6 +15,7 @@ import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { fetchNominatimSearch, type NominatimSearchResult } from '@/lib/nominatimClient';
 import { getGeolocation } from '@/lib/nativeGeolocation';
 import { extractApiError } from '@/lib/safetyLocation';
+import { shortPlaceName } from '@/lib/placeName';
 import { safetyService, type BeforeYouGoResult } from '@/services/safety.service';
 
 const RouteMap = dynamicImport(() => import('@/components/ride/RouteMap'), {
@@ -70,7 +71,15 @@ export default function BeforeYouGoPage() {
   };
 
   const check = async () => {
-    if (!dest) return toast.error('Choose where you are going first.');
+    let target = dest;
+    if (!target) {
+      if (to.trim().length < 3) return toast.error('Type where you are going.');
+      const found = await fetchNominatimSearch(to.trim()).catch(() => []);
+      if (!found.length) return toast.error("Couldn't find that place. Try a landmark or area name.");
+      target = { latitude: parseFloat(found[0].lat), longitude: parseFloat(found[0].lon), name: shortPlaceName(found[0]) || found[0].display_name || to };
+      setDest(target);
+      setMatches(found.length > 1 ? found : []);
+    }
     setBusy(true);
     try {
       const from = await here();
@@ -80,7 +89,7 @@ export default function BeforeYouGoPage() {
       }
       const r = await safetyService.beforeYouGo({
         from,
-        to: { latitude: dest.latitude, longitude: dest.longitude },
+        to: { latitude: target.latitude, longitude: target.longitude },
         arriveBy: arriveBy ? new Date(arriveBy).toISOString() : undefined,
       });
       setRes(((r as { data?: BeforeYouGoResult })?.data ?? r) as BeforeYouGoResult);
@@ -114,15 +123,16 @@ export default function BeforeYouGoPage() {
               Find
             </button>
           </div>
-          {matches.length && !dest ? (
+          {matches.length ? (
             <ul className="mt-2 flex flex-col gap-1">
               {matches.map((m) => (
                 <li key={`${m.lat},${m.lon}`}>
                   <button
                     type="button"
                     onClick={() => {
-                      setDest({ latitude: parseFloat(m.lat), longitude: parseFloat(m.lon), name: m.display_name ?? to });
+                      setDest({ latitude: parseFloat(m.lat), longitude: parseFloat(m.lon), name: shortPlaceName(m) || m.display_name || to });
                       setMatches([]);
+                      setRes(null);
                     }}
                     className="w-full rounded-xl bg-background px-3 py-2 text-left text-[13px] text-navy"
                   >
@@ -132,7 +142,12 @@ export default function BeforeYouGoPage() {
               ))}
             </ul>
           ) : null}
-          {dest ? <p className="mt-2 text-[13px] text-brand-green-dark">To: {dest.name}</p> : null}
+          {dest ? (
+            <p className="mt-2 text-[13px] text-brand-green-dark">
+              To: <strong>{dest.name}</strong>
+              {matches.length > 1 ? <span className="text-muted"> · not this place? Choose above</span> : null}
+            </p>
+          ) : null}
 
           <label className="mt-3 flex flex-col gap-1 text-[14px] font-bold text-navy">
             Must arrive by (optional)
@@ -141,9 +156,9 @@ export default function BeforeYouGoPage() {
 
           <button
             type="button"
-            disabled={busy || !dest}
+            disabled={busy || (!dest && to.trim().length < 3)}
             onClick={() => void check()}
-            className="mt-4 min-h-12 w-full rounded-full bg-primary text-[16px] font-extrabold text-white disabled:opacity-60"
+            className="mt-4 min-h-10 w-full rounded-full bg-primary text-[14px] font-extrabold text-white disabled:opacity-60"
           >
             {busy ? 'Checking…' : 'Check my route'}
           </button>
@@ -203,7 +218,7 @@ export default function BeforeYouGoPage() {
               )}
             </section>
 
-            <Link href="/safety/trips#start" className="flex min-h-12 items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white no-underline">
+            <Link href="/safety/trips#start" className="flex min-h-10 items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white no-underline">
               Start a safe trip
             </Link>
           </>

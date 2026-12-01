@@ -188,7 +188,7 @@ export default function SosHelpPage() {
             <a
               href={EMERGENCY_TEL}
               onClick={call112}
-              className="flex min-h-[60px] items-center justify-center gap-2 rounded-full bg-brand-red px-4 text-[17px] font-extrabold text-white shadow-[0_4px_14px_rgba(229,72,77,0.3)] active:scale-[0.98]"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-red px-4 text-[15px] font-extrabold text-white shadow-[0_4px_14px_rgba(229,72,77,0.3)] active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden>call</span>
               Call {EMERGENCY_NUMBER} for {first}

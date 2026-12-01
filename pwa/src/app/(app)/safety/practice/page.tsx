@@ -12,7 +12,7 @@ import { useSosDrill } from '@/components/sentinel/sos/useSosDrill';
 import { useSosGuardianDrill } from '@/components/sentinel/sos/useSosGuardianDrill';
 
 const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
-const BTN = 'mt-3 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-[14px] font-bold no-underline disabled:opacity-50';
+const BTN = 'mt-3 inline-flex min-h-10 items-center justify-center rounded-full px-4 text-[14px] font-bold no-underline disabled:opacity-50';
 
 export default function PracticePage() {
   const drill = useSosDrill();

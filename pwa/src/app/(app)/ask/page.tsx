@@ -327,7 +327,7 @@ function AskHuudScreen() {
           <div className="flex items-center justify-between px-1">
             <p className="text-[13px] font-bold text-faint">{t('ask.title')}</p>
             {turns.length ? (
-              <button type="button" onClick={newChat} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy ring-1 ring-line">
+              <button type="button" onClick={newChat} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-extrabold text-navy ring-1 ring-line">
                 <RotateCcw size={14} aria-hidden /> {t('ask.newChat')}
               </button>
             ) : null}
@@ -378,11 +378,11 @@ function AskHuudScreen() {
               <p id="try-title" className="mb-2 px-1 text-[13px] font-bold text-faint">{t('ask.tryTitle')}</p>
               <div className="flex flex-wrap gap-2">
                 {tryQuestions.map((q) => (
-                  <button key={q} type="button" onClick={() => ask(q)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy hover:bg-[#F6F8FB]">
+                  <button key={q} type="button" onClick={() => ask(q)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy hover:bg-[#F6F8FB]">
                     <Sparkles size={14} className="text-brand-green-dark" aria-hidden /> {q}
                   </button>
                 ))}
-                <button type="button" onClick={() => setWhoOpen(true)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy hover:bg-[#F6F8FB]">
+                <button type="button" onClick={() => setWhoOpen(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-bold text-navy hover:bg-[#F6F8FB]">
                   👥 {t('ask.who')}
                 </button>
               </div>
@@ -408,7 +408,7 @@ function AskHuudScreen() {
                 <p id="trend-title" className="mb-2 px-1 text-[13px] font-bold text-faint">{t('ask.trending')}</p>
                 <div className="flex flex-wrap gap-2">
                   {trending.map((tr) => (
-                    <button key={tr} type="button" onClick={() => setQuery(tr)} className="min-h-10 rounded-full bg-white px-3 text-sm font-bold text-navy shadow-[0_1px_3px_rgba(29,36,51,0.06)]">
+                    <button key={tr} type="button" onClick={() => setQuery(tr)} className="min-h-9 rounded-full bg-white px-3 text-sm font-bold text-navy shadow-[0_1px_3px_rgba(29,36,51,0.06)]">
                       {tr}
                     </button>
                   ))}
@@ -429,7 +429,7 @@ function AskHuudScreen() {
                       <img src={a.imageUrl} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-2xl object-cover" />
                     ) : null}
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-bold uppercase text-brand-green-dark">{a.sourceName || a.source}</span>
+                      <span className="block text-[11px] font-bold text-brand-green-dark">{a.sourceName || a.source}</span>
                       <span className="line-clamp-2 text-sm font-bold text-navy">{a.title}</span>
                     </span>
                     <ExternalLink size={14} className="shrink-0 text-faint" aria-hidden />
@@ -506,7 +506,7 @@ function Results({
           {result.answer.suggestedFollowUps.length ? (
             <div className="mt-3 flex flex-wrap gap-2">
               {result.answer.suggestedFollowUps.map((f) => (
-                <button key={f} type="button" onClick={() => onAsk(f)} className="min-h-10 rounded-full bg-green-soft px-3 text-sm font-bold text-brand-green-dark">
+                <button key={f} type="button" onClick={() => onAsk(f)} className="min-h-9 rounded-full bg-green-soft px-3 text-sm font-bold text-brand-green-dark">
                   {f}
                 </button>
               ))}
@@ -530,7 +530,7 @@ function Results({
       ) : null}
 
       {result.mode === 'search' && result.query && !result.groups.some((g) => g.key === 'features') ? (
-        <button type="button" onClick={() => onAsk(t('ask.aboutQ', { q: result.query }))} className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark">
+        <button type="button" onClick={() => onAsk(t('ask.aboutQ', { q: result.query }))} className="inline-flex min-h-10 items-center gap-2 self-start rounded-full bg-green-soft px-4 text-sm font-extrabold text-brand-green-dark">
           <Sparkles size={15} aria-hidden /> {t('ask.about', { q: result.query })}
         </button>
       ) : null}
@@ -591,16 +591,16 @@ function WayActions({ way }: { way: { from: string | null; to: string; found: nu
   return (
     <div className="flex flex-wrap gap-2">
       {way.found ? (
-        <Link href={`/way?${q}`} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white">
+        <Link href={`/way?${q}`} className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white">
           🧭 {t('ask.way.all', { n: way.found })}
         </Link>
       ) : way.from ? (
-        <button type="button" disabled={asked} onClick={() => void ask()} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white disabled:opacity-60">
+        <button type="button" disabled={asked} onClick={() => void ask()} className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white disabled:opacity-60">
           {asked ? t('way.askedShort') : t('way.askRiders')}
         </button>
       ) : null}
       {way.from ? (
-        <Link href={`/way/add?${q}`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line">
+        <Link href={`/way/add?${q}`} className="inline-flex min-h-10 items-center rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line">
           {way.found ? t('way.addAnother') : t('way.iKnow')}
         </Link>
       ) : null}
@@ -618,7 +618,7 @@ function FeatureRow({ f }: { f: AskFeature }) {
         <span className="block text-[15px] font-bold text-navy">{f.name}</span>
         <span className="block text-[13px] leading-snug text-muted">{f.what}</span>
       </span>
-      <Link href={f.href} className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white">
+      <Link href={f.href} className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-primary px-4 text-sm font-extrabold text-white">
         {t('ask.open')}
       </Link>
     </div>

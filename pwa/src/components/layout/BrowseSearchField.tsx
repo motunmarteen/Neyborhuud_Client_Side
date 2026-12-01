@@ -22,7 +22,7 @@ export function BrowseSearchField({ value, onChange, placeholder = 'Search…', 
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={label ?? placeholder}
-        className="h-11 w-full rounded-full border-0 bg-white pl-10 pr-4 text-sm font-semibold text-navy shadow-[0_2px_8px_rgba(29,36,51,0.08)] outline-none placeholder:font-semibold placeholder:text-muted focus:ring-2 focus:ring-primary/30"
+        className="h-9 w-full rounded-full border-0 bg-white pl-10 pr-4 text-sm font-semibold text-navy shadow-[0_2px_8px_rgba(29,36,51,0.08)] outline-none placeholder:font-semibold placeholder:text-muted focus:ring-2 focus:ring-primary/30"
       />
     </div>
   );

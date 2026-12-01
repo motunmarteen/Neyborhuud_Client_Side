@@ -113,7 +113,7 @@ export function StickerPicker({ onPick }: { onPick: (dataUrl: string, caption: s
           🧍🏾
         </span>
         <p className="text-sm text-navy">{t('sticker.needAvatar')}</p>
-        <Link href="/avatar" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-bold text-white">
+        <Link href="/avatar" className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-bold text-white">
           {t('sticker.makeAvatar')}
         </Link>
       </div>

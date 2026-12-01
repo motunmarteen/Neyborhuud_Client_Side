@@ -139,7 +139,7 @@ export function MapTour({ step, onNext, onSkip }: { step: number; onNext: () => 
           <button
             type="button"
             onClick={onSkip}
-            className="min-h-12 flex-1 rounded-full border border-line bg-white text-[15px] font-bold text-navy"
+            className="min-h-10 flex-1 rounded-full border border-line bg-white text-[15px] font-bold text-navy"
           >
             Skip
           </button>
@@ -147,7 +147,7 @@ export function MapTour({ step, onNext, onSkip }: { step: number; onNext: () => 
             type="button"
             onClick={onNext}
             autoFocus
-            className="min-h-12 flex-1 rounded-full bg-primary text-[15px] font-bold text-white"
+            className="min-h-10 flex-1 rounded-full bg-primary text-[15px] font-bold text-white"
           >
             {last ? 'I don understand' : 'Next'}
           </button>

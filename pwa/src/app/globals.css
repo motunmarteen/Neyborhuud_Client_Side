@@ -1262,7 +1262,6 @@ select.create-post-select:disabled {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--brand-green-dark, #0E8A3E);
 }
 
@@ -1956,7 +1955,6 @@ html[data-auth='true'] .neu-base {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: rgba(29, 36, 51, 0.45);
   transition:
     background-color 0.15s,
@@ -2855,7 +2853,6 @@ html[data-auth='profile-map'] .neu-base {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #9AA3B1;
 }
 
@@ -3306,7 +3303,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -3388,7 +3384,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #9AA3B1;
 }
 
@@ -3417,7 +3412,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.5625rem;
   font-weight: 900;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: #065F46;
 }
 
@@ -3452,7 +3446,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #9AA3B1;
 }
 
@@ -3580,7 +3573,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--landing-green-deep, #0E8A3E);
 }
 
@@ -3935,7 +3927,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--landing-green-deep, #0E8A3E);
   background: rgba(14, 138, 62, 0.1);
   border: 1px solid rgba(14, 138, 62, 0.16);
@@ -4703,7 +4694,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: #0E8A3E;
 }
 
@@ -4760,7 +4750,6 @@ main.feed-scroll-main--sky-feed {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: #0E8A3E;
 }
 
@@ -5737,7 +5726,6 @@ body,
   color: var(--neu-text-muted);
   font-size: 0.7rem;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.15em;
   padding: 0.5rem 1.25rem;
   border-radius: 0.75rem;
@@ -5990,7 +5978,6 @@ textarea.neu-input:focus-within::after {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--landing-green-deep, #0E8A3E);
 }
 
@@ -6988,7 +6975,6 @@ button.mod-card:active {
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--neu-text-muted);
 }
 
@@ -7887,7 +7873,6 @@ button:focus-visible:not([class*="focus-visible"]) {
   margin-bottom: 0.35rem;
   font-size: 0.6875rem;
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   color: rgba(0, 0, 0, 0.45);
 }
@@ -7936,7 +7921,6 @@ button:focus-visible:not([class*="focus-visible"]) {
 .post-card-actions-sheet__section-title {
   font-size: 0.6875rem;
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--neu-text-muted);
   padding-left: 0.25rem;
@@ -8112,7 +8096,6 @@ button:focus-visible:not([class*="focus-visible"]) {
   font-size: 0.5625rem;
   font-weight: 900;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--brand-green-dark);
   white-space: nowrap;
 }
@@ -8220,7 +8203,6 @@ button:focus-visible:not([class*="focus-visible"]) {
   font-size: 0.625rem;
   font-weight: 900;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   white-space: nowrap;
   border-right: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -8563,7 +8545,6 @@ button:focus-visible:not([class*="focus-visible"]) {
   font-size: 0.5625rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--primary);
   background: rgba(0, 184, 46, 0.14);
   border: 1px solid rgba(0, 184, 46, 0.30);
@@ -9870,4 +9851,29 @@ html[data-joining] [data-map-menu] { display: none; }
 .no-scrollbar[class*="overflow-x"] {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
+}
+
+/* iPhone Safari gives date and time boxes a fixed minimum width, so they ran off the card
+   (owner report 2026-12-01). Let them shrink to their container and keep the text left-aligned. */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value,
+input[type="datetime-local"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* Map credit line: folded into the small "i" so it never covers the map (it opened over a third of
+   the safety-zone and route maps). Tapping "i" still shows it, as the OpenStreetMap licence asks. */
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.nh-attrib-open) .maplibregl-ctrl-attrib-inner {
+  display: none;
 }

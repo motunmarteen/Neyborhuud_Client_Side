@@ -11,7 +11,7 @@ import { ChatsStream } from '@/components/friendship/ChatsStream';
 import { useTranslation } from '@/lib/i18n';
 
 const SHORTCUT =
-  'inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(29,36,51,0.08)] transition-colors hover:bg-[#F6F8FB]';
+  'inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(29,36,51,0.08)] transition-colors hover:bg-[#F6F8FB]';
 
 function Inbox() {
   const { t } = useTranslation();

@@ -55,7 +55,7 @@ export function SilentSosCard({ className = '' }: { className?: string }) {
           </div>
         </li>
       </ol>
-      <Link href="/safety/practice" className="mt-3 inline-flex min-h-10 items-center rounded-full bg-background px-4 text-[13px] font-bold text-navy no-underline">
+      <Link href="/safety/practice" className="mt-3 inline-flex min-h-9 items-center rounded-full bg-background px-4 text-[13px] font-bold text-navy no-underline">
         Practice safely (nothing real is sent)
       </Link>
     </section>

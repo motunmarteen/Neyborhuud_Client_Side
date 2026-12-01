@@ -296,14 +296,14 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
             <button
               type="button"
               onClick={() => setGoAhead(true)}
-              className="min-h-12 rounded-full bg-primary text-[15px] font-bold text-white"
+              className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white"
             >
               Share anyway
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 rounded-full border border-line bg-white text-[15px] font-bold text-navy"
+              className="min-h-10 rounded-full border border-line bg-white text-[15px] font-bold text-navy"
             >
               Don&apos;t share
             </button>

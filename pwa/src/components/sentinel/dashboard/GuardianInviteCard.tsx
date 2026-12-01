@@ -49,7 +49,7 @@ export function GuardianInviteCard({ className = '' }: { className?: string }) {
       <div className="mt-3 flex flex-wrap gap-2">
         <a
           href={smsHref([], text, ua)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-navy px-4 text-[14px] font-bold text-white"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-navy px-4 text-[14px] font-bold text-white"
         >
           <span className="material-symbols-outlined text-[18px]" aria-hidden>sms</span>
           Text invite
@@ -58,14 +58,14 @@ export function GuardianInviteCard({ className = '' }: { className?: string }) {
           href={`https://wa.me/?text=${encodeURIComponent(text)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-green-soft px-4 text-[14px] font-bold text-brand-green-dark"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-green-soft px-4 text-[14px] font-bold text-brand-green-dark"
         >
           WhatsApp
         </a>
         <button
           type="button"
           onClick={() => void copy()}
-          className="inline-flex h-10 items-center rounded-full bg-background px-4 text-[14px] font-bold text-navy"
+          className="inline-flex h-9 items-center rounded-full bg-background px-4 text-[14px] font-bold text-navy"
         >
           Copy invite
         </button>

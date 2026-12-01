@@ -153,11 +153,11 @@ export default function AvatarStudioPage() {
         <div className="relative shrink-0 overflow-hidden rounded-[26px] bg-gradient-to-b from-[#BFE6FF] to-[#E8F7EC] shadow-[0_2px_10px_rgba(29,36,51,0.08)]">
           <canvas key={stageKey} ref={canvasRef} className="block h-[min(40svh,340px)] min-h-[210px] w-full touch-none" aria-label={t('avatar.canvas')} role="img" />
           <div className="absolute inset-x-2 top-2 flex justify-between gap-2">
-            <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-bold text-navy shadow">
+            <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-bold text-navy shadow">
               <span aria-hidden>🤳🏾</span> {t('avatar.selfie')}
             </button>
             {mine?.avatar ? (
-              <button type="button" onClick={() => setStickersOpen(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-bold text-navy shadow">
+              <button type="button" onClick={() => setStickersOpen(true)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-bold text-navy shadow">
                 <span aria-hidden>🎭</span> {t('avatar.stickers')}
               </button>
             ) : null}
@@ -271,7 +271,7 @@ export default function AvatarStudioPage() {
                         onError: (err) => toast.error(getErrorMessage(err)),
                       })
                     }
-                    className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-navy px-3 text-xs font-bold text-white disabled:opacity-50"
+                    className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-navy px-3 text-xs font-bold text-white disabled:opacity-50"
                   >
                     {t('avatar.get', { name: i.name, price: i.price })}
                   </button>
@@ -283,7 +283,7 @@ export default function AvatarStudioPage() {
             type="button"
             onClick={onSave}
             disabled={!cfg || unowned.length > 0 || save.isPending}
-            className="min-h-12 w-full rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
+            className="min-h-10 w-full rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50"
           >
             {save.isPending ? t('avatar.saving') : t('avatar.save')}
           </button>

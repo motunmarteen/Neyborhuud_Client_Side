@@ -81,7 +81,7 @@ export function ErrorState({
             type="button"
             onClick={onRetry}
             disabled={retrying}
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark disabled:opacity-60"
           >
             {retrying ? 'Trying…' : 'Try again'}
           </button>
@@ -89,7 +89,7 @@ export function ErrorState({
         {homeHref ? (
           <Link
             href={homeHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-bold text-navy transition-colors hover:bg-background"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy transition-colors hover:bg-background"
           >
             {homeLabel}
           </Link>

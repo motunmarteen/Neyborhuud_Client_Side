@@ -215,7 +215,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
                                 onCreatePost?.();
                                 onMobileClose?.();
                             }}
-                            className="w-full mt-6 bg-primary hover:bg-primary/90 text-white font-bold text-lg rounded-full py-3.5 transition-all shadow-lg hover:shadow-xl active:scale-[0.98]"
+                            className="w-full mt-6 bg-primary hover:bg-primary/90 text-white font-bold text-lg rounded-full py-2.5 transition-all shadow-lg hover:shadow-xl active:scale-[0.98]"
                         >
                             Create Post
                         </button>

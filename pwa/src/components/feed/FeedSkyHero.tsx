@@ -557,7 +557,7 @@ export function FeedSkyHero({ below, onOpenWhoIsInMyHuud, onOpenAskSentinel }: F
             <button
               type="button"
               onClick={toggleMode}
-              className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 hover:border-emerald-400/50 backdrop-blur-2xl text-white text-xs sm:text-sm font-semibold shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-[0_12px_36px_rgba(16,185,129,0.25)] transition-all duration-300 active:scale-95 hover:-translate-y-0.5 cursor-pointer"
+              className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 hover:border-emerald-400/50 backdrop-blur-2xl text-white text-xs sm:text-sm font-semibold shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-[0_12px_36px_rgba(16,185,129,0.25)] transition-all duration-300 active:scale-95 hover:-translate-y-0.5 cursor-pointer"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

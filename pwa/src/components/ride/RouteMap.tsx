@@ -13,6 +13,15 @@ import { ensureMaplibreWorker } from '@/lib/maplibreWorker';
 
 type P = { lat: number; lng: number };
 
+/** Start the credit line folded into its "i" button; tapping toggles it (see globals.css). */
+function foldAttribution(map: maplibregl.Map) {
+  const el = map.getContainer().querySelector('.maplibregl-ctrl-attrib') as HTMLElement | null;
+  if (!el) return;
+  el.classList.remove('maplibregl-compact-show');
+  el.removeAttribute('open');
+  el.addEventListener('click', () => el.classList.toggle('nh-attrib-open'));
+}
+
 export default function RouteMap({
   points,
   slow,
@@ -45,6 +54,7 @@ export default function RouteMap({
     });
 
     map.on('load', () => {
+      foldAttribution(map);
       if (safer && safer.length > 1) {
         map.addSource('safer', { type: 'geojson', data: line(safer) });
         map.addLayer({ id: 'safer', type: 'line', source: 'safer', paint: { 'line-color': '#1F7A4D', 'line-width': 4, 'line-opacity': 0.8, 'line-dasharray': [2, 2] } });

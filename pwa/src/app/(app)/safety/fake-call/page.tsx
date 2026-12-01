@@ -293,8 +293,7 @@ export default function FakeCallPage() {
       <SentinelHowItWorks guide="fake-call">
         Pick who is calling and when the phone should ring. After the delay, a full-screen incoming
         call appears — accept to keep the conversation going, or decline to return here. Nothing
-        leaves your device. Tip: next time, long-press the Sentinel tab from anywhere in the app to
-        jump straight here.
+        leaves your device.
       </SentinelHowItWorks>
 
       {phase === 'waiting' && (
@@ -361,7 +360,7 @@ export default function FakeCallPage() {
         type="button"
         onClick={startScheduled}
         disabled={phase === 'waiting'}
-        className="w-full rounded-full bg-primary py-3.5 text-base font-bold text-white disabled:opacity-50"
+        className="w-full rounded-full bg-primary py-2.5 text-[14px] font-bold text-white disabled:opacity-50"
       >
         {delayMs === 0 ? 'Ring now' : 'Schedule call'}
       </button>

@@ -57,6 +57,17 @@ interface Props {
     pendingPin?: { lat: number; lng: number } | null;
     pendingRadius?: number;
     pendingType?: GeofenceType;
+    /** Open on this area (your home) instead of all of Nigeria. */
+    startAt?: { lat: number; lng: number } | null;
+}
+
+/** Start the credit line folded into its "i" button; tapping toggles it (see globals.css). */
+function foldAttribution(map: maplibregl.Map) {
+  const el = map.getContainer().querySelector('.maplibregl-ctrl-attrib') as HTMLElement | null;
+  if (!el) return;
+  el.classList.remove('maplibregl-compact-show');
+  el.removeAttribute('open');
+  el.addEventListener('click', () => el.classList.toggle('nh-attrib-open'));
 }
 
 export default function GeofenceMap({
@@ -65,6 +76,7 @@ export default function GeofenceMap({
     pendingPin,
     pendingRadius = 200,
     pendingType = 'safe_zone',
+    startAt = null,
 }: Props) {
     const containerRef = useRef<HTMLDivElement>(null);
     const mapRef = useRef<maplibregl.Map | null>(null);
@@ -82,14 +94,15 @@ export default function GeofenceMap({
             container: containerRef.current,
             style: HUUD_MAP_STYLE,
             // The person's area if known, otherwise all of Nigeria (never a Lagos default).
-            center: [NIGERIA_VIEW.center.lng, NIGERIA_VIEW.center.lat],
-            zoom: NIGERIA_VIEW.zoom,
+            center: startAt ? [startAt.lng, startAt.lat] : [NIGERIA_VIEW.center.lng, NIGERIA_VIEW.center.lat],
+            zoom: startAt ? 13 : NIGERIA_VIEW.zoom,
             // The OpenStreetMap licence requires the credit line.
             attributionControl: { compact: true },
         });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
         map.on('load', () => {
+            foldAttribution(map);
             map.addSource('geofences', { type: 'geojson', data: fencesToGeoJson([]) });
             map.addLayer({
                 id: 'geofence-fill',
@@ -136,7 +149,8 @@ export default function GeofenceMap({
                 )
             );
             if (pendingPin) {
-                map.easeTo({ center: [pendingPin.lng, pendingPin.lat], duration: 400 });
+                // Close enough to place the pin on the right street.
+                map.easeTo({ center: [pendingPin.lng, pendingPin.lat], zoom: Math.max(map.getZoom(), 15), duration: 400 });
             }
         };
 

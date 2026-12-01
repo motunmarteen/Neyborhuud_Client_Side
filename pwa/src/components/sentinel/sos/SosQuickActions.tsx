@@ -87,7 +87,7 @@ export function SosQuickActions() {
               {feature.tagline}
             </p>
             <p className="text-[10px] text-gray-400 mt-1.5 leading-relaxed">
-              <span className="font-bold text-blue-600 uppercase tracking-wide">Setup: </span>
+              <span className="font-bold text-blue-600 tracking-wide">Setup: </span>
               {feature.howTo}
             </p>
           </div>

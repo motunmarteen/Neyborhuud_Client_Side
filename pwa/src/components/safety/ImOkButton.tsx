@@ -66,8 +66,8 @@ export function ImOkButton({
 
   const look =
     size === 'big'
-      ? 'min-h-14 w-full rounded-full bg-primary text-[17px] font-extrabold text-white'
-      : 'min-h-10 rounded-full bg-primary px-5 text-sm font-bold text-white';
+      ? 'min-h-11 w-full rounded-full bg-primary text-[15px] font-extrabold text-white'
+      : 'min-h-9 rounded-full bg-primary px-4 text-sm font-bold text-white';
 
   return (
     <button type="button" onClick={() => void press()} disabled={busy} className={`${look} disabled:opacity-60 ${className}`}>

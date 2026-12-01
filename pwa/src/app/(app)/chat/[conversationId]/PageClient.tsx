@@ -1256,7 +1256,7 @@ export default function ConversationPage() {
           {conv.context.productId ? (
             <Link
               href={`/marketplace?product=${encodeURIComponent(String(conv.context.productId))}`}
-              className="shrink-0 inline-flex min-h-10 items-center rounded-full bg-green-soft px-4 text-xs font-bold text-brand-green-dark no-underline"
+              className="shrink-0 inline-flex min-h-9 items-center rounded-full bg-green-soft px-4 text-xs font-bold text-brand-green-dark no-underline"
             >
               View
             </Link>

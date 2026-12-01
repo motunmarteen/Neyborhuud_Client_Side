@@ -82,7 +82,7 @@ export function ThankRespondersCard({ sosId }: { sosId: string }) {
           type="button"
           disabled={!picked.size || busy}
           onClick={() => void thank()}
-          className="min-h-11 w-full rounded-full bg-primary text-sm font-bold text-white disabled:opacity-50"
+          className="min-h-10 w-full rounded-full bg-primary text-sm font-bold text-white disabled:opacity-50"
         >
           {busy ? 'Sending…' : 'Thank them'}
         </button>

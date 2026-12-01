@@ -438,7 +438,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
                 fallbackGradient="linear-gradient(135deg, #0e2a18 0%, #1a3a22 100%)"
                 topBadge={
                   p.condition ? (
-                    <span className="rounded-none bg-black/50 px-2 py-0.5 text-[8px] font-black uppercase text-white/90 backdrop-blur-sm">
+                    <span className="rounded-none bg-black/50 px-2 py-0.5 text-[8px] font-black text-white/90 backdrop-blur-sm">
                       {formatConditionLabel(p.condition)}
                     </span>
                   ) : undefined
@@ -481,7 +481,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
             fallbackIcon="event"
             fallbackGradient="linear-gradient(135deg, #1a2a4a 0%, #2a4a8a 100%)"
             topBadge={
-              <span className="rounded-none bg-brand-blue/80 px-2 py-0.5 text-[8px] font-black uppercase text-white/90 backdrop-blur-sm">
+              <span className="rounded-none bg-brand-blue/80 px-2 py-0.5 text-[8px] font-black text-white/90 backdrop-blur-sm">
                 {ev.type}
               </span>
             }
@@ -525,7 +525,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
             fallbackGradient="linear-gradient(135deg, #2a1a4a 0%, #4a2a7a 100%)"
             topBadge={
               job.type ? (
-                <span className="rounded-none bg-primary/80 px-2 py-0.5 text-[8px] font-black uppercase text-white backdrop-blur-sm">
+                <span className="rounded-none bg-primary/80 px-2 py-0.5 text-[8px] font-black text-white backdrop-blur-sm">
                   {job.type.replace("-", " ")}
                 </span>
               ) : undefined
@@ -566,7 +566,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
               fallbackIcon="volunteer_activism"
               fallbackGradient="linear-gradient(135deg, #3a1a1a 0%, #5a2a2a 100%)"
               topBadge={
-                <span className="rounded-none bg-brand-red/80 px-2 py-0.5 text-[8px] font-black uppercase text-white backdrop-blur-sm">
+                <span className="rounded-none bg-brand-red/80 px-2 py-0.5 text-[8px] font-black text-white backdrop-blur-sm">
                   Help
                 </span>
               }
@@ -604,7 +604,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
               fallbackGradient="linear-gradient(135deg, #1a2a22 0%, #2a4a32 100%)"
               topBadge={
                 srv.category ? (
-                  <span className="rounded-none bg-primary/70 px-2 py-0.5 text-[8px] font-black uppercase text-white backdrop-blur-sm">
+                  <span className="rounded-none bg-primary/70 px-2 py-0.5 text-[8px] font-black text-white backdrop-blur-sm">
                     {srv.category}
                   </span>
                 ) : undefined
@@ -643,7 +643,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
               fallbackIcon="newspaper"
               fallbackGradient="linear-gradient(135deg, #1a2a3a 0%, #2a3a5a 100%)"
               topBadge={
-                <span className="rounded-none bg-brand-blue/70 px-2 py-0.5 text-[8px] font-black uppercase text-white/90 backdrop-blur-sm">
+                <span className="rounded-none bg-brand-blue/70 px-2 py-0.5 text-[8px] font-black text-white/90 backdrop-blur-sm">
                   {art.region === 'international' ? 'Global' : 'Nigeria'} • {art.sourceName}
                 </span>
               }

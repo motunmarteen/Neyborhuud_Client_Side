@@ -19,7 +19,7 @@ export function CardsAndChipsDemo() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-faint">Filter chips (map layers)</p>
+        <p className="mb-2 text-xs font-bold tracking-wider text-faint">Filter chips (map layers)</p>
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
           {LAYERS.map((l) => (
             <FilterChip key={l.id} active={layer === l.id} onClick={() => setLayer(l.id)} icon={l.icon} count={l.count}>
@@ -30,7 +30,7 @@ export function CardsAndChipsDemo() {
       </div>
 
       <div>
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-faint">Chips (labels)</p>
+        <p className="mb-2 text-xs font-bold tracking-wider text-faint">Chips (labels)</p>
         <div className="flex flex-wrap gap-2">
           <Chip tone="green" icon="✓">Confirmed</Chip>
           <Chip tone="red" icon="🚨">Safety alert</Chip>
@@ -42,7 +42,7 @@ export function CardsAndChipsDemo() {
       </div>
 
       <div>
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-faint">Cards</p>
+        <p className="mb-2 text-xs font-bold tracking-wider text-faint">Cards</p>
         <div className="flex flex-col gap-3 rounded-3xl bg-background p-3">
           <Card>
             <div className="flex items-start gap-3">

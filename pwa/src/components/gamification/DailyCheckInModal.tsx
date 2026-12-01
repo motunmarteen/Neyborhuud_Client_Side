@@ -143,7 +143,7 @@ export default function DailyCheckInModal() {
             )}
             <button
               onClick={handleDismiss}
-              className="w-full rounded-full bg-primary py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90 min-h-12"
+              className="w-full rounded-full bg-primary py-2 text-sm font-bold text-white transition-colors hover:bg-primary/90 min-h-10"
             >
               See you tomorrow
             </button>
@@ -172,7 +172,7 @@ export default function DailyCheckInModal() {
             <button
               onClick={handleClaim}
               disabled={checkIn.isPending}
-              className="mb-2 w-full rounded-full bg-brand-red py-3 text-sm font-bold text-white transition-colors hover:bg-brand-red disabled:opacity-50 min-h-12"
+              className="mb-2 w-full rounded-full bg-brand-red py-2 text-sm font-bold text-white transition-colors hover:bg-brand-red disabled:opacity-50 min-h-10"
             >
               {checkIn.isPending ? "Checking in…" : todayCoins ? `Check in · +${todayCoins} 🪙` : "Check in 🔥"}
             </button>

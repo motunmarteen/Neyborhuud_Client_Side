@@ -137,7 +137,7 @@ export function SosPageHero({
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-blue-200 bg-white px-5 py-2.5 text-xs font-bold text-blue-600 shadow-sm hover:bg-blue-50/45 transition-colors"
+              className="rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold text-blue-600 shadow-sm hover:bg-blue-50/45 transition-colors"
             >
               Cancel SOS
             </button>

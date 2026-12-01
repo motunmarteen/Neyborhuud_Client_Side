@@ -283,7 +283,7 @@ export default function DesktopPhoneFrame({ children }: { children: ReactNode })
             )}
           </div>
 
-          <p style={{ fontSize: "10px", color: "#5B6478", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+          <p style={{ fontSize: "10px", color: "#5B6478", fontWeight: 700, letterSpacing: "0.05em", }}>
             Scan to install
           </p>
         </div>

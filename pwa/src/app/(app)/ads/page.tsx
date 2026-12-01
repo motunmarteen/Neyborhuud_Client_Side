@@ -18,9 +18,9 @@ import { ErrorState } from '@/components/ui/ErrorState';
 
 const CARD = 'rounded-[22px] bg-white shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 const MAIN_BTN =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
+  'inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(0,184,46,0.28)] transition-colors hover:bg-brand-green-dark';
 const SOFT_BTN =
-  'inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-bold text-navy transition-colors hover:bg-background';
+  'inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy transition-colors hover:bg-background';
 
 export default function AdsHubPage() {
   const { data: pricing, isLoading, isError, refetch } = useQuery({ queryKey: ['ads', 'pricing'], queryFn: fetchAdPricing, staleTime: 10 * 60_000 });

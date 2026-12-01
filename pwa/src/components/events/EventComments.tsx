@@ -47,7 +47,7 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
 
   return (
     <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-      <h2 className="text-sm font-black uppercase tracking-wide text-slate-900">
+      <h2 className="text-sm font-black tracking-wide text-slate-900">
         Discussion {total > 0 && <span className="tabular-nums opacity-60">({total})</span>}
       </h2>
 
@@ -61,7 +61,7 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
                 type="button"
                 onClick={() => insertEmoji(emoji)}
                 disabled={addComment.isPending}
-                className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[20px] leading-none transition-transform hover:bg-black/5 active:scale-90 disabled:opacity-50"
+                className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[16px] leading-none transition-transform hover:bg-black/5 active:scale-90 disabled:opacity-50"
                 aria-label={`Add ${emoji}`}
               >
                 {emoji}

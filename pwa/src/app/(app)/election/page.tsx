@@ -126,7 +126,7 @@ export default function ElectionPage() {
         <Card className="bg-[#EEF3FF]">
           <p className="text-[15px] font-extrabold text-navy">📊 {t('el.resultsTitle')}</p>
           <p className="mt-1 text-[13px] text-navy">{t('el.resultsBody')}</p>
-          <a href={link('irev')} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-4 text-sm font-extrabold text-white">
+          <a href={link('irev')} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-navy px-4 text-sm font-extrabold text-white">
             {t('el.openIrev')} <ExternalLink size={14} aria-hidden />
           </a>
         </Card>
@@ -148,7 +148,7 @@ export default function ElectionPage() {
           <p className="mb-2 mt-4 px-1 text-[13px] font-extrabold text-navy">{t('el.factTitle')}</p>
           <div className="flex flex-wrap gap-2">
             {hub.factCheckers.map((f) => (
-              <a key={f.id} href={f.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold text-navy ring-1 ring-line">
+              <a key={f.id} href={f.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold text-navy ring-1 ring-line">
                 {f.name} <ExternalLink size={13} className="text-faint" aria-hidden />
               </a>
             ))}
@@ -242,7 +242,7 @@ function PollingUnitCard({
       ) : !signedIn ? (
         <>
           <p className="mt-1 text-[13px] text-muted">{t('el.pu.signInBody')}</p>
-          <button type="button" onClick={onSignIn} className="mt-3 min-h-11 rounded-full bg-primary px-4 text-sm font-extrabold text-white">
+          <button type="button" onClick={onSignIn} className="mt-3 min-h-10 rounded-full bg-primary px-4 text-sm font-extrabold text-white">
             {t('el.pu.signIn')}
           </button>
         </>
@@ -259,11 +259,11 @@ function PollingUnitCard({
                 setName(unit.name ?? '');
                 setEditing(true);
               }}
-              className="min-h-10 rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line"
+              className="min-h-9 rounded-full bg-white px-4 text-sm font-extrabold text-navy ring-1 ring-line"
             >
               {t('el.pu.change')}
             </button>
-            <button type="button" disabled={busy} onClick={() => void forget()} className="min-h-10 rounded-full px-4 text-sm font-extrabold text-brand-red disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => void forget()} className="min-h-9 rounded-full px-4 text-sm font-extrabold text-brand-red disabled:opacity-50">
               {t('el.pu.remove')}
             </button>
           </div>
@@ -286,11 +286,11 @@ function PollingUnitCard({
             <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder={t('el.pu.namePh')} className={field} />
           </label>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            <button type="submit" disabled={busy || code.replace(/\D/g, '').length < 4} className="min-h-11 rounded-full bg-primary px-5 text-sm font-extrabold text-white disabled:opacity-50">
+            <button type="submit" disabled={busy || code.replace(/\D/g, '').length < 4} className="min-h-10 rounded-full bg-primary px-4 text-sm font-extrabold text-white disabled:opacity-50">
               {busy ? <Loader2 size={16} className="motion-safe:animate-spin" aria-hidden /> : t('el.pu.save')}
             </button>
             {editing ? (
-              <button type="button" onClick={() => setEditing(false)} className="min-h-11 rounded-full px-4 text-sm font-extrabold text-navy">
+              <button type="button" onClick={() => setEditing(false)} className="min-h-10 rounded-full px-4 text-sm font-extrabold text-navy">
                 {t('el.pu.cancel')}
               </button>
             ) : null}

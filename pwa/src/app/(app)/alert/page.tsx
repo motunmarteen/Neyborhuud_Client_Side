@@ -98,7 +98,7 @@ export default function AlertsPage() {
               <h1 className="font-heading text-[20px] font-extrabold text-navy">Alerts</h1>
               <p className="mt-1 text-[14px] text-muted">For you first, then what is happening near you.</p>
             </div>
-            <Link href="/safety/tell-neighbours" className="inline-flex h-10 shrink-0 items-center rounded-full bg-[#B3261E] px-4 text-[13px] font-bold text-white no-underline">
+            <Link href="/safety/tell-neighbours" className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#B3261E] px-4 text-[13px] font-bold text-white no-underline">
               Tell neighbours
             </Link>
           </div>

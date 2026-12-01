@@ -48,9 +48,9 @@ VARIANT_CLASSES.outline = VARIANT_CLASSES.secondary;
 VARIANT_CLASSES.success = VARIANT_CLASSES.primary;
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'min-h-10 px-4 text-[13px] gap-1.5 tap-target',
-  md: 'min-h-12 px-5 text-[15px] gap-2',
-  lg: 'min-h-14 px-6 text-base gap-2',
+  sm: 'min-h-9 px-3.5 text-[13px] gap-1.5 tap-target',
+  md: 'min-h-10 px-4 text-[14px] gap-2',
+  lg: 'min-h-11 px-5 text-[15px] gap-2',
 };
 
 const BASE =

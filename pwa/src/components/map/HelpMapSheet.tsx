@@ -53,7 +53,7 @@ export function HelpMapSheet({ open, onClose, centre, realCount, fillerCount }: 
           href={editHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white"
+          className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white"
         >
           Open the map editor at this street
         </a>
@@ -61,7 +61,7 @@ export function HelpMapSheet({ open, onClose, centre, realCount, fillerCount }: 
           href="https://learnosm.org/en/beginner/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
         >
           New to mapping? Short beginner’s guide
         </a>

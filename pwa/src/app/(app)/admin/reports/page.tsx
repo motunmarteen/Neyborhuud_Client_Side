@@ -78,17 +78,17 @@ function ReviewPanel({
               <>
                 {/* Meta */}
                 <div className="flex flex-wrap gap-2">
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${TARGET_CHIP[r.targetType] ?? 'bg-white/10 text-white/60'}`}>
+                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${TARGET_CHIP[r.targetType] ?? 'bg-white/10 text-white/60'}`}>
                     {r.targetType}
                   </span>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${STATUS_CHIP[r.status] ?? 'bg-white/10 text-white/60'}`}>
+                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_CHIP[r.status] ?? 'bg-white/10 text-white/60'}`}>
                     {r.status}
                   </span>
                 </div>
 
                 {/* Reporter */}
                 <div>
-                  <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-white/30">Reported by</p>
+                  <p className="mb-1 text-[10px] font-black tracking-widest text-white/30">Reported by</p>
                   <p className="text-sm font-bold text-white">
                     @{r.reporter?.username ?? r.reporterId}
                   </p>
@@ -97,14 +97,14 @@ function ReviewPanel({
 
                 {/* Reason */}
                 <div>
-                  <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-white/30">Reason</p>
+                  <p className="mb-1 text-[10px] font-black tracking-widest text-white/30">Reason</p>
                   <p className="text-sm text-white">{r.reason}</p>
                 </div>
 
                 {/* Description */}
                 {r.description && (
                   <div>
-                    <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-white/30">Details</p>
+                    <p className="mb-1 text-[10px] font-black tracking-widest text-white/30">Details</p>
                     <p className="text-sm leading-6 text-white/70">{r.description}</p>
                   </div>
                 )}
@@ -112,7 +112,7 @@ function ReviewPanel({
                 {/* Evidence */}
                 {Array.isArray(r.evidence) && r.evidence.length > 0 && (
                   <div>
-                    <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-white/30">Evidence</p>
+                    <p className="mb-2 text-[10px] font-black tracking-widest text-white/30">Evidence</p>
                     <div className="flex flex-wrap gap-2">
                       {r.evidence.map((url, i) => (
                         <a
@@ -136,7 +136,7 @@ function ReviewPanel({
         {/* Action footer */}
         {report && (report as unknown as Report).status === 'pending' || (report as unknown as Report)?.status === 'under_review' ? (
           <div className="border-t border-white/10 p-5 space-y-3">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/30">
+            <label className="block text-[10px] font-black tracking-widest text-white/30">
               Admin note (optional)
             </label>
             <textarea
@@ -177,7 +177,7 @@ function ReportRow({
   return (
     <tr className="border-b border-white/5 hover:bg-white/3 transition-colors">
       <td className="px-4 py-3">
-        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${TARGET_CHIP[report.targetType] ?? 'bg-white/10 text-white/60'}`}>
+        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${TARGET_CHIP[report.targetType] ?? 'bg-white/10 text-white/60'}`}>
           {report.targetType}
         </span>
       </td>
@@ -194,7 +194,7 @@ function ReportRow({
         {new Date(report.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
       </td>
       <td className="px-4 py-3">
-        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${STATUS_CHIP[report.status] ?? 'bg-white/10 text-white/60'}`}>
+        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${STATUS_CHIP[report.status] ?? 'bg-white/10 text-white/60'}`}>
           {report.status}
         </span>
       </td>
@@ -292,12 +292,12 @@ export default function AdminReportsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30">Type</th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30">Reason</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 sm:table-cell">Reporter</th>
-                  <th className="hidden px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30 md:table-cell">Date</th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-white/30">Status</th>
-                  <th className="px-4 py-3 text-right text-[10px] font-black uppercase tracking-widest text-white/30">Action</th>
+                  <th className="px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30">Type</th>
+                  <th className="px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30">Reason</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 sm:table-cell">Reporter</th>
+                  <th className="hidden px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30 md:table-cell">Date</th>
+                  <th className="px-4 py-3 text-left text-[10px] font-black tracking-widest text-white/30">Status</th>
+                  <th className="px-4 py-3 text-right text-[10px] font-black tracking-widest text-white/30">Action</th>
                 </tr>
               </thead>
               <tbody>

@@ -62,7 +62,7 @@ export default function DesignKitPage() {
     <main className="min-h-screen bg-background px-4 pb-32 pt-8 text-navy">
       <div className="mx-auto flex max-w-xl flex-col gap-5">
         <header>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-green-dark">NeyborHuud · Phase 2</p>
+          <p className="text-xs font-bold tracking-wider text-brand-green-dark">NeyborHuud · Phase 2</p>
           <h1 className="mt-1 text-3xl font-black">Design kit</h1>
           <p className="mt-1 text-sm text-muted">The building blocks every screen is made from. Light theme only.</p>
         </header>
@@ -112,7 +112,7 @@ export default function DesignKitPage() {
               <Button loading>Saving</Button>
               <Button disabled>Confirm my street</Button>
             </div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-faint">Sizes</p>
+            <p className="mt-2 text-xs font-bold tracking-wider text-faint">Sizes</p>
             <div className="flex flex-wrap items-center gap-2">
               <Button size="sm">Small 40</Button>
               <Button size="md">Medium 48</Button>
