@@ -26,7 +26,7 @@ interface RewardToastProps {
 }
 
 interface ThanksToastProps {
-  /** Warm, short: "Well done! Your report don reach your neighbours". */
+  /** Warm, short: "Well done! Your report reached your neighbours". */
   title: string;
   sub?: string;
   /** HuudCredit the server really awarded. Only then the coin and "+N" show; never a guess. */

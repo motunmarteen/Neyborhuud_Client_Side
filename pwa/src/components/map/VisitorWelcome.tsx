@@ -29,14 +29,14 @@ export function VisitorWelcome({ area, lga, neighbours, joinHref, onTour, onShow
         </h2>
         <p className="text-sm font-semibold text-muted">
           {area
-            ? 'This na your area right now. Look around; no sign-up needed.'
+            ? 'This is your area right now. Look around; no sign-up needed.'
             : 'See what is happening on streets across Nigeria. No sign-up needed.'}
         </p>
       </div>
       {area && neighbours > 0 ? (
         <p className="text-sm font-bold text-navy">
           {neighbours.toLocaleString('en-NG')} {neighbours === 1 ? 'neighbour' : 'neighbours'}{' '}
-          <span className="font-semibold text-muted">already dey {lga ?? area}</span>
+          <span className="font-semibold text-muted">already in {lga ?? area}</span>
         </p>
       ) : area ? (
         <p className="text-sm font-semibold text-muted">Be one of the first neighbours in {lga ?? area}.</p>

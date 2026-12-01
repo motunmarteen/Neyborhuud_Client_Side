@@ -18,9 +18,9 @@ import { useEffect, useState } from 'react';
 type Kind = 'error' | 'not_found';
 
 const COPY: Record<Kind | 'offline', { icon: string; title: string; description: string }> = {
-  error: { icon: '😕', title: 'E no load this time', description: 'No wahala, nothing is lost. Try again.' },
+  error: { icon: '😕', title: 'This did not load', description: 'Nothing is lost. Try again.' },
   offline: { icon: '📶', title: 'Network no gree', description: 'You are offline. Check your data or Wi-Fi, then try again.' },
-  not_found: { icon: '🧭', title: 'This page no dey', description: 'The link may be old, or the page has moved.' },
+  not_found: { icon: '🧭', title: 'This page does not exist', description: 'The link may be old, or the page has moved.' },
 };
 
 type ErrorStateProps = {

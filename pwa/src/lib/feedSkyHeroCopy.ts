@@ -13,7 +13,7 @@ export function getHuudComposerPrompt(timePeriod: TimePeriod): string {
   if (timePeriod === 'night') {
     return "Anything happening around you tonight?";
   }
-  return "Wetin dey happen around you today?";
+  return "What is happening around you today?";
 }
 
 /** Weather line in everyday Nigerian English; no repeat of temp (above) or time (in greeting). See docs/LANGUAGE.md. */
@@ -29,7 +29,7 @@ export function getExpressiveWeatherLine(params: {
 
   switch (ambientWeather) {
     case 'rain':
-      return `Rain don start for ${huudName}. Stay dry o.`;
+      return `It's raining in ${huudName}. Stay dry.`;
     case 'storm':
       return `Heavy rain for ${huudName}. Stay inside if you can.`;
     case 'fog':
@@ -44,7 +44,7 @@ export function getExpressiveWeatherLine(params: {
     case 'clear':
     default:
       return hot
-        ? `Sun dey hot for ${huudName} today. Drink water.`
+        ? `It's hot in ${huudName} today. Drink water.`
         : `Fine weather for ${huudName} today.`;
   }
 }

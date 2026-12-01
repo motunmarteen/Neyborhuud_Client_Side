@@ -10,7 +10,7 @@ import { getCurrentLocation } from '@/lib/geolocation';
 
 /**
  * One-tap quick signals ("No light", "Heavy go-slow", ...). Shared by the feed's
- * signal bar and the ➕ "Wetin you wan share?" sheet so both send the same way.
+ * signal bar and the ➕ "What would you like to share?" sheet so both send the same way.
  */
 
 export type SignalCategory = 'power' | 'fuel' | 'water_waste' | 'traffic' | 'safety' | 'essentials';
@@ -31,7 +31,7 @@ export interface SignalPreset {
 
 export const QUICK_SIGNALS: SignalPreset[] = [
   // 1. POWER & LIGHT
-  { id: 'p_restored', group: 'power', emoji: '💡', label: 'Light Don Come!', short: 'Light don come!', sub: 'Grid power restored to our street', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Power Restored (Light is Back)' },
+  { id: 'p_restored', group: 'power', emoji: '💡', label: 'Power Is Back!', short: 'Power is back!', sub: 'Grid power restored to our street', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Power Restored (Light is Back)' },
   { id: 'p_outage', group: 'power', emoji: '🔌', label: 'No Light (Outage)', short: 'No light', sub: 'DisCo power is off in the area', severity: 'medium', type: 'fyi', category: 'infrastructure', defaultTitle: 'Power Outage (Light Off)' },
   { id: 'p_voltage', group: 'power', emoji: '⚡', label: 'Low / Unstable Voltage', short: 'Low voltage', sub: 'Dangerous power fluctuation, protect appliances', severity: 'high', type: 'fyi', category: 'infrastructure', defaultTitle: 'Low Voltage / Power Fluctuation' },
   { id: 'p_fault', group: 'power', emoji: '💥', label: 'Transformer / Cable Fault', short: 'Transformer fault', sub: 'Sparking wire, blown fuse or fallen pole', severity: 'high', type: 'incident', category: 'infrastructure', defaultTitle: 'Transformer / Electrical Fault' },
@@ -43,7 +43,7 @@ export const QUICK_SIGNALS: SignalPreset[] = [
   { id: 'f_gas', group: 'fuel', emoji: '🔥', label: 'Cooking Gas Depot Open', short: 'Cooking gas', sub: 'LPG refilling station active and open', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Cooking Gas Available' },
 
   // 3. WASTE & WATER PULSE
-  { id: 'w_lawma', group: 'water_waste', emoji: '🚚', label: 'Waste Truck Don Come!', short: 'Waste truck', sub: 'Bring out your waste bins now before they leave', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Waste (PSP) Truck Arrived' },
+  { id: 'w_lawma', group: 'water_waste', emoji: '🚚', label: 'Waste Truck Is Here!', short: 'Waste truck', sub: 'Bring out your waste bins now before they leave', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Waste (PSP) Truck Arrived' },
   { id: 'w_running', group: 'water_waste', emoji: '💧', label: 'Borehole / Public Water Running', short: 'Water running', sub: 'Estate water is pumping, open your intake valves', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Borehole / Water Supply Active' },
   { id: 'w_tanker', group: 'water_waste', emoji: '🚛', label: 'Water Tanker Supply Available', short: 'Water tanker', sub: 'Clean water delivery truck available in neighborhood', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Water Tanker In Area' },
 
@@ -57,7 +57,7 @@ export const QUICK_SIGNALS: SignalPreset[] = [
   { id: 's_gate', group: 'safety', emoji: '🚧', label: 'Estate Gate Locked / Curfew', short: 'Gate locked', sub: 'Estate gate restricted or closed early', severity: 'medium', type: 'fyi', category: 'safety', defaultTitle: 'Estate Gate Access Locked' },
   { id: 's_patrol', group: 'safety', emoji: '🛡️', label: 'Huud Watch Patrol Active', short: 'Watch patrol', sub: 'Vetted neighborhood security actively on duty', severity: 'low', type: 'fyi', category: 'safety', defaultTitle: 'Huud Watch Patrol Active' },
   { id: 's_suspicious', group: 'safety', emoji: '👀', label: 'Suspicious Movement', short: 'Suspicious movement', sub: 'Unidentified prowler or loitering vehicle', severity: 'high', type: 'incident', category: 'safety', defaultTitle: 'Suspicious Activity Reported' },
-  { id: 's_disturbance', group: 'safety', emoji: '⚠️', label: 'Security Disturbance', short: 'Wahala / disturbance', sub: 'Urgent dispute or threat requiring watch', severity: 'critical', type: 'incident', category: 'safety', defaultTitle: 'Urgent Security Incident' },
+  { id: 's_disturbance', group: 'safety', emoji: '⚠️', label: 'Security Disturbance', short: 'Trouble / disturbance', sub: 'Urgent dispute or threat requiring watch', severity: 'critical', type: 'incident', category: 'safety', defaultTitle: 'Urgent Security Incident' },
   { id: 's_hazard', group: 'safety', emoji: '🔥', label: 'Fire / Hazard Threat', short: 'Fire or hazard', sub: 'Open fire, fallen pole, or road hazard', severity: 'critical', type: 'incident', category: 'safety', defaultTitle: 'Fire / Physical Hazard Alert' },
 
   // 6. CASH & ESSENTIALS
@@ -124,7 +124,7 @@ export function useQuickSignal() {
         }
 
         // Confirm only what the server accepted.
-        nhToast.signal({ emoji: preset.emoji, title: 'Well done! Your neighbours go see am', signalLabel: preset.label, locationName, coinsEarned: 0 });
+        nhToast.signal({ emoji: preset.emoji, title: 'Well done! Your neighbours will see it', signalLabel: preset.label, locationName, coinsEarned: 0 });
         queryClient.invalidateQueries({ queryKey: ['feed'] });
         queryClient.invalidateQueries({ queryKey: ['radar'] });
         queryClient.invalidateQueries({ queryKey: ['gamification-stats'] });

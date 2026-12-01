@@ -21,7 +21,7 @@ export function SheetDemo() {
       <AppBottomSheet
         open={open}
         onClose={() => setOpen(false)}
-        title="Wetin dey happen?"
+        title="What is happening?"
         description="Pick what you want to tell your neighbours about."
         footer={
           <Button fullWidth disabled={!reason} onClick={() => setOpen(false)}>

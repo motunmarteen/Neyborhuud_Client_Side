@@ -1157,7 +1157,6 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                     <option value="ha">Hausa</option>
                     <option value="yo">Yorùbá</option>
                     <option value="ig">Igbo</option>
-                    <option value="pcm">Pidgin</option>
                   </select>
                 </div>
 

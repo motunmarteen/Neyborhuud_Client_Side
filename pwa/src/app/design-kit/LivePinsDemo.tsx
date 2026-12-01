@@ -21,7 +21,7 @@ const ago = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 const SAMPLE: MapPin[] = [
   { id: 's1', layer: 'safety', lat: 6.4410, lng: 7.4986, count: 1, live: true, top: { id: 'x1', title: 'Suspicious movement near the junction', sourceType: 'incident', severity: 'high', createdAt: ago(20) } },
   { id: 's2', layer: 'traffic', lat: 6.4398, lng: 7.4995, count: 2, live: false, top: { id: 'x2', title: 'Go-slow on Ogui Road', sourceType: 'fyi', createdAt: ago(40) } },
-  { id: 's3', layer: 'light_water', lat: 6.4415, lng: 7.4998, count: 1, live: false, top: { id: 'x3', title: 'Light don come back', sourceType: 'fyi', createdAt: ago(15) } },
+  { id: 's3', layer: 'light_water', lat: 6.4415, lng: 7.4998, count: 1, live: false, top: { id: 'x3', title: 'Power is back', sourceType: 'fyi', createdAt: ago(15) } },
   { id: 's4', layer: 'market', lat: 6.4392, lng: 7.4980, count: 1, live: false, top: { id: 'x4', title: 'Chest freezer for sale', sourceType: 'product', createdAt: ago(300), price: 18_000_000 } },
   { id: 's5', layer: 'work', lat: 6.4404, lng: 7.4977, count: 1, live: false, top: { id: 'x5', title: 'Shop assistant needed', sourceType: 'job', createdAt: ago(600) } },
   { id: 's6', layer: 'events', lat: 6.4419, lng: 7.4989, count: 1, live: false, top: { id: 'x6', title: 'Estate meeting on Saturday', sourceType: 'event_page', createdAt: ago(900) } },

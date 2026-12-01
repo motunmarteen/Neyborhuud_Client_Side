@@ -16,44 +16,44 @@ import apiClient from '@/lib/api-client';
 
 export type StickerGroup = 'greet' | 'feel' | 'celebrate';
 
-/** The caption is part of the picture (Naija words from across the country), so it isn't translated. */
+/** The caption is part of the picture, in plain English everyone understands (owner 2026-12-01), plus a few greetings in Yoruba, Hausa and Igbo. */
 export const STICKERS: { id: string; caption: string; pose: PoseId; group: StickerGroup }[] = [
   // Greetings
-  { id: 'how_far', caption: 'How far?', pose: 'wave', group: 'greet' },
+  { id: 'how_far', caption: 'Hi there!', pose: 'wave', group: 'greet' },
   { id: 'good_morning', caption: 'Good morning!', pose: 'wave', group: 'greet' },
   { id: 'e_kaaro', caption: 'E kaaro!', pose: 'wave', group: 'greet' },
   { id: 'sannu', caption: 'Sannu!', pose: 'wave', group: 'greet' },
   { id: 'kedu', caption: 'Kedu!', pose: 'wave', group: 'greet' },
-  { id: 'i_hail', caption: 'I hail o!', pose: 'peace', group: 'greet' },
-  { id: 'wetin_dey', caption: 'Wetin dey?', pose: 'shrug', group: 'greet' },
-  { id: 'i_dey_come', caption: 'I dey come', pose: 'point', group: 'greet' },
-  { id: 'oya', caption: 'Oya now!', pose: 'point', group: 'greet' },
+  { id: 'i_hail', caption: 'Respect!', pose: 'peace', group: 'greet' },
+  { id: 'wetin_dey', caption: "What's up?", pose: 'shrug', group: 'greet' },
+  { id: 'i_dey_come', caption: 'On my way', pose: 'point', group: 'greet' },
+  { id: 'oya', caption: "Let's go!", pose: 'point', group: 'greet' },
   { id: 'safe_journey', caption: 'Safe journey', pose: 'wave', group: 'greet' },
   { id: 'peace', caption: 'Peace!', pose: 'peace', group: 'greet' },
   // Feelings and replies
-  { id: 'abeg', caption: 'Abeg!', pose: 'pray', group: 'feel' },
+  { id: 'abeg', caption: 'Please!', pose: 'pray', group: 'feel' },
   { id: 'thank_you', caption: 'Thank you!', pose: 'pray', group: 'feel' },
-  { id: 'sorry_o', caption: 'Sorry o', pose: 'pray', group: 'feel' },
-  { id: 'no_vex', caption: 'No vex', pose: 'pray', group: 'feel' },
-  { id: 'god_abeg', caption: 'God abeg', pose: 'pray', group: 'feel' },
-  { id: 'no_wahala', caption: 'No wahala', pose: 'thumbs', group: 'feel' },
+  { id: 'sorry_o', caption: 'Sorry', pose: 'pray', group: 'feel' },
+  { id: 'no_vex', caption: 'No offence', pose: 'pray', group: 'feel' },
+  { id: 'god_abeg', caption: 'God help us', pose: 'pray', group: 'feel' },
+  { id: 'no_wahala', caption: 'No problem', pose: 'thumbs', group: 'feel' },
   { id: 'well_done', caption: 'Well done!', pose: 'thumbs', group: 'feel' },
   { id: 'correct', caption: 'Correct!', pose: 'thumbs', group: 'feel' },
-  { id: 'gbam', caption: 'Gbam!', pose: 'thumbs', group: 'feel' },
-  { id: 'e_go_better', caption: 'E go better', pose: 'thumbs', group: 'feel' },
-  { id: 'na_so', caption: 'Na so!', pose: 'hips', group: 'feel' },
-  { id: 'nawa_o', caption: 'Nawa o!', pose: 'hips', group: 'feel' },
-  { id: 'wahala_dey', caption: 'Wahala dey!', pose: 'shrug', group: 'feel' },
-  { id: 'shine_eye', caption: 'Shine your eye', pose: 'point', group: 'feel' },
-  { id: 'sharp_sharp', caption: 'Sharp sharp!', pose: 'point', group: 'feel' },
+  { id: 'gbam', caption: 'Exactly!', pose: 'thumbs', group: 'feel' },
+  { id: 'e_go_better', caption: 'It will be well', pose: 'thumbs', group: 'feel' },
+  { id: 'na_so', caption: "That's it!", pose: 'hips', group: 'feel' },
+  { id: 'nawa_o', caption: 'Wow!', pose: 'hips', group: 'feel' },
+  { id: 'wahala_dey', caption: 'Trouble!', pose: 'shrug', group: 'feel' },
+  { id: 'shine_eye', caption: 'Stay alert', pose: 'point', group: 'feel' },
+  { id: 'sharp_sharp', caption: 'Quickly!', pose: 'point', group: 'feel' },
   // Celebrate
-  { id: 'e_don_do', caption: 'E don do!', pose: 'flex', group: 'celebrate' },
-  { id: 'we_move', caption: 'We move!', pose: 'flex', group: 'celebrate' },
-  { id: 'light', caption: 'Light don come!', pose: 'dance', group: 'celebrate' },
+  { id: 'e_don_do', caption: "That's enough!", pose: 'flex', group: 'celebrate' },
+  { id: 'we_move', caption: 'Keep going!', pose: 'flex', group: 'celebrate' },
+  { id: 'light', caption: 'Power is back!', pose: 'dance', group: 'celebrate' },
   { id: 'hbd', caption: 'Happy birthday!', pose: 'dance', group: 'celebrate' },
   { id: 'congrats', caption: 'Congrats!', pose: 'dance', group: 'celebrate' },
-  { id: 'owambe', caption: 'Owambe!', pose: 'dance', group: 'celebrate' },
-  { id: 'chop_life', caption: 'Chop life!', pose: 'dance', group: 'celebrate' },
+  { id: 'owambe', caption: 'Party time!', pose: 'dance', group: 'celebrate' },
+  { id: 'chop_life', caption: 'Enjoy life!', pose: 'dance', group: 'celebrate' },
 ];
 
 const GROUPS: StickerGroup[] = ['greet', 'feel', 'celebrate'];

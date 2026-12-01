@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The language system (tracker L-07). English ships with the app; Pidgin, Yorùbá, Hausa and
+ * The language system (tracker L-07). English ships with the app; Yorùbá, Hausa and
  * Igbo load only when someone picks them. Phrases live in src/locales/<lang>.ts.
  *
  *   t('feed.retry')                                   → "Try again"
@@ -21,7 +21,6 @@ type Dict = Record<string, string>;
 type Vars = Record<string, string | number>;
 
 const LOADERS: Record<Exclude<AppLanguage, 'en'>, () => Promise<{ default: Dict }>> = {
-  pcm: () => import('@/locales/pcm'),
   yo: () => import('@/locales/yo'),
   ha: () => import('@/locales/ha'),
   ig: () => import('@/locales/ig'),
@@ -41,10 +40,11 @@ const LANGUAGE_NAMES: Record<AppLanguage, string> = {
   ha: 'Hausa',
   yo: 'Yorùbá',
   ig: 'Igbo',
-  pcm: 'Pidgin',
 };
-const AVAILABLE: AppLanguage[] = ['en', 'pcm', 'yo', 'ha', 'ig'];
-// Plural rules: Pidgin follows English; Yorùbá, Hausa and Igbo phrases are written to read
+// Pidgin was removed (owner 2026-12-01): everyone gets standard Nigerian English. A saved "pcm"
+// choice is no longer recognised, so those people fall back to English automatically.
+const AVAILABLE: AppLanguage[] = ['en', 'yo', 'ha', 'ig'];
+// Plural rules: Yorùbá, Hausa and Igbo phrases are written to read
 // well with the same one / other split.
 const plural = new Intl.PluralRules('en');
 
@@ -103,7 +103,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       const d = await loadLanguage(lang);
       setDict(d);
       setLanguageState(lang);
-      document.documentElement.lang = lang === 'pcm' ? 'pcm' : lang;
+      document.documentElement.lang = lang;
     } catch {
       setDict(en);
       setLanguageState('en');

@@ -9,7 +9,7 @@ import { CreateLostFoundSheet } from '@/components/create/CreateLostFoundSheet';
 import { useState } from 'react';
 
 /**
- * ➕ "Wetin you wan share?" — the bottom bar's create sheet (home mockup).
+ * ➕ "What would you like to share?" — the bottom bar's create sheet (home mockup).
  * Quick signals send in one tap; "Or create" opens the full form for that type.
  * Poll and Lost & Found open their own sheets (tracker F-13d).
  */
@@ -48,7 +48,7 @@ export function CreateSheet({ open, onClose, sub: forcedSub, onSubClosed }: { op
 
   return (
     <>
-    <AppBottomSheet open={open} onClose={onClose} title="Wetin you wan share?" panelStyle={{ maxHeight: '88svh' }}>
+    <AppBottomSheet open={open} onClose={onClose} title="What would you like to share?" panelStyle={{ maxHeight: '88svh' }}>
       <div className="flex flex-col gap-4 pb-2">
         <section aria-labelledby="quick-signal-title">
           <p id="quick-signal-title" className="mb-2 text-[13px] font-bold text-faint">

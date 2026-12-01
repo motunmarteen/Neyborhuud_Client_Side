@@ -41,7 +41,7 @@ export type ContentType =
   | "services";
 
 /** Supported languages */
-export type AppLanguage = "en" | "ha" | "yo" | "ig" | "pcm";
+export type AppLanguage = "en" | "ha" | "yo" | "ig";
 
 export interface FeedPlaceContext {
   id: string;

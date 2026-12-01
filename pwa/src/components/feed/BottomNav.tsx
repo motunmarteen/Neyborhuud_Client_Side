@@ -14,7 +14,7 @@ import { CreateSheet } from '@/components/navigation/CreateSheet';
  *
  *   My Huud · Feed · ➕ · Chats · Sentinel   (Gist removed 2026-10-15: the Feed replaced it)
  *
- * - ➕ opens "Wetin you wan share?" (quick signals + create) on every screen
+ * - ➕ opens "What would you like to share?" (quick signals + create) on every screen
  * - Sentinel opens the Sentinel screen: every safety feature (Ask Huud is the 🔍 in the top bar). Press and hold for a silent SOS
  *   (moved here from the old centre Home button, so the habit still works).
  * - Profile is the avatar in the top bar; search/explore become part of Sentinel.
@@ -71,7 +71,7 @@ export function BottomNav({ hidden = false }: BottomNavProps) {
   const [createOpen, setCreateOpen] = useState(false);
   const [createSub, setCreateSub] = useState<'poll' | 'lost_found' | null>(null);
 
-  // Other screens (the map's "Wetin dey happen?" and "Report") open the same Create sheet;
+  // Other screens (the map's "What is happening?" and "Report") open the same Create sheet;
   // Ask Huud can open the poll or lost & found form straight away (detail.sub).
   useEffect(() => {
     const open = (e: Event) => {

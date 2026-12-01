@@ -2,7 +2,7 @@
 
 /**
  * Feed composer and "what to show" tabs, from the agreed mockup:
- *   "Wetin dey happen around you?  + Post"
+ *   "What is happening around you?  + Post"
  *   For you · Safety · FYI · Posts · Market · Work · Events · Help · Polls · News
  * Tabs set ?type= on /feed (News opens the news page).
  */
@@ -35,7 +35,7 @@ export function FeedComposer({ initial, onOpen }: { initial: string; onOpen: () 
       <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-soft font-heading text-sm font-extrabold text-brand-green-dark">
         {initial}
       </span>
-      <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-muted">Wetin dey happen around you?</span>
+      <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-muted">What is happening around you?</span>
       <span className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-xs font-extrabold text-white">+ Post</span>
     </button>
   );

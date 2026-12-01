@@ -91,10 +91,10 @@ export default function DesignKitPage() {
         </Section>
 
         <Section id="type" title="Type (F-02)" note="Nunito for headings, Nunito Sans for text.">
-          <p className="font-heading text-3xl font-black">Wetin dey happen for your street?</p>
+          <p className="font-heading text-3xl font-black">What is happening on your street?</p>
           <p className="mt-2 font-heading text-xl font-extrabold">Ọjà Ìbàdàn · Nnọọ · Sannu ɓ ɗ ƙ</p>
           <p className="mt-2 text-[15px] leading-relaxed">
-            Light don come back for Adeola Odeku. Two neighbours confirmed it, and you earned <strong>5 HuudCredit</strong>{' '}
+            Power is back on Adeola Odeku. Two neighbours confirmed it, and you earned <strong>5 HuudCredit</strong>{' '}
             for the update. Gate fee: <strong>₦2,500</strong>.
           </p>
           <p className="mt-1 text-sm text-muted">Secondary text looks like this.</p>

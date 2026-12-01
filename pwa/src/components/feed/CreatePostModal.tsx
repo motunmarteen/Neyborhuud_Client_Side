@@ -731,7 +731,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     Create post
                                                 </p>
                                                 <h2 className="text-base font-black tracking-tight text-[#1D2433] mt-0.5">
-                                                    Wetin dey happen around you today?
+                                                    What is happening around you today?
                                                 </h2>
                                             </div>
                                             <button

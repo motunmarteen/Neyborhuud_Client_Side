@@ -454,7 +454,7 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
         {post.emergencyType ? <Chip>{cap(post.emergencyType)}</Chip> : null}
         {post.verificationStatus === 'community_confirmed' ? <Chip tone="green" icon="✓">Neighbours confirmed</Chip> : null}
       </div>
-      <p className="text-xs font-bold text-muted">Are you around there? Help your neighbours know wetin dey happen.</p>
+      <p className="text-xs font-bold text-muted">Are you around there? Help your neighbours know what is happening.</p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={fire('confirm')} aria-pressed={confirmed} className={btn(confirmed)}>✓ It&apos;s true</button>
         <button type="button" onClick={fire('dispute')} aria-pressed={disputed} className={btn(disputed)}>✗ Not true</button>

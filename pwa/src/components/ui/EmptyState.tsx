@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  * Design foundation F-09: empty states.
  *
  * Says plainly what is missing and what to do next, in the app's warm, Nigerian voice
- * ("Nothing dey here yet"). One soft circle with an emoji or icon, a heading, one line,
+ * ("Nothing here yet"). One soft circle with an emoji or icon, a heading, one line,
  * and at most one main action.
  */
 

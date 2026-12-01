@@ -9,7 +9,7 @@ const keysOf = (lang) => {
 
 // Duplicate keys silently overwrite each other: fail loudly instead.
 let dupes = 0;
-for (const lang of ['en', 'pcm', 'yo', 'ha', 'ig']) {
+for (const lang of ['en', 'yo', 'ha', 'ig']) {
   const src = readFileSync(new URL(`../src/locales/${lang}.ts`, import.meta.url), 'utf8');
   const all = [...src.matchAll(/^\s*'([^']+)'\s*:/gm)].map((m) => m[1]);
   const seen = new Set();
@@ -24,7 +24,7 @@ for (const lang of ['en', 'pcm', 'yo', 'ha', 'ig']) {
 if (dupes) process.exitCode = 1;
 
 const en = keysOf('en');
-for (const lang of ['pcm', 'yo', 'ha', 'ig']) {
+for (const lang of ['yo', 'ha', 'ig']) {
   const have = keysOf(lang);
   const missing = [...en].filter((k) => !have.has(k));
   const extra = [...have].filter((k) => !en.has(k));

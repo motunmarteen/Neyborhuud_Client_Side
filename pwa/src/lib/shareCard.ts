@@ -19,7 +19,7 @@ export type TodayCard = {
   linkLabel: string;
   /** Small caps line at the top of the panel; default "TODAY IN <AREA> · <DAY>". */
   label?: string;
-  /** Big line; default the weather and "Here’s wetin dey happen." */
+  /** Big line; default the weather and "Here’s what is happening." */
   headline?: string;
 };
 
@@ -175,7 +175,7 @@ export async function drawTodayCard(c: TodayCard): Promise<Blob> {
   const pw = W - 28 * S;
   const inner = pw - 32 * S;
   g.font = `600 ${24 * S}px ${font}`;
-  const headline = c.headline ?? `${c.weather ? `${c.weather}. ` : ''}Here’s wetin dey happen.`;
+  const headline = c.headline ?? `${c.weather ? `${c.weather}. ` : ''}Here’s what is happening.`;
   const hl = wrap(g, headline, inner, 3);
   const panelH = 16 * S + 26 * S + hl.length * 28 * S + 6 * S + rows.length * 40 * S + 16 * S + 34 * S + 16 * S;
   const py = H - 16 * S - panelH;

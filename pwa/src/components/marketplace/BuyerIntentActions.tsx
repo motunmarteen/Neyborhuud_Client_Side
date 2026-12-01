@@ -140,7 +140,7 @@ function MakeOfferDialog({
             id="offer-message-input"
             value={offerMessage}
             onChange={(e) => onOfferMessageChange(e.target.value.slice(0, OFFER_MESSAGE_MAX))}
-            placeholder="e.g. Abeg, can you deliver this week?"
+            placeholder="e.g. Please, can you deliver this week?"
             rows={3}
             maxLength={OFFER_MESSAGE_MAX}
             className="w-full resize-none rounded-2xl border-2 border-[var(--border-light)] bg-[var(--surface-light)] p-3 text-sm text-brand-black shadow-inner placeholder:text-brand-green-dark/40 transition-shadow focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20      "
@@ -230,7 +230,7 @@ export function BuyerIntentActions({
         // 404 here means the route isn't deployed yet — fall back gracefully.
         // Any other status is a real error (400 = own product, 410 = unavailable).
         if (status === 400) {
-          toast.error("This na your own item. You can't message yourself about it.");
+          toast.error("This is your own item. You can't message yourself about it.");
           return;
         }
         if (status === 410) {
@@ -437,7 +437,7 @@ export function BuyerIntentActions({
               className="order-last flex min-h-9 min-w-0 basis-full items-center justify-center gap-1 rounded-full bg-green-soft px-2 text-[13px] font-bold text-brand-green-dark transition-transform hover:bg-[#D6F1DE] motion-safe:active:scale-[0.97] disabled:opacity-45"
             >
               <span className="material-symbols-outlined shrink-0 text-[16px]">sell</span>
-              <span className="truncate">Price am</span>
+              <span className="truncate">Make an offer</span>
             </button>
           )}
 

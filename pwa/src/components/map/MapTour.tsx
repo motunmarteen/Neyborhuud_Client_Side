@@ -19,12 +19,12 @@ type Step = { target: 'map' | 'chips' | 'sos'; title: string; body: string };
 const STEPS: Step[] = [
   {
     target: 'map',
-    title: 'This na your street, live',
+    title: 'This is your street, live',
     body: 'The sky follows the real time and weather. Everything you see is happening around you now.',
   },
   {
     target: 'chips',
-    title: 'Tap any pin to see wetin dey happen',
+    title: 'Tap any pin to see what is happening',
     body: 'Use the chips to show only safety, traffic, light, market, work, events or help.',
   },
   {
