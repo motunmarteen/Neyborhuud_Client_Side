@@ -65,6 +65,12 @@ Traffic data, cheapest first: a free tier from a traffic provider (TomTom, HERE 
 own anonymous trip speeds later. Google routes later (paid). This part needs the owner to pick and
 create the free account.
 
+Built 2026-12-01 with TomTom (owner's choice). Spending rules (owner: minimise credit for all users per month):
+only on request, once at ride start, and adaptive in-trip checks (10 → 20 → 30 min, rides only, moving, more
+than 10 min left); shared answers by ~500 m cells and 10-minute windows; one call gives delay, slow stretches
+and one alternative; monthly 45,000 and daily 2,000 budgets (in-trip slows at 70%, stops at 90%, free estimate
+at 100%); 10 checks per person a day; 12 per trip; owner emailed at 80%. Neighbours' reports ahead are free.
+
 ## Part 6: Road Watch
 
 Travellers confirm or clear highway hazards ("still there?" yes / no). Shown on Before you go.
