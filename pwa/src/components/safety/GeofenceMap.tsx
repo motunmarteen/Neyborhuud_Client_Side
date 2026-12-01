@@ -97,8 +97,10 @@ export default function GeofenceMap({
             center: startAt ? [startAt.lng, startAt.lat] : [NIGERIA_VIEW.center.lng, NIGERIA_VIEW.center.lat],
             zoom: startAt ? 13 : NIGERIA_VIEW.zoom,
             // The OpenStreetMap licence requires the credit line.
-            attributionControl: { compact: true },
+            attributionControl: false,
         });
+        // Bottom left: the floating SOS button sits at the bottom right.
+        map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
         map.on('load', () => {

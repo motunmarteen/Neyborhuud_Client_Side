@@ -122,6 +122,8 @@ const en: Record<string, string> = {
     'sentinel.tool.tell': 'Tell neighbours',
     'sentinel.tool.practice': 'Practice',
     'sentinel.tool.beforeyougo': 'Before you go',
+    'sentinel.tool.roadwatch': 'Road Watch',
+    'sentinel.tool.roadwatch.sub': 'On the road: see it, tell others',
     'sentinel.tool.beforeyougo.sub': 'Traffic and reports on your way',
     'sentinel.tool.practice.sub': 'Try it, nothing real is sent',
     'sentinel.tool.tell.sub': 'Happening now, or report it',

@@ -44,8 +44,9 @@ export default function RouteMap({
       style: HUUD_MAP_STYLE,
       center: [points[0].lng, points[0].lat],
       zoom: 11,
-      attributionControl: { compact: true },
+      attributionControl: false,
     });
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     mapRef.current = map;
     const line = (pts: P[]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: pts.map((p) => [p.lng, p.lat]) } });
     const dots = (items: { at: P }[]) => ({

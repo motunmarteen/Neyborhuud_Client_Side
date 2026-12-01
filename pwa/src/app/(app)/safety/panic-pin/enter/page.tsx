@@ -25,6 +25,7 @@
  * used for both real and practice use was unsafe.
  */
 
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PanicPinKeypad } from '@/components/safety/PanicPinKeypad';
 import { safetyService } from '@/services/safety.service';
@@ -45,17 +46,49 @@ function getCoords(): Promise<{ latitude: number; longitude: number } | null> {
   });
 }
 
+const KEY_STORE = 'nh_notes_k';
+const keyShape = (k: string | null | undefined): k is string => !!k && /^[A-Za-z0-9_-]{30,64}$/.test(k);
+
+/**
+ * The key for this saved screen: from its own address (?k=, how the home-screen "Notes" starts), else
+ * remembered on this phone. With it, the screen works even when not signed in (iPhone home-screen apps
+ * have their own storage). The saved shortcut's address carries the key too (/api/notes-manifest).
+ */
+function useSecretKey(): string | null {
+  const [key, setKey] = useState<string | null>(null);
+  useEffect(() => {
+    let k: string | null = null;
+    try {
+      k = new URLSearchParams(window.location.search).get('k');
+      if (keyShape(k)) localStorage.setItem(KEY_STORE, k);
+      else k = localStorage.getItem(KEY_STORE);
+    } catch {
+      /* private mode */
+    }
+    if (!keyShape(k)) return;
+    setKey(k);
+    // The shortcut saved from this screen starts with the key in its address.
+    let link = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'manifest';
+      document.head.appendChild(link);
+    }
+    link.href = `/api/notes-manifest?k=${encodeURIComponent(k)}`;
+  }, []);
+  return key;
+}
+
 export default function EnterPinPage() {
   const router = useRouter();
+  const secretKey = useSecretKey();
 
   const handleSubmit = async (pin: string) => {
     try {
       const coords = await getCoords();
-      await safetyService.verifyPanicPin({
-        pin,
-        latitude: coords?.latitude,
-        longitude: coords?.longitude,
-      });
+      const where = { latitude: coords?.latitude, longitude: coords?.longitude };
+      if (secretKey) await safetyService.verifyPanicKey({ key: secretKey, pin, ...where });
+      else await safetyService.verifyPanicPin({ pin, ...where });
       // Identical presentation regardless of outcome — see file header.
       return { message: 'Verified.' };
     } catch {

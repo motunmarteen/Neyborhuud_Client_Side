@@ -111,6 +111,8 @@ const pcm: Record<string, string> = {
     'sentinel.tool.tell': 'Tell neighbours',
     'sentinel.tool.practice': 'Practice',
     'sentinel.tool.beforeyougo': 'Before you go',
+    'sentinel.tool.roadwatch': 'Road Watch',
+    'sentinel.tool.roadwatch.sub': 'Wetin dey for road, tell others',
     'sentinel.tool.beforeyougo.sub': 'Traffic and wahala for your road',
     'sentinel.tool.practice.sub': 'Try am, nothing real go send',
     'sentinel.tool.tell.sub': 'Wetin dey happen, or report am',

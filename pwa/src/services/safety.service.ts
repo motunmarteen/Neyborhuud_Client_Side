@@ -394,6 +394,29 @@ export const safetyService = {
     });
   },
 
+  /** Road Watch (Ride Shield part 6): live hazards near a point. */
+  async roadWatchNear(lat: number, lng: number) {
+    return apiClient.get<{ hazards: RoadHazard[] }>("/safety/road-watch", { params: { lat, lng } });
+  },
+
+  async roadWatchReport(payload: { kind: RoadHazard["kind"]; latitude: number; longitude: number; note?: string }) {
+    return apiClient.post<{ id: string; merged: boolean }>("/safety/road-watch", payload);
+  },
+
+  async roadWatchVote(id: string, still: boolean) {
+    return apiClient.post<{ active: boolean; stillCount: number }>(`/safety/road-watch/${id}/vote`, { still });
+  },
+
+  /** A new key for the secret "Notes" screen (owner 2026-12-01). */
+  async newPanicSecretKey() {
+    return apiClient.post<{ key: string }>("/safety/panic-pin/secret-key", {});
+  },
+
+  /** The saved "Notes" screen, which may not be signed in: key + PIN. */
+  async verifyPanicKey(payload: { key: string; pin: string; latitude?: number; longitude?: number }) {
+    return apiClient.post<{ verified: boolean }>("/safety/panic-pin/verify-key", payload);
+  },
+
   async verifyPanicPin(payload: {
     pin: string;
     latitude?: number;
@@ -601,6 +624,21 @@ export type KidnappingEmergencyType = "kidnapping" | "armed_robbery" | "other_cr
 export type TrackingSessionStatus = "active" | "ended" | "lost_signal";
 export type LocationSource = "gps" | "network_estimate" | "network" | "carrier" | "triangulation";
 
+/** Road Watch report as travellers see it (no reporter names). */
+export type RoadHazard = {
+  id: string;
+  kind: "crash" | "flood" | "go_slow" | "checkpoint" | "robbery" | "protest" | "bad_road" | "breakdown" | "fire" | "other";
+  label: string;
+  note: string | null;
+  at: { lat: number; lng: number };
+  area: string | null;
+  confirmedBy: number;
+  lastConfirmedAt: string;
+  createdAt: string;
+  mine: boolean;
+  myVote: boolean | null;
+};
+
 /** "Before you go" answer (Ride Shield part 5). */
 export type BeforeYouGoResult = {
   source: "live" | "shared" | "estimate";
@@ -610,7 +648,7 @@ export type BeforeYouGoResult = {
   lengthKm: number;
   points: { lat: number; lng: number }[];
   slow: { at: { lat: number; lng: number }; delayS: number; speedKmh: number | null; kind: string; magnitude: number; fromKm: number }[];
-  reports: { id: string; source: "alert" | "report"; kind: string; title: string; severity: string | null; at: { lat: number; lng: number }; fromKm: number; createdAt: string; url: string }[];
+  reports: { id: string; source: "alert" | "report" | "road"; confirmedBy?: number; kind: string; title: string; severity: string | null; at: { lat: number; lng: number }; fromKm: number; createdAt: string; url: string }[];
   night: boolean;
   saferRoute: { travelMin: number; reportsAvoided: number; points: { lat: number; lng: number }[] } | null;
   leaveBy: string | null;

@@ -1,12 +1,35 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useSos } from '@/hooks/useSos';
 import { useNeighborhoodEmergency } from '@/hooks/useNeighborhoodEmergency';
 import { useSentinelBottomSheet } from '@/contexts/SentinelBottomSheetContext';
 import { AppNavIcon } from '@/components/navigation/AppNavIcon';
 import { useScrollHideBottomNav } from '@/hooks/useScrollHideBottomNav';
+
+/**
+ * True while the person is scrolling (and for a moment after). The floating SOS fades out then, so it
+ * never sits over what they are reading (owner 2026-12-01: it covered map corners and switches).
+ */
+function useScrolling(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      setOn(true);
+      if (t) clearTimeout(t);
+      t = setTimeout(() => setOn(false), 700);
+    };
+    // Capture: the app scrolls inside its own panel, not the window.
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      if (t) clearTimeout(t);
+    };
+  }, []);
+  return on;
+}
 
 export function FloatingSosButton() {
   const router = useRouter();
@@ -15,6 +38,7 @@ export function FloatingSosButton() {
   const hasNeighborhoodEmergency = useNeighborhoodEmergency();
   const { openSheet } = useSentinelBottomSheet();
   const scrollHidden = useScrollHideBottomNav();
+  const scrolling = useScrolling();
 
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressFired = useRef(false);
@@ -33,7 +57,10 @@ export function FloatingSosButton() {
     '/setup-complete',
     '/welcome',
     // The avatar studio keeps Save at the bottom right; SOS stays one tap away on the Sentinel tab.
-    '/avatar'
+    '/avatar',
+    // These screens already show SOS big on the page.
+    '/sos',
+    '/sentinel',
   ];
 
   if (
@@ -80,6 +107,7 @@ export function FloatingSosButton() {
   return (
     <div
       data-float-sos
+      aria-hidden={scrolling && pathname !== '/huud' ? true : undefined}
       // On the map it needs a solid backing to stay easy to see over a dark night map.
       className={`fixed right-4 z-[40] w-14 h-14${pathname === '/huud' ? ' rounded-full bg-white shadow-[0_4px_14px_rgba(29,36,51,0.3)]' : ''}`}
       style={
@@ -90,7 +118,10 @@ export function FloatingSosButton() {
           : {
               // Float just above the bottom bar (F-07), or near the edge when the bar hides on scroll.
               bottom: scrollHidden ? 'calc(1.5rem + var(--safe-bottom))' : 'calc(var(--app-nav-bottom) + 0.75rem)',
-              transition: 'bottom 400ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              transition: 'bottom 400ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease-out',
+              // Out of the way while scrolling; back when the page is still.
+              opacity: scrolling ? 0 : 1,
+              pointerEvents: scrolling ? 'none' : undefined,
             }
       }
     >

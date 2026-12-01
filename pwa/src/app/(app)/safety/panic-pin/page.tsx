@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { SecretScreenSetup } from '@/components/safety/SecretScreenSetup';
 import Link from 'next/link';
 import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
 import { SentinelSubpageLayout } from '@/components/sentinel/SentinelSubpageLayout';
@@ -175,13 +176,7 @@ export default function PanicPinPage() {
             </Link>
           ) : null}
 
-          {pinSet ? (
-            <div className="rounded-xl border border-brand-red/20 bg-brand-red/5 px-3 py-2 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
-              The secret unlock screen isn&apos;t linked anywhere in the app, so nobody stumbles on it.
-              Open it once, save it to your home screen under a dull name, and use that icon when forced.
-              Practising your PIN above is always safe: nothing is sent.
-            </div>
-          ) : null}
+          {pinSet ? <SecretScreenSetup /> : null}
 
           {pinSet ? (
             <div className="mod-inset flex gap-1 rounded-xl p-1">

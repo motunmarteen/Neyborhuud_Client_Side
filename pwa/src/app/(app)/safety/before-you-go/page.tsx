@@ -209,7 +209,7 @@ export default function BeforeYouGoPage() {
                       <Link href={r.url} className="text-[14px] text-navy no-underline">
                         <span className="font-bold">⚠️ {r.title}</span>
                         <span className="block text-[12px] text-muted">
-                          About {r.fromKm} km in · {r.source === 'alert' ? 'happening now' : 'reported'} {new Date(r.createdAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
+                          About {r.fromKm} km in · {r.source === 'alert' ? 'happening now' : r.source === 'road' ? `Road Watch, confirmed by ${r.confirmedBy ?? 1}` : 'reported'} {new Date(r.createdAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </Link>
                     </li>

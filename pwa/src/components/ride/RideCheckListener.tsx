@@ -72,15 +72,36 @@ export function RideCheckListener() {
     const onTraffic = (p: { title?: string; message?: string; kind?: string }) => {
       toast(p.title ?? 'On your route', { id: `ride-traffic-${p.kind ?? 'x'}`, description: p.message, duration: 15_000 });
     };
+    // Ride Shield part 6: you're passing a Road Watch report. One tap keeps it honest for everyone.
+    const onRoad = (p: { hazardId?: string; message?: string }) => {
+      if (!p.hazardId) return;
+      const answer = async (still: boolean) => {
+        try {
+          await safetyService.roadWatchVote(p.hazardId!, still);
+          toast.success('Thanks for keeping the road honest.');
+        } catch {
+          /* it may have cleared already */
+        }
+      };
+      toast('Road Watch', {
+        id: `road-${p.hazardId}`,
+        description: p.message ?? 'Is it still there?',
+        duration: 30_000,
+        action: { label: 'Still there', onClick: () => void answer(true) },
+        cancel: { label: 'Gone', onClick: () => void answer(false) },
+      });
+    };
     const bind = () => {
       const s = socketService.getSocket();
       s?.on('trip:are_you_ok', onAsk);
+      s?.on('trip:road_watch', onRoad);
       s?.on('trip:speed_warning', onSpeed);
       s?.on('trip:traffic', onTraffic);
     };
     const unbind = () => {
       const s = socketService.getSocket();
       s?.off('trip:are_you_ok', onAsk);
+      s?.off('trip:road_watch', onRoad);
       s?.off('trip:speed_warning', onSpeed);
       s?.off('trip:traffic', onTraffic);
     };
