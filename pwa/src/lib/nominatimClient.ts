@@ -1,4 +1,5 @@
 import { IS_CAPACITOR_BUILD } from '@/lib/platform';
+import { rankPlaces } from '@/lib/placeName';
 
 /** Nominatim address block from reverse geocode. */
 export type NominatimAddress = Record<string, string | undefined>;
@@ -96,6 +97,8 @@ export type NominatimSearchResult = {
   lon: string;
   display_name?: string;
   name?: string;
+  addresstype?: string;
+  type?: string;
   address?: NominatimAddress;
 };
 
@@ -115,7 +118,8 @@ export async function fetchNominatimSearch(
       headers: endpoints.direct ? { Accept: 'application/json' } : undefined,
     });
     if (!response.ok) return [];
-    return (await response.json()) as NominatimSearchResult[];
+    // Areas and towns first ("Bodija" should find the area before a clinic in it).
+    return rankPlaces((await response.json()) as NominatimSearchResult[]);
   } catch {
     return [];
   }

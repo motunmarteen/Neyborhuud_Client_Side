@@ -20,10 +20,22 @@ type Addr = {
   state?: string;
 };
 
+/** Areas, towns and roads before single buildings, so "Bodija" finds the area first. */
+const AREA_RANK: Record<string, number> = { suburb: 0, neighbourhood: 0, quarter: 0, city_district: 0, city: 1, town: 1, village: 1, hamlet: 1, road: 2 };
+
+export function rankPlaces<T extends { addresstype?: string; type?: string }>(results: T[]): T[] {
+  return results
+    .map((r, i) => ({ r, i, k: AREA_RANK[r.addresstype ?? r.type ?? ''] ?? 3 }))
+    .sort((a, b) => a.k - b.k || a.i - b.i)
+    .map((x) => x.r);
+}
+
 export function shortPlaceName(r: { display_name?: string; name?: string; address?: Addr } | null | undefined): string {
   if (!r) return '';
   const a = r.address ?? {};
-  const place = r.name && r.name !== a.road ? r.name : a.amenity || a.building || a.shop || '';
+  // Some map names hold a whole address ("Olive Pry Health Centre, iso pako, Bodija"): keep the first part.
+  const named = (r.name ?? '').split(',')[0].trim();
+  const place = named && named !== a.road ? named : (a.amenity || a.building || a.shop || '').split(',')[0].trim();
   const street = a.road ? `${a.house_number ? `${a.house_number} ` : ''}${a.road}` : '';
   const area = a.neighbourhood || a.suburb || a.quarter || a.village || '';
   const town = a.city || a.town || a.city_district || a.county || a.state || '';
