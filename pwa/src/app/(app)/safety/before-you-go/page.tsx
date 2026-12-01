@@ -64,7 +64,7 @@ export default function BeforeYouGoPage() {
 
   const search = async () => {
     if (to.trim().length < 3) return;
-    const found = await fetchNominatimSearch(`${to.trim()}, Nigeria`).catch(() => []);
+    const found = await fetchNominatimSearch(to.trim()) /* Nigeria-only already (server); adding ", Nigeria" matched buildings named after it */.catch(() => []);
     setMatches(found.slice(0, 5));
     if (!found.length) toast.error("Couldn't find that place. Try a landmark or area name.");
   };
