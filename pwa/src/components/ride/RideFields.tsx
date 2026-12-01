@@ -67,7 +67,9 @@ export function RideFields({ value, onChange }: { value: Ride | null; onChange: 
       </label>
       {r ? (
         <>
-          <p className="-mt-1 text-[12px] text-muted">Your guardians get these details. If anything goes wrong, they go with your SOS.</p>
+          <p className="-mt-1 text-[12px] text-muted">
+            Everything here is optional. Whatever you add goes to your guardians, and with your SOS if anything goes wrong.
+          </p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Kind of ride">
             {RIDE_KINDS.map((k) => (
               <button
@@ -83,7 +85,10 @@ export function RideFields({ value, onChange }: { value: Ride | null; onChange: 
             ))}
           </div>
           <label className="flex flex-col gap-1 text-[14px] font-bold text-navy">
-            {r.kind === 'ride_app' ? 'Plate number shown in the ride app' : 'Plate number'}
+            {r.kind === 'ride_app' ? 'Plate number shown in the ride app (optional)' : 'Plate number (optional)'}
+            <span className="text-[12px] font-normal text-muted">
+              Lets us check it is the right car, and tells your guardians which car you are in. Skip it if you can&apos;t see it.
+            </span>
             <input
               value={r.bookedPlate ?? ''}
               onChange={(e) => set({ bookedPlate: e.target.value.toUpperCase() })}
