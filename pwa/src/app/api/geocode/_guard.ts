@@ -37,7 +37,13 @@ export function rateLimitGeocode(request: NextRequest): NextResponse | null {
   return null;
 }
 
+/**
+ * A missing or empty value means "use the default". Number(null) is 0, which silently turned every
+ * reverse geocode into zoom 0 (country level: every place was "Nigeria") and every search into one
+ * match (owner report 2026-12-01).
+ */
 export function clampInt(raw: string | null, min: number, max: number, fallback: number): number {
+  if (raw == null || raw.trim() === '') return fallback;
   const n = Number(raw);
   if (!Number.isFinite(n)) return fallback;
   return Math.min(max, Math.max(min, Math.round(n)));
