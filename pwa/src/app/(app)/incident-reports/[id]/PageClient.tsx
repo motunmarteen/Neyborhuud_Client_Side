@@ -117,6 +117,16 @@ function UpdateItem({ update }: { update: IncidentUpdate }) {
 
 // ── Main Detail Content ────────────────────────────────────────────────────────
 
+/**
+ * The server answers { data: { incident } }; the app client already unwraps one level, so the
+ * report is at res.data. Reading res.data.data made every report show "Report not found"
+ * (owner review 2026-12-02). Accept both shapes.
+ */
+function payload<T>(res: unknown): T | undefined {
+  const r = res as { data?: T & { data?: T } } | undefined;
+  return (r?.data?.data ?? r?.data) as T | undefined;
+}
+
 function IncidentDetailInner() {
   const params = useParams();
   const router = useRouter();
@@ -146,7 +156,7 @@ function IncidentDetailInner() {
       setError(null);
       try {
         const res = await incidentService.getById(incidentId);
-        setIncident(res.data?.data?.incident ?? null);
+        setIncident(payload<{ incident?: IncidentReport }>(res)?.incident ?? null);
       } catch {
         setError('Failed to load incident report');
       } finally {
@@ -162,7 +172,7 @@ function IncidentDetailInner() {
       setCommentsLoading(true);
       try {
         const res = await incidentService.listComments(incidentId, 1, 50);
-        setComments(res.data?.data?.comments ?? []);
+        setComments(payload<{ comments?: IncidentComment[] }>(res)?.comments ?? []);
       } catch {
         // silent
       } finally {
@@ -199,7 +209,7 @@ function IncidentDetailInner() {
       setCommentText('');
       // Reload comments
       const res = await incidentService.listComments(incidentId, 1, 50);
-      setComments(res.data?.data?.comments ?? []);
+      setComments(payload<{ comments?: IncidentComment[] }>(res)?.comments ?? []);
     } catch { toast.error('Failed to add comment'); }
     finally { setSubmittingComment(false); }
   };
@@ -223,7 +233,7 @@ function IncidentDetailInner() {
       setShowUpdateForm(false);
       // Reload incident for updated updates[]
       const res = await incidentService.getById(incidentId);
-      setIncident(res.data?.data?.incident ?? null);
+      setIncident(payload<{ incident?: IncidentReport }>(res)?.incident ?? null);
     } catch { toast.error('Failed to add update'); }
     finally { setSubmittingUpdate(false); }
   };
@@ -235,7 +245,7 @@ function IncidentDetailInner() {
       await incidentService.resolve(incidentId, resolution);
       toast.success('Incident marked as resolved');
       const res = await incidentService.getById(incidentId);
-      setIncident(res.data?.data?.incident ?? null);
+      setIncident(payload<{ incident?: IncidentReport }>(res)?.incident ?? null);
     } catch { toast.error('Failed to resolve'); }
   };
 
@@ -244,7 +254,7 @@ function IncidentDetailInner() {
       await incidentService.escalate(incidentId, 'community_admin');
       toast.success('Incident escalated');
       const res = await incidentService.getById(incidentId);
-      setIncident(res.data?.data?.incident ?? null);
+      setIncident(payload<{ incident?: IncidentReport }>(res)?.incident ?? null);
     } catch { toast.error('Failed to escalate'); }
   };
 

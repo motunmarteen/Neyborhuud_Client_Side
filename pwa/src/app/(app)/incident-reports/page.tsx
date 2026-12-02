@@ -193,7 +193,9 @@ function IncidentReportsInner() {
         status: statusFilter || undefined,
         search: search || undefined,
       });
-      const data = res.data?.data;
+      // The client already unwraps one level: the list is at res.data (res.data.data was always empty; 2026-12-02).
+      const raw = res.data as unknown as { incidents?: IncidentReport[]; pagination?: { hasNextPage?: boolean }; data?: { incidents: IncidentReport[]; pagination: { hasNextPage: boolean } } } | undefined;
+      const data = (raw?.data ?? raw) as { incidents: IncidentReport[]; pagination: { hasNextPage: boolean } } | undefined;
       if (data) {
         setIncidents(prev => reset || p === 1 ? data.incidents : [...prev, ...data.incidents]);
         setHasNextPage(data.pagination.hasNextPage);

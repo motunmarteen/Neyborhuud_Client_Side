@@ -84,7 +84,9 @@ export default function AlertsPage() {
     queryKey: ['alerts', 'reports'],
     queryFn: async (): Promise<Rep[]> => {
       const res = await incidentService.list({ page: 1, limit: 10 });
-      return ((res as { data?: { data?: { incidents?: Rep[] } } })?.data?.data?.incidents ?? []) as Rep[];
+      // The client already unwraps one level: the list is at res.data (res.data.data was always empty; 2026-12-02).
+      const r = res as { data?: { incidents?: Rep[]; data?: { incidents?: Rep[] } } };
+      return (r?.data?.incidents ?? r?.data?.data?.incidents ?? []) as Rep[];
     },
     staleTime: 60_000,
   });

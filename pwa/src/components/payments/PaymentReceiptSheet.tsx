@@ -43,7 +43,7 @@ export function PaymentReceiptSheet({ paymentId, onClose }: Props) {
     setReceipt(null);
     apiClient
       .get<{ data?: ReceiptData }>(`/payments/${paymentId}/receipt`)
-      .then((res) => { if (res.data?.data) setReceipt(res.data.data); else setError(true); })
+      .then((res) => { /* The client already unwraps one level, so the payload is res.data (res.data.data was always empty; 2026-12-02). */ const d = (res.data as { data?: ReceiptData } & ReceiptData | undefined); const v = d?.data ?? (d as ReceiptData | undefined); if (v) setReceipt(v); else setError(true); })
       .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, [paymentId]);

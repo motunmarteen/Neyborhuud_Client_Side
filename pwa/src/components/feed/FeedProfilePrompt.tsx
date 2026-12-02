@@ -38,7 +38,7 @@ export function FeedProfilePrompt() {
     }
     apiClient
       .get<{ data?: OnboardingData }>('/auth/onboarding-status')
-      .then((res) => { if (res.data?.data) setData(res.data.data); })
+      .then((res) => { /* The client already unwraps one level, so the payload is res.data (res.data.data was always empty; 2026-12-02). */ const d = (res.data as { data?: OnboardingData } & OnboardingData | undefined); const v = d?.data ?? (d as OnboardingData | undefined); if (v) setData(v); })
       .catch(() => {});
   }, []);
 

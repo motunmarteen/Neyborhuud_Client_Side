@@ -21,7 +21,7 @@ export function SocialProofBadge() {
   useEffect(() => {
     apiClient
       .get<{ data?: PlatformStats }>('/stats/public')
-      .then((res) => { if (res.data?.data) setStats(res.data.data); })
+      .then((res) => { /* The client already unwraps one level, so the payload is res.data (res.data.data was always empty; 2026-12-02). */ const d = (res.data as { data?: PlatformStats } & PlatformStats | undefined); const v = d?.data ?? (d as PlatformStats | undefined); if (v) setStats(v); })
       .catch(() => {/* fail silently — stat is non-critical */});
   }, []);
 
