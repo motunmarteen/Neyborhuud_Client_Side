@@ -42,7 +42,7 @@ function FriendRow({ f, onSent }: { f: FriendCelebrating; onSent: () => void }) 
     setBusy(true);
     try {
       await celebrateService.wish(f.id, m, c?.occasion);
-      toast.success(`Your wishes went to ${f.name.replace(/.$/, "")}.`);
+      toast.success(`Your wishes went to ${f.name.replace(/\.$/, '')}.`);
       setOpen(false);
       onSent();
     } catch (e) {
