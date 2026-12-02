@@ -455,7 +455,7 @@ export const marketplaceService = {
    * Share a product
    */
   async shareItem(itemId: string, message?: string) {
-    return await apiClient.post(`/marketplace/items/${itemId}/share`, {
+    return await apiClient.post(`/marketplace/${itemId}/share`, {
       message,
     });
   },

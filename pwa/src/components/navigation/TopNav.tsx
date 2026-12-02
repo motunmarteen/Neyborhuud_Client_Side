@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 
 import { AnimatedNeyborHuudLogo } from '@/components/brand/NeyborHuudLogo';
+import { MomentMark } from '@/components/brand/MomentMark';
 import { useUnreadCount } from '@/hooks/useNotifications';
 import { useScrollHideBottomNav } from '@/hooks/useScrollHideBottomNav';
 import { useAuth } from '@/hooks/useAuth';
@@ -193,6 +194,7 @@ export function TopBar({
       >
         {/* Left: logo + area on home, back + title elsewhere */}
         {isHome ? (
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5">
           <Link href="/huud" className="flex min-w-0 shrink-0 flex-col justify-center leading-none focus:outline-none" aria-label="NeyborHuud home">
             <AnimatedNeyborHuudLogo tone="primary" />
             {area ? (
@@ -202,6 +204,9 @@ export function TopBar({
               </span>
             ) : null}
           </Link>
+          {/* Huud Moments: special-day mark beside the logo (2026-12-02). */}
+          <MomentMark />
+          </div>
         ) : (
           <div className="-ml-2 flex min-w-0 items-center gap-1">
             <button type="button" onClick={onBack} className={`${ICON_BTN} bg-transparent`} aria-label="Back">
