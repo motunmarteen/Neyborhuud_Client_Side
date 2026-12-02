@@ -97,10 +97,16 @@ export function MomentMark() {
             </>
           ) : (
             <>
-              <div className="flex items-center gap-3">
+              {moment!.art === 'flag' ? (
+                // Drawn, not the flag emoji: some phones show that as the letters "NG".
+                <span aria-hidden className="mb-2 flex h-10 w-16 overflow-hidden rounded-md ring-1 ring-black/10">
+                  <span className="flex-1 bg-[#008751]" />
+                  <span className="flex-1 bg-white" />
+                  <span className="flex-1 bg-[#008751]" />
+                </span>
+              ) : (
                 <span className="text-[40px]" aria-hidden>{moment!.emoji}</span>
-                {moment!.art === 'flag' ? <Art m={moment!} /> : null}
-              </div>
+              )}
               <h2 className="font-heading text-[20px] font-extrabold text-navy">{moment!.title}</h2>
               <p className="mt-1 text-[14px] font-bold text-navy">{moment!.short}</p>
               <ul className="mt-3 flex flex-col gap-2">
