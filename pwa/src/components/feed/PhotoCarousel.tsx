@@ -186,6 +186,14 @@ export function PhotoCarousel({ items, alt }: { items: CarouselItem[]; alt: stri
 
   const takeOver = () => setUserTookOver(true);
 
+  // The frame follows the first photo's shape, from slightly tall (4:5) to widescreen (16:9), so a wide
+  // photo or screenshot is not cropped and blown up (owner review 2026-12-02).
+  const [ratio, setRatio] = useState(1);
+  const onFirstLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+    if (w && h) setRatio(Math.min(16 / 9, Math.max(4 / 5, w / h)));
+  };
+
   if (count === 0) return null;
 
   return (
@@ -196,7 +204,8 @@ export function PhotoCarousel({ items, alt }: { items: CarouselItem[]; alt: stri
         onPointerDown={takeOver}
         onTouchStart={takeOver}
         onWheel={takeOver}
-        className="flex aspect-[4/5] max-h-[540px] w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ aspectRatio: String(ratio) }}
+        className="flex max-h-[480px] w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((m, i) => (
           <div key={m.url + i} className="relative h-full w-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
@@ -214,7 +223,7 @@ export function PhotoCarousel({ items, alt }: { items: CarouselItem[]; alt: stri
                 aria-label={`Open photo ${i + 1} of ${count} full screen`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.thumbnailUrl || m.url} alt="" loading={i === 0 ? 'eager' : 'lazy'} draggable={false} className="h-full w-full select-none object-cover" />
+                <img src={m.thumbnailUrl || m.url} alt="" loading={i === 0 ? 'eager' : 'lazy'} draggable={false} onLoad={i === 0 ? onFirstLoad : undefined} className="h-full w-full select-none object-cover" />
               </button>
             )}
           </div>

@@ -112,18 +112,20 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
         >
             <div
                 ref={modalRef}
-                className="bg-white  w-full max-w-2xl h-full sm:h-[90vh] sm:rounded-2xl overflow-hidden flex flex-col transition-all duration-300 animate-in slide-in-from-bottom-4 shadow-2xl"
+                className="bg-background w-full max-w-2xl h-full sm:h-[90vh] sm:rounded-2xl overflow-hidden flex flex-col transition-all duration-300 animate-in slide-in-from-bottom-4 shadow-2xl"
             >
-                {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 sticky top-0 bg-white/90  backdrop-blur-md border-b border-black/5  z-10">
-                    <div className="flex items-center gap-4">
+                {/* Header: the same rounded top bar as every screen, below the notch (owner review 2026-12-02). */}
+                <div className="sticky top-0 z-10 px-3 pb-2 pt-[calc(var(--safe-top)+0.5rem)]">
+                    <div className="flex h-[52px] items-center gap-1 rounded-full bg-white/[0.97] pl-1.5 pr-4 shadow-[0_6px_18px_rgba(29,36,51,0.16)]">
                         <button
+                            type="button"
                             onClick={onClose}
-                            className="mod-chip w-9 h-9 flex items-center justify-center rounded-xl transition-colors"
+                            aria-label="Back"
+                            className="grid h-10 w-10 place-items-center rounded-full text-navy hover:bg-background"
                         >
-                            <ArrowLeft size={18} style={{ color: 'var(--neu-text-secondary)' }} />
+                            <ArrowLeft size={20} aria-hidden />
                         </button>
-                        <h2 className="font-bold text-lg" style={{ color: 'var(--neu-text)' }}>Post</h2>
+                        <h2 className="font-heading text-base font-extrabold text-navy">Post</h2>
                     </div>
                 </div>
 
@@ -153,7 +155,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                     ) : (
                         <div>
                             {/* Main Post Section */}
-                            <div className="pb-0">
+                            <div className="px-3 pb-0">
                                 <div className="pointer-events-auto">
                                     <XPostCard
                                         post={details.content}
@@ -164,7 +166,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                             else void likePost(id);
                                         }}
                                         onComment={() => {
-                                            const commentInput = document.querySelector('textarea[placeholder="Post your reply"]') as HTMLTextAreaElement;
+                                            const commentInput = document.querySelector('textarea[placeholder="Write a comment"]') as HTMLTextAreaElement;
                                             if (commentInput) commentInput.focus();
                                         }}
                                         onShare={() => setShowShare(true)}
@@ -429,17 +431,16 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
 
 
 
-                                {/* Post Comment Form */}
-                                <div className="mt-4">
-                                    {postId && <CommentForm postId={postId} post={details?.content} placeholder="Post your reply" />}
-                                </div>
                                 </div>
                             </div>
 
-                            {/* Comments Section */}
-                            <div className="px-4 pb-20">
+                            {/* Comments: one white card with a title, the replies, then your reply box (owner review 2026-12-02). */}
+                            <section className="mx-3 mb-24 mt-3 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]" aria-labelledby="post-comments-h">
+                                <h3 id="post-comments-h" className="font-heading text-[15px] font-extrabold text-navy">
+                                    Comments{details.comments?.length ? <span className="ml-1 font-bold text-muted">({details.comments.length})</span> : null}
+                                </h3>
                                 {details.comments && details.comments.length > 0 ? (
-                                    <div className="space-y-1">
+                                    <div className="mt-2 space-y-1">
                                         {postId && details.comments.map((comment) => (
                                             <CommentItem
                                                 key={comment.id}
@@ -449,12 +450,15 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                         ))}
                                     </div>
                                 ) : (
-                                    <div className="py-12 text-center" style={{ color: 'var(--neu-text-muted)' }}>
-                                        <MessageSquare className="w-8 h-8 mb-3 block opacity-30 text-primary mx-auto" />
-                                        <p className="text-sm">Be the first to reply to this post</p>
+                                    <div className="py-6 text-center">
+                                        <MessageSquare className="mx-auto mb-2 block h-7 w-7 text-brand-green-dark opacity-60" aria-hidden />
+                                        <p className="text-sm text-muted">No comments yet. Be the first to reply.</p>
                                     </div>
                                 )}
-                            </div>
+                                <div className="mt-3 border-t border-line pt-3">
+                                    {postId && <CommentForm postId={postId} post={details?.content} placeholder="Write a comment" />}
+                                </div>
+                            </section>
                         </div>
                     )}
                 </div>

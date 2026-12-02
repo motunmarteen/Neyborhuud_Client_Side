@@ -190,12 +190,16 @@ function ActionButton({
       }}
       aria-label={count ? `${label}, ${count}` : label}
       aria-pressed={active}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      className={`flex min-h-12 min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         active ? activeClass : 'text-muted hover:bg-background hover:text-navy'
       }`}
     >
-      {children}
-      {count ? <span>{count}</span> : null}
+      {/* Icon with its count, and a short word under it, like the bottom bar (owner review 2026-12-02). */}
+      <span className="inline-flex items-center gap-1 text-[13px] font-bold tabular-nums">
+        {children}
+        {count ? <span>{count}</span> : null}
+      </span>
+      <span className="text-[11px] font-semibold leading-none">{label}</span>
     </button>
   );
 }
@@ -805,8 +809,8 @@ export function PostCard({
           </div>
         ) : null}
 
-        <footer className="mt-2 flex items-center justify-between border-t border-line px-2 py-1">
-          <div className="flex items-center">
+        <footer className="mt-2 flex items-stretch border-t border-line px-1.5 py-1">
+          <div className="contents">
             {/* One reaction per card: notices (FYI, lost & found) get "Helpful", everything else "Like". */}
             {helpfulKind && onHelpful ? (
               <ActionButton
@@ -819,7 +823,7 @@ export function PostCard({
                 <ThumbsUp size={18} className={post.isHelpful ? 'fill-current' : ''} aria-hidden />
               </ActionButton>
             ) : (
-              <ActionButton label={post.isLiked ? 'Unlike' : 'Like'} count={compact(post.likes)} active={post.isLiked} activeClass="text-brand-red bg-red-soft" onClick={onLike}>
+              <ActionButton label={post.isLiked ? 'Liked' : 'Like'} count={compact(post.likes)} active={post.isLiked} activeClass="text-brand-red bg-red-soft" onClick={onLike}>
                 <Heart size={19} className={post.isLiked ? 'fill-current' : ''} aria-hidden />
               </ActionButton>
             )}
@@ -837,7 +841,7 @@ export function PostCard({
               </ActionButton>
             ) : null}
           </div>
-          <div className="flex items-center">
+          <div className="contents">
             <ActionButton label={post.isSaved ? 'Saved' : 'Save'} active={post.isSaved} activeClass="text-brand-green-dark bg-green-soft" onClick={onSave}>
               <Bookmark size={19} className={post.isSaved ? 'fill-current' : ''} aria-hidden />
             </ActionButton>
