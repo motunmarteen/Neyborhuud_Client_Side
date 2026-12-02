@@ -121,7 +121,7 @@ function ensureLamps(map: maplibregl.Map) {
       source: 'openmaptiles',
       'source-layer': 'transportation',
       minzoom: 15,
-      filter: ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'minor', 'trunk'], true, false],
+      filter: LAMP_CLASSES,
       paint: {
         'circle-color': '#FFD27A',
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 2.5, 17, 6, 19, 12],
@@ -131,6 +131,34 @@ function ensureLamps(map: maplibregl.Map) {
     },
     before,
   );
+}
+
+const LAMP_CLASSES: maplibregl.FilterSpecification = ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'minor', 'trunk'], true, false];
+let lampOutages: Array<{ lat: number; lng: number; radiusM: number }> = [];
+
+/** Street lamps go dark where neighbours report no light (owner report 2026-12-02). */
+export function setLampOutages(map: maplibregl.Map, zones: Array<{ lat: number; lng: number; radiusM: number }>) {
+  lampOutages = zones;
+  if (!map.getLayer('street-lamps')) return;
+  if (!zones.length) {
+    map.setFilter('street-lamps', LAMP_CLASSES);
+    return;
+  }
+  // A rough circle (16 points) around each outage.
+  const circle = (z: { lat: number; lng: number; radiusM: number }) => {
+    const dLat = z.radiusM / 111_320;
+    const dLng = z.radiusM / (111_320 * Math.cos((z.lat * Math.PI) / 180));
+    const ring = Array.from({ length: 17 }, (_, i) => {
+      const a = (i % 16) * ((2 * Math.PI) / 16);
+      return [z.lng + dLng * Math.cos(a), z.lat + dLat * Math.sin(a)];
+    });
+    return [ring];
+  };
+  map.setFilter('street-lamps', [
+    'all',
+    LAMP_CLASSES,
+    ['!', ['within', { type: 'MultiPolygon', coordinates: zones.map(circle) }]],
+  ] as unknown as maplibregl.FilterSpecification);
 }
 
 /** Apply the light of the hour to the map. Cheap enough to call every minute. */
@@ -161,6 +189,8 @@ export function applyMapLight(map: maplibregl.Map, dark: number) {
   }
   // Street lamps come on from dusk.
   ensureLamps(map);
+  // A lamp layer made after the outages arrived still skips the dark areas.
+  if (lampOutages.length) setLampOutages(map, lampOutages);
   const lamps = Math.max(0, (t - 0.3) / 0.7);
   map.setPaintProperty('street-lamps', 'circle-opacity', lamps * 0.85);
   map.setLayoutProperty('street-lamps', 'visibility', lamps > 0 ? 'visible' : 'none');

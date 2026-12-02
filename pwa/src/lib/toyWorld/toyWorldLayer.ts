@@ -27,7 +27,7 @@ import { livingAgents } from '@/lib/livingRegistry';
 import type { AgentKind } from '@/lib/livingMap';
 import { hash01 } from './shapes';
 import { createBillboards } from './billboards';
-import { TOY_LAYER_ID, toyDarkOf, type ToyBillboard, type ToyWorldLayer } from './constants';
+import { TOY_LAYER_ID, toyDarkOf, toyOutagesOf, type OutageZone, type ToyBillboard, type ToyWorldLayer } from './constants';
 
 export { TOY_LAYER_ID, type ToyWorldLayer } from './constants';
 
@@ -82,6 +82,9 @@ export function createToyWorldLayer({ lite = false }: { lite?: boolean } = {}): 
   const shadowMat = new THREE.MeshBasicMaterial({ color: '#1D2433', transparent: true, opacity: 0.13, depthWrite: false });
   const windowMat = new THREE.MeshLambertMaterial({ color: '#2B3A55', emissive: '#000000' });
   const doorMat = new THREE.MeshLambertMaterial({ color: '#7A5233' });
+  // Windows where neighbours report no light: never lit (owner report 2026-12-02).
+  const unlitMat = new THREE.MeshLambertMaterial({ color: '#1F2A3F', emissive: '#000000' });
+  let outages: OutageZone[] = [];
 
   let built: Built | null = null;
   let dark = 0;
@@ -366,7 +369,11 @@ export function createToyWorldLayer({ lite = false }: { lite?: boolean } = {}): 
       inst.renderOrder = 3;
       group.add(inst);
     };
-    place(winList, windowMat);
+    // Inside a "No light" area the windows stay dark; everywhere else they light up at night.
+    const zones = outages.map((o) => ({ ...toLocal(o.lng, o.lat), r: o.radiusM }));
+    const inOutage = (w: (typeof wins)[number]) => zones.some((z) => Math.hypot(w.x - z.x, w.z - z.z) <= z.r);
+    place(zones.length ? winList.filter((w) => !inOutage(w)) : winList, windowMat);
+    if (zones.length) place(winList.filter(inOutage), unlitMat);
     place(doorList, doorMat);
 
     // Palm trees on the empty lots.
@@ -430,6 +437,7 @@ export function createToyWorldLayer({ lite = false }: { lite?: boolean } = {}): 
       renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: !lite });
       // Lighting as the sky says now (the layer may load after the sky has set it).
       dark = toyDarkOf(m);
+      outages = toyOutagesOf(m);
       applyDark();
       renderer.autoClear = false;
       // The plain extruded blocks are replaced by the models.
@@ -475,6 +483,15 @@ export function createToyWorldLayer({ lite = false }: { lite?: boolean } = {}): 
       if (!map || !billboards.root.visible) return null;
       const c = map.getCanvas();
       return billboards.pick(point, c.clientWidth, c.clientHeight);
+    },
+    setOutages(z: OutageZone[]) {
+      const same = JSON.stringify(z) === JSON.stringify(outages);
+      outages = z;
+      if (same || !map) return;
+      // Rebuild so the windows move between lit and unlit.
+      built = null;
+      onIdle();
+      map.triggerRepaint();
     },
     setDark(d: number) {
       dark = d;

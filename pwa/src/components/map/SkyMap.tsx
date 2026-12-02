@@ -22,6 +22,7 @@ import { applyMapLight } from '@/lib/mapNight';
 import { useLivingMap } from '@/hooks/useLivingMap';
 import type { Jam } from '@/lib/livingMap';
 import { setToyDark } from '@/lib/toyWorld/constants';
+import { usePowerOutages } from '@/hooks/usePowerOutages';
 
 /** Night for the toy-world models: lit windows, dimmer sun (remembered for a late layer). */
 const toyDark = setToyDark;
@@ -113,6 +114,8 @@ export function SkyMap({ center, zoom, hour, label, className = '', onReady, onS
   const look = wx ? weatherLook(wx) : NO_WEATHER;
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapObj, setMapObj] = useState<maplibregl.Map | null>(null);
+  // Houses stay dark where neighbours report no light (2026-12-02).
+  usePowerOutages(mapObj);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     if (hour != null) return;

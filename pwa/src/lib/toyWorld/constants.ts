@@ -26,7 +26,12 @@ export type ToyWorldLayer = maplibregl.CustomLayerInterface & {
   setBillboards: (list: ToyBillboard[]) => void;
   /** The 3D billboard under a point in the map canvas (CSS px), if any. */
   pickBillboard: (point: { x: number; y: number }) => string | null;
+  /** Areas where neighbours say the light is off: windows there stay dark at night. */
+  setOutages: (zones: OutageZone[]) => void;
 };
+
+/** A "No light" area from GET /geo/power-status (owner report 2026-12-02). */
+export type OutageZone = { lat: number; lng: number; radiusM: number };
 
 /** The toy-world layer on this map, once it has loaded. */
 export function toyLayerOf(map: maplibregl.Map): ToyWorldLayer | undefined {
@@ -44,4 +49,16 @@ export function setToyDark(map: maplibregl.Map, dark: number) {
 
 export function toyDarkOf(map: maplibregl.Map): number {
   return darkByMap.get(map) ?? 0;
+}
+
+const outagesByMap = new WeakMap<maplibregl.Map, OutageZone[]>();
+
+/** Where the light is off. Remembered, so a layer that loads later starts right. */
+export function setToyOutages(map: maplibregl.Map, zones: OutageZone[]) {
+  outagesByMap.set(map, zones);
+  toyLayerOf(map)?.setOutages(zones);
+}
+
+export function toyOutagesOf(map: maplibregl.Map): OutageZone[] {
+  return outagesByMap.get(map) ?? [];
 }
