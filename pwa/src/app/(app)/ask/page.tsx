@@ -40,6 +40,7 @@ const EXPLORE_TILES = [
   { href: '/events', icon: '🎉', key: 'events' },
   { href: '/jobs', icon: '💼', key: 'jobs' },
   { href: '/fyi', icon: '📢', key: 'notices' },
+  { href: '/lost-found', icon: '🔎', key: 'lostFound' },
   { href: '/communities', icon: '🏘️', key: 'estates' },
   { href: '/help-request', icon: '🙏', key: 'help' },
   { href: '/way', icon: '🧭', key: 'way' },

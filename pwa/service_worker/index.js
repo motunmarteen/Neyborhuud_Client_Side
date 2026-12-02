@@ -62,7 +62,7 @@ function resolveUrl(data) {
     case "community_post":
     case "post_reaction":
     case "comment":
-      return data.postId ? "/feed/" + data.postId : "/feed";
+      return data.postId ? "/feed?post=" + data.postId : "/feed";
     case "marketplace":
       return data.listingId
         ? "/marketplace/" + data.listingId

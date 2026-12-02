@@ -8,6 +8,7 @@ import {
   FileWarning,
   ShieldAlert,
   Building2,
+  SearchCheck,
 } from 'lucide-react';
 
 /** Community utilities grouped under one “Local Huud” menu (sidebar + explore). */
@@ -15,7 +16,7 @@ export const LOCAL_HUUD_MENU = {
   id: 'local-huud',
   label: 'Local Huud',
   Icon: Building2,
-  description: '7 services in your Huud',
+  description: '8 services in your Huud',
 } as const;
 
 export type LocalHuudLink = {
@@ -31,6 +32,7 @@ export const LOCAL_HUUD_LINKS: LocalHuudLink[] = [
   { Icon: Briefcase, label: 'Work & Gigs', type: 'job', href: '/work' },
   { Icon: Calendar, label: 'Events', type: 'event', href: '/events' },
   { Icon: ShoppingBag, label: 'Marketplace', type: 'marketplace', href: '/marketplace' },
+  { Icon: SearchCheck, label: 'Lost & Found', type: 'lost_found', href: '/lost-found' },
   { Icon: FileWarning, label: 'Incident Reports', type: 'incident', href: '/incident-reports' },
   { Icon: ShieldAlert, label: 'Community Alerts', type: 'emergency', href: '/community-emergency' },
 ];

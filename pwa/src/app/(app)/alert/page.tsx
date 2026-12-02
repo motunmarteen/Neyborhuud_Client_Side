@@ -140,7 +140,7 @@ export default function AlertsPage() {
               {live.map((a) => (
                 <Row
                   key={a._id}
-                  href={`/feed/${a._id}`}
+                  href={`/feed?post=${a._id}`}
                   icon={ICON[a.emergencyType ?? ''] ?? '🚨'}
                   title={a.title || a.body || 'Alert'}
                   sub={[a.location?.address || a.location?.lga, formatTimeAgo(a.createdAt)].filter(Boolean).join(' · ')}

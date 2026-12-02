@@ -3,7 +3,7 @@
 /**
  * Feed composer and "what to show" tabs, from the agreed mockup:
  *   "What is happening around you?  + Post"
- *   For you · Safety · FYI · Posts · Market · Work · Events · Help · Polls · News
+ *   For you · Safety · FYI · Lost & Found · Posts · Market · Work · Events · Help · Polls · News
  * Tabs set ?type= on /feed (News opens the news page).
  */
 
@@ -14,6 +14,8 @@ export const FEED_TABS: { id: string; label: string; type?: string; href?: strin
   { id: 'all', label: 'For you' },
   { id: 'safety', label: '🛡️ Safety', type: 'emergency' },
   { id: 'fyi', label: '📢 FYI', type: 'fyi' },
+  // Owner 2026-12-02: people miss Lost & Found unless it sits with Market, Events and FYI.
+  { id: 'lost', label: '🔎 Lost & Found', href: '/lost-found' },
   { id: 'post', label: '✏️ Posts', type: 'post' },
   { id: 'market', label: '🛒 Market', type: 'marketplace' },
   { id: 'work', label: '💼 Work', type: 'job' },

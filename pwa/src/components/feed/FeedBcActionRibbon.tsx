@@ -18,6 +18,7 @@ import {
   Clock,
   Crown,
   CreditCard,
+  SearchCheck,
 } from 'lucide-react';
 import { Eli5Tooltip } from '@/components/ui/Eli5Tooltip';
 import { DEMO_MODE } from '@/lib/demoMode';
@@ -26,6 +27,7 @@ const QUICK_CATEGORIES = [
   { label: 'Marketplace', href: '/marketplace', Icon: ShoppingBag, color: 'text-emerald-600', bg: 'bg-emerald-50' },
   { label: 'Gigs & Work', href: '/jobs', Icon: Briefcase, color: 'text-amber-600', bg: 'bg-amber-50' },
   { label: 'FYI Bulletins', href: '/fyi', Icon: Megaphone, color: 'text-blue-600', bg: 'bg-blue-50' },
+  { label: 'Lost & Found', href: '/lost-found', Icon: SearchCheck, color: 'text-teal-600', bg: 'bg-teal-50' },
   { label: 'Huud Events', href: '/events', Icon: Calendar, color: 'text-purple-600', bg: 'bg-purple-50' },
   { label: 'Help Requests', href: '/help-request', Icon: HeartHandshake, color: 'text-rose-600', bg: 'bg-rose-50' },
   { label: 'Safety Watch', href: '/safety', Icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50' },
