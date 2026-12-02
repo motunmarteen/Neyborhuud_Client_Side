@@ -6,6 +6,7 @@
 
 'use client';
 
+import { useCardActions } from '@/hooks/useCardActions';
 import { AvatarDuo } from '@/components/avatar/AvatarDuo';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -412,6 +413,7 @@ export default function ProfilePage() {
   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   // Handle like/unlike
+  const cardActions = useCardActions();
   const handleLike = async (post: Post) => {
     try {
       if (post.isLiked) {
@@ -1585,10 +1587,10 @@ export default function ProfilePage() {
                         key={post.id}
                         post={post}
                         currentUserId={currentUser?.id}
-                        onLike={() => handleLike(post)}
+                        onLike={() => cardActions.like(post)}
                         onComment={() => openPostDetails(post.id)}
                         onShare={() => {}}
-                        onSave={() => handleSave(post)}
+                        onSave={(next) => cardActions.save(post, next)}
                         onReport={(id) => setReportingPostId(id)}
                         onCardClick={() => openPostDetails(post.id)}
                       />

@@ -31,18 +31,18 @@ import { StickerReplySheet } from '@/components/feed/StickerReplySheet';
 
 interface XPostCardProps {
   post: Post;
-  onLike: () => void;
+  onLike: () => void | Promise<unknown>;
   onComment: () => void;
   onShare: () => void;
-  onSave: () => void;
-  onEmergencyAction?: (action: string) => void;
+  onSave: (next: boolean) => void | Promise<unknown>;
+  onEmergencyAction?: (action: string) => unknown;
   onCardClick?: () => void;
   currentUserId?: string;
   onEdit?: (post: Post) => void;
   onDelete?: (postId: string) => void;
   onReport?: (postId: string) => void;
   onPin?: (postId: string) => void;
-  onHelpful?: () => void;
+  onHelpful?: () => void | Promise<unknown>;
   onReposted?: () => void;
   userLocation?: { lat: number; lng: number } | null;
   onFeedPreferenceApplied?: (postId: string, signal: 'not_interested' | 'hide') => void;
@@ -107,9 +107,10 @@ export function XPostCard({
   const isNewLostFound = kind === 'lost_found' && !!post.metadata?.lostFound;
   const shown: Post = pollOverride ? { ...post, metadata: { ...post.metadata, poll: pollOverride } } : post;
 
-  const handleInstantRepost = async () => {
+  // `next` comes from the card's own instant state (post.isShared can be stale), 2026-12-02.
+  const handleInstantRepost = async (next: boolean) => {
     try {
-      if (post.isShared) {
+      if (!next) {
         await unsharePost(post.id);
         toast.success('Repost removed');
       } else {
@@ -118,7 +119,7 @@ export function XPostCard({
       }
       onReposted?.();
     } catch (err) {
-      toast.error(apiMessage(err, 'Action failed. Try again.'));
+      throw new Error(apiMessage(err, 'That did not work. Try again.'));
     }
   };
 
@@ -127,7 +128,7 @@ export function XPostCard({
       const before = (pollOverride ?? (post.metadata?.poll as PostPoll | undefined))?.myVote;
       const poll = await votePoll(postId, optionIndex);
       setPollOverride(poll as unknown as PostPoll);
-      if (before == null) nhToast.thanks({ emoji: '📊', title: 'You don vote. Thank you!', sub: 'You can change your vote until the poll closes.' });
+      if (before == null) nhToast.thanks({ emoji: '📊', title: 'Your vote is in. Thank you!', sub: 'You can change your vote until the poll closes.' });
     } catch (err) {
       toast.error(apiMessage(err, 'Your vote was not counted. Try again.'));
     }

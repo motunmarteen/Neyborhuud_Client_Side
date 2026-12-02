@@ -23,7 +23,8 @@
  */
 
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import {
   Bookmark,
   Check,
@@ -31,6 +32,7 @@ import {
   Loader2,
   MapPin,
   MessageCircle,
+  MoreHorizontal,
   Pin,
   Repeat2,
   Share2,
@@ -41,11 +43,9 @@ import {
   Users,
 } from 'lucide-react';
 import type { MediaItem, Post, PostAuthor } from '@/types/api';
-import { Card } from '@/components/ui/Card';
 import { Chip, type ChipTone } from '@/components/ui/Chip';
 import { Button } from '@/components/ui/Button';
 import { PhotoCarousel } from '@/components/feed/PhotoCarousel';
-import { PostCardMenuIcon } from '@/components/feed/PostCardMenuIcon';
 import { PostCardVerificationBadge } from '@/components/feed/PostCardVerificationBadge';
 import { formatNaira } from '@/lib/currency';
 import { renderFormattedText } from '@/lib/renderFormattedText';
@@ -77,18 +77,21 @@ export type PostPoll = {
 
 export type PostCardProps = {
   post: Post;
-  onLike: () => void;
+  /** May return a promise: if it rejects, the card goes back and says so. */
+  onLike: () => void | Promise<unknown>;
   onComment: () => void;
   onShare: () => void;
-  onSave: () => void;
-  onRepost?: () => void;
+  /** `next` is true to save, false to unsave (the card's own state, never stale). */
+  onSave: (next: boolean) => void | Promise<unknown>;
+  /** `next` is true to repost, false to undo. */
+  onRepost?: (next: boolean) => void | Promise<unknown>;
   /** Reply with one of your avatar stickers. */
   onSticker?: () => void;
-  onHelpful?: () => void;
+  onHelpful?: () => void | Promise<unknown>;
   onMenu?: () => void;
   onCardClick?: () => void;
   onPrimaryAction?: (action: PostPrimaryAction) => void;
-  onEmergencyAction?: (action: EmergencyAction) => void;
+  onEmergencyAction?: (action: EmergencyAction) => unknown;
   onVote?: (optionIndex: number) => void;
   /** Open the original post inside a repost-with-comment. */
   onOpenQuoted?: () => void;
@@ -163,44 +166,6 @@ function InfoRow({ icon, children }: { icon: ReactNode; children: ReactNode }) {
       <span className="mt-0.5 shrink-0 text-muted" aria-hidden>{icon}</span>
       <span className="min-w-0">{children}</span>
     </p>
-  );
-}
-
-function ActionButton({
-  label,
-  count,
-  active,
-  activeClass,
-  onClick,
-  children,
-}: {
-  label: string;
-  count?: string;
-  active?: boolean;
-  activeClass: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      aria-label={count ? `${label}, ${count}` : label}
-      aria-pressed={active}
-      className={`flex min-h-12 min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-        active ? activeClass : 'text-muted hover:bg-background hover:text-navy'
-      }`}
-    >
-      {/* Icon with its count, and a short word under it, like the bottom bar (owner review 2026-12-02). */}
-      <span className="inline-flex items-center gap-1 text-[13px] font-bold tabular-nums">
-        {children}
-        {count ? <span>{count}</span> : null}
-      </span>
-      <span className="text-[11px] font-semibold leading-none">{label}</span>
-    </button>
   );
 }
 
@@ -439,17 +404,33 @@ const SEVERITY: Record<string, { label: string; tone: ChipTone }> = {
   low: { label: 'Low', tone: 'neutral' },
 };
 
-function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: EmergencyAction) => void }) {
+function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: EmergencyAction) => unknown }) {
   const sev = SEVERITY[post.severity ?? ''] ?? null;
-  const confirmed = post.confirmDisputeAction === 'confirm';
-  const disputed = post.confirmDisputeAction === 'dispute';
+  // Instant on the card (owner review 2026-12-02), kept in step with fresh data, undone on failure.
+  const [cd, setCd] = useState<'confirm' | 'dispute' | null>(post.confirmDisputeAction ?? null);
+  const [safe, setSafe] = useState(!!post.isSafe);
+  const [nearby, setNearby] = useState(!!post.isNearby);
+  useEffect(() => setCd(post.confirmDisputeAction ?? null), [post.confirmDisputeAction]);
+  useEffect(() => setSafe(!!post.isSafe), [post.isSafe]);
+  useEffect(() => setNearby(!!post.isNearby), [post.isNearby]);
   const btn = (on: boolean) =>
-    `inline-flex min-h-11 items-center justify-center gap-1 rounded-full border px-3 text-[13px] font-bold transition-colors ${
+    `inline-flex min-h-10 items-center justify-center gap-1 rounded-full border px-3 text-[13px] font-bold transition-colors ${
       on ? 'border-transparent bg-navy text-white' : 'border-line bg-white text-navy hover:bg-background'
     }`;
-  const fire = (a: EmergencyAction) => (e: React.MouseEvent) => {
+  const fire = (a: EmergencyAction) => async (e: React.MouseEvent) => {
     e.stopPropagation();
-    onAction?.(a);
+    const before = { cd, safe, nearby };
+    if (a === 'confirm' || a === 'dispute') setCd(cd === a ? null : a);
+    if (a === 'safe') setSafe(!safe);
+    if (a === 'nearby') setNearby(!nearby);
+    try {
+      await onAction?.(a);
+    } catch {
+      setCd(before.cd);
+      setSafe(before.safe);
+      setNearby(before.nearby);
+      toast.error('That did not save. Try again.');
+    }
   };
   return (
     <div className="flex flex-col gap-2.5">
@@ -460,10 +441,10 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
       </div>
       <p className="text-xs font-bold text-muted">Are you around there? Help your neighbours know what is happening.</p>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={fire('confirm')} aria-pressed={confirmed} className={btn(confirmed)}>✓ It&apos;s true</button>
-        <button type="button" onClick={fire('dispute')} aria-pressed={disputed} className={btn(disputed)}>✗ Not true</button>
-        <button type="button" onClick={fire('safe')} aria-pressed={!!post.isSafe} className={btn(!!post.isSafe)}>🙋🏾 I&apos;m safe</button>
-        <button type="button" onClick={fire('nearby')} aria-pressed={!!post.isNearby} className={btn(!!post.isNearby)}>📍 I&apos;m nearby</button>
+        <button type="button" onClick={fire('confirm')} aria-pressed={cd === 'confirm'} className={btn(cd === 'confirm')}>✓ It&apos;s true</button>
+        <button type="button" onClick={fire('dispute')} aria-pressed={cd === 'dispute'} className={btn(cd === 'dispute')}>✗ Not true</button>
+        <button type="button" onClick={fire('safe')} aria-pressed={safe} className={btn(safe)}>🙋🏾 I&apos;m safe</button>
+        <button type="button" onClick={fire('nearby')} aria-pressed={nearby} className={btn(nearby)}>📍 I&apos;m nearby</button>
       </div>
     </div>
   );
@@ -550,6 +531,108 @@ function primaryFor(kind: PostKind, post: Post): { action: PostPrimaryAction; la
 }
 
 // ── Card ─────────────────────────────────────────────────────────────────────
+//
+// Rebuilt 2026-12-02 (owner: "a complete rebuild like Twitter"; taps did not show, repost never
+// changed colour). Layout: avatar column | name, @handle · time, ⋯ / kind label / text / details /
+// photos / main button / action bar. Every action answers at once on the card (colour, filled icon,
+// count) and goes back with a message if the server says no.
+
+/** What each kind of post is called on the card, with its colour. */
+const KIND_LINE: Partial<Record<PostKind, { icon: string; label: string; cls: string }>> = {
+  fyi: { icon: '📢', label: 'FYI', cls: 'text-[#2A6FB0]' },
+  lost_found: { icon: '🔎', label: 'Lost & Found', cls: 'text-[#2A6FB0]' },
+  poll: { icon: '📊', label: 'Poll', cls: 'text-[#B7791F]' },
+  emergency: { icon: '🚨', label: 'Safety alert', cls: 'text-[#C2353A]' },
+  marketplace: { icon: '🛒', label: 'For sale', cls: 'text-brand-green-dark' },
+  job: { icon: '💼', label: 'Job', cls: 'text-[#4A5A80]' },
+  event: { icon: '🎉', label: 'Event', cls: 'text-[#7A4FD8]' },
+  services: { icon: '🛠️', label: 'Service', cls: 'text-[#4A5A80]' },
+  help_request: { icon: '🙏', label: 'Needs help', cls: 'text-[#6D4BD8]' },
+};
+
+type Tone = 'red' | 'green' | 'blue';
+const TONE: Record<Tone, { on: string; hover: string }> = {
+  red: { on: 'text-[#E0245E]', hover: 'hover:text-[#E0245E] hover:bg-[#E0245E]/10' },
+  green: { on: 'text-brand-green-dark', hover: 'hover:text-brand-green-dark hover:bg-green-soft' },
+  blue: { on: 'text-[#1D9BF0]', hover: 'hover:text-[#1D9BF0] hover:bg-[#1D9BF0]/10' },
+};
+
+/** One action in the bar: icon and count, coloured when on, a small pop when turned on. */
+function BarButton({
+  label,
+  count,
+  on,
+  tone,
+  onClick,
+  icon,
+  busy,
+}: {
+  label: string;
+  count?: number;
+  on?: boolean;
+  tone: Tone;
+  onClick: () => void;
+  icon: (on: boolean) => ReactNode;
+  busy?: boolean;
+}) {
+  const [pop, setPop] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!on) {
+          setPop(true);
+          window.setTimeout(() => setPop(false), 260);
+        }
+        onClick();
+      }}
+      disabled={busy}
+      aria-label={count ? `${label}, ${count}` : label}
+      aria-pressed={on}
+      className={`group -my-1 inline-flex min-h-10 items-center gap-1 rounded-full pr-2 text-[13px] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 ${
+        on ? `${TONE[tone].on} font-bold` : 'text-muted'
+      } ${TONE[tone].hover.split(' ')[0]}`}
+    >
+      <span
+        className={`grid h-9 w-9 place-items-center rounded-full transition-transform ${TONE[tone].hover.split(' ').slice(1).join(' ')} ${
+          pop ? 'motion-safe:scale-125' : ''
+        }`}
+      >
+        {icon(!!on)}
+      </span>
+      {count ? <span className="-ml-1">{compact(count)}</span> : null}
+    </button>
+  );
+}
+
+/** Local, instant state for a toggle + its count, kept in step with fresh data from the server. */
+function useToggle(serverOn: boolean, serverCount: number) {
+  const [on, setOn] = useState(serverOn);
+  const [count, setCount] = useState(serverCount);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    setOn(serverOn);
+    setCount(serverCount);
+  }, [serverOn, serverCount]);
+  const flip = async (action: ((next: boolean) => unknown) | undefined, failText: string) => {
+    if (!action || busy) return;
+    const was = on;
+    setOn(!was);
+    setCount((n) => Math.max(0, n + (was ? -1 : 1)));
+    setBusy(true);
+    try {
+      await action(!was);
+    } catch (e) {
+      setOn(was);
+      setCount((n) => Math.max(0, n + (was ? 1 : -1)));
+      toast.error(e instanceof Error && e.message ? e.message : failText);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { on, count, busy, flip };
+}
 
 export function PostCard({
   post,
@@ -589,14 +672,20 @@ export function PostCard({
       : null;
 
   const kind = getPostKind(post);
-  const badge = KIND_BADGE[kind];
+  const kindLine = KIND_LINE[kind];
   const primary = primaryFor(kind, post);
   const isEmergency = kind === 'emergency';
-  const helpfulKind = kind === 'fyi' || kind === 'lost_found';
+  const helpfulKind = (kind === 'fyi' || kind === 'lost_found') && !!onHelpful;
   const poll = (post.metadata?.poll as PostPoll | undefined) ?? null;
 
+  // Instant on-card state (owner 2026-12-02: likes and reposts did not visibly change).
+  const like = useToggle(!!post.isLiked, Number(post.likes) || 0);
+  const helpful = useToggle(!!post.isHelpful, Number(post.helpfulCount) || 0);
+  const repost = useToggle(!!post.isShared, Number(post.shares) || 0);
+  const save = useToggle(!!post.isSaved, 0);
+
   const text = (post.content || post.body || '').trim();
-  const isLong = text.length > 260;
+  const isLong = text.length > 280;
 
   const media: MediaEntry[] = Array.isArray(post.media)
     ? post.media
@@ -615,19 +704,13 @@ export function PostCard({
     : isEmergency ? <EmergencyBlock post={post} onAction={onEmergencyAction} />
     : null;
 
-  // Listings lead with the photo and price; everything else leads with the words.
-  const photosFirst = kind === 'marketplace';
-
+  // Tapping anywhere on the post (not a button, link, field or video) opens it.
   const handleCardClick = (e: React.MouseEvent) => {
     const t = e.target as HTMLElement;
-    if (!t.closest('button, a, video, [role="button"]')) onCardClick?.();
+    if (t.closest('button, a, video, input, textarea, select, [role="button"], [role="dialog"]')) return;
+    if (window.getSelection?.()?.toString()) return; // selecting text is not a tap
+    onCardClick?.();
   };
-
-  const photos = media.length ? (
-    <div className="mt-3">
-      <PhotoCarousel items={media} alt={text ? text.slice(0, 80) : `Post by ${name}`} />
-    </div>
-  ) : null;
 
   const avatarEl = isAnonymous || !username ? (
     <span className="grid h-11 w-11 place-items-center rounded-full bg-background text-lg" aria-hidden>👤</span>
@@ -641,216 +724,231 @@ export function PostCard({
   );
 
   return (
-    <Card padding="none" className="w-full overflow-hidden shadow-[0_3px_14px_rgba(29,36,51,0.10)] ring-1 ring-[rgba(29,36,51,0.06)]" onClick={handleCardClick}>
-      <article aria-label={`${badge ? badge.label + ' from' : 'Post from'} ${isAnonymous ? 'a neighbour' : name}`}>
-        {/* Pinned / reposted line */}
-        {post.isPinned || post.repostedBy ? (
-          <div className="flex min-w-0 items-center gap-1.5 px-4 pt-3 text-xs font-bold text-muted">
-            {post.isPinned ? (
-              <>
-                <Pin size={13} aria-hidden /> Pinned
-              </>
-            ) : (
+    <article
+      aria-label={`${kindLine ? kindLine.label + ' from' : 'Post from'} ${isAnonymous ? 'a neighbour' : name}`}
+      onClick={handleCardClick}
+      className={`w-full cursor-pointer rounded-2xl bg-white px-3 pb-1.5 pt-3 shadow-[0_1px_3px_rgba(29,36,51,0.08)] ring-1 ring-[rgba(29,36,51,0.06)] transition-colors hover:bg-[#FBFCFD] ${
+        isEmergency ? 'ring-[#C2353A]/30' : ''
+      }`}
+    >
+      {/* Reposted / pinned line, lined up with the text column */}
+      {post.isPinned || post.repostedBy ? (
+        <div className="mb-1 flex min-w-0 items-center gap-1.5 pl-[34px] text-[13px] font-bold text-muted">
+          {post.isPinned ? (
+            <>
+              <Pin size={14} aria-hidden /> Pinned
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenRepostChain?.();
+              }}
+              disabled={!onOpenRepostChain}
+              className="inline-flex min-w-0 items-center gap-1 truncate hover:underline disabled:no-underline"
+            >
+              <Repeat2 size={15} className="shrink-0" aria-hidden /> {post.repostedBy?.name || `@${post.repostedBy?.username}`} reposted
+            </button>
+          )}
+        </div>
+      ) : null}
+
+      <div className="flex gap-3">
+        {/* Avatar column */}
+        <div className="shrink-0">
+          {isAnonymous || !username ? (
+            avatarEl
+          ) : (
+            <Link href={`/profile/${username}`} className="block" aria-label={`${name}'s profile`} onClick={(e) => e.stopPropagation()}>
+              {avatarEl}
+            </Link>
+          )}
+        </div>
+
+        {/* Content column */}
+        <div className="min-w-0 flex-1">
+          <header className="flex min-w-0 items-start gap-1">
+            <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 text-[15px] leading-5">
+              {isAnonymous || !username ? (
+                <span className="truncate font-extrabold text-navy">{isAnonymous ? 'A neighbour' : name}</span>
+              ) : (
+                <Link href={`/profile/${username}`} onClick={(e) => e.stopPropagation()} className="truncate font-extrabold text-navy hover:underline">
+                  {name}
+                </Link>
+              )}
+              <span className="shrink-0"><PostCardVerificationBadge author={author} hidden={isAnonymous} isVerified={author?.isVerified} /></span>
+              {username && !isAnonymous ? <span className="truncate text-[14px] text-muted">@{username}</span> : null}
+              <span className="text-muted" aria-hidden>·</span>
+              <time dateTime={post.createdAt} className="shrink-0 text-[14px] text-muted">{shortTimeAgo(post.createdAt)}</time>
+            </p>
+            {onFollow && !isAnonymous ? (
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onOpenRepostChain?.();
+                  onFollow();
                 }}
-                disabled={!onOpenRepostChain}
-                className="inline-flex min-w-0 items-center gap-1 truncate hover:underline disabled:no-underline"
+                disabled={followPending}
+                aria-label={isFollowing ? `Following ${name}. Tap to unfollow` : `Follow ${name}`}
+                aria-pressed={!!isFollowing}
+                className={`-mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-50 ${
+                  isFollowing ? 'text-brand-green-dark hover:bg-green-soft' : 'text-muted hover:bg-background hover:text-navy'
+                }`}
               >
-                <Repeat2 size={14} className="shrink-0" aria-hidden /> {post.repostedBy?.name || `@${post.repostedBy?.username}`} reposted
+                {followPending ? (
+                  <Loader2 className="h-[17px] w-[17px] motion-safe:animate-spin" aria-hidden />
+                ) : isFollowing ? (
+                  <UserCheck className="h-[17px] w-[17px]" aria-hidden />
+                ) : (
+                  <UserPlus className="h-[17px] w-[17px]" aria-hidden />
+                )}
               </button>
-            )}
-          </div>
-        ) : null}
-
-        {/* Header */}
-        <header className={`flex items-start gap-3 px-4 ${post.isPinned || post.repostedBy ? 'pt-2' : 'pt-3.5'}`}>
-          <div className="relative shrink-0">
-            {isAnonymous || !username ? (
-              avatarEl
-            ) : (
-              <Link href={`/profile/${username}`} className="block" aria-label={`${name}'s profile`} onClick={(e) => e.stopPropagation()}>
-                {avatarEl}
-              </Link>
-            )}
-            {/* What this post is: icon badge on the avatar corner (takes no space in the card) */}
-            {badge ? (
-              <span className="absolute -bottom-1 -right-1.5 grid h-[22px] w-[22px] place-items-center" title={badge.label}>
-                {isEmergency ? (
-                  <span className="absolute inset-0 rounded-full bg-brand-red/50 motion-safe:animate-ping" aria-hidden />
-                ) : null}
-                <span className={`relative grid h-[22px] w-[22px] place-items-center rounded-full text-[12px] leading-none ring-2 ring-white ${badge.bg}`} aria-label={badge.label} role="img">
-                  {badge.icon}
-                </span>
-              </span>
             ) : null}
-          </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onMenu?.();
+              }}
+              aria-label="More options"
+              aria-haspopup="menu"
+              className="-mr-1 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-[#1D9BF0]/10 hover:text-[#1D9BF0]"
+            >
+              <MoreHorizontal size={18} aria-hidden />
+            </button>
+          </header>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex min-w-0 items-center gap-1">
-              <span className="truncate text-[15px] font-extrabold text-navy">{isAnonymous ? 'A neighbour' : name}</span>
-              {/* Verification level (neighbour, business, responder, leader) with its tooltip, as on the old card. */}
-              <span className="shrink-0"><PostCardVerificationBadge author={author} hidden={isAnonymous} isVerified={author?.isVerified} /></span>
-              {onFollow && !isAnonymous ? (
+          {/* What this post is, and where */}
+          {kindLine || area ? (
+            <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[13px] font-bold">
+              {kindLine ? (
+                <span className={`inline-flex items-center gap-1 ${kindLine.cls}`}>
+                  {isEmergency ? <span className="h-2 w-2 rounded-full bg-[#C2353A] motion-safe:animate-pulse" aria-hidden /> : <span aria-hidden>{kindLine.icon}</span>}
+                  {kindLine.label}
+                </span>
+              ) : null}
+              {kindLine && area ? <span className="text-muted" aria-hidden>·</span> : null}
+              {area ? (
+                <span className="inline-flex min-w-0 items-center gap-0.5 truncate font-semibold text-muted">
+                  <MapPin size={12} className="shrink-0" aria-hidden />
+                  {area}
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+
+          {text ? (
+            <div className="mt-1">
+              <div className={`whitespace-pre-wrap break-words text-[15px] leading-[1.45] text-navy ${!expanded && isLong ? 'line-clamp-6' : ''}`}>
+                {renderFormattedText(text, { stopPropagation: true })}
+              </div>
+              {isLong ? (
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onFollow();
+                    setExpanded((v) => !v);
                   }}
-                  disabled={followPending}
-                  aria-label={isFollowing ? `Following ${name}. Tap to unfollow` : `Follow ${name}`}
-                  aria-pressed={!!isFollowing}
-                  className={`tap-target ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-50 ${
-                    isFollowing ? 'text-brand-green-dark hover:text-brand-red' : 'text-muted hover:bg-background hover:text-navy'
-                  }`}
+                  className="mt-0.5 text-[15px] font-bold text-[#1D9BF0] hover:underline"
                 >
-                  {followPending ? (
-                    <Loader2 className="h-[17px] w-[17px] motion-safe:animate-spin" strokeWidth={1.75} aria-hidden />
-                  ) : isFollowing ? (
-                    <UserCheck className="h-[17px] w-[17px]" strokeWidth={1.75} aria-hidden />
-                  ) : (
-                    <UserPlus className="h-[17px] w-[17px]" strokeWidth={1.75} aria-hidden />
-                  )}
+                  {expanded ? 'Show less' : 'Show more'}
                 </button>
               ) : null}
             </div>
-            <p className="flex min-w-0 items-center gap-1 text-[13px] text-muted">
-              {username && !isAnonymous ? <span className="truncate">@{username}</span> : null}
-              {username && !isAnonymous ? <span aria-hidden>·</span> : null}
-              <time dateTime={post.createdAt} className="shrink-0">{shortTimeAgo(post.createdAt)}</time>
-              {area ? (
-                <>
-                  <span aria-hidden>·</span>
-                  <span className="inline-flex min-w-0 items-center gap-0.5 truncate">
-                    <MapPin size={12} className="shrink-0" aria-hidden />
-                    {area}
-                  </span>
-                </>
-              ) : null}
-            </p>
-          </div>
+          ) : null}
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onMenu?.();
-            }}
-            aria-label="More options"
-            aria-haspopup="menu"
-            className="tap-target -mr-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-background hover:text-navy"
-          >
-            <PostCardMenuIcon className="h-5 w-5" />
-          </button>
-        </header>
+          {detail ? <div className="mt-2.5">{detail}</div> : null}
 
-        {photosFirst ? photos : null}
-        {photosFirst && detail ? <div className="px-4 pt-3">{detail}</div> : null}
-
-        {text ? (
-          <div className="px-4 pt-2.5">
-            <div className={`whitespace-pre-wrap break-words text-[15px] leading-[1.5] text-navy ${!expanded && isLong ? 'line-clamp-5' : ''}`}>
-              {renderFormattedText(text, { stopPropagation: true })}
+          {media.length ? (
+            <div className="mt-2.5 overflow-hidden rounded-2xl ring-1 ring-line">
+              <PhotoCarousel items={media} alt={text ? text.slice(0, 80) : `Post by ${name}`} />
             </div>
-            {isLong ? (
-              <button
-                type="button"
+          ) : null}
+
+          {post.quotedPost ? (
+            <div className="mt-2.5">
+              <QuotedPost post={post.quotedPost} onOpen={onOpenQuoted ?? onCardClick} />
+            </div>
+          ) : null}
+
+          {primary && onPrimaryAction ? (
+            <div className="mt-2.5">
+              <Button
+                variant={primary.action === 'going' && isGoing ? 'secondary' : 'soft'}
+                size="sm"
+                fullWidth
                 onClick={(e) => {
                   e.stopPropagation();
-                  setExpanded((v) => !v);
+                  onPrimaryAction(primary.action);
                 }}
-                className="mt-1 text-sm font-extrabold text-brand-green-dark hover:underline"
               >
-                {expanded ? 'Show less' : 'Read more'}
-              </button>
-            ) : null}
-          </div>
-        ) : null}
+                {primary.action === 'going' && isGoing ? '✓ You’re going' : primary.label}
+              </Button>
+            </div>
+          ) : null}
 
-        {!photosFirst && detail ? <div className="px-4 pt-3">{detail}</div> : null}
-        {!photosFirst ? photos : null}
-
-        {/* Repost with comment: the original sits inside as a small framed card */}
-        {post.quotedPost ? (
-          <div className="px-4 pt-3">
-            <QuotedPost post={post.quotedPost} onOpen={onOpenQuoted ?? onCardClick} />
-          </div>
-        ) : null}
-
-        {primary && onPrimaryAction ? (
-          <div className="px-4 pt-3">
-            <Button
-              variant={primary.action === 'going' && isGoing ? 'secondary' : 'soft'}
-              fullWidth
-              onClick={(e) => {
-                e.stopPropagation();
-                onPrimaryAction(primary.action);
-              }}
-            >
-              {primary.action === 'going' && isGoing ? '✓ You’re going' : primary.label}
-            </Button>
-          </div>
-        ) : null}
-
-        {/* Mockup: "📍 See on map". Street block only (~110 m), like the map pins; never for anonymous posts. */}
-        {mapLink && !isAnonymous ? (
-          <div className="px-4 pt-2">
+          {/* Street block only (~110 m), like the map pins; never for anonymous posts. */}
+          {mapLink && !isAnonymous ? (
             <a
               href={mapLink}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex min-h-9 items-center gap-1 rounded-full bg-green-soft px-3 text-xs font-extrabold text-brand-green-dark"
+              className="mt-2 inline-flex min-h-8 items-center gap-1 rounded-full bg-green-soft px-3 text-xs font-extrabold text-brand-green-dark"
             >
               📍 See on map
             </a>
-          </div>
-        ) : null}
+          ) : null}
 
-        <footer className="mt-2 flex items-stretch border-t border-line px-1.5 py-1">
-          <div className="contents">
-            {/* One reaction per card: notices (FYI, lost & found) get "Helpful", everything else "Like". */}
-            {helpfulKind && onHelpful ? (
-              <ActionButton
-                label="Helpful"
-                count={compact(post.helpfulCount as number | undefined)}
-                active={!!post.isHelpful}
-                activeClass="text-brand-green-dark bg-green-soft"
-                onClick={onHelpful}
-              >
-                <ThumbsUp size={18} className={post.isHelpful ? 'fill-current' : ''} aria-hidden />
-              </ActionButton>
-            ) : (
-              <ActionButton label={post.isLiked ? 'Liked' : 'Like'} count={compact(post.likes)} active={post.isLiked} activeClass="text-brand-red bg-red-soft" onClick={onLike}>
-                <Heart size={19} className={post.isLiked ? 'fill-current' : ''} aria-hidden />
-              </ActionButton>
-            )}
-            <ActionButton label="Comment" count={compact(post.comments)} activeClass="" onClick={onComment}>
-              <MessageCircle size={19} aria-hidden />
-            </ActionButton>
-            {onSticker ? (
-              <ActionButton label="Sticker" activeClass="" onClick={onSticker}>
-                <Sticker size={19} aria-hidden />
-              </ActionButton>
-            ) : null}
+          {/* Action bar: reply, repost, like (or helpful), sticker, save, share */}
+          <footer className="mt-1.5 flex max-w-[420px] items-center justify-between -ml-2">
+            <BarButton label="Comment" count={Number(post.comments) || 0} tone="blue" onClick={onComment} icon={() => <MessageCircle size={18} aria-hidden />} />
             {onRepost ? (
-              <ActionButton label="Repost" count={compact(post.shares)} active={post.isShared} activeClass="text-brand-green-dark bg-green-soft" onClick={onRepost}>
-                <Repeat2 size={19} aria-hidden />
-              </ActionButton>
+              <BarButton
+                label={repost.on ? 'Undo repost' : 'Repost'}
+                count={repost.count}
+                on={repost.on}
+                tone="green"
+                busy={repost.busy}
+                onClick={() => void repost.flip((next) => onRepost(next), "Couldn't repost. Try again.")}
+                icon={() => <Repeat2 size={19} aria-hidden />}
+              />
             ) : null}
-          </div>
-          <div className="contents">
-            <ActionButton label={post.isSaved ? 'Saved' : 'Save'} active={post.isSaved} activeClass="text-brand-green-dark bg-green-soft" onClick={onSave}>
-              <Bookmark size={19} className={post.isSaved ? 'fill-current' : ''} aria-hidden />
-            </ActionButton>
-            <ActionButton label="Share" activeClass="" onClick={onShare}>
-              <Share2 size={18} aria-hidden />
-            </ActionButton>
-          </div>
-        </footer>
-      </article>
-    </Card>
+            {helpfulKind ? (
+              <BarButton
+                label={helpful.on ? 'Marked helpful' : 'Helpful'}
+                count={helpful.count}
+                on={helpful.on}
+                tone="green"
+                busy={helpful.busy}
+                onClick={() => (helpful.on ? toast.info('You marked this helpful.') : void helpful.flip(() => onHelpful?.(), "Couldn't save that. Try again."))}
+                icon={(on) => <ThumbsUp size={18} className={on ? 'fill-current' : ''} aria-hidden />}
+              />
+            ) : (
+              <BarButton
+                label={like.on ? 'Liked' : 'Like'}
+                count={like.count}
+                on={like.on}
+                tone="red"
+                busy={like.busy}
+                onClick={() => void like.flip(() => onLike(), "Couldn't like that. Try again.")}
+                icon={(on) => <Heart size={18} className={on ? 'fill-current' : ''} aria-hidden />}
+              />
+            )}
+            {onSticker ? (
+              <BarButton label="Reply with a sticker" tone="blue" onClick={onSticker} icon={() => <Sticker size={18} aria-hidden />} />
+            ) : null}
+            <BarButton
+              label={save.on ? 'Saved' : 'Save'}
+              on={save.on}
+              tone="green"
+              busy={save.busy}
+              onClick={() => void save.flip((next) => onSave(next), "Couldn't save that. Try again.")}
+              icon={(on) => <Bookmark size={18} className={on ? 'fill-current' : ''} aria-hidden />}
+            />
+            <BarButton label="Share" tone="blue" onClick={onShare} icon={() => <Share2 size={17} aria-hidden />} />
+          </footer>
+        </div>
+      </div>
+    </article>
   );
 }

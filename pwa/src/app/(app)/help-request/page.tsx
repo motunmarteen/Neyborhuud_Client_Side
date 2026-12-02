@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useCardActions } from '@/hooks/useCardActions';
 import { useState, useCallback, useRef, Suspense } from 'react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { BrowseEmptyState } from '@/components/layout/BrowseEmptyState';
@@ -14,7 +15,6 @@ import {
 import { HelpRequestCategoryTabs, HelpRequestCategory } from '@/components/help-request/HelpRequestCategoryTabs';
 import CreateHelpRequestModal from '@/components/help-request/CreateHelpRequestModal';
 import { XPostCard } from '@/components/feed/XPostCard';
-import { usePostMutations } from '@/hooks/usePosts';
 import { useAuth } from '@/hooks/useAuth';
 import { useHelpRequestList } from '@/hooks/useHelpRequest';
 import { Post } from '@/types/api';
@@ -24,7 +24,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 function HelpRequestPageInner() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const { user } = useAuth();
-  const { likePost, unlikePost, savePost, unsavePost } = usePostMutations();
+  const cardActions = useCardActions();
   const [categoryFilter, setCategoryFilter] = useState<HelpRequestCategory>('');
   const [commentsPostId, setCommentsPostId] = useState<string | null>(null);
   const [commentsAnchor, setCommentsAnchor] = useState<{ left: number; width: number } | null>(null);
@@ -113,8 +113,8 @@ function HelpRequestPageInner() {
                 <XPostCard
                   post={post}
                   currentUserId={user?.id ? String(user.id) : undefined}
-                  onLike={() => void (post.isLiked ? unlikePost(post.id) : likePost(post.id))}
-                  onSave={() => void (post.isSaved ? unsavePost(post.id) : savePost(post.id))}
+                  onLike={() => cardActions.like(post)}
+                  onSave={(next) => cardActions.save(post, next)}
                   onShare={() => undefined}
                   onComment={() => {
                     const id = postId;

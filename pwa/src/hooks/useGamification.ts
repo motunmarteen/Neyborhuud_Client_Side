@@ -107,7 +107,7 @@ export function useCheckIn(onSuccess?: (data: any) => void, { showToast = true }
       }
       if (showToast) {
         if (data?.alreadyCheckedIn) {
-          nhToast.info("You don check in today already", "Come back tomorrow to keep your streak.");
+          nhToast.info("You have already checked in today", "Come back tomorrow to keep your streak.");
         } else if (data?.coinsEarned > 0) {
           const bonus = data?.bonusCoins > 0 ? ` (with +${data.bonusCoins} streak bonus)` : "";
           const saved = data?.savedByStreakSaver ? " You missed a day, so this week's streak saver kept your streak." : "";

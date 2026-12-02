@@ -195,7 +195,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
     );
     const payload = (res as any)?.data?.data ?? (res as any)?.data ?? res;
     return {
-      link: payload?.link ?? `${window.location.origin}/post/${postId}`,
+      link: payload?.link ?? `${window.location.origin}/feed?post=${postId}`,
       points_earned: Number(payload?.points_earned) || 0,
     };
   };
@@ -363,7 +363,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
           <div className="flex items-center gap-2 rounded-2xl bg-brand-surface  border border-black/[0.08]  p-3">
             <span className="material-symbols-outlined text-[18px] text-[var(--neu-text-muted)] shrink-0">link</span>
             <p className="flex-1 truncate text-xs text-[var(--neu-text-muted)] ">
-              {earnedLink ?? (alert ? `app.neyborhuud.com/alert/${postId}` : `neyborhuud.com/post/${postId}`)}
+              {earnedLink ?? (alert ? `app.neyborhuud.com/alert/${postId}` : `app.neyborhuud.com/feed?post=${postId}`)}
             </p>
             <button
               onClick={handleCopyLink}

@@ -10,7 +10,7 @@ export function ToastDemo() {
       <Button size="sm" onClick={() => nhToast.thanks({ title: 'Well done! Your report reached 23 neighbours', sub: 'Flood · they fit confirm am now', coins: 15 })}>
         Thank-you with HuudCredit
       </Button>
-      <Button size="sm" variant="soft" onClick={() => nhToast.thanks({ emoji: '✅', title: 'Thank you! Neighbours go know say e true', sub: 'Your confirmation helps the alert reach more people.' })}>
+      <Button size="sm" variant="soft" onClick={() => nhToast.thanks({ emoji: '✅', title: 'Thank you! Neighbours will know it is true', sub: 'Your confirmation helps the alert reach more people.' })}>
         Thank-you, no coins
       </Button>
       <Button size="sm" variant="secondary" onClick={() => toast.success('Saved')}>

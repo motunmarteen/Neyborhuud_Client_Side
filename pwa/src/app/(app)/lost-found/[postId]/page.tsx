@@ -8,6 +8,7 @@
  *   then the state of their claim; once returned, neighbours can flag a suspicious return
  */
 
+import { useCardActions } from '@/hooks/useCardActions';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -43,6 +44,7 @@ const STATUS_TEXT: Record<string, { label: string; tone: 'green' | 'amber' | 're
 };
 
 export default function LostFoundItemPage() {
+  const cardActions = useCardActions();
   const { postId } = useParams<{ postId: string }>();
   const router = useRouter();
   const [post, setPost] = useState<Post | null>(null);
@@ -111,12 +113,30 @@ export default function LostFoundItemPage() {
   const { item } = view;
   const open = item.status === 'open' || item.status === 'matched';
   const claimLabel = item.kind === 'found' ? "It's mine" : 'I have it / I saw it';
-  const noop = () => {};
 
   return (
     <AppBrowseLayout>
       <div className="flex flex-col gap-4 pb-6">
-        <PostCard post={post} onLike={noop} onComment={() => router.push(`/feed?postId=${postId}`)} onShare={noop} onSave={noop} />
+        {/* Real actions (they were placeholders that did nothing, owner review 2026-12-02). */}
+        <PostCard
+          post={post}
+          onLike={() => cardActions.like(post)}
+          onHelpful={() => cardActions.helpful(post)}
+          onSave={(next) => cardActions.save(post, next)}
+          onComment={() => router.push(`/feed?post=${postId}`)}
+          onShare={async () => {
+            const url = `${window.location.origin}/feed?post=${postId}`;
+            try {
+              if (navigator.share) await navigator.share({ title: 'Lost & Found on NeyborHuud', url });
+              else {
+                await navigator.clipboard.writeText(url);
+                nhToast.success('Link copied');
+              }
+            } catch {
+              /* closed the share sheet */
+            }
+          }}
+        />
 
         {/* ── The person who posted ── */}
         {view.isPoster ? (

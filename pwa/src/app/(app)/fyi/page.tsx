@@ -4,6 +4,7 @@
 
 'use client';
 
+import { useCardActions } from '@/hooks/useCardActions';
 import { useState, useCallback, useRef, Suspense } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
@@ -95,6 +96,8 @@ function FYIPageInner() {
     queryClient.invalidateQueries({ queryKey: ['fyi'] });
     queryClient.invalidateQueries({ queryKey: ['locationFeed'] });
   };
+  // Shared card actions: instant on the card, honest about failures (2026-12-02).
+  const cardActions = useCardActions();
   const toggleHelpful = async (post: Post) => {
     const was = post.isHelpful === true;
     patchFyi(post.id, (p) => ({ ...p, isHelpful: !was, helpfulCount: Math.max(0, ((p.helpfulCount as number | undefined) ?? 0) + (was ? -1 : 1)) }));
@@ -167,9 +170,9 @@ function FYIPageInner() {
                 <XPostCard
                   post={post}
                   currentUserId={user?.id}
-                  onLike={() => void toggleLike(post)}
-                  onHelpful={() => void toggleHelpful(post)}
-                  onSave={() => void toggleSave(post)}
+                  onLike={() => cardActions.like(post)}
+                  onHelpful={() => cardActions.helpful(post)}
+                  onSave={(next) => cardActions.save(post, next)}
                   onShare={() => undefined}
                   onComment={() => {
                     const el = document.querySelector(`[data-comment-anchor="post-${post.id}"]`) as HTMLElement | null;

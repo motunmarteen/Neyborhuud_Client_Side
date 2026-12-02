@@ -1,5 +1,7 @@
 'use client';
 
+import { useCardActions } from '@/hooks/useCardActions';
+import { ReportModal } from './ReportModal';
 import React, { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -43,7 +45,8 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
     const { data: details, isLoading, isError, error } = usePost(postId);
     const modalRef = useRef<HTMLDivElement>(null);
     const queryClient = useQueryClient();
-    const { likePost, unlikePost, savePost } = usePostMutations();
+    const cardActions = useCardActions();
+    const [reportingId, setReportingId] = useState<string | null>(null);
     const [showShare, setShowShare] = useState(false);
     const [showEditHistory, setShowEditHistory] = useState(false);
     const [editHistory, setEditHistory] = useState<Array<{ _id: string; title?: string; body: string; editReason?: string; versionNumber: number; createdAt: string }>>([]);
@@ -160,22 +163,27 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <XPostCard
                                         post={details.content}
                                         currentUserId={currentUserId || undefined}
-                                        onLike={() => {
-                                            const id = details.content.id;
-                                            if (details.content.isLiked) void unlikePost(id);
-                                            else void likePost(id);
-                                        }}
+                                        onLike={() => cardActions.like(details.content)}
                                         onComment={() => {
                                             const commentInput = document.querySelector('textarea[placeholder="Write a comment"]') as HTMLTextAreaElement;
                                             if (commentInput) commentInput.focus();
                                         }}
                                         onShare={() => setShowShare(true)}
-                                        onSave={() => void savePost(details.content.id)}
-                                        onEdit={() => {}}
-                                        onDelete={() => {}}
-                                        onReport={() => {}}
-                                        onPin={() => {}}
-                                        onEmergencyAction={() => {}}
+                                        onSave={(next) => cardActions.save(details.content, next)}
+                                        onHelpful={() => cardActions.helpful(details.content)}
+                                        onDelete={async (id) => {
+                                            if (!window.confirm('Delete this post? This cannot be undone.')) return;
+                                            try {
+                                                await contentService.deletePost(id);
+                                                toast.success('Post deleted');
+                                                void queryClient.invalidateQueries({ queryKey: ['locationFeed'] });
+                                                onClose();
+                                            } catch {
+                                                toast.error('The post was not deleted. Try again.');
+                                            }
+                                        }}
+                                        onReport={(id) => setReportingId(id)}
+                                        onEmergencyAction={(a) => cardActions.emergency(details.content, a)}
                                     />
                                 </div>
                                 <div className="px-4">

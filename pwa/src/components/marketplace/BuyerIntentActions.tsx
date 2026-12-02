@@ -382,7 +382,7 @@ export function BuyerIntentActions({
         // offer is normal, not an error.
         toast.success(
           reused
-            ? "You don already price this item. Opening your offer…"
+            ? "You have already made an offer on this item. Opening your offer…"
             : `${getOfferToast({ action: 'new', amount, actorRole: 'buyer' }, 'buyer')} Wait small for the seller to reply.`,
         );
         router.push(`/chat/${conversationId}`);

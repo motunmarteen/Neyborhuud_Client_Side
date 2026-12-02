@@ -262,19 +262,22 @@ function XFeedInner() {
             }
         } catch (error) {
             console.error('Like error:', error);
+            throw error; // the card goes back and says so (2026-12-02)
         }
     };
 
     // Handle save/unsave
-    const handleSave = async (post: Post) => {
+    // `next` comes from the card (post.isSaved can be stale until the Feed reloads), 2026-12-02.
+    const handleSave = async (post: Post, next?: boolean) => {
         try {
-            if (post.isSaved) {
+            if (next === undefined ? post.isSaved : !next) {
                 await unsavePost(post.id);
             } else {
                 await savePost(post.id);
             }
         } catch (error) {
             console.error('Save error:', error);
+            throw error;
         }
     };
 
@@ -285,6 +288,7 @@ function XFeedInner() {
             queryClient.invalidateQueries({ queryKey: ['locationFeed'] });
         } catch (error) {
             console.error('Helpful error:', error);
+            throw error;
         }
     };
 
@@ -293,7 +297,7 @@ function XFeedInner() {
         const shareData = {
             title: post.content?.substring(0, 50) || 'NeyborHuud Post',
             text: post.content || '',
-            url: `${window.location.origin}/post/${post.id}`,
+            url: `${window.location.origin}/feed?post=${post.id}`,
         };
         if (navigator.share) {
             try { await navigator.share(shareData); } catch { /* user cancelled */ }
@@ -373,7 +377,7 @@ function XFeedInner() {
                         : false;
             if (turnedOn) {
                 const THANKS: Record<string, { emoji: string; title: string; sub: string }> = {
-                    confirm: { emoji: '✅', title: 'Thank you! Neighbours go know say e true', sub: 'Your confirmation helps the alert reach more people.' },
+                    confirm: { emoji: '✅', title: 'Thank you! Neighbours will know it is true', sub: 'Your confirmation helps the alert reach more people.' },
                     dispute: { emoji: '🔍', title: 'Thank you for checking', sub: 'If more neighbours say not true, the alert gets marked.' },
                     safe: { emoji: '🙋🏾', title: 'Glad you are safe', sub: 'Neighbours can see you marked yourself safe.' },
                     nearby: { emoji: '📍', title: 'Thank you for looking out', sub: 'Only go closer if it is safe for you.' },
@@ -628,8 +632,8 @@ function XFeedInner() {
                                                     openCommentsFromElement({ kind: 'post', id: post.id }, el);
                                                 }}
                                                 onShare={() => handleShare(post)}
-                                                onSave={() => handleSave(post)}
-                                                onHelpful={() => void handleHelpful(post.id)}
+                                                onSave={(next) => handleSave(post, next)}
+                                                onHelpful={() => handleHelpful(post.id)}
                                                 onEdit={() => handleEditPost(post)}
                                                 onDelete={() => setDeletingPostId(post.id)}
                                                 onReport={(id) => setReportingPostId(id)}
