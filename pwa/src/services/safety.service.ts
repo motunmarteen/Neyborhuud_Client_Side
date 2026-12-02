@@ -595,6 +595,8 @@ export const safetyService = {
         emergencyServicesEnabled: boolean;
         redZoneMinSeverity?: "all" | "high" | "critical";
         redZoneWorkAreaEnabled?: boolean;
+        nearbyHelper?: boolean;
+        nearbyAlertMine?: boolean;
         /** Personal Sentinel sensitivity dial: 0-10 floor on the underlying threat score. */
         redZoneMinThreatScore?: number;
       };
@@ -606,6 +608,8 @@ export const safetyService = {
     redZoneMinSeverity?: "all" | "high" | "critical";
     redZoneWorkAreaEnabled?: boolean;
     redZoneMinThreatScore?: number;
+    nearbyHelper?: boolean;
+    nearbyAlertMine?: boolean;
   }) {
     return apiClient.patch<{
       safetySettings: {

@@ -59,6 +59,8 @@ export default function SentinelSettingsPage() {
   const [workAreaEnabled, setWorkAreaEnabled] = useState(true);
   const [emergencyServicesEnabled, setEmergencyServicesEnabled] = useState(false);
   const [sensitivity, setSensitivity] = useState(0);
+  const [nearbyHelper, setNearbyHelper] = useState(false);
+  const [nearbyAlertMine, setNearbyAlertMine] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -71,6 +73,8 @@ export default function SentinelSettingsPage() {
           setWorkAreaEnabled(s.redZoneWorkAreaEnabled ?? true);
           setEmergencyServicesEnabled(!!s.emergencyServicesEnabled);
           setSensitivity(s.redZoneMinThreatScore ?? 0);
+          setNearbyHelper(s.nearbyHelper === true);
+          setNearbyAlertMine(s.nearbyAlertMine === true);
         }
       } catch (err: any) {
         setError(err?.response?.data?.message || err?.message || 'Could not load settings.');
@@ -85,6 +89,8 @@ export default function SentinelSettingsPage() {
       redZoneMinSeverity: 'all' | 'high' | 'critical';
       redZoneWorkAreaEnabled: boolean;
       redZoneMinThreatScore: number;
+      nearbyHelper: boolean;
+      nearbyAlertMine: boolean;
     }>,
   ) => {
     setSaving(true);
@@ -213,6 +219,42 @@ export default function SentinelSettingsPage() {
                 }`}
               />
             </button>
+          </section>
+
+          {/* Nearby SOS (owner 2026-11-27): both off by default; a neighbour is told only when both are on. */}
+          <section className="mod-card space-y-3 rounded-2xl p-4" aria-labelledby="nearby-h">
+            <div>
+              <p id="nearby-h" className="text-[13px] font-bold text-brand-blue">Nearby neighbours</p>
+              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+                The closest help is often a neighbour. Both of these are off unless you turn them on. Neighbours only
+                ever see a rough area (about 200 m) and how far away it is, never your name, exact spot or phone.
+                A silent SOS never goes to neighbours.
+              </p>
+            </div>
+            {(
+              [
+                ['Alert me when a neighbour near me needs help', 'Within about 500 m, only from people who also said yes.', nearbyHelper, (v: boolean) => { setNearbyHelper(v); void save({ nearbyHelper: v }); }],
+                ['Let my SOS alert nearby neighbours', 'Only neighbours who said yes to helping. Your guardians are always alerted.', nearbyAlertMine, (v: boolean) => { setNearbyAlertMine(v); void save({ nearbyAlertMine: v }); }],
+              ] as const
+            ).map(([label, sub, on, set]) => (
+              <div key={label} className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>{label}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>{sub}</p>
+                </div>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => set(!on)}
+                  role="switch"
+                  aria-checked={on}
+                  aria-label={label}
+                  className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-primary' : 'bg-[var(--neu-text-muted)]/30'}`}
+                >
+                  <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-6' : 'translate-x-1'}`} />
+                </button>
+              </div>
+            ))}
           </section>
 
           <section className="mod-card space-y-1 rounded-2xl p-4">
