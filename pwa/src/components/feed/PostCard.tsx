@@ -781,16 +781,16 @@ export function PostCard({
         {/* Content column */}
         <div className="min-w-0 flex-1">
           <header className="flex min-w-0 items-start gap-1">
-            <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 text-[15px] leading-5">
+            <p className="flex min-w-0 flex-1 items-center gap-x-1 whitespace-nowrap text-[15px] leading-5">
               {isAnonymous || !username ? (
-                <span className="truncate font-extrabold text-navy">{isAnonymous ? 'A neighbour' : name}</span>
+                <span className="min-w-0 truncate font-extrabold text-navy">{isAnonymous ? 'A neighbour' : name}</span>
               ) : (
-                <Link href={`/profile/${username}`} onClick={(e) => e.stopPropagation()} className="truncate font-extrabold text-navy hover:underline">
+                <Link href={`/profile/${username}`} onClick={(e) => e.stopPropagation()} className="min-w-0 max-w-[70%] shrink-0 truncate font-extrabold text-navy hover:underline">
                   {name}
                 </Link>
               )}
               <span className="shrink-0"><PostCardVerificationBadge author={author} hidden={isAnonymous} isVerified={author?.isVerified} /></span>
-              {username && !isAnonymous ? <span className="truncate text-[14px] text-muted">@{username}</span> : null}
+              {username && !isAnonymous ? <span className="min-w-0 truncate text-[14px] text-muted">@{username}</span> : null}
               <span className="text-muted" aria-hidden>·</span>
               <time dateTime={post.createdAt} className="shrink-0 text-[14px] text-muted">{shortTimeAgo(post.createdAt)}</time>
             </p>
