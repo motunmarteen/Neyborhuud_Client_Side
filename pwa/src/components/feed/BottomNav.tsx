@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Home, MessagesSquare, Newspaper, Plus, Shield, Siren } from 'lucide-react';
 import { useScrollHideBottomNav } from '@/hooks/useScrollHideBottomNav';
-import { useUnreadCount } from '@/hooks/useNotifications';
+import { useChatUnreadCount } from '@/hooks/useChatUnreadCount';
 import { useSos } from '@/hooks/useSos';
 import { CreateSheet } from '@/components/navigation/CreateSheet';
 
@@ -67,7 +67,7 @@ export function BottomNav({ hidden = false }: BottomNavProps) {
   const scrollHidden = useScrollHideBottomNav();
   const router = useRouter();
   const { phase: sosPhase, triggerSos, activeSos } = useSos();
-  const { data: messageUnreadCount = 0 } = useUnreadCount('message');
+  const { data: messageUnreadCount = 0 } = useChatUnreadCount();
   const [createOpen, setCreateOpen] = useState(false);
   const [createSub, setCreateSub] = useState<'poll' | 'lost_found' | null>(null);
 
