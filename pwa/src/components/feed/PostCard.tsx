@@ -23,7 +23,7 @@
  */
 
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import {
   Bookmark,
@@ -410,9 +410,11 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
   const [cd, setCd] = useState<'confirm' | 'dispute' | null>(post.confirmDisputeAction ?? null);
   const [safe, setSafe] = useState(!!post.isSafe);
   const [nearby, setNearby] = useState(!!post.isNearby);
-  useEffect(() => setCd(post.confirmDisputeAction ?? null), [post.confirmDisputeAction]);
-  useEffect(() => setSafe(!!post.isSafe), [post.isSafe]);
-  useEffect(() => setNearby(!!post.isNearby), [post.isNearby]);
+  const touched = useRef(0);
+  const fresh = () => Date.now() - touched.current > 60_000;
+  useEffect(() => { if (fresh()) setCd(post.confirmDisputeAction ?? null); }, [post.confirmDisputeAction]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (fresh()) setSafe(!!post.isSafe); }, [post.isSafe]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (fresh()) setNearby(!!post.isNearby); }, [post.isNearby]); // eslint-disable-line react-hooks/exhaustive-deps
   const btn = (on: boolean) =>
     `inline-flex min-h-10 items-center justify-center gap-1 rounded-full border px-3 text-[13px] font-bold transition-colors ${
       on ? 'border-transparent bg-navy text-white' : 'border-line bg-white text-navy hover:bg-background'
@@ -420,12 +422,14 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
   const fire = (a: EmergencyAction) => async (e: React.MouseEvent) => {
     e.stopPropagation();
     const before = { cd, safe, nearby };
+    touched.current = Date.now();
     if (a === 'confirm' || a === 'dispute') setCd(cd === a ? null : a);
     if (a === 'safe') setSafe(!safe);
     if (a === 'nearby') setNearby(!nearby);
     try {
       await onAction?.(a);
     } catch {
+      touched.current = 0;
       setCd(before.cd);
       setSafe(before.safe);
       setNearby(before.nearby);
@@ -611,19 +615,27 @@ function useToggle(serverOn: boolean, serverCount: number) {
   const [on, setOn] = useState(serverOn);
   const [count, setCount] = useState(serverCount);
   const [busy, setBusy] = useState(false);
+  // What you just asked for wins over older data for a minute: the Feed reloads right after a tap and
+  // can briefly bring back the old state (the card flipped back on its own; owner review 2026-12-02).
+  const wanted = useRef<{ on: boolean; at: number } | null>(null);
   useEffect(() => {
+    const w = wanted.current;
+    if (w && Date.now() - w.at < 60_000 && serverOn !== w.on) return;
+    wanted.current = null;
     setOn(serverOn);
     setCount(serverCount);
   }, [serverOn, serverCount]);
   const flip = async (action: ((next: boolean) => unknown) | undefined, failText: string) => {
     if (!action || busy) return;
     const was = on;
+    wanted.current = { on: !was, at: Date.now() };
     setOn(!was);
     setCount((n) => Math.max(0, n + (was ? -1 : 1)));
     setBusy(true);
     try {
       await action(!was);
     } catch (e) {
+      wanted.current = null;
       setOn(was);
       setCount((n) => Math.max(0, n + (was ? 1 : -1)));
       toast.error(e instanceof Error && e.message ? e.message : failText);
