@@ -1,5 +1,6 @@
 'use client';
 
+import { DetailLoadError } from '@/components/ui/DetailLoadError';
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -188,7 +189,7 @@ export default function HelpRequestDetailPage() {
   const [showOfferForm, setShowOfferForm] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const { data: post, isLoading, isError } = useHelpRequestDetail(id);
+  const { data: post, isLoading, isError, error, refetch } = useHelpRequestDetail(id);
   const { data: offersData, isLoading: offersLoading } = useHelpOffers(id, !!post);
   const updateStatus = useUpdateHelpStatus(id);
 
@@ -205,11 +206,7 @@ export default function HelpRequestDetailPage() {
   if (isError || !post) {
     return (
       <LocalHuudSubpageShell hubId="help-request">
-        <div className="mod-card rounded-2xl p-8 flex flex-col items-center justify-center gap-4">
-          <span className="material-symbols-outlined text-4xl text-brand-red">error</span>
-          <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>Help request not found</p>
-          <button onClick={() => router.back()} className="px-5 py-2 rounded-2xl mod-chip text-sm">Go Back</button>
-        </div>
+        <DetailLoadError error={isError ? error : null} what="help request" backHref="/help-request" backLabel="See help requests" onRetry={() => void refetch()} />
       </LocalHuudSubpageShell>
     );
   }

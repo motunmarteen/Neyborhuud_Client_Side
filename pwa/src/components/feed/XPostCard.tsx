@@ -148,14 +148,18 @@ export function XPostCard({
       case 'its_mine':
         router.push(`/lost-found/${postId}`);
         return;
+      case 'help':
+        router.push(`/help-request/${postId}`);
+        return;
       default:
-        // going (events) and help (help requests) continue on the post itself
+        // going (events) continues on the post itself
         onCardClick?.();
     }
   };
 
   const openCard = () => {
     if (isNewLostFound) router.push(`/lost-found/${postId}`);
+    else if (kind === 'help_request') router.push(`/help-request/${postId}`);
     else onCardClick?.();
   };
 

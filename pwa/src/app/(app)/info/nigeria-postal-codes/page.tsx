@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { getApiUrl } from '@/lib/api';
+import apiClient from '@/lib/api-client';
 import TopNav from '@/components/navigation/TopNav';
 import LeftSidebar from '@/components/navigation/LeftSidebar';
 import RightSidebar from '@/components/navigation/RightSidebar';
@@ -20,14 +20,15 @@ export default function NigeriaPostalInfoPage() {
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    const base = getApiUrl();
-    fetch(`${base}/geo/nigeria-postal-reference`)
-      .then((r) => r.json())
+    // The app's usual connection (the raw fetch failed in the browser, owner review 2026-12-02).
+    apiClient
+      .get<PostalApi>('/geo/nigeria-postal-reference')
       .then((j) => {
-        if (j?.success && j?.data) setData(j.data as PostalApi);
-        else setErr('Could not load reference from the API.');
+        const d = (j as { data?: PostalApi })?.data;
+        if (d) setData(d);
+        else setErr('This did not load. Please try again.');
       })
-      .catch(() => setErr('Network error loading reference.'));
+      .catch(() => setErr('This did not load. Check your connection and try again.'));
   }, []);
 
   return (

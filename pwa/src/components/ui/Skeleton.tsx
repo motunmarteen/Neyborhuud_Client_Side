@@ -19,7 +19,7 @@ export function SkeletonPage({ children, label = 'Loading' }: { children: React.
     <div
       role="status"
       aria-label={label}
-      className="min-h-screen bg-background pb-[var(--app-bottomnav-h)] pt-[var(--app-topnav-offset)]"
+      className="min-h-screen bg-background pb-[var(--app-bottomnav-h)] pt-[calc(var(--app-topnav-offset)+var(--safe-top))]"
     >
       <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-4">{children}</div>
     </div>

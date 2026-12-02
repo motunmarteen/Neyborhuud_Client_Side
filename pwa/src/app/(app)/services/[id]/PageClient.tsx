@@ -1,5 +1,6 @@
 "use client";
 
+import { DetailLoadError } from '@/components/ui/DetailLoadError';
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default function ServiceDetailPage() {
   const [showBoost, setShowBoost] = useState(false);
   const boostService = useBoostService();
 
-  const { data, isLoading, error } = useService(id);
+  const { data, isLoading, error, refetch } = useService(id);
   const reviews = useServiceReviews(id);
   const favoriteService = useFavoriteService();
 
@@ -57,13 +58,7 @@ export default function ServiceDetailPage() {
   if (error || !service) {
     return (
       <LocalHuudSubpageShell hubId="services">
-        <div className="mod-card rounded-2xl p-6 text-center">
-          <span className="material-symbols-outlined text-6xl mb-4" style={{ color: "var(--neu-text-muted)" }}>error</span>
-          <p className="font-semibold mb-4" style={{ color: "var(--neu-text)" }}>Service not found</p>
-          <button onClick={() => router.back()} className="px-6 py-3 mod-chip rounded-xl font-semibold" style={{ color: "var(--neu-text)" }}>
-            Go Back
-          </button>
-        </div>
+        <DetailLoadError error={error} what="service" backHref="/services" backLabel="See services" onRetry={() => void refetch()} />
       </LocalHuudSubpageShell>
     );
   }

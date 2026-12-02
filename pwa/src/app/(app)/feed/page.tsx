@@ -18,7 +18,6 @@ import { CreatePostModal } from '@/components/feed/CreatePostModal';
 import { BottomNav } from '@/components/feed/BottomNav';
 import { PostDetailsModal } from '@/components/feed/PostDetailsModal';
 import { useLocationFeed, usePostMutations } from '@/hooks/usePosts';
-import { HelpRequestCard } from '@/components/help-request/HelpRequestCard';
 import { useDepartments } from '@/hooks/useDepartments';
 import { authService } from '@/services/auth.service';
 import { useAuth } from '@/hooks/useAuth';
@@ -52,7 +51,6 @@ import { FeedComposer, FeedTabs } from '@/components/feed/FeedTabs';
 import { useFeedAds } from '@/hooks/useFeedAds';
 import { placeFeedAds } from '@/lib/feedAds';
 import { useVerticalSwipes } from '@/hooks/useSwipe';
-import { StreetSignals } from '@/components/feed/StreetSignals';
 
 function XFeedInner() {
     const router = useRouter();
@@ -446,7 +444,7 @@ function XFeedInner() {
                               initial={started ? (currentAuthUser?.firstName || currentAuthUser?.username || 'Y').charAt(0).toUpperCase() : ''}
                               onOpen={() => window.dispatchEvent(new CustomEvent('open-create-post'))}
                             />
-                            <StreetSignals className="px-3" />
+                            {/* One row of chips, as in the agreed design (owner review 2026-12-02); quick signals stay on the map card and in ➕. */}
                             <FeedTabs />
 
                             <FeedEmailVerificationBanner />
@@ -618,23 +616,6 @@ function XFeedInner() {
                                         );
                                     }
                                     const post = item.data;
-                                    if (post.contentType === 'help_request') {
-                                        return (
-                                            <div key={post.id} className="w-full md:snap-center" data-comment-anchor={`post-${post.id}`}>
-                                                <HelpRequestCard
-                                                    post={post}
-                                                    onComment={(id) => {
-                                                        const el = document.querySelector(`[data-comment-anchor="post-${id}"]`) as HTMLElement | null;
-                                                        openCommentsFromElement({ kind: 'post', id }, el);
-                                                    }}
-                                                    onEdit={handleEditPost}
-                                                    onDelete={(id) => setDeletingPostId(id)}
-                                                    onReport={(id) => setReportingPostId(id)}
-                                                    onPin={(id) => setPinningPostId(id)}
-                                                />
-                                            </div>
-                                        );
-                                    }
                                     return (
                                         <div key={post.id} className="w-full md:snap-center" data-comment-anchor={`post-${post.id}`}>
                                             <XPostCard

@@ -360,7 +360,7 @@ export default function EventDetailPage() {
   const id = Array.isArray(rawId) ? rawId[0] : rawId;
   const router = useRouter();
   const { user } = useClientAuthUser();
-  const { data, isLoading, error } = useEvent(id ?? null);
+  const { data, isLoading, error, refetch } = useEvent(id ?? null);
   const cancelEvent = useCancelEvent();
   const deleteEvent = useDeleteEvent();
   const [showShareSheet, setShowShareSheet] = useState(false);
@@ -402,20 +402,26 @@ export default function EventDetailPage() {
   if (error || !event || !String(event.id ?? event._id ?? "").trim()) {
     return (
       <LocalHuudSubpageShell hubId="events">
-        <div className="mod-card rounded-2xl px-6 py-10 text-center">
-          <p className="mb-2 text-brand-red">Event not found</p>
-          {error ? (
-            <p className="mb-4 text-sm" style={{ color: "var(--neu-text-muted)" }}>
-              {error instanceof Error ? error.message : "Unable to load this event."}
-            </p>
-          ) : null}
-          <button
-            onClick={() => router.back()}
-            className="rounded-xl mod-chip px-6 py-2.5 font-semibold"
-            style={{ color: "var(--neu-text)" }}
-          >
-            Go Back
-          </button>
+        {/* "Not found" only when the server says so; any other problem can be tried again (2026-12-02). */}
+        <div className="rounded-[22px] bg-white px-6 py-10 text-center shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+          <p className="mb-2 font-heading text-[17px] font-extrabold text-navy">
+            {(error as { response?: { status?: number } } | null)?.response?.status === 404 || (!error && !event) ? 'This event is no longer here' : 'This did not load'}
+          </p>
+          <p className="mb-4 text-sm text-muted">
+            {(error as { response?: { status?: number } } | null)?.response?.status === 404 || (!error && !event)
+              ? 'It may have ended or been removed.'
+              : error instanceof Error ? error.message : 'Please try again.'}
+          </p>
+          <div className="flex justify-center gap-2">
+            {error && (error as { response?: { status?: number } }).response?.status !== 404 ? (
+              <button type="button" onClick={() => void refetch()} className="min-h-10 rounded-full bg-primary px-5 text-sm font-bold text-white">
+                Try again
+              </button>
+            ) : null}
+            <button type="button" onClick={() => router.push('/events')} className="min-h-10 rounded-full bg-background px-5 text-sm font-bold text-navy">
+              See events
+            </button>
+          </div>
         </div>
       </LocalHuudSubpageShell>
     );

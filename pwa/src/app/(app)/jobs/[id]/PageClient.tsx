@@ -1,5 +1,6 @@
 "use client";
 
+import { DetailLoadError } from '@/components/ui/DetailLoadError';
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function JobDetailPage() {
   const [showApply, setShowApply] = useState(false);
   const [showBoost, setShowBoost] = useState(false);
 
-  const { data, isLoading, error } = useJob(id);
+  const { data, isLoading, error, refetch } = useJob(id);
   const saveJob = useSaveJob();
   const closeJob = useCloseJob();
   const boostJob = useBoostJob();
@@ -49,7 +50,7 @@ export default function JobDetailPage() {
   if (error || !job) {
     return (
       <LocalHuudSubpageShell hubId="jobs">
-        <EmptyState icon="💼" title="Job not found" description="It may have been closed or removed." action={{ label: "See jobs", href: "/jobs" }} />
+        <DetailLoadError error={error} what="job" backHref="/jobs" backLabel="See jobs" onRetry={() => void refetch()} />
       </LocalHuudSubpageShell>
     );
   }

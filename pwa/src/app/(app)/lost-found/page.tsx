@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { Search, Plus, MapPin, Sparkles, ShieldCheck, Tag } from 'lucide-react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { CreateLostFoundSheet } from '@/components/create/CreateLostFoundSheet';
-import { contentService } from '@/services/content.service';
+import apiClient from '@/lib/api-client';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { BrowseEmptyState } from '@/components/layout/BrowseEmptyState';
 import { Button } from '@/components/ui/Button';
@@ -41,17 +41,12 @@ function LostFoundHub() {
     async function fetchItems() {
       setLoading(true);
       try {
-        const res = await contentService.getLocationFeed(
-          location?.latitude ?? null,
-          location?.longitude ?? null,
-          {
-            radius: 15000,
-            contentType: 'lost_found' as any,
-            limit: 30,
-          }
-        );
+        // Only real Lost & Found posts, nearest first (2026-12-02; the Feed query returned ordinary posts).
+        const res = await apiClient.get<{ items: Post[] }>('/lost-found', {
+          params: location ? { lat: location.latitude, lng: location.longitude } : {},
+        });
         if (!cancelled) {
-          setPosts(res.content || []);
+          setPosts(((res as { data?: { items?: Post[] } })?.data?.items ?? []) as Post[]);
         }
       } catch {
         // Fallback or empty
@@ -93,23 +88,20 @@ function LostFoundHub() {
       maxWidth="680"
       header={
         <div className="flex flex-col gap-3 pt-2">
-          {/* Header Row */}
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h1 className="font-heading text-2xl font-black text-[#1D2433]">Lost &amp; Found</h1>
-              <p className="text-xs font-medium text-[#5B6478]">
-                Find or return missing items with secret proof and Huud pledges
+          {/* Header card, like Market, Events and FYI: words full width, the button inside under them. */}
+          <div className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-soft text-[22px]" aria-hidden>🔎</div>
+            <div className="min-w-0 flex-1">
+              <h1 className="font-heading text-[17px] font-black leading-snug text-navy">Lost something? Found something?</h1>
+              <p className="mt-0.5 text-[13px] font-semibold leading-relaxed text-muted">
+                Report it here. The owner proves it is theirs before anything is handed over.
               </p>
+              <div className="mt-3 flex">
+                <Button variant="primary" size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={() => setSheetOpen(true)}>
+                  Report an item
+                </Button>
+              </div>
             </div>
-            <Button
-              variant="primary"
-              size="sm"
-              leftIcon={<Plus className="h-4 w-4" />}
-              onClick={() => setSheetOpen(true)}
-              className="shrink-0"
-            >
-              Report Item
-            </Button>
           </div>
 
           {/* Search bar */}
@@ -161,7 +153,7 @@ function LostFoundHub() {
           }
           action={
             <Button variant="primary" onClick={() => setSheetOpen(true)} leftIcon={<Plus className="h-4 w-4" />}>
-              Report Lost or Found Item
+              Report an item
             </Button>
           }
         />
@@ -176,7 +168,7 @@ function LostFoundHub() {
               <div
                 key={postId}
                 onClick={() => router.push(`/lost-found/${postId}`)}
-                className="group cursor-pointer rounded-3xl border border-[#DDE3EC] bg-white p-5 shadow-sm transition-all hover:border-[#00B82E]/40 hover:shadow-md"
+                className="group cursor-pointer rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)] transition-shadow hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2">
@@ -187,7 +179,7 @@ function LostFoundHub() {
                           : 'bg-[#FDECEC] text-[#E5484D]'
                       }`}
                     >
-                      {isFound ? '🟢 Found Item' : '🔴 Lost Item'}
+                      {isFound ? 'Found' : 'Lost'}
                     </span>
                     {lf.category && (
                       <span className="rounded-full bg-[#EEF2F7] px-2.5 py-0.5 text-[11px] font-bold text-[#5B6478]">
@@ -217,7 +209,7 @@ function LostFoundHub() {
                   <div className="flex items-center gap-1 text-[#5B6478]">
                     <MapPin size={13} className="text-[#0E8A3E]" />
                     <span className="font-semibold truncate max-w-[200px]">
-                      {lf.lastSeenPlace || item.location?.neighborhood || item.location?.lga || 'Your Huud'}
+                      {lf.place || item.location?.neighborhood || item.location?.lga || 'Your Huud'}
                     </span>
                   </div>
 

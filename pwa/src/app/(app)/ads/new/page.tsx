@@ -498,7 +498,7 @@ function previewAd(f: {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[var(--app-topnav-offset)]">
+    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[calc(var(--app-topnav-offset)+var(--safe-top))]">
       <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-4">{children}</main>
     </div>
   );

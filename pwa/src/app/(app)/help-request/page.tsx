@@ -13,7 +13,9 @@ import {
 } from '@/components/local-huud/LocalHuudHubHeader';
 import { HelpRequestCategoryTabs, HelpRequestCategory } from '@/components/help-request/HelpRequestCategoryTabs';
 import CreateHelpRequestModal from '@/components/help-request/CreateHelpRequestModal';
-import { HelpRequestCard } from '@/components/help-request/HelpRequestCard';
+import { XPostCard } from '@/components/feed/XPostCard';
+import { usePostMutations } from '@/hooks/usePosts';
+import { useAuth } from '@/hooks/useAuth';
 import { useHelpRequestList } from '@/hooks/useHelpRequest';
 import { Post } from '@/types/api';
 import { FeedCommentsSheet } from '@/components/feed/FeedCommentsSheet';
@@ -21,6 +23,8 @@ import { ErrorState } from '@/components/ui/ErrorState';
 
 function HelpRequestPageInner() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const { user } = useAuth();
+  const { likePost, unlikePost, savePost, unsavePost } = usePostMutations();
   const [categoryFilter, setCategoryFilter] = useState<HelpRequestCategory>('');
   const [commentsPostId, setCommentsPostId] = useState<string | null>(null);
   const [commentsAnchor, setCommentsAnchor] = useState<{ left: number; width: number } | null>(null);
@@ -106,9 +110,14 @@ function HelpRequestPageInner() {
                 ref={isLast ? lastPostRef : undefined}
                 data-comment-anchor={`post-${postId}`}
               >
-                <HelpRequestCard
+                <XPostCard
                   post={post}
-                  onComment={(id) => {
+                  currentUserId={user?.id ? String(user.id) : undefined}
+                  onLike={() => void (post.isLiked ? unlikePost(post.id) : likePost(post.id))}
+                  onSave={() => void (post.isSaved ? unsavePost(post.id) : savePost(post.id))}
+                  onShare={() => undefined}
+                  onComment={() => {
+                    const id = postId;
                     const el = document.querySelector(
                       `[data-comment-anchor="post-${id}"]`,
                     ) as HTMLElement | null;

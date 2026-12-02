@@ -6,6 +6,7 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import { ApiResponse } from "@/types/api";
 import { compressImageForUpload, compressImagesForUpload } from "./media";
+import { humanizeErrorMessage } from "./error-handler";
 
 /** Auth routes that must not send a stored Bearer token (e.g. stale session on login). */
 const PUBLIC_AUTH_PATHS = [
@@ -155,6 +156,13 @@ class ApiClient {
               window.location.href = `/login?reason=${reason}`;
             }, 1500);
           }
+        }
+        // Screens often show error.message as it is. Give them plain words instead of
+        // "Request failed with status code 429" (owner review 2026-12-02). Status stays on error.response.
+        try {
+          if (error && typeof error === "object" && "isAxiosError" in error) error.message = humanizeErrorMessage(error);
+        } catch {
+          /* keep the original message */
         }
         return Promise.reject(error);
       },

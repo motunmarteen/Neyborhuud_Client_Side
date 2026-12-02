@@ -53,7 +53,7 @@ export default function RewardsPage() {
   const standing: Standing | undefined = stats?.standing;
 
   return (
-    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[var(--app-topnav-offset)]">
+    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[calc(var(--app-topnav-offset)+var(--safe-top))]">
       <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-4">
         {/* Balance: real numbers only; never a made-up fallback */}
         <section aria-labelledby="balance-heading" className="flex flex-col gap-3 rounded-[22px] bg-white p-5 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">

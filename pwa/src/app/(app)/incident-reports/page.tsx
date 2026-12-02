@@ -5,6 +5,7 @@
 
 'use client';
 
+import { ChipRow, ChipSelect, FilterChip } from '@/components/ui/Chip';
 import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
@@ -270,42 +271,23 @@ function IncidentReportsInner() {
                   Search
                 </button>
               </form>
-              <div className="browse-chip-row browse-chip-row--scroll no-scrollbar">
+              {/* One row: status as a dropdown chip, then the kinds (owner rule: never two chip rows). The list reloads by itself when a filter changes. */}
+              <ChipRow label="Filter reports">
+                <ChipSelect
+                  label="Any status"
+                  value={statusFilter}
+                  options={[
+                    { value: '', label: 'Any status' },
+                    ...(['open', 'in_progress', 'resolved', 'escalated', 'closed'] as const).map((s) => ({ value: s, label: INCIDENT_STATUS_META[s as IncidentStatus].label })),
+                  ]}
+                  onChange={(v) => setStatusFilter(v as IncidentStatus | '')}
+                />
                 {CATEGORY_FILTERS.map((f) => (
-                  <button
-                    key={f.value}
-                    type="button"
-                    onClick={() => {
-                      setCategoryFilter(f.value as IncidentCategory | '');
-                      load(1, true);
-                    }}
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-                      categoryFilter === f.value ? 'mod-chip mod-chip-active text-primary' : 'mod-chip'
-                    }`}
-                    style={categoryFilter !== f.value ? { color: 'var(--neu-text-muted)' } : undefined}
-                  >
+                  <FilterChip key={f.value} active={categoryFilter === f.value} onClick={() => setCategoryFilter(f.value as IncidentCategory | '')}>
                     {f.label}
-                  </button>
+                  </FilterChip>
                 ))}
-              </div>
-              <div className="browse-chip-row browse-chip-row--scroll no-scrollbar">
-                {(['', 'open', 'in_progress', 'resolved', 'escalated', 'closed'] as const).map((s) => (
-                  <button
-                    key={s || 'all'}
-                    type="button"
-                    onClick={() => {
-                      setStatusFilter(s as IncidentStatus | '');
-                      load(1, true);
-                    }}
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all ${
-                      statusFilter === s ? 'mod-chip mod-chip-active text-primary' : 'mod-chip'
-                    }`}
-                    style={statusFilter !== s ? { color: 'var(--neu-text-muted)' } : undefined}
-                  >
-                    {s ? INCIDENT_STATUS_META[s as IncidentStatus].label : 'All status'}
-                  </button>
-                ))}
-              </div>
+              </ChipRow>
             </div>
           }
         />

@@ -30,7 +30,7 @@ export default function AdsHubPage() {
   useEffect(() => setSamples(previewSamplesOn(isAdmin)), [isAdmin]);
 
   return (
-    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[var(--app-topnav-offset)]">
+    <div className="min-h-screen bg-background pb-[calc(var(--app-bottomnav-h)+1.5rem)] pt-[calc(var(--app-topnav-offset)+var(--safe-top))]">
       <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-4">
         <section className={`${CARD} flex flex-col items-center gap-3 overflow-hidden p-5 text-center`}>
           <div className="flex w-full justify-center rounded-[16px] bg-[linear-gradient(180deg,#9ED3F5,#DDF0FB)] px-4 pb-3 pt-6">
