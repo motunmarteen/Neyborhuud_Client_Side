@@ -1,7 +1,7 @@
 'use client';
 
 import { nhToast } from '@/lib/toast';
-import React, { useState, useEffect, useRef, Suspense, useMemo } from 'react';
+import React, { useState, useEffect, useRef, Suspense, useMemo, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -18,6 +18,8 @@ import { CreatePostModal } from '@/components/feed/CreatePostModal';
 import { BottomNav } from '@/components/feed/BottomNav';
 import { PostDetailsModal } from '@/components/feed/PostDetailsModal';
 import { useLocationFeed, usePostMutations } from '@/hooks/usePosts';
+import { useNewPosts } from '@/hooks/useNewPosts';
+import { NewPostsPill } from '@/components/feed/NewPostsPill';
 import { useDepartments } from '@/hooks/useDepartments';
 import { authService } from '@/services/auth.service';
 import { useAuth } from '@/hooks/useAuth';
@@ -203,6 +205,51 @@ function XFeedInner() {
             return true;
         });
     }, [feedData?.pages]);
+
+    // ── New posts while you read (owner 2026-12-02) ──────────────────────────────
+    const feedParams = {
+        radius: 5000,
+        feedTab,
+        contentType: contentTypeFilter,
+        departmentId: departmentFilter,
+        priority: priorityFilter || undefined,
+        fyiSubtype: contentTypeFilter === 'fyi' ? (fyiSubtypeFilter || undefined) : undefined,
+    };
+    const newPosts = useNewPosts({
+        enabled: !!location && !isLoading && posts.length > 0,
+        lat: location?.lat || null,
+        lng: location?.lng || null,
+        params: feedParams,
+        loaded: posts,
+        myId: currentUserId,
+    });
+    const [glowIds, setGlowIds] = useState<Set<string>>(new Set());
+    const showNewPosts = useCallback((scroll: boolean) => {
+        const fresh = newPosts.fresh;
+        if (!fresh.length) return;
+        // Put them at the very top of the Feed (even in the ranked "For you" view), like Twitter.
+        queryClient.setQueriesData<any>({ queryKey: ['locationFeed'] }, (old: any) => {
+            if (!old?.pages?.length) return old;
+            const first = old.pages[0];
+            const list = first.content ?? first.data?.content ?? [];
+            const have = new Set(list.map((p: Post) => p.id || (p as any)._id));
+            const add = fresh.filter((p) => !have.has(p.id || (p as any)._id));
+            const content = [...add, ...list];
+            const page0 = first.content ? { ...first, content } : { ...first, data: { ...(first.data ?? {}), content } };
+            return { ...old, pages: [page0, ...old.pages.slice(1)] };
+        });
+        setGlowIds(new Set(fresh.map((p) => p.id || (p as any)._id)));
+        window.setTimeout(() => setGlowIds(new Set()), 6000);
+        newPosts.clear();
+        if (scroll) mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [newPosts, queryClient]);
+    // Already at the top: new posts just slide in, nothing to tap.
+    useEffect(() => {
+        if (!newPosts.fresh.length) return;
+        const top = (mainRef.current?.scrollTop ?? 0) < 160;
+        const busy = !!commentsTarget || isPostDetailsOpen || !!editingPost;
+        if (top && !busy) showNewPosts(false);
+    }, [newPosts.fresh]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const pollsOnly = typeParam === 'poll';
     const mergedFeed: BaseFeedItem[] = useMemo(
@@ -436,6 +483,7 @@ function XFeedInner() {
                     <div className="sticky top-[calc(var(--safe-top)+0.5rem)] sm:top-[calc(var(--safe-top)+0.75rem)] z-40 w-full pointer-events-none mb-[-56px] sm:mb-[-62px]">
                       <TopNav />
                     </div>
+                    <NewPostsPill posts={newPosts.fresh} onShow={() => showNewPosts(true)} />
 
                     <div className="feed-page-scroll flex flex-col pb-[var(--app-scroll-bottom)] relative">
                         <div className="feed-hero-stack shrink-0">
@@ -621,7 +669,7 @@ function XFeedInner() {
                                     }
                                     const post = item.data;
                                     return (
-                                        <div key={post.id} className="w-full md:snap-center" data-comment-anchor={`post-${post.id}`}>
+                                        <div key={post.id} className={`w-full md:snap-center ${glowIds.has(post.id) ? 'nh-new-post' : ''}`} data-comment-anchor={`post-${post.id}`}>
                                             <XPostCard
                                                 post={post}
                                                 currentUserId={currentUserId || undefined}

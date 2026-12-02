@@ -299,20 +299,30 @@ export default function SafetyHowItWorksPage() {
       icon="menu_book"
       iconAccent="primary"
     >
-      <nav aria-label="Jump to a tool" className="flex flex-wrap gap-2">
-        {GROUPS.flatMap((g) => g.sections).map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            onClick={() => {
-              const el = document.getElementById(s.id) as HTMLDetailsElement | null;
-              if (el) el.open = true;
-            }}
-            className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line bg-white px-3 text-xs font-bold text-navy"
-          >
-            <span aria-hidden>{s.icon}</span>
-            {s.title}
-          </a>
+      {/* A simple list, grouped (owner 2026-12-02: no cloud of pill buttons). */}
+      <nav aria-label="Jump to a tool" className="rounded-[22px] bg-white p-2 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+        {GROUPS.map((g) => (
+          <div key={g.title} className="py-1">
+            <p className="px-3 pb-1 pt-2 text-[12px] font-bold text-muted">{g.title}</p>
+            <ul className="divide-y divide-line">
+              {g.sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    onClick={() => {
+                      const el = document.getElementById(s.id) as HTMLDetailsElement | null;
+                      if (el) el.open = true;
+                    }}
+                    className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14px] font-bold text-navy hover:bg-background"
+                  >
+                    <span className="w-6 text-center" aria-hidden>{s.icon}</span>
+                    <span className="min-w-0 flex-1 truncate">{s.title}</span>
+                    <span className="text-muted" aria-hidden>›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </nav>
 
