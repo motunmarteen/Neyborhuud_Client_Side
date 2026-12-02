@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useCheckIn, useMyStreak } from "@/hooks/useGamification";
 import { localDayKey } from "@/lib/gamification-events";
 
@@ -54,8 +55,12 @@ export default function DailyCheckInModal() {
     });
   }, { showToast: false });
 
+  // Never over the SOS or safety screens, where someone may be in danger (2026-12-02).
+  const pathname = usePathname() ?? "";
+  const quiet = /^\/(sos|safety|sentinel|alert|ride)/.test(pathname);
+
   useEffect(() => {
-    if (typeof window === "undefined" || !isSuccess) return;
+    if (typeof window === "undefined" || !isSuccess || quiet) return;
 
     const dismissedDay = sessionStorage.getItem(DISMISS_KEY) ?? localStorage.getItem(DISMISS_KEY);
     if (dismissedDay === localDayKey()) return;
@@ -64,7 +69,7 @@ export default function DailyCheckInModal() {
 
     const timer = window.setTimeout(() => setOpen(true), 800);
     return () => window.clearTimeout(timer);
-  }, [checkedInToday, isSuccess]);
+  }, [checkedInToday, isSuccess, quiet]);
 
   function markDismissed() {
     const day = localDayKey();
@@ -83,7 +88,7 @@ export default function DailyCheckInModal() {
     setOpen(false);
   }
 
-  if (!open) return null;
+  if (!open || quiet) return null;
 
   const claimed = !!rewardData;
   const currentStreak = rewardData?.streak ?? (streakBroken ? 0 : streakCount);
@@ -160,8 +165,9 @@ export default function DailyCheckInModal() {
                   ? `Check in to make it day ${streakCount + 1}.`
                   : "Check in every day to build a streak."}
             </p>
-            <div className="mb-1 flex items-center justify-center gap-2 text-lg font-semibold text-brand-red">
-              🔥 {streakBroken ? 0 : streakCount}-day streak
+            {/* No "0-day streak" for someone starting out (owner review 2026-12-02). */}
+            <div className="mb-1 flex items-center justify-center gap-2 text-lg font-semibold text-brand-green-dark">
+              {!streakBroken && streakCount > 0 ? `🔥 ${streakCount}-day streak` : '🌱 Start your streak today'}
             </div>
             <p className="mb-5 text-xs" style={{ color: "var(--neu-text-muted)" }}>
               {todayCoins ? `Check in now: +${todayCoins} HuudCredit. ` : ""}
