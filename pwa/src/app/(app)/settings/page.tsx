@@ -20,6 +20,7 @@ import {
   MapPin,
   Map,
   PenSquare,
+  Cake,
   Shield,
   ShieldCheck,
   Siren,
@@ -42,6 +43,7 @@ const GROUPS: { title: string; rows: Row[] }[] = [
     rows: [
       { href: '/settings/profile', label: 'Edit profile', hint: 'Photo, name, bio, birthday', icon: <PenSquare size={19} /> },
       { href: '/settings/account', label: 'Username and invites', hint: 'Your handle, invite link, your data', icon: <UserCog size={19} /> },
+      { href: '/celebrate', label: 'Birthdays and special dates', hint: 'Anniversaries, wishes, friends celebrating', icon: <Cake size={19} /> },
       { href: '/settings/password', label: 'Password', icon: <KeyRound size={19} /> },
       { href: '/settings/payout', label: 'Payment details', hint: 'Where buyers pay you', icon: <CreditCard size={19} /> },
     ],

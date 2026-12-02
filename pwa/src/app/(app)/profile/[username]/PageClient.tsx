@@ -606,6 +606,18 @@ export default function ProfilePage() {
   const joinedLabel = profile.createdAt
     ? new Date(profile.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
     : 'Recently';
+  // Birthday (owner 2026-12-02): others see the day and month; the year only if the person chose to
+  // show their full date of birth. The server already leaves out whatever is not allowed.
+  const birthdayLabel = (() => {
+    const p = profile as { dateOfBirth?: string | null; birthday?: string | null };
+    const full = p.dateOfBirth ? new Date(p.dateOfBirth) : null;
+    if (full && !Number.isNaN(full.getTime())) {
+      return full.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    }
+    const m = /^(\d{2})-(\d{2})$/.exec(p.birthday ?? '');
+    if (!m) return null;
+    return new Date(Date.UTC(2000, Number(m[1]) - 1, Number(m[2]))).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  })();
   const profileVerificationInput = extractVerificationIdentityInput({
     ...(profile as unknown as Record<string, unknown>),
     trustScore: profile.trustScore ?? profile.gamification?.trustScore,
@@ -863,6 +875,7 @@ export default function ProfilePage() {
                   {[
                     locationLabel ? { icon: 'location_on', label: 'Area', value: locationLabel } : null,
                     { icon: 'calendar_month', label: 'Joined', value: joinedLabel },
+                    birthdayLabel ? { icon: 'calendar_month', label: 'Birthday', value: birthdayLabel } : null,
                     { icon: profileCommunityVerified ? 'verified' : 'shield', label: 'Verification', value: verificationProgress.tier === 'none' ? 'Not started' : `${verificationTierMeta.emoji} ${verificationTierMeta.label}` },
                   ].filter(Boolean).map((f) => (
                     <div key={f!.label} className="flex items-center gap-2 text-[14px]">

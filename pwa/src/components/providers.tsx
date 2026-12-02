@@ -7,6 +7,7 @@
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RideCheckListener } from '@/components/ride/RideCheckListener';
+import { CelebrationLayer } from '@/components/celebrate/CelebrationLayer';
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { toast } from 'sonner';
 import { queryClient } from '@/lib/query-client';
@@ -346,6 +347,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <SocketAuthenticator />
       <HuudCreditListener />
       <RideCheckListener />
+      <CelebrationLayer />
       <IncognitoInviteListener />
       <SmartLocationSync />
       <LocationSyncOrchestrator />

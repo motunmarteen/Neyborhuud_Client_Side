@@ -126,6 +126,7 @@ interface PrivacySettings {
     showPhone: boolean;
     showEmail: boolean;
     showBirthday: boolean;
+    showBirthYear: boolean;
 }
 
 interface UserSettings {
@@ -233,6 +234,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
         showPhone: false,
         showEmail: false,
         showBirthday: true,
+        showBirthYear: false,
     });
 
     // Per-user safety settings
@@ -967,10 +969,18 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                 />
                 <ToggleSwitch
                   enabled={privacy.showBirthday}
-                  onChange={(val) => setPrivacy({ ...privacy, showBirthday: val })}
-                  label="Show birthday"
-                  description="Your birthday on your profile"
+                  onChange={(val) => setPrivacy({ ...privacy, showBirthday: val, ...(val ? {} : { showBirthYear: false }) })}
+                  label="Show my birthday"
+                  description="Day and month only. Friends can send you wishes on the day."
                 />
+                {privacy.showBirthday ? (
+                  <ToggleSwitch
+                    enabled={privacy.showBirthYear}
+                    onChange={(val) => setPrivacy({ ...privacy, showBirthYear: val })}
+                    label="Show my full date of birth"
+                    description="Adds the year, so people can tell your age. Off unless you turn it on."
+                  />
+                ) : null}
                 <ToggleSwitch
                   enabled={privacy.showEmail}
                   onChange={(val) => setPrivacy({ ...privacy, showEmail: val })}
