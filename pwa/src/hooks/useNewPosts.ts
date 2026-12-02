@@ -38,9 +38,6 @@ export function useNewPosts(opts: {
     try {
       const res = await contentService.getLocationFeed(la, lo, { ...(pa ?? {}), page: 1, limit: 20 });
       const list = ((res as { content?: Post[] })?.content ?? []) as Post[];
-      if (typeof window !== 'undefined' && (window as unknown as { __nhDebugNew?: boolean }).__nhDebugNew) {
-        console.info('[new-posts]', JSON.stringify({ have: have.length, newest: new Date(newest).toISOString(), got: list.slice(0, 5).map((p) => [idOf(p).slice(-6), p.createdAt, known.has(idOf(p)), (p.author as { id?: string } | undefined)?.id?.slice(-6), me?.slice(-6)]) }));
-      }
       const found = list.filter((p) => {
         const id = idOf(p);
         const author = (p.author as { id?: string } | undefined)?.id ?? p.authorId;
