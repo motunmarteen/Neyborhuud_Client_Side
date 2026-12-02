@@ -14,25 +14,35 @@ function normalizeFYIItem(item: any): Post {
   const name =
     `${firstName} ${lastName}`.trim() || authorId.username || "Unknown";
 
+  // Keep everything the server sent (metadata, Helpful, repost state...). This used to rebuild the
+  // post from a few fields: Lost & Found showed as plain FYI and counts were always 0 (2026-12-02).
   return {
+    ...item,
     id: item._id?.toString() || item.id || "",
     content: item.body || item.content || "",
     body: item.body || item.content,
     author: {
+      ...(typeof authorId === "object" ? authorId : {}),
       id: authorId._id?.toString() || authorId.id || "",
       name,
+      firstName,
+      lastName,
       username: authorId.username || "",
       avatarUrl: authorId.profilePicture || authorId.avatarUrl || null,
     },
-    likes: item.likeCount || item.likes || 0,
-    comments: item.commentCount || item.comments || 0,
-    shares: item.shareCount || item.shares || 0,
-    views: item.viewCount || item.views || 0,
-    isLiked: item.isLiked || false,
-    isSaved: item.isSaved || false,
+    likes: item.likes ?? item.likesCount ?? item.likeCount ?? 0,
+    comments: item.comments ?? item.commentsCount ?? item.commentCount ?? 0,
+    shares: item.shares ?? item.sharesCount ?? item.shareCount ?? 0,
+    views: item.views ?? item.viewsCount ?? item.viewCount ?? 0,
+    isLiked: !!item.isLiked,
+    isSaved: !!item.isSaved,
+    isShared: !!item.isShared,
+    isHelpful: !!item.isHelpful,
+    helpfulCount: item.helpfulCount ?? item.helpfulVotes ?? 0,
     contentType: "fyi",
+    metadata: item.metadata ?? {},
     tags: item.tags || [],
-    media: Array.isArray(item.mediaUrls) ? item.mediaUrls : [],
+    media: Array.isArray(item.media) && item.media.length ? item.media : Array.isArray(item.mediaUrls) ? item.mediaUrls : [],
     location: item.location,
     createdAt: item.createdAt || new Date().toISOString(),
     updatedAt: item.updatedAt,

@@ -16,13 +16,18 @@ function normalizeHelpRequestItem(item: any): Post {
   const name =
     `${firstName} ${lastName}`.trim() || authorId.username || "Unknown";
 
+  // Keep everything the server sent (repost state, author details...), 2026-12-02.
   return {
+    ...item,
     id: item._id?.toString() || item.id || "",
     content: item.body || item.content || "",
     body: item.body || item.content,
     author: {
+      ...(typeof authorId === "object" ? authorId : {}),
       id: authorId._id?.toString() || authorId.id || "",
       name,
+      firstName,
+      lastName,
       username: authorId.username || "",
       avatarUrl: authorId.profilePicture || authorId.avatarUrl || null,
     },
@@ -32,6 +37,7 @@ function normalizeHelpRequestItem(item: any): Post {
     views: item.viewsCount || item.viewCount || item.views || 0,
     isLiked: item.isLiked || false,
     isSaved: item.isSaved || false,
+    isShared: !!item.isShared,
     contentType: "help_request",
     tags: item.tags || [],
     media: Array.isArray(item.mediaUrls) ? item.mediaUrls : [],
