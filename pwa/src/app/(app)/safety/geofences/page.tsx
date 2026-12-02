@@ -282,6 +282,7 @@ export default function GeofencesPage() {
       iconAccent="blue"
       maxWidth="920"
       header={
+        <div className="flex">
         <button
           type="button"
           onClick={() => {
@@ -295,6 +296,7 @@ export default function GeofencesPage() {
         >
           + New zone
         </button>
+        </div>
       }
     >
       <SentinelHowItWorks guide="geofences">
