@@ -216,7 +216,7 @@ function XFeedInner() {
         fyiSubtype: contentTypeFilter === 'fyi' ? (fyiSubtypeFilter || undefined) : undefined,
     };
     const newPosts = useNewPosts({
-        enabled: !!location && !isLoading && posts.length > 0,
+        enabled: !isLoading && posts.length > 0, // the Feed also works without GPS (saved area)
         lat: location?.lat || null,
         lng: location?.lng || null,
         params: feedParams,
