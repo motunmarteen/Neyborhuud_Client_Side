@@ -19,6 +19,7 @@ import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { glassField, glassLabel } from '@/lib/glass-form-styles';
 import { getErrorMessage } from '@/lib/error-handler';
 import { huudWatchService, type VouchRequest, type WatchMember } from '@/services/huudWatch.service';
+import { HomeProofCard } from '@/components/safety/HomeProofCard';
 
 const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 const RADII = [
@@ -249,6 +250,9 @@ export default function HuudWatchPage() {
             </div>
           )}
         </section>
+
+        {/* Extra home proofs: night check-ins and utility bill (2026-12-02). */}
+        {started && user ? <HomeProofCard onChanged={refresh} /> : null}
 
         {me && onDuty ? (
           <section className={CARD}>
