@@ -90,25 +90,20 @@ export default function PayoutDetailsPage() {
 
   return (
     <AppBrowseLayout>
-      <div className="max-w-md mx-auto w-full py-6">
-        <div className="mt-8 mb-6">
-          <h1
-            className="text-2xl font-semibold tracking-tight mt-2"
-            style={{ color: 'var(--neu-text)' }}
-          >
+      <div className="max-w-md mx-auto w-full py-2">
+        {/* Same white cards as the other settings pages (owner review 2026-12-02). */}
+        <div className="mb-3 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+          <h1 className="font-heading text-[20px] font-extrabold text-navy">
             Payment details
           </h1>
-          <p
-            className="text-sm mt-2 leading-relaxed"
-            style={{ color: 'var(--neu-text-secondary)' }}
-          >
+          <p className="mt-1 text-[14px] leading-relaxed text-muted">
             The account buyers pay into when they buy from you. NeyborHuud never
             holds your money — buyers transfer to you directly. You only set this
             once.
           </p>
         </div>
 
-        <form onSubmit={(e) => void onSubmit(e)} className="flex flex-col gap-4">
+        <form onSubmit={(e) => void onSubmit(e)} className="flex flex-col gap-4 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
           <PremiumInput
             label="Bank name"
             icon="account_balance"

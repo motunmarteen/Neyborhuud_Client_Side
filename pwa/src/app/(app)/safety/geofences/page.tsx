@@ -165,7 +165,18 @@ export default function GeofencesPage() {
   // ── Map click: prefill lat/lng in the form ────────────────────────────
 
   // Where the map opens: your home area (the map itself then follows your pin).
-  const home = user ? extractUserHomeCoords(user as Parameters<typeof extractUserHomeCoords>[0]) : null;
+  const savedHome = user ? extractUserHomeCoords(user as Parameters<typeof extractUserHomeCoords>[0]) : null;
+  // No saved home yet: start the map where the phone is, not on the whole of Nigeria (owner review 2026-12-02).
+  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  useEffect(() => {
+    if (savedHome || typeof navigator === 'undefined' || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (p) => setHere({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => undefined,
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
+    );
+  }, [savedHome]);
+  const home = savedHome ?? here;
   const [locating, setLocating] = useState(false);
 
   /** Put the pin where you are now (falls back to your home area). */
@@ -280,7 +291,7 @@ export default function GeofencesPage() {
             setForm(DEFAULT_FORM);
             if (opening) pinHere();
           }}
-          className="w-full rounded-2xl bg-primary py-2.5 text-sm font-bold text-white"
+          className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-sm font-bold text-white"
         >
           + New zone
         </button>

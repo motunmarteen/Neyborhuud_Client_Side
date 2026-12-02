@@ -86,6 +86,15 @@ export default function GeofenceMap({
         onMapClickRef.current = onMapClick;
     }, [onMapClick]);
 
+    // A start point that arrives after the map opened (e.g. the phone's location): move there once.
+    const startedAtRef = useRef(false);
+    useEffect(() => {
+        const map = mapRef.current;
+        if (!map || !startAt || startedAtRef.current) return;
+        startedAtRef.current = true;
+        map.jumpTo({ center: [startAt.lng, startAt.lat], zoom: Math.max(map.getZoom(), 13) });
+    }, [startAt]);
+
     useEffect(() => {
         if (!containerRef.current || mapRef.current) return;
 

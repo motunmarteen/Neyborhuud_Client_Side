@@ -41,7 +41,7 @@ export default function StreakCard({
         : "Check in every day to build a streak";
 
   return (
-    <div className="mod-card rounded-2xl bg-gradient-to-br from-brand-red/10 via-[var(--neu-bg)] to-primary/5 p-5">
+    <div className="rounded-[22px] bg-white p-5 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="mod-inset flex h-12 w-12 items-center justify-center rounded-full text-2xl">
@@ -50,7 +50,7 @@ export default function StreakCard({
           <div>
             <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--neu-text)" }}>
               {streak}
-              <span className="ml-1 text-base font-semibold text-brand-red">
+              <span className="ml-1 text-base font-semibold text-brand-green-dark">
                 day{streak !== 1 ? "s" : ""} in a row
               </span>
             </p>
@@ -77,7 +77,7 @@ export default function StreakCard({
           </div>
           <div className="mod-inset h-2 overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand-red to-primary transition-all duration-500"
+              className="h-full rounded-full bg-primary transition-all duration-500"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -107,7 +107,7 @@ export default function StreakCard({
         className={`w-full rounded-xl py-2.5 text-sm font-bold transition-colors ${
           checkedInToday
             ? "mod-chip mod-chip-active cursor-default text-primary"
-            : "bg-brand-red text-white hover:bg-brand-red disabled:opacity-50"
+            : "bg-primary text-white hover:bg-brand-green-dark disabled:opacity-50" // green: red is kept for danger and SOS (2026-12-02)
         }`}
       >
         {checkedInToday

@@ -19,31 +19,21 @@ export interface LocationAddress {
  * Uses fallback chain: Backend API -> OpenStreetMap -> Google Maps (if configured)
  */
 export async function reverseGeocode(lat: number, lng: number): Promise<LocationAddress | null> {
-    // 1. Try Google Maps if configured (fastest and most accurate in Nigeria)
-    try {
-        const googleResult = await reverseGeocodeGoogle(lat, lng);
-        if (googleResult) return googleResult;
-    } catch {
-        // Continue to OSM / backend fallback
+    // Use the first answer that names BOTH the state and the LGA. OpenStreetMap often has no LGA,
+    // and stopping there meant "We couldn't tell your state and LGA" even in Ikeja (owner review
+    // 2026-12-02); our server matches LGAs properly, so it gets asked too. A partial answer is
+    // kept as a last resort.
+    let partial: LocationAddress | null = null;
+    for (const source of [reverseGeocodeGoogle, reverseGeocodeOSM, reverseGeocodeBackend]) {
+        try {
+            const r = await source(lat, lng);
+            if (r && r.state && r.lga) return r;
+            if (r && !partial) partial = r;
+        } catch {
+            // try the next source
+        }
     }
-
-    // 2. Try OpenStreetMap / Nominatim (proxied via Next.js API or direct)
-    try {
-        const osmResult = await reverseGeocodeOSM(lat, lng);
-        if (osmResult) return osmResult;
-    } catch {
-        // Continue to backend fallback
-    }
-
-    // 3. Try Backend API if reachable
-    try {
-        const backendResult = await reverseGeocodeBackend(lat, lng);
-        if (backendResult) return backendResult;
-    } catch {
-        // Backend unavailable
-    }
-
-    return null;
+    return partial;
 }
 
 /**

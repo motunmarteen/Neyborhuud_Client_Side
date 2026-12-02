@@ -7,6 +7,7 @@
  * /services routes (and their sub-pages) remain intact underneath.
  */
 
+import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AppBrowseLayout } from "@/components/layout/AppBrowseLayout";
@@ -38,9 +39,25 @@ function WorkHubContent() {
       maxWidth="680"
       header={
         <div className="space-y-3 pt-1">
-          <div className="flex items-center gap-2 px-1">
-            <span className="material-symbols-outlined text-[22px] text-primary">work</span>
-            <h1 className="text-[20px] font-extrabold tracking-tight text-[var(--neu-text)]">Work</h1>
+          {/* Header card like Jobs, Market and Events, with the main button inside (owner review 2026-12-02). */}
+          <div className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-soft text-brand-green-dark">
+              <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden>work</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="font-heading text-[17px] font-black leading-snug text-navy">Work near you</h1>
+              <p className="mt-0.5 text-[13px] font-semibold leading-relaxed text-muted">
+                {tab === "hiring" ? "Jobs and small gigs from people and businesses in your area." : "Plumbers, tailors, mechanics and more, with reviews from neighbours."}
+              </p>
+              <div className="mt-3 flex">
+                <Link
+                  href={tab === "hiring" ? "/jobs/create" : "/services/create"}
+                  className="inline-flex min-h-9 items-center gap-1 rounded-full bg-primary px-4 text-[13px] font-bold text-white"
+                >
+                  + {tab === "hiring" ? "Post a job" : "Offer a service"}
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Hiring / For Hire toggle */}
@@ -69,7 +86,7 @@ function WorkHubContent() {
                 tab === "for_hire" ? "font-extrabold text-navy after:absolute after:inset-x-6 after:bottom-0 after:h-[3px] after:rounded-full after:bg-primary" : "font-semibold text-muted"
               }`}
             >
-              For Hire
+              For hire
             </button>
           </div>
 

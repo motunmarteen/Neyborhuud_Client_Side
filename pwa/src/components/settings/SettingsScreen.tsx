@@ -617,14 +617,15 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
     return (
       <AppBrowseLayout maxWidth="680">
         <div className="space-y-1">
-          {!emailVerified && user?.email ? (
+          {/* Once, on Username and invites (account), not on every settings page (owner review 2026-12-02). The Feed banner also asks. */}
+          {!emailVerified && user?.email && activeTab === 'account' ? (
             <EmailVerificationCard
               email={user.email}
               onVerified={() => void handleEmailVerified()}
             />
           ) : null}
 
-          {!emailVerified && !user?.email ? (
+          {!emailVerified && !user?.email && activeTab === 'account' ? (
             <Section
               title="Email verification"
               description="Add an email to your profile, then verify it to unlock all features."

@@ -11,7 +11,7 @@ import { ChatsStream } from '@/components/friendship/ChatsStream';
 import { useTranslation } from '@/lib/i18n';
 
 const SHORTCUT =
-  'inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(29,36,51,0.08)] transition-colors hover:bg-[#F6F8FB]';
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_2px_8px_rgba(29,36,51,0.08)] transition-colors hover:bg-[#F6F8FB]';
 
 function Inbox() {
   const { t } = useTranslation();
@@ -19,18 +19,17 @@ function Inbox() {
   return (
     <AppBrowseLayout
       header={
-        <div className="flex flex-col gap-3">
-          <BrowseSearchField value={search} onChange={setSearch} placeholder={t('chats.search')} />
-          <div className="flex gap-2">
-            <Link href="/friendship" className={SHORTCUT}>
-              <UserPlus size={17} className="text-brand-green-dark" aria-hidden />
-              {t('chats.findNeighbours')}
-            </Link>
-            <Link href="/communities" className={SHORTCUT}>
-              <Users size={17} className="text-brand-green-dark" aria-hidden />
-              {t('chats.communities')}
-            </Link>
+        // One line: search, then two small buttons (owner rule: no stacked rows of pill buttons, 2026-12-02).
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <BrowseSearchField value={search} onChange={setSearch} placeholder={t('chats.search')} />
           </div>
+          <Link href="/friendship" className={SHORTCUT} aria-label={t('chats.findNeighbours')} title={t('chats.findNeighbours')}>
+            <UserPlus size={19} className="text-brand-green-dark" aria-hidden />
+          </Link>
+          <Link href="/communities" className={SHORTCUT} aria-label={t('chats.communities')} title={t('chats.communities')}>
+            <Users size={19} className="text-brand-green-dark" aria-hidden />
+          </Link>
         </div>
       }
     >
