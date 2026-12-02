@@ -335,10 +335,12 @@ function LostFoundBlock({ post }: { post: Post }) {
   if (!lf) return null;
   const isFound = lf.kind === 'found';
   const done = lf.status === 'returned';
+  // Closed by the person who posted it: say so, and don't invite claims (2026-12-02).
+  const closed = lf.status === 'closed';
   return (
     <div className="flex flex-col gap-2 rounded-2xl bg-background p-3">
       <div className="flex items-center gap-2">
-        {done ? <Chip tone="green" icon="✓">Returned</Chip> : <Chip tone={isFound ? 'green' : 'amber'}>{isFound ? 'Found' : 'Lost'}</Chip>}
+        {done ? <Chip tone="green" icon="✓">Returned</Chip> : closed ? <Chip>Closed</Chip> : <Chip tone={isFound ? 'green' : 'amber'}>{isFound ? 'Found' : 'Lost'}</Chip>}
         <p className="min-w-0 truncate font-heading text-lg font-extrabold text-navy">{lf.itemName}</p>
       </div>
       {lf.place ? (
@@ -347,10 +349,10 @@ function LostFoundBlock({ post }: { post: Post }) {
           {lf.seenAt ? <span className="text-muted"> · {seenWhen(lf.seenAt)}</span> : null}
         </InfoRow>
       ) : null}
-      {!done && lf.pledge && lf.pledgeStatus === 'held' ? (
+      {!done && !closed && lf.pledge && lf.pledgeStatus === 'held' ? (
         <p className="text-sm font-extrabold text-amber-ink">🪙 {lf.pledge} HuudCredit thank-you for whoever returns it</p>
       ) : null}
-      {!done ? <p className="text-xs text-muted">{isFound ? 'To claim it, describe something only the owner would know.' : 'Returned items earn the finder 50 HuudCredit.'}</p> : null}
+      {closed ? <p className="text-xs text-muted">The person who posted this has closed it.</p> : !done ? <p className="text-xs text-muted">{isFound ? 'To claim it, describe something only the owner would know.' : 'Returned items earn the finder 50 HuudCredit.'}</p> : null}
     </div>
   );
 }
