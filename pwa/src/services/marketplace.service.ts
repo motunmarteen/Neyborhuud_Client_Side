@@ -416,30 +416,7 @@ export const marketplaceService = {
 
   // ==================== Saved Products ====================
 
-  /**
-   * Save a product
-   */
-  async saveItem(itemId: string) {
-    return await apiClient.post(`/marketplace/items/${itemId}/save`);
-  },
-
-  /**
-   * Unsave a product
-   */
-  async unsaveItem(itemId: string) {
-    return await apiClient.delete(`/marketplace/items/${itemId}/save`);
-  },
-
   // ==================== Transactional Features ====================
-
-  /**
-   * Contact seller
-   */
-  async contactSeller(itemId: string, message: string) {
-    return await apiClient.post(`/marketplace/items/${itemId}/contact`, {
-      message,
-    });
-  },
 
   /**
    * Make an offer
@@ -457,16 +434,6 @@ export const marketplaceService = {
   async shareItem(itemId: string, message?: string) {
     return await apiClient.post(`/marketplace/${itemId}/share`, {
       message,
-    });
-  },
-
-  /**
-   * Report an item
-   */
-  async reportItem(itemId: string, reason: string, description?: string) {
-    return await apiClient.post(`/marketplace/items/${itemId}/report`, {
-      reason,
-      description,
     });
   },
 

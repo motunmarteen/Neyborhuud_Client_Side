@@ -43,7 +43,6 @@ export {
   useProductLike,
   useProductComments,
   useProductCommentMutations,
-  useSaveProduct,
 } from "./useMarketplace";
 export {
   useMarketplaceSocket,

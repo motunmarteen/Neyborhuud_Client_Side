@@ -593,54 +593,6 @@ export function useProductCommentMutations(productId: string) {
   return { addComment };
 }
 
-/**
- * Hook for save/unsave product
- */
-export function useSaveProduct(productId: string) {
-  const queryClient = useQueryClient();
-  const { enqueue } = useMarketplaceOfflineQueue();
-
-  const saveProduct = useMutation({
-    mutationFn: () => marketplaceService.saveItem(productId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["marketplace", "product", productId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["marketplace", "saved"] });
-      toast.success("Product saved!");
-    },
-    onError: (error) => {
-      if (typeof navigator !== "undefined" && !navigator.onLine) {
-        enqueue({ type: "save", productId });
-        toast.success("Saved — will sync once you're back online");
-        return;
-      }
-      toast.error(getErrorMessage(error) || "Failed to save product");
-    },
-  });
-
-  const unsaveProduct = useMutation({
-    mutationFn: () => marketplaceService.unsaveItem(productId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["marketplace", "product", productId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["marketplace", "saved"] });
-      toast.success("Product unsaved!");
-    },
-    onError: (error) => {
-      if (typeof navigator !== "undefined" && !navigator.onLine) {
-        enqueue({ type: "unsave", productId });
-        toast.success("Unsaved — will sync once you're back online");
-        return;
-      }
-      toast.error(getErrorMessage(error) || "Failed to unsave product");
-    },
-  });
-
-  return { saveProduct, unsaveProduct };
-}
-
 // ==================== Buyer Intent & Transactions Hooks ====================
 
 /**

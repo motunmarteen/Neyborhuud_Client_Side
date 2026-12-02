@@ -117,15 +117,6 @@ export const jobsService = {
   },
 
   /**
-   * Get application status
-   */
-  async getApplicationStatus(applicationId: string) {
-    return await apiClient.get<JobApplication>(
-      `/jobs/applications/${applicationId}`,
-    );
-  },
-
-  /**
    * Update application status (employer)
    */
   async updateApplicationStatus(

@@ -5,7 +5,7 @@
 
 import apiClient from "@/lib/api-client";
 import { getGeolocation } from "@/lib/nativeGeolocation";
-import { LocationData, User, Post, Event } from "@/types/api";
+import { LocationData, User } from "@/types/api";
 
 export type VerifyLocationResult = {
   distanceKm?: number;
@@ -35,31 +35,6 @@ export const geoService = {
     return await apiClient.get<LocationData>("/geo/reverse-geocode", {
       params: { lat: latitude, lng: longitude },
     });
-  },
-
-  /**
-   * Get list of all states
-   */
-  async getStates() {
-    return await apiClient.get<string[]>("/geo/states");
-  },
-
-  /**
-   * Get LGAs in a state
-   */
-  async getLGAs(state: string) {
-    return await apiClient.get<string[]>(
-      `/geo/states/${encodeURIComponent(state)}/lgas`,
-    );
-  },
-
-  /**
-   * Get wards in an LGA
-   */
-  async getWards(state: string, lga: string) {
-    return await apiClient.get<string[]>(
-      `/geo/states/${encodeURIComponent(state)}/lgas/${encodeURIComponent(lga)}/wards`,
-    );
   },
 
   /**
@@ -96,36 +71,6 @@ export const geoService = {
   async getNeighbors(limit = 50) {
     return await apiClient.get<{ users: User[]; total: number }>("/geo/neighbors", {
       params: { limit },
-    });
-  },
-
-  /**
-   * Get nearby posts
-   */
-  async getNearbyPosts(
-    latitude: number,
-    longitude: number,
-    radius = 5000,
-    page = 1,
-    limit = 20,
-  ) {
-    return await apiClient.get<Post[]>("/geo/nearby/posts", {
-      params: { lat: latitude, lng: longitude, radius, page, limit },
-    });
-  },
-
-  /**
-   * Get nearby events
-   */
-  async getNearbyEvents(
-    latitude: number,
-    longitude: number,
-    radius = 5000,
-    page = 1,
-    limit = 20,
-  ) {
-    return await apiClient.get<Event[]>("/geo/nearby/events", {
-      params: { lat: latitude, lng: longitude, radius, page, limit },
     });
   },
 

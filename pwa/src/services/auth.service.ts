@@ -767,13 +767,6 @@ export const authService = {
   },
 
   /**
-   * Update user settings
-   */
-  async updateSettings(settings: any) {
-    return await apiClient.put("/auth/settings", settings);
-  },
-
-  /**
    * Update notification settings
    */
   async updateNotificationSettings(settings: any) {
@@ -785,13 +778,6 @@ export const authService = {
    */
   async updatePrivacySettings(settings: any) {
     return await apiClient.put("/auth/settings/privacy", settings);
-  },
-
-  /**
-   * Update accessibility settings
-   */
-  async updateAccessibilitySettings(settings: any) {
-    return await apiClient.put("/auth/settings/accessibility", settings);
   },
 
   /**

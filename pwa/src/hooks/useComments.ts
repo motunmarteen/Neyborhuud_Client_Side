@@ -123,21 +123,6 @@ export function useCommentMutations(postId: string) {
     },
   });
 
-  const updateCommentMutation = useMutation({
-    mutationFn: ({
-      commentId,
-      body,
-    }: {
-      commentId: string;
-      body: string;
-    }) => contentService.updateComment(commentId, body),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["post", postId] });
-      queryClient.invalidateQueries({ queryKey: ["comments", postId] });
-    },
-    onError: handleApiError,
-  });
-
   const deleteCommentMutation = useMutation({
     mutationFn: (commentId: string) => contentService.deleteComment(postId, commentId),
     onMutate: async (commentId) => {
@@ -203,13 +188,12 @@ export function useCommentMutations(postId: string) {
 
   return {
     createComment: createCommentMutation.mutateAsync,
-    updateComment: updateCommentMutation.mutateAsync,
     deleteComment: deleteCommentMutation.mutateAsync,
     likeComment: likeCommentMutation.mutateAsync,
     unlikeComment: unlikeCommentMutation.mutateAsync,
 
     isCreating: createCommentMutation.isPending,
-    isUpdating: updateCommentMutation.isPending,
+    isUpdating: false, // comment editing is not offered (2026-12-02 tidy-up)
     isDeleting: deleteCommentMutation.isPending,
   };
 }

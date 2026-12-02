@@ -192,30 +192,6 @@ export const servicesService = {
   },
 
   /**
-   * Contact service provider
-   */
-  async contactProvider(serviceId: string, message: string) {
-    return await apiClient.post(`/services/${serviceId}/contact`, { message });
-  },
-
-  /**
-   * Share a service
-   */
-  async shareService(serviceId: string, message?: string) {
-    return await apiClient.post(`/services/${serviceId}/share`, { message });
-  },
-
-  /**
-   * Report a service
-   */
-  async reportService(serviceId: string, reason: string, description?: string) {
-    return await apiClient.post(`/services/${serviceId}/report`, {
-      reason,
-      description,
-    });
-  },
-
-  /**
    * Create a new service listing (multipart/form-data for images)
    */
   async createService(payload: {

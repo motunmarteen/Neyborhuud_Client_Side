@@ -69,18 +69,8 @@ export function useNotificationMutations() {
     onError: handleApiError,
   });
 
-  const deleteNotificationMutation = useMutation({
-    mutationFn: (notificationId: string) =>
-      notificationsService.deleteNotification(notificationId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    },
-    onError: handleApiError,
-  });
-
   return {
     markAsRead: markAsReadMutation.mutateAsync,
     markAllAsRead: markAllAsReadMutation.mutateAsync,
-    deleteNotification: deleteNotificationMutation.mutateAsync,
   };
 }

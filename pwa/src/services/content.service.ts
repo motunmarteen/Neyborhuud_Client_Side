@@ -361,13 +361,6 @@ export const contentService = {
   },
 
   /**
-   * Share a post
-   */
-  async sharePost(postId: string, message?: string) {
-    return await apiClient.post(`/content/posts/${postId}/share`, { message });
-  },
-
-  /**
    * Save a post
    */
   async savePost(postId: string) {
@@ -406,20 +399,6 @@ export const contentService = {
     return await apiClient.get<PaginatedResponse<Post>>("/content/saved", {
       params: { page, limit },
     });
-  },
-
-  /**
-   * Pin a post
-   */
-  async pinPost(postId: string) {
-    return await apiClient.post(`/content/posts/${postId}/pin`);
-  },
-
-  /**
-   * Unpin a post
-   */
-  async unpinPost(postId: string) {
-    return await apiClient.delete(`/content/posts/${postId}/pin`);
   },
 
   /**
@@ -504,15 +483,6 @@ export const contentService = {
       `/content/posts/${postId}/comments`,
       payload,
     );
-  },
-
-  /**
-   * Update a comment
-   */
-  async updateComment(commentId: string, body: string) {
-    return await apiClient.put<Comment>(`/content/comments/${commentId}`, {
-      body,
-    });
   },
 
   /**

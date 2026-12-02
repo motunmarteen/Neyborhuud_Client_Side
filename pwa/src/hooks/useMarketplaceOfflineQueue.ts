@@ -7,14 +7,10 @@ const QUEUE_KEY = 'neyborhuud_marketplace_offline_queue';
 const MAX_QUEUE_AGE_MS = 30 * 60 * 1000; // discard queued items older than 30 min
 
 export type MarketplaceOfflineEntry =
-  | { type: 'like'; productId: string; queuedAt: number }
-  | { type: 'save'; productId: string; queuedAt: number }
-  | { type: 'unsave'; productId: string; queuedAt: number };
+  | { type: 'like'; productId: string; queuedAt: number };
 
 type MarketplaceOfflineInput =
-  | { type: 'like'; productId: string }
-  | { type: 'save'; productId: string }
-  | { type: 'unsave'; productId: string };
+  | { type: 'like'; productId: string };
 
 function readQueue(): MarketplaceOfflineEntry[] {
   if (typeof window === 'undefined') return [];
@@ -58,10 +54,6 @@ async function flushQueue(): Promise<void> {
     try {
       if (entry.type === 'like') {
         await marketplaceService.toggleLike(entry.productId);
-      } else if (entry.type === 'save') {
-        await marketplaceService.saveItem(entry.productId);
-      } else if (entry.type === 'unsave') {
-        await marketplaceService.unsaveItem(entry.productId);
       }
     } catch (err: any) {
       const status = err?.response?.status ?? 0;

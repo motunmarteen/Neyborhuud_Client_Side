@@ -54,20 +54,6 @@ export const notificationsService = {
   },
 
   /**
-   * Delete a notification
-   */
-  async deleteNotification(notificationId: string) {
-    return await apiClient.delete(`/notifications/${notificationId}`);
-  },
-
-  /**
-   * Delete all notifications
-   */
-  async deleteAllNotifications() {
-    return await apiClient.delete("/notifications");
-  },
-
-  /**
    * Update notification settings
    */
   async updateSettings(settings: any) {
@@ -103,12 +89,5 @@ export const notificationsService = {
     return await apiClient.post("/auth/device/remove", {
       token,
     });
-  },
-
-  /**
-   * Test push notification
-   */
-  async testPushNotification() {
-    return await apiClient.post("/notifications/test-push");
   },
 };
