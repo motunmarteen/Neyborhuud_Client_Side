@@ -1,5 +1,6 @@
 'use client';
 
+import { getErrorMessage } from '@/lib/error-handler';
 import { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { nhToast } from '@/lib/toast';
@@ -65,6 +66,21 @@ export const QUICK_SIGNALS: SignalPreset[] = [
   { id: 'm_market', group: 'essentials', emoji: '🥬', label: 'Fresh Market Goods Arrived', short: 'Fresh market', sub: 'Farm produce or fresh food vendor is here', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Fresh Market Produce Arrived' },
 ];
 
+/**
+ * The server's incident categories (crime, fire, flood, accident, utility, infrastructure, suspicious,
+ * other...). The app used to send "utility_outage" and "traffic_accident", which the server refused, so
+ * the Transformer and Street Flooded signals failed (owner report 2026-12-02).
+ */
+const INCIDENT_CATEGORY: Record<string, string> = {
+  p_fault: 'utility',
+  t_flood: 'flood',
+  s_suspicious: 'suspicious',
+  s_disturbance: 'other',
+  s_hazard: 'fire',
+};
+export const incidentCategoryFor = (p: SignalPreset): string =>
+  INCIDENT_CATEGORY[p.id] ?? (p.category === 'traffic' ? 'accident' : p.category === 'safety' ? 'other' : 'utility');
+
 export const signalsIn = (group: SignalCategory) => QUICK_SIGNALS.filter((s) => s.group === group);
 
 export function useQuickSignal() {
@@ -103,7 +119,7 @@ export function useQuickSignal() {
             await incidentService.create({
               title: `${preset.defaultTitle} — ${locationName}`,
               description: `${preset.sub}. Reported via 1-Tap Quick Signal near ${locationName}.`,
-              category: (preset.category === 'traffic' ? 'traffic_accident' : preset.category === 'safety' ? 'other' : 'utility_outage') as any,
+              category: incidentCategoryFor(preset) as any,
               severity: preset.severity as any,
               incidentDate: new Date().toISOString(),
               location: { latitude: lat, longitude: lng, landmark: locationName },
@@ -119,7 +135,9 @@ export function useQuickSignal() {
             });
           }
         } catch (networkErr: any) {
-          nhToast.error('Signal not sent', networkErr?.message || 'Please check your connection and try again.');
+          // The server's own reason in plain words, not "Request failed with status code ...".
+          const reason = networkErr?.response ? getErrorMessage(networkErr) : 'Please check your connection and try again.';
+          nhToast.error('Signal not sent', reason);
           return false;
         }
 
