@@ -8,13 +8,15 @@
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useWhereabouts } from '@/hooks/useWhereabouts';
+import { useStarted } from '@/hooks/useStarted';
 import { diasporaService } from '@/services/diaspora.service';
 
 export function BackHomeStrip() {
+  const started = useStarted();
   const where = useWhereabouts();
   const show = where.data?.abroad === true || where.data?.livesAbroad === true;
   const { data: places = [] } = useQuery({ queryKey: ['back-home'], queryFn: diasporaService.backHome, staleTime: 60_000, enabled: show });
-  if (!show) return null;
+  if (!show || !started) return null;
   const home = places.find((p) => p.kind === 'home') ?? places[0];
   const time = new Intl.DateTimeFormat('en-NG', { timeZone: 'Africa/Lagos', hour: 'numeric', minute: '2-digit', hour12: true })
     .format(new Date())

@@ -22,6 +22,7 @@ import { extractApiError } from '@/lib/safetyLocation';
 import { formatTimeAgo } from '@/utils/timeAgo';
 import { countryName } from '@/lib/nigeriaOutline';
 import { useWhereabouts } from '@/hooks/useWhereabouts';
+import { useStarted } from '@/hooks/useStarted';
 import { diasporaService, type FamilyPerson, type HomePlace, type StateLgas } from '@/services/diaspora.service';
 
 const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
@@ -37,11 +38,14 @@ function nigeriaNow() {
 }
 
 function NigeriaClock() {
+  // The time comes from this phone: only once the page runs here (no hydration mismatch).
+  const started = useStarted();
   const [, tick] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => tick((n) => n + 1), 30_000);
     return () => window.clearInterval(id);
   }, []);
+  if (!started) return <p className="h-[22px]" aria-hidden />;
   const n = nigeriaNow();
   return (
     <p className="text-[15px] text-navy">
