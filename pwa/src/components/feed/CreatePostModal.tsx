@@ -1,5 +1,7 @@
 'use client';
 
+import { useWhereabouts } from '@/hooks/useWhereabouts';
+import { countryName } from '@/lib/nigeriaOutline';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
@@ -304,6 +306,11 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
     const [showSuccess, setShowSuccess] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const canPost = isUserInNigeria();
+    // Diaspora mode (2026-12-03): a private note when posting from abroad. Never shown to others.
+    const where = useWhereabouts(isOpen);
+    const abroadNote = where.data?.abroad
+        ? `Only you can see this: you're in ${countryName(where.data.countryCode) ?? 'another country'}. Your post goes to ${where.data.home?.lga ?? 'your home area'} as a normal post. Nobody can tell you're abroad.`
+        : null;
 
     const { createPost } = usePostMutations();
 
@@ -774,6 +781,11 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                             {/* Screen 2: Template Form */}
                             {formStep === 'form' && (
                                 <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
+                                    {abroadNote ? (
+                                        <p className="mx-5 mt-3 rounded-2xl bg-[#EEF4FF] px-3 py-2 text-[13px] text-navy" role="note">
+                                            🔒 {abroadNote}
+                                        </p>
+                                    ) : null}
                                     {/* Premium form sub-header */}
                                     <div
                                         className="flex items-center justify-between px-5 py-3.5 border-b shrink-0"

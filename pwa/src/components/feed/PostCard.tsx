@@ -22,6 +22,7 @@
  * the menu sheet, sharing, reposting and voting.
  */
 
+import { useWhereabouts } from '@/hooks/useWhereabouts';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -408,6 +409,8 @@ const SEVERITY: Record<string, { label: string; tone: ChipTone }> = {
 
 function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: EmergencyAction) => unknown }) {
   const sev = SEVERITY[post.severity ?? ''] ?? null;
+  // People abroad can't say "I'm nearby" or vouch for what is happening (diaspora mode, 2026-12-03).
+  const away = useWhereabouts().data?.abroad === true;
   // Instant on the card (owner review 2026-12-02), kept in step with fresh data, undone on failure.
   const [cd, setCd] = useState<'confirm' | 'dispute' | null>(post.confirmDisputeAction ?? null);
   const [safe, setSafe] = useState(!!post.isSafe);
@@ -445,6 +448,12 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
         {post.emergencyType ? <Chip>{cap(post.emergencyType)}</Chip> : null}
         {post.verificationStatus === 'community_confirmed' ? <Chip tone="green" icon="✓">Neighbours confirmed</Chip> : null}
       </div>
+      {away ? (
+        <p className="rounded-2xl bg-background px-3 py-2 text-xs font-bold text-muted">
+          You&apos;re away from Nigeria, so &quot;It&apos;s true&quot; and &quot;I&apos;m nearby&quot; are for neighbours on the ground. You can still share it or comment.
+        </p>
+      ) : (
+      <>
       <p className="text-xs font-bold text-muted">Are you around there? Help your neighbours know what is happening.</p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={fire('confirm')} aria-pressed={cd === 'confirm'} className={btn(cd === 'confirm')}>✓ It&apos;s true</button>
@@ -452,6 +461,8 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
         <button type="button" onClick={fire('safe')} aria-pressed={safe} className={btn(safe)}>🙋🏾 I&apos;m safe</button>
         <button type="button" onClick={fire('nearby')} aria-pressed={nearby} className={btn(nearby)}>📍 I&apos;m nearby</button>
       </div>
+      </>
+      )}
     </div>
   );
 }

@@ -659,7 +659,7 @@ export type BeforeYouGoResult = {
 };
 
 /** What one "I'm OK" tap covered. */
-export type ImOkResult = { checkIn: boolean; trip: boolean; status: boolean };
+export type ImOkResult = { checkIn: boolean; trip: boolean; status: boolean; /** People who asked "Are you okay?" and were told. */ answered?: number };
 
 export interface WellnessCheckIn {
   _id: string;

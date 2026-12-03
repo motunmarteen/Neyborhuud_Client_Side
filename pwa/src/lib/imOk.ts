@@ -6,6 +6,7 @@ export function imOkMessage(r: Partial<ImOkResult> | null | undefined): string {
   if (r?.checkIn) parts.push('check-in done');
   if (r?.trip) parts.push('trip timer reset');
   if (r?.status) parts.push('your people see you\'re safe');
+  if (r?.answered) parts.push(r.answered === 1 ? 'the person checking on you was told' : `the ${r.answered} people checking on you were told`);
   if (!parts.length) return 'Done. Your people know you\'re OK.';
   const text = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
   return `Done: ${text}.`;

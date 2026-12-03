@@ -21,6 +21,7 @@ import { SentinelOrb } from '@/components/map/Pins';
 import { useTranslation } from '@/lib/i18n';
 import { ImOkButton } from '@/components/safety/ImOkButton';
 import { imOkDue } from '@/lib/imOk';
+import { diasporaService } from '@/services/diaspora.service';
 
 // Text lives in src/locales (sentinel.*): tool.<id> and tool.<id>.sub.
 const GROUPS: { id: string; items: { id: string; icon: string; href: string }[] }[] = [
@@ -152,6 +153,29 @@ function SosHoldCard({ guardians }: { guardians: number }) {
   );
 }
 
+/**
+ * Family far away asked "Are you okay?" (diaspora mode, 2026-12-03). One tap answers all of them.
+ * The notification opens /sentinel?ok=1.
+ */
+function CheckingOnYouCard({ enabled }: { enabled: boolean }) {
+  const { data: askers = [] } = useQuery({
+    queryKey: ['sentinel', 'ok-waiting'],
+    queryFn: diasporaService.waiting,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+    enabled,
+  });
+  if (!askers.length) return null;
+  const names = askers.map((a) => a.name);
+  const who = names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names[0]} and ${names.length - 1} others`;
+  return (
+    <div className="flex flex-col gap-3 rounded-[22px] bg-green-soft p-4" role="status">
+      <p className="text-[15px] font-extrabold text-navy">💚 {who} {names.length === 1 ? 'is' : 'are'} checking on you. Let them know you&apos;re okay.</p>
+      <ImOkButton size="big" label="I'm okay" />
+    </div>
+  );
+}
+
 /** Shown only when a check-in or trip timer is due within 10 minutes, or was missed (merge 1). */
 function ImOkDueCard({
   checkIn,
@@ -266,6 +290,7 @@ export function SentinelHub({ user, areaName }: { user: unknown; areaName?: stri
         </p>
       </div>
 
+      <CheckingOnYouCard enabled={!!user} />
       <ImOkDueCard
         checkIn={checkIn?.status === 'active' ? checkIn : null}
         trip={trip?.status === 'active' || trip?.status === 'escalated' ? trip : null}

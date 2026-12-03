@@ -26,6 +26,7 @@ import {
   TrendingUp,
   Presentation,
   SearchCheck,
+  Globe,
 } from 'lucide-react';
 import { AnimatedNeyborHuudLogo } from '@/components/brand/NeyborHuudLogo';
 import { useAuth } from '@/hooks/useAuth';
@@ -59,6 +60,7 @@ const NAV_DISCOVER: NavItem[] = [
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
   { icon: Briefcase, label: 'Gigs & Services', href: '/jobs' },
   { icon: SearchCheck, label: 'Lost & Found', href: '/lost-found' },
+  { icon: Globe, label: 'Back home', href: '/back-home' },
   { icon: Megaphone, label: 'FYI Bulletins', href: '/fyi' },
   { icon: Newspaper, label: 'Local News', href: '/local-news' },
 ];

@@ -20,6 +20,7 @@ import { PostDetailsModal } from '@/components/feed/PostDetailsModal';
 import { useLocationFeed, usePostMutations } from '@/hooks/usePosts';
 import { useNewPosts } from '@/hooks/useNewPosts';
 import { NewPostsPill } from '@/components/feed/NewPostsPill';
+import { BackHomeStrip } from '@/components/diaspora/BackHomeStrip';
 import { useDepartments } from '@/hooks/useDepartments';
 import { authService } from '@/services/auth.service';
 import { useAuth } from '@/hooks/useAuth';
@@ -492,6 +493,7 @@ function XFeedInner() {
                         </div>
                         {/* Doodles behind the posts (owner 2026-10-18), so each white card stands out. */}
                         <div className="feed-sky-feed-body feed-doodle flex flex-col gap-3 sm:gap-3.5 pt-3 sm:pt-3.5">
+                            <BackHomeStrip />
                             <FeedComposer
                               initial={started ? (currentAuthUser?.firstName || currentAuthUser?.username || 'Y').charAt(0).toUpperCase() : ''}
                               onOpen={() => window.dispatchEvent(new CustomEvent('open-create-post'))}

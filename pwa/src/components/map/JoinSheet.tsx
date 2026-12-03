@@ -24,9 +24,14 @@ import { PasswordStrengthMeter } from '@/components/PasswordStrengthMeter';
 import { LEGAL_LINKS } from '@/components/legal/LegalDocumentPage';
 import { GoogleJoinButton, googleSignInEnabled } from '@/components/auth/GoogleJoinButton';
 import type { AreaWelcome } from '@/hooks/useAreaWelcome';
+import { loadNetCountry } from '@/lib/netCountry';
+import { countryName, inNigeria } from '@/lib/nigeriaOutline';
+import { NIGERIA_BOUNDS } from '@/lib/nigeriaView';
 
 /** From this zoom the map shows streets clearly enough to pick a home. */
 const HOME_ZOOM = 15;
+/** People abroad may not know the exact street back home: the area is enough. */
+const AREA_ZOOM = 12;
 
 type Props = {
   map: maplibregl.Map | null;
@@ -59,6 +64,37 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   const [invite, setInvite] = useState(refCode ?? '');
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Diaspora mode (owner 2026-12-03): joining from abroad. Private, never shown to anyone else.
+  const [abroad, setAbroad] = useState(false);
+  const [fromCountry, setFromCountry] = useState<string | null>(null);
+  const [mapInNigeria, setMapInNigeria] = useState(true);
+  useEffect(() => {
+    let live = true;
+    void loadNetCountry().then((c) => {
+      if (!live || !c || c === 'NG') return;
+      setFromCountry(c);
+      setAbroad(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!map) return;
+    const check = () => {
+      const c = map.getCenter();
+      const ok = inNigeria(c.lat, c.lng);
+      setMapInNigeria(ok);
+      // "Use my location" from abroad lands outside Nigeria: that tells us they live abroad.
+      if (!ok && map.getZoom() >= AREA_ZOOM) setAbroad(true);
+    };
+    check();
+    map.on('moveend', check);
+    return () => {
+      map.off('moveend', check);
+    };
+  }, [map]);
+  const backToNigeria = () => map?.fitBounds(NIGERIA_BOUNDS, { padding: 16, duration: 900 });
   const emailCheck = useEmailValidation({ debounceMs: 600, checkAvailability: true });
   const nameCheck = useUsernameValidation({ debounceMs: 500, checkAvailability: true });
 
@@ -136,6 +172,10 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
 
   const pickStreet = () => {
     if (!map) return;
+    if (!mapInNigeria) {
+      backToNigeria();
+      return;
+    }
     const c = map.getCenter();
     setHome({ lat: c.lat, lng: c.lng });
     setStep('you');
@@ -164,12 +204,17 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
           ...(area?.neighbourhood ? { neighborhood: area.neighbourhood } : {}),
           resolutionSource: 'map_pin',
         },
+        livesAbroad: abroad,
       };
       if (invite.trim()) payload.referralCode = invite.trim();
       const res = await authService.register(payload as unknown as import('@/types/api').RegisterPayload);
       if (!res.success) throw new Error(res.message || 'Could not create your account');
       await qc.invalidateQueries({ queryKey: ['currentUser'] });
-      toast.success(`Welcome to ${area?.lga ?? 'your Huud'}, ${first.trim()}! 🎉`);
+      toast.success(
+        abroad
+          ? `Welcome, ${first.trim()}! You're now following ${area?.lga ?? 'home'} 🎉`
+          : `Welcome to ${area?.lga ?? 'your Huud'}, ${first.trim()}! 🎉`,
+      );
       onClose();
     } catch (err) {
       const e2 = err as { message?: string; response?: { data?: { message?: string } } };
@@ -210,38 +255,76 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             <div>
               <p className="text-[13px] font-bold text-brand-green-dark">Join free · step 1 of 2</p>
               <h2 id="join-street-h" className="font-heading text-xl font-black text-navy">
-                Where&apos;s your home?
+                {abroad ? 'Where’s home in Nigeria?' : 'Where’s your home?'}
               </h2>
             </div>
             <button type="button" onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full bg-background text-navy">
               ✕
             </button>
           </div>
-          <p className="text-sm text-navy">
-            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.
-          </p>
+          {abroad ? (
+            <div className="rounded-2xl bg-[#EEF4FF] px-4 py-3 text-sm text-navy">
+              <p className="font-extrabold">
+                🌍 Joining from {countryName(fromCountry) ?? 'outside Nigeria'}? You&apos;re welcome.
+              </p>
+              <p className="mt-1">
+                Pick the place in Nigeria you want to follow, like where your family lives. You&apos;ll see its news and
+                safety alerts as they happen. Nobody will see that you live abroad.
+              </p>
+              <button type="button" onClick={() => setAbroad(false)} className="mt-1 min-h-9 text-sm font-bold text-brand-green-dark underline">
+                I live in Nigeria
+              </button>
+            </div>
+          ) : (
+            <p className="text-sm text-navy">
+              Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.{' '}
+              <button type="button" onClick={() => setAbroad(true)} className="font-bold text-brand-green-dark underline">
+                I live outside Nigeria
+              </button>
+            </p>
+          )}
           <p className="rounded-2xl bg-green-soft px-4 py-2 text-sm font-bold text-navy" aria-live="polite">
-            📍 {zoom < HOME_ZOOM ? 'Zoom in to your street (or tap “Use my location”)' : areaName ?? 'Finding the area…'}
+            📍{' '}
+            {!mapInNigeria
+              ? 'Move the map to Nigeria'
+              : zoom < (abroad ? AREA_ZOOM : HOME_ZOOM)
+                ? abroad
+                  ? 'Zoom in to the area back home'
+                  : 'Zoom in to your street (or tap “Use my location”)'
+                : areaName ?? 'Finding the area…'}
           </p>
           <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={onLocate}
-              disabled={locating}
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy disabled:opacity-60"
-            >
-              <span aria-hidden className="material-symbols-outlined text-[20px]">
-                my_location
-              </span>
-              {locating ? 'Finding you…' : 'Use my location'}
-            </button>
+            {abroad ? (
+              <button
+                type="button"
+                onClick={backToNigeria}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
+              >
+                <span aria-hidden className="material-symbols-outlined text-[20px]">
+                  public
+                </span>
+                Show Nigeria
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onLocate}
+                disabled={locating}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy disabled:opacity-60"
+              >
+                <span aria-hidden className="material-symbols-outlined text-[20px]">
+                  my_location
+                </span>
+                {locating ? 'Finding you…' : 'Use my location'}
+              </button>
+            )}
             <button
               type="button"
               onClick={pickStreet}
-              disabled={!map || zoom < HOME_ZOOM}
+              disabled={!map || !mapInNigeria || zoom < (abroad ? AREA_ZOOM : HOME_ZOOM)}
               className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
             >
-              This is my street
+              {abroad ? 'Follow this area' : 'This is my street'}
             </button>
           </div>
           <p className="text-center text-sm font-semibold text-muted">
@@ -261,7 +344,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <div>
           <p className="text-[13px] font-bold text-brand-green-dark">Join free · step 2 of 2</p>
           <h2 id="join-you-h" className="font-heading text-xl font-black text-navy">
-            Join your neighbours{areaName ? ` in ${area?.lga}` : ''}
+            {abroad ? `Follow home${area?.lga ? ` in ${area.lga}` : ''}` : `Join your neighbours${areaName ? ` in ${area?.lga}` : ''}`}
           </h2>
         </div>
         <button type="button" onClick={() => setStep('street')} className="min-h-9 rounded-full bg-background px-3 text-sm font-bold text-navy">

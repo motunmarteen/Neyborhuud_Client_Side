@@ -3,6 +3,7 @@
  * Handles HTTP requests with token management and interceptors
  */
 
+import { loadNetCountry, netCountry } from "./netCountry";
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import { ApiResponse } from "@/types/api";
 import { compressImageForUpload, compressImagesForUpload } from "./media";
@@ -59,7 +60,12 @@ class ApiClient {
 
     // Request interceptor - add auth token
     this.client.interceptors.request.use(
-      (config) => {
+      async (config) => {
+        // Which country this connection is in (diaspora mode). Wait briefly the first time only.
+        const country =
+          netCountry() ??
+          (await Promise.race([loadNetCountry(), new Promise<null>((r) => setTimeout(() => r(null), 1500))]));
+        if (country) config.headers["X-NH-Country"] = country;
         if (isPublicAuthRequest(config.url)) {
           delete config.headers.Authorization;
           return config;
