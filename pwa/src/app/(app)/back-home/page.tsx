@@ -23,6 +23,7 @@ import { formatTimeAgo } from '@/utils/timeAgo';
 import { countryName } from '@/lib/nigeriaOutline';
 import { useWhereabouts } from '@/hooks/useWhereabouts';
 import { useStarted } from '@/hooks/useStarted';
+import { NigeriaNews } from '@/components/diaspora/NigeriaNews';
 import { diasporaService, type FamilyPerson, type HomePlace, type StateLgas } from '@/services/diaspora.service';
 
 const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
@@ -258,19 +259,29 @@ export default function BackHomePage() {
               🔒 {abroadNow ? `You're in ${country ?? 'another country'} right now.` : 'You live outside Nigeria.'} Only you can see this. Your posts appear as normal posts in your home area.
             </p>
           ) : null}
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-white px-3">
+          <div className="mt-3 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-white px-3">
             <span className="text-[14px] font-bold text-navy">I live outside Nigeria</span>
-            <input
-              type="checkbox"
+            {/* Same switch as Settings (owner 2026-12-04: "like our toggle"). */}
+            <button
+              type="button"
               role="switch"
-              checked={livesAbroad}
-              disabled={saving || where.isLoading}
-              onChange={() => void toggleAbroad()}
-              className="h-6 w-11 cursor-pointer accent-[#00B82E]"
+              aria-checked={livesAbroad}
               aria-label="I live outside Nigeria"
-            />
-          </label>
+              disabled={saving || where.isLoading}
+              onClick={() => void toggleAbroad()}
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+                livesAbroad ? 'bg-brand-green-dark' : 'bg-[#C9CFD8]'
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${livesAbroad ? 'translate-x-5' : 'translate-x-0'}`}
+              />
+            </button>
+          </div>
         </section>
+
+        <NigeriaNews places={list} />
 
         <section className={CARD} aria-labelledby="places-h">
           <div className="flex items-center justify-between gap-2">
