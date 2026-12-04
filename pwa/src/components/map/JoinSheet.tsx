@@ -7,8 +7,8 @@
  *   0. Where do you live now? Two big buttons, "In Nigeria" and "Outside Nigeria" (owner
  *      2026-12-04: people abroad could not find a street with a pin). The country we detect only
  *      highlights one; the person always chooses.
- *   1a. In Nigeria: move the map so the pin sits on your home (only you see the exact spot),
- *       or choose from a list.
+ *   1a. In Nigeria: move the map so the pin sits on your home (only you see the exact spot).
+ *       No list link here (owner 2026-12-04: it confused people); the list is for Outside Nigeria.
  *   1b. Outside Nigeria: State, then Local Government, then LCDA or area. No map pin.
  *   2. You: first name, email, password; your @name is made for you (you can change it);
  *      the invite code from the link is kept.
@@ -433,10 +433,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <section ref={sheetRef} aria-labelledby="join-street-h" className="flex flex-col gap-3">
           {header('join-street-h', 'Where’s your home?', () => setStep('where'))}
           <p className="text-sm text-navy">
-            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.{' '}
-            <button type="button" onClick={() => setStep('list')} className="font-bold text-brand-green-dark underline">
-              Choose from a list instead
-            </button>
+            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.
           </p>
           <p className="rounded-2xl bg-green-soft px-4 py-2 text-sm font-bold text-navy" aria-live="polite">
             📍{' '}
