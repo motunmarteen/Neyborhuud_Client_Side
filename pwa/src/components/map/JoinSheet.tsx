@@ -4,7 +4,12 @@
  * Join NeyborHuud on the live map (owner 2026-10-18: "short sheet, email for now"; mockup
  * "Join your neighbours"). Replaces the old /signup page, which had its own flat map.
  *
- *   1. Your street: move the map so the pin sits on your home (only you see the exact spot).
+ *   0. Where do you live now? Two big buttons, "In Nigeria" and "Outside Nigeria" (owner
+ *      2026-12-04: people abroad could not find a street with a pin). The country we detect only
+ *      highlights one; the person always chooses.
+ *   1a. In Nigeria: move the map so the pin sits on your home (only you see the exact spot),
+ *       or choose from a list.
+ *   1b. Outside Nigeria: State, then Local Government, then LCDA or area. No map pin.
  *   2. You: first name, email, password; your @name is made for you (you can change it);
  *      the invite code from the link is kept.
  * The account opens straight away. The email code comes later (welcome quest), so nobody is
@@ -16,7 +21,8 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import type * as maplibregl from 'maplibre-gl';
 import { toast } from 'sonner';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { diasporaService } from '@/services/diaspora.service';
 import { authService } from '@/services/auth.service';
 import { useEmailValidation, useUsernameValidation } from '@/hooks/useEmailValidation';
 import { evaluatePasswordPolicy } from '@/lib/passwordPolicy';
@@ -30,8 +36,6 @@ import { NIGERIA_BOUNDS } from '@/lib/nigeriaView';
 
 /** From this zoom the map shows streets clearly enough to pick a home. */
 const HOME_ZOOM = 15;
-/** People abroad may not know the exact street back home: the area is enough. */
-const AREA_ZOOM = 12;
 
 type Props = {
   map: maplibregl.Map | null;
@@ -52,7 +56,20 @@ const INPUT =
 
 export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: Props) {
   const qc = useQueryClient();
-  const [step, setStep] = useState<'street' | 'you'>('street');
+  const [step, setStep] = useState<'where' | 'street' | 'list' | 'you'>('where');
+  // Home chosen from the list (State, LGA, area) instead of the map pin.
+  const [picked, setPicked] = useState<{ state: string; lga: string; area: string | null; ward: boolean } | null>(null);
+  const [pickState, setPickState] = useState('');
+  const [pickLga, setPickLga] = useState('');
+  const [pickArea, setPickArea] = useState('');
+  const statesQ = useQuery({ queryKey: ['geo-lgas'], queryFn: diasporaService.lgas, staleTime: Infinity, enabled: step === 'list' });
+  const areasQ = useQuery({
+    queryKey: ['geo-areas', pickState, pickLga],
+    queryFn: () => diasporaService.areas(pickState, pickLga),
+    staleTime: Infinity,
+    enabled: step === 'list' && !!pickState && !!pickLga,
+  });
+  const lgaList = statesQ.data?.find((s) => s.state === pickState)?.lgas ?? [];
   const [home, setHome] = useState<{ lat: number; lng: number } | null>(null);
   const [zoom, setZoom] = useState(() => map?.getZoom() ?? 0);
   const [first, setFirst] = useState('');
@@ -73,7 +90,6 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
     void loadNetCountry().then((c) => {
       if (!live || !c || c === 'NG') return;
       setFromCountry(c);
-      setAbroad(true);
     });
     return () => {
       live = false;
@@ -85,8 +101,6 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       const c = map.getCenter();
       const ok = inNigeria(c.lat, c.lng);
       setMapInNigeria(ok);
-      // "Use my location" from abroad lands outside Nigeria: that tells us they live abroad.
-      if (!ok && map.getZoom() >= AREA_ZOOM) setAbroad(true);
     };
     check();
     map.on('moveend', check);
@@ -178,8 +192,26 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
     }
     const c = map.getCenter();
     setHome({ lat: c.lat, lng: c.lng });
+    setPicked(null);
     setStep('you');
   };
+
+  const choose = (outside: boolean) => {
+    setAbroad(outside);
+    setStep(outside ? 'list' : 'street');
+  };
+
+  // From the list: a ward has its own point; an LCDA or "the whole LGA" uses the LGA centre.
+  const pickFromList = () => {
+    const lga = lgaList.find((l) => l.name === pickLga);
+    if (!pickState || !lga) return;
+    const a = areasQ.data?.areas.find((x) => x.name === pickArea) ?? null;
+    const centre = areasQ.data?.centre ?? { lat: lga.lat, lng: lga.lng };
+    setHome(a ? { lat: a.lat, lng: a.lng } : centre);
+    setPicked({ state: pickState, lga: pickLga, area: a?.name ?? null, ward: a?.kind === 'ward' });
+    setStep('you');
+  };
+  const homeLga = picked ? picked.lga : area?.lga ?? null;
 
   const join = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,14 +228,24 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         consentMarketing: false,
         consentAnalytics: false,
         consentThirdParty: false,
-        location: {
-          latitude: home.lat,
-          longitude: home.lng,
-          ...(area?.lga ? { lga: area.lga } : {}),
-          ...(area?.state ? { state: area.state } : {}),
-          ...(area?.neighbourhood ? { neighborhood: area.neighbourhood } : {}),
-          resolutionSource: 'map_pin',
-        },
+        location: picked
+          ? {
+              latitude: home.lat,
+              longitude: home.lng,
+              lga: picked.lga,
+              state: picked.state,
+              ...(picked.area ? { neighborhood: picked.area } : {}),
+              ...(picked.area && picked.ward ? { ward: picked.area } : {}),
+              resolutionSource: 'list',
+            }
+          : {
+              latitude: home.lat,
+              longitude: home.lng,
+              ...(area?.lga ? { lga: area.lga } : {}),
+              ...(area?.state ? { state: area.state } : {}),
+              ...(area?.neighbourhood ? { neighborhood: area.neighbourhood } : {}),
+              resolutionSource: 'map_pin',
+            },
         livesAbroad: abroad,
       };
       if (invite.trim()) payload.referralCode = invite.trim();
@@ -212,8 +254,8 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       await qc.invalidateQueries({ queryKey: ['currentUser'] });
       toast.success(
         abroad
-          ? `Welcome, ${first.trim()}! You're now following ${area?.lga ?? 'home'} 🎉`
-          : `Welcome to ${area?.lga ?? 'your Huud'}, ${first.trim()}! 🎉`,
+          ? `Welcome, ${first.trim()}! You're now following ${homeLga ?? 'home'} 🎉`
+          : `Welcome to ${homeLga ?? 'your Huud'}, ${first.trim()}! 🎉`,
       );
       onClose();
     } catch (err) {
@@ -246,66 +288,166 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         )
       : null;
 
+  const header = (id: string, title: string, back?: () => void) => (
+    <div className="flex items-start justify-between gap-2">
+      <div>
+        <p className="text-[13px] font-bold text-brand-green-dark">Join free{step === 'where' ? '' : ' · step 1 of 2'}</p>
+        <h2 id={id} className="font-heading text-xl font-black text-navy">
+          {title}
+        </h2>
+      </div>
+      <div className="flex gap-2">
+        {back ? (
+          <button type="button" onClick={back} className="min-h-10 rounded-full bg-background px-3 text-sm font-bold text-navy">
+            ← Back
+          </button>
+        ) : null}
+        <button type="button" onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full bg-background text-navy">
+          ✕
+        </button>
+      </div>
+    </div>
+  );
+  const loginLine = (
+    <p className="text-center text-sm font-semibold text-muted">
+      Already a member?{' '}
+      <Link href="/login" className="font-bold text-brand-green-dark">
+        Log in
+      </Link>
+    </p>
+  );
+
+  if (step === 'where') {
+    const guessAbroad = !!fromCountry;
+    const big = (on: boolean) =>
+      `flex w-full items-center gap-4 rounded-[22px] border-2 bg-white px-4 py-4 text-left ${on ? 'border-primary shadow-[0_4px_14px_rgba(0,184,46,0.18)]' : 'border-line'}`;
+    return (
+      <section aria-labelledby="join-where-h" className="flex flex-col gap-3">
+        {header('join-where-h', 'Where do you live now?')}
+        <button type="button" onClick={() => choose(false)} className={big(!guessAbroad)}>
+          <span aria-hidden className="text-3xl">🇳🇬</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-black text-navy">In Nigeria</span>
+            <span className="block text-sm text-muted">Put a pin on your street, or choose your area from a list</span>
+          </span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </button>
+        <button type="button" onClick={() => choose(true)} className={big(guessAbroad)}>
+          <span aria-hidden className="text-3xl">🌍</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-black text-navy">Outside Nigeria</span>
+            <span className="block text-sm text-muted">Choose your state and area back home. Follow its news and alerts from anywhere.</span>
+          </span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </button>
+        {guessAbroad ? (
+          <p className="text-center text-xs font-semibold text-muted">
+            It looks like you&apos;re in {countryName(fromCountry) ?? 'another country'} right now. Nobody else will see this.
+          </p>
+        ) : null}
+        {loginLine}
+      </section>
+    );
+  }
+
+  if (step === 'list') {
+    const SELECT = `${INPUT} pr-3`;
+    const areas = areasQ.data?.areas ?? [];
+    return (
+      <section aria-labelledby="join-list-h" className="flex flex-col gap-3">
+        {header('join-list-h', abroad ? 'Where’s home in Nigeria?' : 'Choose your area', () => setStep(abroad ? 'where' : 'street'))}
+        <p className="text-sm text-navy">
+          {abroad
+            ? 'Choose the place you want to follow, like where your family lives. You’ll see its news and safety alerts as they happen. Nobody will see that you live abroad.'
+            : 'Choose your state, local government and area.'}
+        </p>
+        <label className="flex flex-col gap-1">
+          <span className="text-sm font-bold text-navy">State</span>
+          <select
+            className={SELECT}
+            value={pickState}
+            onChange={(e) => {
+              setPickState(e.target.value);
+              setPickLga('');
+              setPickArea('');
+            }}
+            disabled={!statesQ.data}
+          >
+            <option value="">{statesQ.isError ? 'Could not load. Close and try again.' : statesQ.data ? 'Choose a state' : 'Loading…'}</option>
+            {(statesQ.data ?? []).map((s) => (
+              <option key={s.state} value={s.state}>
+                {s.state === 'Federal Capital Territory' ? 'FCT (Abuja)' : s.state}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-sm font-bold text-navy">Local Government</span>
+          <select
+            className={SELECT}
+            value={pickLga}
+            onChange={(e) => {
+              setPickLga(e.target.value);
+              setPickArea('');
+            }}
+            disabled={!pickState}
+          >
+            <option value="">{pickState ? 'Choose a local government' : 'Choose a state first'}</option>
+            {lgaList.map((l) => (
+              <option key={l.name} value={l.name}>
+                {l.label ?? l.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-sm font-bold text-navy">LCDA or area</span>
+          <select className={SELECT} value={pickArea} onChange={(e) => setPickArea(e.target.value)} disabled={!pickLga || areasQ.isLoading}>
+            <option value="">
+              {!pickLga ? 'Choose a local government first' : areasQ.isLoading ? 'Loading…' : 'Not sure? The whole local government is fine'}
+            </option>
+            {areas.map((a) => (
+              <option key={`${a.kind}:${a.name}`} value={a.name}>
+                {a.kind === 'lcda' ? `${a.name} LCDA` : a.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          onClick={pickFromList}
+          disabled={!pickState || !pickLga || areasQ.isLoading}
+          className="min-h-12 rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
+        >
+          {abroad ? 'Follow this place' : 'This is my area'}
+        </button>
+        {loginLine}
+      </section>
+    );
+  }
+
   if (step === 'street') {
     return (
       <>
         {pinPortal}
         <section ref={sheetRef} aria-labelledby="join-street-h" className="flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-[13px] font-bold text-brand-green-dark">Join free · step 1 of 2</p>
-              <h2 id="join-street-h" className="font-heading text-xl font-black text-navy">
-                {abroad ? 'Where’s home in Nigeria?' : 'Where’s your home?'}
-              </h2>
-            </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full bg-background text-navy">
-              ✕
+          {header('join-street-h', 'Where’s your home?', () => setStep('where'))}
+          <p className="text-sm text-navy">
+            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.{' '}
+            <button type="button" onClick={() => setStep('list')} className="font-bold text-brand-green-dark underline">
+              Choose from a list instead
             </button>
-          </div>
-          {abroad ? (
-            <div className="rounded-2xl bg-[#EEF4FF] px-4 py-3 text-sm text-navy">
-              <p className="font-extrabold">
-                🌍 Joining from {countryName(fromCountry) ?? 'outside Nigeria'}? You&apos;re welcome.
-              </p>
-              <p className="mt-1">
-                Pick the place in Nigeria you want to follow, like where your family lives. You&apos;ll see its news and
-                safety alerts as they happen. Nobody will see that you live abroad.
-              </p>
-              <button type="button" onClick={() => setAbroad(false)} className="mt-1 min-h-9 text-sm font-bold text-brand-green-dark underline">
-                I live in Nigeria
-              </button>
-            </div>
-          ) : (
-            <p className="text-sm text-navy">
-              Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.{' '}
-              <button type="button" onClick={() => setAbroad(true)} className="font-bold text-brand-green-dark underline">
-                I live outside Nigeria
-              </button>
-            </p>
-          )}
+          </p>
           <p className="rounded-2xl bg-green-soft px-4 py-2 text-sm font-bold text-navy" aria-live="polite">
             📍{' '}
             {!mapInNigeria
               ? 'Move the map to Nigeria'
-              : zoom < (abroad ? AREA_ZOOM : HOME_ZOOM)
-                ? abroad
-                  ? 'Zoom in to the area back home'
-                  : 'Zoom in to your street (or tap “Use my location”)'
+              : zoom < HOME_ZOOM
+                ? 'Zoom in to your street (or tap “Use my location”)'
                 : areaName ?? 'Finding the area…'}
           </p>
           <div className="flex gap-2">
-            {abroad ? (
-              <button
-                type="button"
-                onClick={backToNigeria}
-                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
-              >
-                <span aria-hidden className="material-symbols-outlined text-[20px]">
-                  public
-                </span>
-                Show Nigeria
-              </button>
-            ) : (
+            {mapInNigeria ? (
               <button
                 type="button"
                 onClick={onLocate}
@@ -317,22 +459,28 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
                 </span>
                 {locating ? 'Finding you…' : 'Use my location'}
               </button>
+            ) : (
+              <button
+                type="button"
+                onClick={backToNigeria}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
+              >
+                <span aria-hidden className="material-symbols-outlined text-[20px]">
+                  public
+                </span>
+                Show Nigeria
+              </button>
             )}
             <button
               type="button"
               onClick={pickStreet}
-              disabled={!map || !mapInNigeria || zoom < (abroad ? AREA_ZOOM : HOME_ZOOM)}
+              disabled={!map || !mapInNigeria || zoom < HOME_ZOOM}
               className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
             >
-              {abroad ? 'Follow this area' : 'This is my street'}
+              This is my street
             </button>
           </div>
-          <p className="text-center text-sm font-semibold text-muted">
-            Already a member?{' '}
-            <Link href="/login" className="font-bold text-brand-green-dark">
-              Log in
-            </Link>
-          </p>
+          {loginLine}
         </section>
       </>
     );
@@ -344,11 +492,11 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <div>
           <p className="text-[13px] font-bold text-brand-green-dark">Join free · step 2 of 2</p>
           <h2 id="join-you-h" className="font-heading text-xl font-black text-navy">
-            {abroad ? `Follow home${area?.lga ? ` in ${area.lga}` : ''}` : `Join your neighbours${areaName ? ` in ${area?.lga}` : ''}`}
+            {abroad ? `Follow home${homeLga ? ` in ${homeLga}` : ''}` : `Join your neighbours${homeLga ? ` in ${homeLga}` : ''}`}
           </h2>
         </div>
-        <button type="button" onClick={() => setStep('street')} className="min-h-9 rounded-full bg-background px-3 text-sm font-bold text-navy">
-          ← Street
+        <button type="button" onClick={() => setStep(picked ? 'list' : 'street')} className="min-h-10 rounded-full bg-background px-3 text-sm font-bold text-navy">
+          ← Back
         </button>
       </div>
 

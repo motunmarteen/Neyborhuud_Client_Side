@@ -30,7 +30,10 @@ export type HomePlace = {
   latestAlert: { id: string; title: string; createdAt: string } | null;
 };
 
-export type StateLgas = { state: string; lgas: Array<{ name: string; lat: number; lng: number }> };
+export type StateLgas = { state: string; lgas: Array<{ name: string; label?: string; lat: number; lng: number }> };
+
+/** An area inside an LGA, for joining from a list: Lagos LCDAs, then wards. */
+export type JoinArea = { name: string; kind: 'lcda' | 'ward'; lat: number; lng: number };
 
 export type FamilyPerson = {
   id: string;
@@ -50,6 +53,8 @@ export const diasporaService = {
   setLivesAbroad: async (livesAbroad: boolean) => data<{ livesAbroad: boolean }>(await apiClient.put('/geo/diaspora', { livesAbroad })),
   backHome: async () => data<{ places: HomePlace[] }>(await apiClient.get('/geo/back-home')).places ?? [],
   lgas: async () => data<{ states: StateLgas[] }>(await apiClient.get('/geo/lgas')).states ?? [],
+  areas: async (state: string, lga: string) =>
+    data<{ centre: { lat: number; lng: number } | null; areas: JoinArea[] }>(await apiClient.get('/geo/areas', { params: { state, lga } })),
   follow: async (p: { lga: string; state: string; label: string; lat: number; lng: number }) =>
     apiClient.post('/content/locations/follow', { lga: p.lga, state: p.state, label: p.label, location: { lat: p.lat, lng: p.lng } }),
   unfollow: async (lga: string) => apiClient.delete(`/content/locations/follow/${encodeURIComponent(lga)}`),
