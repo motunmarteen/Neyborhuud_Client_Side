@@ -298,7 +298,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       </div>
       <div className="flex gap-2">
         {back ? (
-          <button type="button" onClick={back} className="min-h-10 rounded-full bg-background px-3 text-sm font-bold text-navy">
+          <button type="button" onClick={back} className="min-h-10 whitespace-nowrap rounded-full bg-background px-3 text-sm font-bold text-navy">
             ← Back
           </button>
         ) : null}
@@ -325,7 +325,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       <section aria-labelledby="join-where-h" className="flex flex-col gap-3">
         {header('join-where-h', 'Where do you live now?')}
         <button type="button" onClick={() => choose(false)} className={big(!guessAbroad)}>
-          <span aria-hidden className="text-3xl">🇳🇬</span>
+          <span aria-hidden className="text-3xl">🏠</span>
           <span className="min-w-0 flex-1">
             <span className="block text-[17px] font-black text-navy">In Nigeria</span>
             <span className="block text-sm text-muted">Put a pin on your street, or choose your area from a list</span>
@@ -495,7 +495,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             {abroad ? `Follow home${homeLga ? ` in ${homeLga}` : ''}` : `Join your neighbours${homeLga ? ` in ${homeLga}` : ''}`}
           </h2>
         </div>
-        <button type="button" onClick={() => setStep(picked ? 'list' : 'street')} className="min-h-10 rounded-full bg-background px-3 text-sm font-bold text-navy">
+        <button type="button" onClick={() => setStep(picked ? 'list' : 'street')} className="min-h-10 whitespace-nowrap rounded-full bg-background px-3 text-sm font-bold text-navy">
           ← Back
         </button>
       </div>
