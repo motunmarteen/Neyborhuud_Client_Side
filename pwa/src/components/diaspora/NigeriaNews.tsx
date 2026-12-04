@@ -45,7 +45,8 @@ export function NigeriaNews({ places }: { places: Array<{ lga?: string; state?: 
       const key = a.title.trim().toLowerCase().slice(0, 60);
       if (!a.title || seen.has(key)) continue;
       seen.add(key);
-      const text = `${a.title} ${a.description ?? ''}`.toLowerCase();
+      // Headline only: summaries often name Lagos or Abuja in passing.
+      const text = a.title.toLowerCase();
       rows.push({ ...a, mine: words.some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)) });
     }
     const t = (a: RssArticle) => Date.parse(a.pubDate) || 0;
