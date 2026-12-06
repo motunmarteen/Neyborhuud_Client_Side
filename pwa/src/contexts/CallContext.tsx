@@ -14,6 +14,7 @@ import apiClient from '@/lib/api-client';
 import { callAudio } from '@/lib/callAudio';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from '@/lib/toast';
+import { CALLS_PAUSED } from '@/lib/callsPaused';
 
 export type CallType = 'audio' | 'video';
 export type CallStatus = 'idle' | 'outgoing_ringing' | 'incoming_ringing' | 'connected' | 'ended';
@@ -365,6 +366,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
 
     // Incoming Call listener
     const handleIncomingCall = (data: any) => {
+      // Calls are paused (lib/callsPaused): turn it down quietly, no ringing.
+      if (CALLS_PAUSED) {
+        socket.emit('call:reject', { callId: data.callId, callerId: data.callerId, reason: 'unavailable' });
+        return;
+      }
       // If already in a call, send busy response
       if (callStatus !== 'idle') {
         socket.emit('call:reject', {

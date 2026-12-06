@@ -219,6 +219,7 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
 
 import { Phone, Video, ShieldCheck, Sparkles } from 'lucide-react';
 import { DEMO_MODE } from '@/lib/demoMode';
+import { CALLS_PAUSED } from '@/lib/callsPaused';
 
 const DEMO_CONV_DETAILS: Record<string, Conversation> = {
   'demo-neighbor': {
@@ -1388,8 +1389,9 @@ export default function ConversationPage() {
           onBack={() => navigateBack(router, { pathname, fallback: '/chat' })}
           onInviteGuest={conv?.type === 'direct' && !isPlaceholder ? () => setInviteOpen(true) : undefined}
           onCommunityInfo={isCommunityChat(conv ?? ({} as any)) && !isPlaceholder ? () => setCommunityInfoOpen(true) : undefined}
-          onAudioCall={conv?.type === 'direct' && peerUserId ? handleAudioCall : undefined}
-          onVideoCall={conv?.type === 'direct' && peerUserId ? handleVideoCall : undefined}
+          // Calls are paused (lib/callsPaused): no call buttons.
+          onAudioCall={!CALLS_PAUSED && conv?.type === 'direct' && peerUserId ? handleAudioCall : undefined}
+          onVideoCall={!CALLS_PAUSED && conv?.type === 'direct' && peerUserId ? handleVideoCall : undefined}
         />
       }
       banners={banners}
