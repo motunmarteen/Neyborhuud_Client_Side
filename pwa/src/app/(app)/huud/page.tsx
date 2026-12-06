@@ -794,15 +794,28 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--app-bottomnav-h)+2.25rem)] z-10 flex h-14 items-center justify-center px-20"
           onPointerDown={onTabDown}
         >
+          {/* Says what the card holds (owner 2026-12-06: "Show card" meant nothing to people): a live
+              safety alert if there is one, otherwise "What's happening in <your area>". */}
           <button
             type="button"
             onClick={() => setCardOpen(true)}
-            className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-extrabold text-navy shadow-[0_4px_14px_rgba(29,36,51,0.18)]"
+            className={`pointer-events-auto inline-flex min-h-10 max-w-full items-center gap-1.5 rounded-full bg-white/95 px-4 text-sm font-extrabold shadow-[0_4px_14px_rgba(29,36,51,0.18)] ${
+              firstAlert ? 'text-[#C8102E]' : 'text-navy'
+            }`}
           >
-            <span aria-hidden className="material-symbols-outlined text-[18px]">
+            <span aria-hidden className="material-symbols-outlined shrink-0 text-[18px]">
               expand_less
             </span>
-            Show card
+            {firstAlert ? (
+              <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-red motion-safe:animate-pulse" />
+            ) : null}
+            <span className="truncate">
+              {firstAlert
+                ? statusLine
+                : area?.lga
+                  ? t('home.openCard', { area: area.lga })
+                  : t('home.openCardNear')}
+            </span>
           </button>
         </div>
       )}

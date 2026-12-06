@@ -531,6 +531,8 @@ const en: Record<string, string> = {
     'home.filters': 'What to show on the map',
     'home.quiet': 'All quiet in {area}',
     'home.more': '+{n} more',
+    'home.openCard': "What's happening in {area}",
+    'home.openCardNear': "What's happening near you",
     'home.share': 'Share today in my area',
     'home.helpMap': 'Help map this street',
     'home.signals.title': 'What is happening?',
