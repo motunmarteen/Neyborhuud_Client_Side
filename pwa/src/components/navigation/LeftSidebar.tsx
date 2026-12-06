@@ -35,6 +35,7 @@ import { useMyGamificationStats } from '@/hooks/useGamification';
 import { resolveProfileDisplayName, getGuestUsername, getGuestDisplayName } from '@/lib/profileSnapHelpers';
 import { resolveProfileAvatarInitial, resolveUserAvatarUrl } from '@/lib/userAvatar';
 import { useSwipeBackDisabled } from '@/contexts/SwipeBackContext';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 type LeftSidebarOrigin = 'page' | 'global';
 type LeftSidebarMode = 'desktop' | 'mobile' | 'both';
@@ -67,7 +68,8 @@ const NAV_DISCOVER: NavItem[] = [
 
 const NAV_FINANCE: NavItem[] = [
   { icon: Wallet, label: 'Huud Economy', href: '/huud-economy' },
-  { icon: Presentation, label: 'Advertise on the map', href: '/ads' },
+  // Adverts paused (lib/adsPaused).
+  ...(ADS_PAUSED ? [] : [{ icon: Presentation, label: 'Advertise on the map', href: '/ads' }]),
 ];
 
 const NAV_BOTTOM: NavItem[] = [

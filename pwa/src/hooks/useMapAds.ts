@@ -17,6 +17,7 @@ import { billboardHtml, billboardLabel, boardInk, sponsoredPinHtml } from '@/com
 import { toyLayerOf } from '@/lib/toyWorld/constants';
 import { countAd, fetchMapAds, type Ad } from '@/lib/adsApi';
 import { MAX_SPAN_DEG } from '@/lib/mapPins';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 type Options = {
   /** 0 (day) to 1 (night), from the sky. Billboards light up after dusk. */
@@ -37,7 +38,9 @@ function markup(ad: Ad, night: boolean) {
   return ad.kind === 'billboard' ? billboardHtml(ad, night) : sponsoredPinHtml(ad);
 }
 
-export function useMapAds(map: maplibregl.Map | null, { dark = 0, sample, onOpen, fallback, extra }: Options = {}) {
+export function useMapAds(mapIn: maplibregl.Map | null, { dark = 0, sample, onOpen, fallback, extra }: Options = {}) {
+  // Adverts paused (lib/adsPaused): no map, no billboards. The design kit's samples still show.
+  const map = ADS_PAUSED && !sample ? null : mapIn;
   const [fetched, setAds] = useState<Ad[]>([]);
   const fallbackKey = (fallback ?? []).map((a) => a._id).join(',');
   const extraKey = (extra ?? []).map((a) => a._id).join(',');

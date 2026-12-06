@@ -12,6 +12,7 @@ import { fetchFeedAds, userArea, type Ad } from '@/lib/adsApi';
 import { readHiddenAds, saveHiddenAd } from '@/lib/feedAds';
 import { houseFeedAds, previewSamplesOn, sampleFeedAds } from '@/lib/houseAds';
 import { isAdminUser } from '@/lib/adminAccess';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 export function useFeedAds(user: unknown, enabled = true) {
   const area = userArea(user);
@@ -26,7 +27,7 @@ export function useFeedAds(user: unknown, enabled = true) {
   const { data } = useQuery({
     queryKey: ['ads', 'feed', area?.lga, area?.state],
     queryFn: () => fetchFeedAds(area!.lga, area!.state),
-    enabled: enabled && !!area,
+    enabled: enabled && !!area && !ADS_PAUSED,
     staleTime: 5 * 60_000,
     retry: false,
   });
@@ -42,6 +43,7 @@ export function useFeedAds(user: unknown, enabled = true) {
     ...real,
     ...(real.length === 0 && area ? houseFeedAds(area) : []),
   ];
-  const ads = all.filter((a) => !hidden.has(a._id));
+  // Adverts paused (lib/adsPaused): the Feed shows no sponsored cards.
+  const ads = ADS_PAUSED ? [] : all.filter((a) => !hidden.has(a._id));
   return { ads, hide };
 }

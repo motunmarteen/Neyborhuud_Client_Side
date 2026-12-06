@@ -20,6 +20,7 @@ import { HuudWeekCard } from '@/components/gamification/HuudWeekCard';
 import { BadgesCard } from '@/components/gamification/BadgesCard';
 import { MissionsCard } from '@/components/gamification/MissionsCard';
 import type { Standing } from '@/lib/standing';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 // Amounts and daily limits the server really pays (checked against the server's award
 // calls and huudcoin.ledger DAILY_CAPS). Phase 7 (2026-10-18): no coins for raw posts,
@@ -89,7 +90,8 @@ export default function RewardsPage() {
 
         <AreaBoard />
 
-        <MissionsCard />
+        {/* Sponsored missions are adverts: hidden while adverts are paused. */}
+        {ADS_PAUSED ? null : <MissionsCard />}
 
         <BadgesCard />
 
@@ -131,7 +133,8 @@ export default function RewardsPage() {
           </Link>
         </div>
 
-        {/* Spend: map ads are live (2026-10-12) */}
+        {/* Spend: map ads (2026-10-12); hidden while adverts are paused (lib/adsPaused). */}
+        {ADS_PAUSED ? null : (
         <Link
           href="/ads"
           className="flex items-center gap-3 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)] transition-colors hover:bg-background"
@@ -147,12 +150,13 @@ export default function RewardsPage() {
             chevron_right
           </span>
         </Link>
+        )}
 
         {/* Honest about what is not here yet */}
         <section className="flex flex-col gap-1 rounded-[22px] bg-amber-soft p-4">
           <h2 className="font-heading text-base font-extrabold text-navy">Coming soon</h2>
           <p className="text-sm text-navy">
-            Airtime and data rewards, and a share of ad money for top helpers, once the legal checks are done.
+            Airtime and data rewards for top helpers, once the legal checks are done.
           </p>
         </section>
       </main>

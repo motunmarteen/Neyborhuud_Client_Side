@@ -316,7 +316,7 @@ const en: Record<string, string> = {
     'auth.profile.doneKicker': 'Thank you',
     'auth.profile.doneMeta': 'Neighbours can now see who you are',
     'auth.profile.doneNote': 'A full profile helps neighbours trust you when you post or call for help.',
-    'auth.profile.creditWhat': 'NeyborHuud\'s own credit. You earn it by checking in, posting and helping neighbours, and spend it on things like map ads. It can\'t be changed to naira.',
+    'auth.profile.creditWhat': 'NeyborHuud\'s own credit. You earn it by checking in, posting and helping neighbours, and spend it on things like map skins and projects in your area. It can\'t be changed to naira.',
     'auth.profile.reward': 'Profile reward',
     'auth.profile.balance': 'Your HuudCredit',
     'auth.profile.nowHave': 'You now have {n} HuudCredit',
