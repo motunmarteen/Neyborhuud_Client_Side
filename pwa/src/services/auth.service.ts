@@ -284,6 +284,27 @@ async function tryCompleteProfileReward(
   }
 }
 
+/** Best effort: tell the server to forget this browser's push subscription. Never blocks logout. */
+async function unlinkPushFromThisDevice(): Promise<void> {
+  try {
+    if (typeof window === "undefined") return;
+    try { localStorage.removeItem("nh_push_backend_synced"); } catch { /* storage blocked */ }
+    if (!("serviceWorker" in navigator)) return;
+    const reg = await Promise.race([
+      navigator.serviceWorker.getRegistration(),
+      new Promise<undefined>((r) => setTimeout(() => r(undefined), 1500)),
+    ]);
+    const sub = await reg?.pushManager?.getSubscription();
+    if (!sub?.endpoint) return;
+    await Promise.race([
+      apiClient.post("/mobile/push/unsubscribe", { endpoint: sub.endpoint }),
+      new Promise((r) => setTimeout(r, 2500)),
+    ]);
+  } catch {
+    /* offline or not supported: logging out still works */
+  }
+}
+
 export const authService = {
   /**
    * Register a new user
@@ -388,6 +409,9 @@ export const authService = {
    * Logout user
    */
   async logout() {
+    // Unlink this phone's notifications from the account first (owner report 2026-12-06: after
+    // someone else had logged in on the phone, its notifications still went to their account).
+    await unlinkPushFromThisDevice();
     try {
       await apiClient.post("/auth/logout", { allDevices: false });
     } finally {
