@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useStarted } from "@/hooks/useStarted";
 import { BoostModal } from "@/components/gamification/BoostModal";
 import { useInView } from "react-intersection-observer";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 type Tab = "attending" | "organizing";
 
@@ -91,7 +92,7 @@ export default function MyEventsPage() {
                   }
                   attendPending={attendEvent.isPending}
                 />
-                {tab === "organizing" && (
+                {!ADS_PAUSED && tab === "organizing" && (
                   <button
                     onClick={() => setBoostingEventId(event._id ?? event.id)}
                     className="tap-target inline-flex min-h-9 items-center justify-center gap-1 rounded-full bg-amber-soft px-3 text-[13px] font-bold text-amber-ink transition-colors hover:bg-amber-soft/70"

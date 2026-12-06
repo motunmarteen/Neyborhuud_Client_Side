@@ -13,6 +13,7 @@ import { formatNaira } from "@/lib/currency";
 import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 const TYPE: Record<Event["type"], { label: string; icon: string }> = {
   community: { label: "Community", icon: "🤝" },
@@ -72,7 +73,7 @@ export default function EventCard({ event, onAttend, attendPending }: Props) {
           ) : event.ticketPrice != null ? (
             <Chip tone="purple">{formatNaira(event.ticketPrice)}</Chip>
           ) : null}
-          {(event as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
+          {!ADS_PAUSED && (event as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
           <Chip>{type.label}</Chip>
         </>
       }

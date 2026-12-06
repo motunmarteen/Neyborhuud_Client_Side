@@ -4,6 +4,7 @@ import { Service } from "@/types/api";
 import { fromKobo } from "@/lib/currency";
 import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 interface Props {
   service: Service;
@@ -51,7 +52,7 @@ export default function ServiceCard({ service, onFavorite, favoriting }: Props) 
       chips={
         <>
           {service.isVerified ? <Chip tone="green" icon="✓">Verified</Chip> : null}
-          {(service as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
+          {!ADS_PAUSED && (service as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
           {service.category ? <Chip>{service.category}</Chip> : null}
         </>
       }

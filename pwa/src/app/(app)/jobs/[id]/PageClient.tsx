@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { RowsSkeleton } from "@/components/friendship/PeopleRows";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 
 function formatDate(d: string) {
@@ -134,9 +135,11 @@ export default function JobDetailPage() {
                   Close job
                 </Button>
               ) : null}
-              <Button variant="soft" className="flex-1" onClick={() => setShowBoost(true)}>
-                {job.isBoosted ? "Extend boost" : "Boost"}
-              </Button>
+              {ADS_PAUSED ? null : (
+                <Button variant="soft" className="flex-1" onClick={() => setShowBoost(true)}>
+                  {job.isBoosted ? "Extend boost" : "Boost"}
+                </Button>
+              )}
             </div>
           ) : job.status === "active" ? (
             <Button fullWidth disabled={job.hasApplied} onClick={() => setShowApply(true)}>

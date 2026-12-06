@@ -54,6 +54,7 @@ import { FeedComposer, FeedTabs } from '@/components/feed/FeedTabs';
 import { useFeedAds } from '@/hooks/useFeedAds';
 import { placeFeedAds } from '@/lib/feedAds';
 import { useVerticalSwipes } from '@/hooks/useSwipe';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 function XFeedInner() {
     const router = useRouter();
@@ -687,7 +688,7 @@ function XFeedInner() {
                                                 onEdit={() => handleEditPost(post)}
                                                 onDelete={() => setDeletingPostId(post.id)}
                                                 onReport={(id) => setReportingPostId(id)}
-                                                onPin={(id) => setPinningPostId(id)}
+                                                onPin={ADS_PAUSED ? undefined : (id) => setPinningPostId(id)}
                                                 onEmergencyAction={(action) => handleEmergencyAction(post, action)}
                                                 onReposted={() => queryClient.invalidateQueries({ queryKey: ['locationFeed'] })}
                                                 onCardClick={() => openPostDetails(post.id)}

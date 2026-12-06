@@ -22,6 +22,7 @@ import apiClient from "@/lib/api-client";
 import { MessageCircle, Share2 } from "lucide-react";
 import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 interface ProductCardProps {
   product: Product;
@@ -138,7 +139,7 @@ export function ProductCard({
         chips={
           <>
             {dealStatus ? <Chip tone="purple">{DEAL_STATUS_META[dealStatus].label}</Chip> : null}
-            {isActiveBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
+            {!ADS_PAUSED && isActiveBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
 
           </>
         }

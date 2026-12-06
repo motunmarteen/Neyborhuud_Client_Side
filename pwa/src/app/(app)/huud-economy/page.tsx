@@ -17,6 +17,7 @@ import {
 } from '@/hooks/useGamification';
 import { useMyTrustProfile } from '@/hooks/useTrust';
 import { buildTrustEconomyModel, normalizeTrustScore } from '@/lib/trust-economy';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 function PreviewStat({
   icon,
@@ -201,9 +202,11 @@ export default function HuudEconomyOverviewPage() {
             <Link href="/huud" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
               Tip a neighbour
             </Link>
-            <Link href="/feed" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
-              Boost on feed
-            </Link>
+            {ADS_PAUSED ? null : (
+              <Link href="/feed" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
+                Boost on feed
+              </Link>
+            )}
           </div>
         </div>
       </div>

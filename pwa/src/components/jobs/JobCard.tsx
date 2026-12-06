@@ -5,6 +5,7 @@ import { fromKobo } from "@/lib/currency";
 import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 interface JobCardProps {
   job: Job;
@@ -81,7 +82,7 @@ export default function JobCard({ job, onApply, onSave }: JobCardProps) {
       byline={employerName ?? undefined}
       chips={
         <>
-          {(job as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
+          {!ADS_PAUSED && (job as any).isBoosted ? <Chip tone="amber" icon="🚀">Boosted</Chip> : null}
           <Chip tone="blue">{TYPE_LABELS[job.type] ?? job.type}</Chip>
           {job.workMode ? <Chip>{WORK_MODE[job.workMode] ?? job.workMode}</Chip> : null}
         </>

@@ -1,3 +1,4 @@
+import { ADS_PAUSED } from '@/lib/adsPaused';
 /** Local Huud hub metadata — browse shells aligned with Huud Economy patterns. */
 export type LocalHuudHubId =
   | 'marketplace'
@@ -37,7 +38,7 @@ export const LOCAL_HUUD_HUBS: Record<LocalHuudHubId, LocalHuudHubConfig> = {
     description: 'Neighbourhood listings, offers, and trusted local trade — powered by Huud Score.',
     icon: 'shopping_bag',
     href: '/marketplace',
-    economyNote: 'Boost listings with HuudCredit · Build seller trust',
+    economyNote: ADS_PAUSED ? 'Build seller trust · Finish deals for HuudCredit' : 'Boost listings with HuudCredit · Build seller trust',
     sections: [
       { id: 'browse', label: 'Browse', href: '/marketplace', icon: 'storefront' },
       { id: 'listings', label: 'My Listings', href: '/marketplace/my-listings', icon: 'inventory_2', matchPrefix: '/marketplace/my-listings' },
@@ -53,7 +54,7 @@ export const LOCAL_HUUD_HUBS: Record<LocalHuudHubId, LocalHuudHubConfig> = {
     description: 'Book trusted local pros — ratings, reviews, and Huud Economy rewards.',
     icon: 'handyman',
     href: '/services',
-    economyNote: 'Earn HuudCredit for great service · Boost visibility',
+    economyNote: ADS_PAUSED ? 'Earn HuudCredit for great service' : 'Earn HuudCredit for great service · Boost visibility',
     sections: [
       { id: 'browse', label: 'Browse', href: '/services', icon: 'search' },
       { id: 'bookings', label: 'Bookings', href: '/services/my-bookings', icon: 'event_available', matchPrefix: '/services/my-bookings' },
@@ -67,7 +68,7 @@ export const LOCAL_HUUD_HUBS: Record<LocalHuudHubId, LocalHuudHubConfig> = {
     description: 'Find gigs and careers in your community — apply with your Huud reputation.',
     icon: 'work',
     href: '/jobs',
-    economyNote: 'Trusted applicants stand out · Employers boost listings',
+    economyNote: ADS_PAUSED ? 'Trusted applicants stand out' : 'Trusted applicants stand out · Employers boost listings',
     sections: [
       { id: 'browse', label: 'Browse', href: '/jobs', icon: 'work' },
       { id: 'applications', label: 'Applications', href: '/jobs/my-applications', icon: 'assignment', matchPrefix: '/jobs/my-applications' },
@@ -81,7 +82,7 @@ export const LOCAL_HUUD_HUBS: Record<LocalHuudHubId, LocalHuudHubConfig> = {
     description: 'Discover and host neighbourhood gatherings — RSVP and share with your Huud.',
     icon: 'event',
     href: '/events',
-    economyNote: 'Boost events · Earn engagement HuudCredit',
+    economyNote: ADS_PAUSED ? 'Earn engagement HuudCredit' : 'Boost events · Earn engagement HuudCredit',
     sections: [
       { id: 'browse', label: 'Browse', href: '/events', icon: 'calendar_month' },
       { id: 'mine', label: 'My Events', href: '/events/my-events', icon: 'event_note', matchPrefix: '/events/my-events' },

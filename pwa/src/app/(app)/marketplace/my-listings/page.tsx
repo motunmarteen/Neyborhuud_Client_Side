@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { SkeletonTiles } from "@/components/ui/Skeleton";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 type BoostTarget = { id: string; title: string; isBoosted: boolean; boostedUntil?: string };
 
@@ -59,6 +60,7 @@ function OwnerButtons({ product, onBoost }: { product: Product; onBoost: (b: Boo
         >
           <Pencil size={15} aria-hidden /> Edit
         </Link>
+        {ADS_PAUSED ? null : (
         <button
           type="button"
           onClick={() => onBoost({ id, title: product.title, isBoosted, boostedUntil: until })}
@@ -66,8 +68,9 @@ function OwnerButtons({ product, onBoost }: { product: Product; onBoost: (b: Boo
         >
           <Rocket size={15} aria-hidden /> {boostActive ? "Extend" : "Boost"}
         </button>
+        )}
       </div>
-      {boostActive ? (
+      {boostActive && !ADS_PAUSED ? (
         <p className="text-center text-[12px] text-muted">
           Boosted until {new Date(until!).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}
         </p>

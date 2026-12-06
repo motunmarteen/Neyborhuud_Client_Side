@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { getErrorMessage } from '@/lib/error-handler';
 import { usePledge, useProjects, type Project } from '@/hooks/usePhase7';
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 const AMOUNTS = [20, 50, 100, 200, 500];
 const STATUS: Record<Project['status'], string> = { open: 'Open', funded: '🎉 Funded', done: '✅ Done', cancelled: 'Cancelled' };
@@ -40,7 +41,7 @@ function ProjectCard({ p, onBack }: { p: Project; onBack: (p: Project) => void }
         <p className="text-sm font-bold text-navy">
           🪙 {p.total.toLocaleString('en-NG')} of {p.goal.toLocaleString('en-NG')} · {p.backers} {p.backers === 1 ? 'neighbour' : 'neighbours'}
         </p>
-        {p.sponsor ? (
+        {p.sponsor && !ADS_PAUSED ? (
           <p className="text-xs font-semibold text-[#A86F0A]">
             {p.sponsor.name} matches {p.sponsor.ratio === 1 ? 'every HuudCredit' : `×${p.sponsor.ratio}`} up to {p.sponsor.cap.toLocaleString('en-NG')}
             {p.matched ? ` (${p.matched.toLocaleString('en-NG')} so far)` : ''}
@@ -72,7 +73,7 @@ export default function ProjectsPage() {
         <div className="rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
           <h1 className="font-heading text-xl font-black text-navy">Community projects</h1>
           <p className="text-sm text-navy">
-            Real things your area needs, checked by NeyborHuud. Put in HuudCredit; sponsors can match it. If a project is cancelled, you get it all back.
+            Real things your area needs, checked by NeyborHuud. Put in HuudCredit{ADS_PAUSED ? '' : '; sponsors can match it'}. If a project is cancelled, you get it all back.
           </p>
         </div>
         {isLoading ? (
@@ -127,7 +128,7 @@ export default function ProjectsPage() {
                 </button>
               ))}
             </div>
-            {backing.sponsor ? (
+            {backing.sponsor && !ADS_PAUSED ? (
               <p className="text-xs font-semibold text-[#A86F0A]">
                 {backing.sponsor.name} adds {Math.round(amount * backing.sponsor.ratio)} more (while the match lasts).
               </p>

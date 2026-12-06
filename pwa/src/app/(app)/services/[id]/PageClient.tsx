@@ -14,6 +14,7 @@ import { useService, useServiceReviews, useFavoriteService, useBoostService } fr
 import { useAuth } from "@/hooks/useAuth";
 import { BoostModal } from "@/components/gamification/BoostModal";
 import { fromKobo } from "@/lib/currency";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 const DAY_FULL: Record<string, string> = {
   Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu",
@@ -236,7 +237,7 @@ export default function ServiceDetailPage() {
                   </div>
                 )}
                 {/* Owner boost button */}
-                {isOwner && (
+                {isOwner && !ADS_PAUSED && (
                   <div className="flex gap-3 pt-1">
                     <button
                       onClick={() => setShowBoost(true)}

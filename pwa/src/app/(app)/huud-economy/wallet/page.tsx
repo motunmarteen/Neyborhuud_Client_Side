@@ -14,6 +14,7 @@ import { useWallet, useTransactions } from "@/hooks/useGamification";
 import { usePaymentHistory, usePaymentStats } from "@/hooks/usePayments";
 import { PaymentReceiptSheet } from "@/components/payments/PaymentReceiptSheet";
 import { Payment } from "@/types/api";
+import { ADS_PAUSED } from '@/lib/adsPaused';
 
 type WalletTab = "overview" | "transactions" | "spends" | "tier";
 type TxType = "all" | "earned" | "spent";
@@ -259,6 +260,7 @@ export default function WalletPage() {
                   <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Tip a neighbour</span>
                   <span className="text-[10px] text-[var(--neu-text-muted)]">Open their profile</span>
                 </Link>
+                {ADS_PAUSED ? null : (<>
                 <Link
                   href="/feed"
                   className="mod-inset flex flex-col items-center gap-1 rounded-xl px-3 py-3 text-center no-underline"
@@ -277,6 +279,7 @@ export default function WalletPage() {
                   </span>
                   <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Boost a job</span>
                 </Link>
+                </>)}
               </div>
             </div>
 
@@ -306,12 +309,19 @@ export default function WalletPage() {
                 Ways to spend HuudCredit
               </h2>
               <div className="grid grid-cols-2 gap-2">
-                {[
+                {(ADS_PAUSED
+                  ? [
+                      // Boosts and pins are paused with adverts (lib/adsPaused).
+                      { icon: "palette", label: "Map skins and frames", amount: "Shop" },
+                      { icon: "construction", label: "Back a project", amount: "Any" },
+                      { icon: "volunteer_activism", label: "Tip a neighbour", amount: "Any" },
+                    ]
+                  : [
                   { icon: "storefront", label: "Boost listing", amount: "300+ HC" },
                   { icon: "work", label: "Boost job", amount: "200+ HC" },
                   { icon: "event", label: "Boost event", amount: "150+ HC" },
                   { icon: "push_pin", label: "Pin a post", amount: "100+ HC" },
-                ].map((item) => (
+                ]).map((item) => (
                   <EarnRow key={item.label} {...item} />
                 ))}
               </div>
@@ -444,7 +454,7 @@ export default function WalletPage() {
                 <p className="mt-1 text-[10px] text-[var(--neu-text-muted)]">From your wallet ledger</p>
               </div>
               <div className="mod-card rounded-xl p-4">
-                <p className="text-xs text-[var(--neu-text-muted)]">Boost &amp; payment records</p>
+                <p className="text-xs text-[var(--neu-text-muted)]">{ADS_PAUSED ? "Payment records" : <>Boost &amp; payment records</>}</p>
                 <p className="mt-1 text-2xl font-extrabold tabular-nums" style={{ color: "var(--neu-text)" }}>
                   {stats?.totalTransactions ?? allPayments.length}
                 </p>
@@ -476,7 +486,7 @@ export default function WalletPage() {
 
             <div className="mod-card rounded-2xl p-4">
               <h2 className="mb-3 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
-                Boost &amp; payment history
+                {ADS_PAUSED ? "Payment history" : <>Boost &amp; payment history</>}
               </h2>
 
               {paymentsQuery.isLoading && (
@@ -492,10 +502,12 @@ export default function WalletPage() {
                   <span className="mb-2 block text-3xl" aria-hidden>
                     🚀
                   </span>
-                  <p className="text-sm text-[var(--neu-text-muted)]">No boosts or payments yet.</p>
-                  <p className="mt-1 text-xs text-[var(--neu-text-muted)]">
-                    Spend HuudCredit to boost jobs, services, or events.
-                  </p>
+                  <p className="text-sm text-[var(--neu-text-muted)]">{ADS_PAUSED ? "No payments yet." : "No boosts or payments yet."}</p>
+                  {ADS_PAUSED ? null : (
+                    <p className="mt-1 text-xs text-[var(--neu-text-muted)]">
+                      Spend HuudCredit to boost jobs, services, or events.
+                    </p>
+                  )}
                 </div>
               )}
 
