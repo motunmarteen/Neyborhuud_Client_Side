@@ -546,7 +546,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
-            placeholder="12 or more characters"
+            placeholder="8 or more characters"
           />
           <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-2 top-1/2 min-h-9 -translate-y-1/2 rounded-full px-3 text-xs font-bold text-muted">
             {showPw ? 'Hide' : 'Show'}

@@ -179,7 +179,7 @@ const en: Record<string, string> = {
     'auth.reset.title': 'Make a new password',
     'auth.reset.meta': 'For your NeyborHuud account',
     'auth.reset.new': 'New password',
-    'auth.reset.newHint': '12 or more characters',
+    'auth.reset.newHint': '8 or more characters',
     'auth.reset.confirm': 'Type it again',
     'auth.reset.confirmHint': 'Same password again',
     'auth.reset.noMatch': 'The two passwords are not the same',

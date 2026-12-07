@@ -8,7 +8,7 @@ export const PASSWORD_MAX_LENGTH = 128;
 
 /** Short copy for forms and docs */
 export const PASSWORD_REQUIREMENTS_HINT =
-  "At least 8 characters with upper & lower case, a number, and not your username/email.";
+  "At least 8 characters, not a common password, and not just your name or email.";
 
 /** At least one lowercase, uppercase, and digit. */
 const COMPLEXITY_RE =
@@ -206,9 +206,9 @@ const MSG = {
     "Avoid simple keyboard or counting patterns (e.g. “1234”, “asdf”, “abcd”)",
   distinct:
     "Use at least 6 different characters so the password is harder to guess",
-  username: "Password must not contain your username",
+  username: "Your password can’t be just your @name. Add a few more words or numbers",
   emailLocal:
-    "Password must not contain the part of your email before @",
+    "Your password can’t be just your email name. Add a few more words or numbers",
 } as const;
 
 function prepareNormalized(password: string): {
@@ -240,7 +240,8 @@ function checkLengthRange(normalized: string): PasswordPolicyResult {
   return { ok: true };
 }
 
-function checkComplexity(normalized: string): PasswordPolicyResult {
+/** Not enforced since 2026-12-07 (owner: joining must be easy); kept for reference. */
+export function checkComplexity(normalized: string): PasswordPolicyResult {
   if (!COMPLEXITY_RE.test(normalized)) {
     return { ok: false, message: MSG.complexity };
   }
@@ -275,10 +276,19 @@ function checkDistinct(normalized: string): PasswordPolicyResult {
   return { ok: true };
 }
 
+/**
+ * True when the password is basically this name: it contains it and adds fewer than 4 other
+ * characters ("jumokelawal68" for jumokelawal68@...). A longer password that merely includes the
+ * name is fine (owner 2026-12-07: people could not join; the @name is also made up for them).
+ */
+function isMostly(lower: string, name: string): boolean {
+  return name.length >= 3 && lower.includes(name) && lower.length - name.length < 4;
+}
+
 function checkNoUsername(lower: string, context?: PasswordPolicyContext): PasswordPolicyResult {
   if (context?.username) {
     const u = context.username.trim().toLowerCase();
-    if (u.length >= 3 && lower.includes(u)) {
+    if (isMostly(lower, u)) {
       return { ok: false, message: MSG.username };
     }
   }
@@ -288,7 +298,7 @@ function checkNoUsername(lower: string, context?: PasswordPolicyContext): Passwo
 function checkNoEmailLocal(lower: string, context?: PasswordPolicyContext): PasswordPolicyResult {
   if (context?.email) {
     const local = context.email.split("@")[0]?.trim().toLowerCase() ?? "";
-    if (local.length >= 3 && lower.includes(local)) {
+    if (isMostly(lower, local)) {
       return { ok: false, message: MSG.emailLocal };
     }
   }
@@ -309,8 +319,6 @@ export function evaluatePasswordPolicy(
   const { normalized, lower } = prep;
 
   let r = checkLengthRange(normalized);
-  if (!r.ok) return r;
-  r = checkComplexity(normalized);
   if (!r.ok) return r;
   r = checkRunOfSame(normalized);
   if (!r.ok) return r;
@@ -377,11 +385,10 @@ export function getPasswordStrengthChecklist(
         MSG.minLen,
         false,
       ),
-      pendingRow("complexity", "Uppercase, lowercase, and number", MSG.complexity, false),
       pendingRow("run", "No four identical characters in a row", MSG.runSame, false),
       pendingRow("common", "Not an easily guessed password", MSG.common, false),
-      pendingRow("username", "Does not contain your username", MSG.username, !usernameRuleApplicable),
-      pendingRow("email", "Does not contain your email before @", MSG.emailLocal, !emailRuleApplicable),
+      pendingRow("username", "Not just your @name", MSG.username, !usernameRuleApplicable),
+      pendingRow("email", "Not just your email name", MSG.emailLocal, !emailRuleApplicable),
     ];
   }
 
@@ -409,14 +416,6 @@ export function getPasswordStrengthChecklist(
         skipped: false,
       },
       {
-        id: "complexity",
-        label: "Uppercase, lowercase, and number",
-        failMessage: MSG.complexity,
-        ok: false,
-        pending: restPending,
-        skipped: false,
-      },
-      {
         id: "run",
         label: "No four identical characters in a row",
         failMessage: MSG.runSame,
@@ -434,7 +433,7 @@ export function getPasswordStrengthChecklist(
       },
       {
         id: "username",
-        label: "Does not contain your username",
+        label: "Not just your @name",
         failMessage: MSG.username,
         ok: false,
         pending: restPending,
@@ -442,7 +441,7 @@ export function getPasswordStrengthChecklist(
       },
       {
         id: "email",
-        label: "Does not contain your email before @",
+        label: "Not just your email name",
         failMessage: MSG.emailLocal,
         ok: false,
         pending: restPending,
@@ -456,7 +455,6 @@ export function getPasswordStrengthChecklist(
   const lengthOk =
     normalized.length >= PASSWORD_MIN_LENGTH &&
     normalized.length <= PASSWORD_MAX_LENGTH;
-  const complexityOk = checkComplexity(normalized).ok;
   const runOk = checkRunOfSame(normalized).ok;
   const commonOk = checkNotCommon(lower).ok;
   const usernameOk =
@@ -482,14 +480,6 @@ export function getPasswordStrengthChecklist(
       skipped: false,
     },
     {
-      id: "complexity",
-      label: "Uppercase, lowercase, and number",
-      failMessage: MSG.complexity,
-      ok: complexityOk,
-      pending: false,
-      skipped: false,
-    },
-    {
       id: "run",
       label: "No four identical characters in a row",
       failMessage: MSG.runSame,
@@ -507,7 +497,7 @@ export function getPasswordStrengthChecklist(
     },
     {
       id: "username",
-      label: "Does not contain your username",
+      label: "Not just your @name",
       failMessage: MSG.username,
       ok: usernameOk,
       pending: false,
@@ -515,7 +505,7 @@ export function getPasswordStrengthChecklist(
     },
     {
       id: "email",
-      label: "Does not contain your email before @",
+      label: "Not just your email name",
       failMessage: MSG.emailLocal,
       ok: emailOk,
       pending: false,
