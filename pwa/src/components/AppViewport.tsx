@@ -3,12 +3,15 @@
 import { useEffect } from 'react';
 import { BRAND_UI_VERSION } from '@/lib/brand';
 import { isPwaInstalled } from '@/lib/pwa-install';
+import { watchForChunkErrors } from '@/lib/chunkRecovery';
 
 const BRAND_UI_VERSION_KEY = 'neyborhuud_brand_ui_version';
 
 /** Keeps `--app-height` and install mode in sync for full-screen mobile shell. */
 export function AppViewport() {
     useEffect(() => {
+        let stopWaiting = () => {};
+        const stopChunkWatch = watchForChunkErrors();
         const root = document.documentElement;
 
         const syncHeight = () => {
@@ -82,9 +85,36 @@ export function AppViewport() {
             // registered at all. register() is idempotent — calling it when a
             // registration already exists is a no-op — so running it every load
             // is both safe and the only version that survives a cold start.
+            //
+            // Not for a brand-new visitor (owner 2026-12-07: people could not join). Installing the
+            // worker downloads the whole app for offline use, about 8 MB, and on a phone network
+            // that fought the join page for data until pieces failed to load. Visitors get it once
+            // they have joined or logged in; anyone who already has it keeps it.
             if (process.env.NODE_ENV === 'production') {
-                void navigator.serviceWorker.register('/sw.js').catch((err) => {
-                    console.error('[SW] Registration failed — push notifications will not work:', err);
+                const register = () => {
+                    void navigator.serviceWorker.register('/sw.js').catch((err) => {
+                        console.error('[SW] Registration failed — push notifications will not work:', err);
+                    });
+                };
+                const signedIn = () => {
+                    try {
+                        return !!localStorage.getItem('neyborhuud_access_token');
+                    } catch {
+                        return false;
+                    }
+                };
+                void navigator.serviceWorker.getRegistration().then((existing) => {
+                    if (existing || signedIn()) {
+                        register();
+                        return;
+                    }
+                    const timer = window.setInterval(() => {
+                        if (!signedIn()) return;
+                        window.clearInterval(timer);
+                        // Give the first map a moment before the offline copy starts downloading.
+                        window.setTimeout(register, 15_000);
+                    }, 5_000);
+                    stopWaiting = () => window.clearInterval(timer);
                 });
             }
         }
@@ -96,6 +126,8 @@ export function AppViewport() {
         window.matchMedia('(display-mode: standalone)').addEventListener('change', syncStandalone);
 
         return () => {
+            stopWaiting();
+            stopChunkWatch();
             window.removeEventListener('resize', syncHeight);
             window.removeEventListener('orientationchange', syncHeight);
             window.visualViewport?.removeEventListener('resize', syncHeight);

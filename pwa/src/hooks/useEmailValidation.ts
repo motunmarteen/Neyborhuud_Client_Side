@@ -34,6 +34,18 @@ interface UseEmailValidationReturn {
 }
 
 // RFC 5322 compliant email regex (simplified)
+/**
+ * The availability checks give up after 8 s (owner 2026-12-07: on a slow network "Checking your
+ * email…" could spin for ever and Join stayed grey). Giving up counts as "free"; the server still
+ * refuses a real duplicate when the person taps Join.
+ */
+function checkTimeout(ms = 8000): AbortSignal | undefined {
+    if (typeof AbortController === 'undefined') return undefined;
+    const c = new AbortController();
+    setTimeout(() => c.abort(), ms);
+    return c.signal;
+}
+
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
 export function useEmailValidation(options: UseEmailValidationOptions = {}): UseEmailValidationReturn {
@@ -54,6 +66,7 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
         try {
             const response = await fetchAPI(`/auth/check-email?email=${encodeURIComponent(email)}`, {
                 method: 'GET',
+                signal: checkTimeout(),
             });
             
             // Handle various response formats
@@ -182,6 +195,7 @@ export function useUsernameValidation(options: UseEmailValidationOptions = {}) {
         try {
             const response = await fetchAPI(`/auth/check-username?username=${encodeURIComponent(username)}`, {
                 method: 'GET',
+                signal: checkTimeout(),
             });
             return response.data?.available ?? response.available ?? true;
         } catch {

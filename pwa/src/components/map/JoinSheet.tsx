@@ -36,6 +36,8 @@ import { NIGERIA_BOUNDS } from '@/lib/nigeriaView';
 
 /** From this zoom the map shows streets clearly enough to pick a home. */
 const HOME_ZOOM = 15;
+/** Below this the map shows a whole state or more: the list is the quicker way to say where home is. */
+const TOWN_ZOOM = 11;
 
 type Props = {
   map: maplibregl.Map | null;
@@ -186,8 +188,15 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
 
   const pickStreet = () => {
     if (!map) return;
-    if (!mapInNigeria) {
-      backToNigeria();
+    // Never a dead button (owner 2026-12-07: people said joining "is not possible"; the button
+    // stayed grey until they pinched in to street level, which many never did). Far out: the
+    // list. Town level: zoom in to the street for them. Street level: this is the spot.
+    if (!mapInNigeria || zoom < TOWN_ZOOM) {
+      setStep('list');
+      return;
+    }
+    if (zoom < HOME_ZOOM) {
+      map.flyTo({ center: map.getCenter(), zoom: HOME_ZOOM + 0.5, essential: true });
       return;
     }
     const c = map.getCenter();
@@ -443,7 +452,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             {!mapInNigeria
               ? 'Move the map to Nigeria'
               : zoom < HOME_ZOOM
-                ? 'Zoom in to your street (or tap “Use my location”)'
+                ? 'Tap “Use my location”, or zoom in until the pin is on your street'
                 : areaName ?? 'Finding the area…'}
           </p>
           <div className="flex gap-2">
@@ -474,10 +483,10 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             <button
               type="button"
               onClick={pickStreet}
-              disabled={!map || !mapInNigeria || zoom < HOME_ZOOM}
-              className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
+              disabled={!map}
+              className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
             >
-              This is my street
+              {!mapInNigeria || zoom < TOWN_ZOOM ? 'Choose from a list' : zoom < HOME_ZOOM ? 'Zoom to my street' : 'This is my street'}
             </button>
           </div>
           {loginLine}

@@ -299,7 +299,10 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
   // (it used to do nothing, so "Use my location" looked broken on a slow phone).
   const pendingLocate = useRef(false);
   const locate = useCallback(() => {
-    if (!('geolocation' in navigator)) return;
+    if (!('geolocation' in navigator)) {
+      nhToast.info('Could not find your location', 'Zoom in on the map to your street, or choose your area from a list.');
+      return;
+    }
     if (!map) {
       pendingLocate.current = true;
       setLocating(true);
@@ -317,7 +320,14 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           if (map.getZoom() < target.zoom - 1) map.jumpTo(target);
         });
       },
-      () => setLocating(false),
+      (err) => {
+        setLocating(false);
+        // It used to fail silently, so "Use my location" looked broken (owner 2026-12-07).
+        nhToast.info(
+          err.code === 1 ? 'Location is off for NeyborHuud' : 'Could not find your location',
+          'Zoom in on the map to your street, or choose your area from a list.',
+        );
+      },
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 5 * 60_000 },
     );
   }, [map, showHere]);

@@ -32,6 +32,10 @@ const withPWA = withPWAInit({
   disable: IS_CAP || process.env.NODE_ENV === "development",
   register: true,
   skipWaiting: true,
+  // Pictures, video and fonts are NOT downloaded ahead (owner 2026-12-07: 12.6 MB of them, incl. a
+  // 3.7 MB video, cost new members data and slowed joining). They are kept once seen (rules below).
+  publicExcludes: ["!**/*"],
+  buildExcludes: [/media\/.*$/, /app-build-manifest\.json$/],
   // Bundle service_worker/index.js into the Workbox-generated sw.js
   customWorkerDir: "service_worker",
   // Navigations should always try the network first so a fresh deploy is picked
