@@ -187,7 +187,11 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   })();
 
   const pickStreet = () => {
-    if (!map) return;
+    // The list needs no map, so a slow map never blocks joining.
+    if (!map) {
+      setStep('list');
+      return;
+    }
     // Never a dead button (owner 2026-12-07: people said joining "is not possible"; the button
     // stayed grey until they pinched in to street level, which many never did). Far out: the
     // list. Town level: zoom in to the street for them. Street level: this is the spot.
@@ -436,16 +440,23 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   }
 
   if (step === 'street') {
+    const listFirst = !map || !mapInNigeria || zoom < TOWN_ZOOM;
     return (
       <>
         {pinPortal}
         <section ref={sheetRef} aria-labelledby="join-street-h" className="flex flex-col gap-3">
           {header('join-street-h', 'Where’s your home?', () => setStep('where'))}
           <p className="text-sm text-navy">
-            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.{' '}
-            <button type="button" onClick={() => setStep('list')} className="font-bold text-brand-green-dark underline">
-              Choose from a list instead
-            </button>
+            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.
+            {/* The main button already says "Choose from a list" when the map is far out. */}
+            {listFirst ? null : (
+              <>
+                {' '}
+                <button type="button" onClick={() => setStep('list')} className="font-bold text-brand-green-dark underline">
+                  Choose from a list instead
+                </button>
+              </>
+            )}
           </p>
           <p className="rounded-2xl bg-green-soft px-4 py-2 text-sm font-bold text-navy" aria-live="polite">
             📍{' '}
@@ -483,10 +494,9 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
             <button
               type="button"
               onClick={pickStreet}
-              disabled={!map}
               className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
             >
-              {!mapInNigeria || zoom < TOWN_ZOOM ? 'Choose from a list' : zoom < HOME_ZOOM ? 'Zoom to my street' : 'This is my street'}
+              {listFirst ? 'Choose from a list' : zoom < HOME_ZOOM ? 'Zoom to my street' : 'This is my street'}
             </button>
           </div>
           {loginLine}
