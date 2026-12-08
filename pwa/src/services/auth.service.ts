@@ -614,10 +614,13 @@ export const authService = {
    * Change password
    */
   async changePassword(currentPassword: string, newPassword: string) {
-    return await apiClient.post("/auth/change-password", {
+    const res = await apiClient.post<{ token?: string }>("/auth/change-password", {
       currentPassword,
       newPassword,
     });
+    // The server signs out every other phone and browser and gives this one a fresh token.
+    if (res.success && res.data?.token) apiClient.setToken(res.data.token);
+    return res;
   },
 
   /**

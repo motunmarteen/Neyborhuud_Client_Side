@@ -66,6 +66,10 @@ class ApiClient {
           netCountry() ??
           (await Promise.race([loadNetCountry(), new Promise<null>((r) => setTimeout(() => r(null), 1500))]));
         if (country) config.headers["X-NH-Country"] = country;
+        // Anonymous phone/browser id on every request, sign-in included, so a sign-in on a new
+        // device can be told to its owner (server auth/newDeviceAlert.ts).
+        const device = deviceId();
+        if (device) config.headers["X-NH-Device"] = device;
         if (isPublicAuthRequest(config.url)) {
           delete config.headers.Authorization;
           return config;
@@ -73,8 +77,6 @@ class ApiClient {
         const token = this.getToken();
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
-          const device = deviceId();
-          if (device) config.headers["X-NH-Device"] = device;
         }
         return config;
       },

@@ -45,7 +45,7 @@ export default function ChangePasswordPage() {
     setLoading(true);
     try {
       await authService.changePassword(currentPassword, newPassword);
-      toast.success('Password updated');
+      toast.success('Password updated. Any other phones or browsers have been signed out.');
       setCurrentPassword('');
       setNewPassword('');
       setConfirm('');
