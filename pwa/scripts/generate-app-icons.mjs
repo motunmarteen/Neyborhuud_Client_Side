@@ -35,6 +35,8 @@ const centred = async (size, ratio, bg) => {
     .toBuffer();
 };
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+// Emails (server src/services/emailLayout.ts): pin at 2x for a 48 px-tall header logo.
+await out('public/brand/email-mark.png', await sharp(markTrim).resize({ height: 96 }).png().toBuffer());
 await out('public/favicon-16.png', await centred(16, 1, clear));
 await out('public/favicon-32.png', await centred(32, 1, clear));
 
