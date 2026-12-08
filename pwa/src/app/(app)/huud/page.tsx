@@ -53,6 +53,7 @@ import { LensItemSheet, MapLensSheet } from '@/components/map/MapLensSheet';
 import { MapTour, useMapTour } from '@/components/map/MapTour';
 import { ShareTodaySheet } from '@/components/map/ShareTodaySheet';
 import { VisitorWelcome } from '@/components/map/VisitorWelcome';
+import { SetHomeSheet } from '@/components/map/SetHomeSheet';
 import { JoinSheet } from '@/components/map/JoinSheet';
 import { LoginSheet } from '@/components/map/LoginSheet';
 import { HelpMapSheet } from '@/components/map/HelpMapSheet';
@@ -294,6 +295,16 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
   // First-time tour (mockup): three steps, once per phone; replay from the ⋯ menu.
   // Members only, on their own area; visitors can tap "Show me around".
   const tour = useMapTour(!!map && !hasFocus && !!user);
+
+  // A member with no home area (some early accounts): ask once per visit (owner 2026-12-08).
+  const [homeLater, setHomeLater] = useState(() => {
+    try {
+      return sessionStorage.getItem('nh_set_home_later') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const needsHome = !!user && !area && !homeLater && started && !hasFocus && tour.step < 0;
 
   // A tap before the map has finished loading is remembered and run when it is ready
   // (it used to do nothing, so "Use my location" looked broken on a slow phone).
@@ -831,6 +842,18 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
       )}
 
       <PinPanel pin={pin} onClose={() => setPin(null)} />
+      <SetHomeSheet
+        open={needsHome}
+        onLater={() => {
+          setHomeLater(true);
+          try {
+            sessionStorage.setItem('nh_set_home_later', '1');
+          } catch {
+            /* storage off */
+          }
+        }}
+        onSaved={() => setHomeLater(true)}
+      />
       <MapLensSheet
         open={lensSheetOpen}
         onClose={() => setLensSheetOpen(false)}
