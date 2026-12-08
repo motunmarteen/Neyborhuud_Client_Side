@@ -24,6 +24,30 @@ export function signupHref(): string {
   }
 }
 
+/** The invite code kept for this visit, if any. */
+export function storedRef(): string | null {
+  try {
+    return sessionStorage.getItem(REF_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** The map home listens for this and opens the join sheet at once. */
+export const OPEN_JOIN_EVENT = 'nh:open-join';
+
+/**
+ * "Join free" on the map home opens the sheet the moment it is tapped (owner 2026-12-09: the
+ * first tap seemed dead). A plain link to /huud?join=1 first waited for the server to answer,
+ * which on a weak network took seconds with nothing on screen. Elsewhere the link still works.
+ */
+export function onJoinClick(e: { preventDefault: () => void; button?: number; metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean; defaultPrevented?: boolean }) {
+  if (e.defaultPrevented || (e.button ?? 0) !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (typeof window === 'undefined' || window.location.pathname !== '/huud') return;
+  e.preventDefault();
+  window.dispatchEvent(new Event(OPEN_JOIN_EVENT));
+}
+
 /** Pages a visitor may open without signing in. */
 /** /desk: links we text to security desks, who usually have no account (owner 2026-11-27). */
 // First aid is open to everyone, signed in or not: a bystander may need it right now (2026-11-30).

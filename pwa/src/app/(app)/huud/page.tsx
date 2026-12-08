@@ -58,7 +58,7 @@ import { JoinSheet } from '@/components/map/JoinSheet';
 import { LoginSheet } from '@/components/map/LoginSheet';
 import { HelpMapSheet } from '@/components/map/HelpMapSheet';
 import { useAreaWelcome } from '@/hooks/useAreaWelcome';
-import { rememberRef, signupHref } from '@/lib/visitor';
+import { OPEN_JOIN_EVENT, rememberRef, signupHref, storedRef } from '@/lib/visitor';
 import { StreetSignals } from '@/components/feed/StreetSignals';
 import type { ShareRow } from '@/lib/shareCard';
 import { extractUserHomeCoords, extractUserMapCoords } from '@/lib/mapUserLocation';
@@ -238,6 +238,13 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
     if (which) u.searchParams.set(which, '1');
     window.history.replaceState(null, '', u.pathname + u.search);
   }, []);
+  // Any "Join free" on this page (top bar, welcome card, champion sheet) opens the sheet
+  // at once, with no trip to the server first.
+  useEffect(() => {
+    const open = () => showSheet('join');
+    window.addEventListener(OPEN_JOIN_EVENT, open);
+    return () => window.removeEventListener(OPEN_JOIN_EVENT, open);
+  }, [showSheet]);
   // While joining, the floating ⋯ and SOS buttons step aside (the sheet is tall).
   useEffect(() => {
     document.documentElement.toggleAttribute('data-joining', (joinOpen || loginOpen) && visitor);
@@ -724,7 +731,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
             <JoinSheet
               map={map}
               area={areaWelcome}
-              refCode={params.get('ref')}
+              refCode={params.get('ref') ?? storedRef()}
               onLocate={locate}
               locating={locating}
               onClose={closeJoin}

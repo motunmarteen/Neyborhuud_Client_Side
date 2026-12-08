@@ -8,6 +8,7 @@
 import Link from 'next/link';
 import { AppBottomSheet } from '@/components/ui/AppBottomSheet';
 import type { AreaChampion } from '@/hooks/useAreaChampions';
+import { onJoinClick } from '@/lib/visitor';
 
 type Props = {
   champion: AreaChampion | null;
@@ -65,7 +66,11 @@ export function ChampionSheet({ champion: c, onClose, onShare, isMember, joinHre
             {!isMember ? (
               <Link
                 href={joinHref}
-                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white"
+                onClick={(e) => {
+                  onJoinClick(e);
+                  if (e.defaultPrevented) onClose();
+                }}
+                className="inline-flex min-h-10 flex-1 touch-manipulation items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white transition-transform active:scale-[0.96] active:brightness-90"
               >
                 Join free and help your area
               </Link>

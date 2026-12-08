@@ -6,6 +6,7 @@
  */
 
 import Link from 'next/link';
+import { onJoinClick } from '@/lib/visitor';
 
 type Props = {
   /** "Egbeda, Alimosho" (owner 2026-10-17), or just the LGA. */
@@ -55,7 +56,8 @@ export function VisitorWelcome({ area, lga, neighbours, joinHref, onTour, onShow
       <div className="flex gap-2">
         <Link
           href={joinHref}
-          className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-[15px] font-bold text-white"
+          onClick={onJoinClick}
+          className="inline-flex min-h-10 flex-1 touch-manipulation items-center justify-center whitespace-nowrap rounded-full bg-primary px-3 text-[15px] font-bold text-white transition-transform active:scale-[0.96] active:brightness-90"
         >
           Join free
         </Link>

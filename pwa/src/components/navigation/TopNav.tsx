@@ -1,5 +1,5 @@
 'use client';
-import { rememberRef, signupHref } from '@/lib/visitor';
+import { onJoinClick, rememberRef, signupHref } from '@/lib/visitor';
 import { registerPageTopNav } from '@/lib/pageTopNav';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -223,7 +223,8 @@ export function TopBar({
           ) : !signedIn ? (
             <Link
               href={joinHref}
-              className="tap-target inline-flex h-[38px] items-center rounded-full bg-primary px-4 text-[13px] font-extrabold text-white"
+              onClick={onJoinClick}
+              className="tap-target inline-flex h-[38px] touch-manipulation items-center rounded-full bg-primary px-4 text-[13px] font-extrabold text-white transition-transform active:scale-[0.96] active:brightness-90"
             >
               Join free
             </Link>
