@@ -8,7 +8,7 @@
  * Run: node scripts/generate-app-icons.mjs
  */
 import sharp from 'sharp';
-import { mkdir } from 'fs/promises';
+import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -37,6 +37,19 @@ const centred = async (size, ratio, bg) => {
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 await out('public/favicon-16.png', await centred(16, 1, clear));
 await out('public/favicon-32.png', await centred(32, 1, clear));
+
+// favicon.ico (16, 32, 48): Google results, bookmarks and some browsers ask for /favicon.ico.
+const icoParts = await Promise.all([16, 32, 48].map((n) => centred(n, 1, clear)));
+const icoHead = Buffer.alloc(6 + 16 * icoParts.length);
+icoHead.writeUInt16LE(0, 0); icoHead.writeUInt16LE(1, 2); icoHead.writeUInt16LE(icoParts.length, 4);
+let icoOffset = icoHead.length;
+icoParts.forEach((png, i) => {
+  const n = [16, 32, 48][i], e = 6 + 16 * i;
+  icoHead.writeUInt8(n, e); icoHead.writeUInt8(n, e + 1); icoHead.writeUInt16LE(1, e + 4); icoHead.writeUInt16LE(32, e + 6);
+  icoHead.writeUInt32LE(png.length, e + 8); icoHead.writeUInt32LE(icoOffset, e + 12); icoOffset += png.length;
+});
+await writeFile(path.join(root, 'public/favicon.ico'), Buffer.concat([icoHead, ...icoParts]));
+console.log('wrote public/favicon.ico');
 
 for (const [rel, size] of [['public/icon.png', 512], ['public/icon-192.png', 192], ['public/icon-512.png', 512], ['public/apple-touch-icon.png', 180]]) {
   await out(rel, await svg('neyborhuud-icon.svg', size).flatten({ background: '#ffffff' }).toBuffer());
