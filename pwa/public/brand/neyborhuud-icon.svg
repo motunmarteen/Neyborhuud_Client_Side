@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>NeyborHuud</title>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g transform="translate(512 512) scale(1.10) translate(-512 -488)">
+  <path fill="#1EC83C" d="M266 630 A330 330 0 1 1 758 630 L532 880 Q512 904 492 880 Z"/>
+  <circle cx="512" cy="410" r="222" fill="#1414E6"/>
+  <path fill="#1EC83C" d="M512 280 L622 375 L622 520 L402 520 L402 375 Z" stroke="#1EC83C" stroke-width="14" stroke-linejoin="round"/>
+  <g fill="#1414E6">
+    <rect x="454" y="392" width="36" height="116" rx="3"/>
+    <rect x="534" y="392" width="36" height="116" rx="3"/>
+    <rect x="454" y="434" width="116" height="32"/>
+  </g>
+  </g>
+</svg>
