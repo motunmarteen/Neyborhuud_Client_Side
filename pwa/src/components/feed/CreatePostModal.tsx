@@ -690,6 +690,28 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
         }
     };
 
+    // A plain post has nothing below the text box, so Share sits inside it and the bottom bar goes.
+    const shareInBox = contentType === 'post';
+    const shareButton = (
+        <button
+            type="submit"
+            disabled={isSubmitting || (!content.trim() && selectedFiles.length === 0)}
+            className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#00B82E] px-4 text-xs font-black text-black shadow-md transition-all hover:bg-[#00F53B] active:scale-[0.97] disabled:opacity-40"
+        >
+            {isSubmitting ? (
+                <>
+                    <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+                    <span>Posting…</span>
+                </>
+            ) : (
+                <>
+                    <Send size={15} />
+                    <span>Share</span>
+                </>
+            )}
+        </button>
+    );
+
     return createPortal(
         <AnimatePresence>
             <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-md">
@@ -869,8 +891,9 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                             </div>
                                         )}
 
-                                        {/* Content Textarea */}
+                                        {/* Content box: photo, video and (for a plain post) Share sit inside it to save space (owner 2026-12-10). */}
                                         <div>
+                                          <div className="rounded-2xl border-[1.5px] border-black/[0.08] bg-black/[0.018] shadow-[inset_0_2px_6px_rgba(0,0,0,0.04)] transition-all duration-200 focus-within:border-[rgba(0,196,49,0.45)] focus-within:bg-white/90 focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,0.03),0_0_0_3px_rgba(0,196,49,0.08)]">
                                             <textarea
                                                 value={content}
                                                 onChange={(e) => setContent(e.target.value)}
@@ -884,26 +907,46 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     (contentType === 'fyi' && fyiSubtype === 'alert') ? 'Describe the critical threat or alert detail...' :
                                                     t('feed.composerPlaceholder')
                                                 }
-                                                className="w-full p-4 rounded-2xl resize-none text-[13px] font-medium min-h-[120px] focus:outline-none transition-all duration-200"
-                                                style={{
-                                                    border: '1.5px solid rgba(0,0,0,0.08)',
-                                                    background: 'rgba(0,0,0,0.018)',
-                                                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.04)',
-                                                    color: 'var(--neu-text)',
-                                                }}
-                                                onFocus={(e) => {
-                                                    e.target.style.border = '1.5px solid rgba(0,196,49,0.45)';
-                                                    e.target.style.boxShadow = 'inset 0 2px 6px rgba(0,0,0,0.03), 0 0 0 3px rgba(0,196,49,0.08)';
-                                                    e.target.style.background = 'rgba(255,255,255,0.9)';
-                                                }}
-                                                onBlur={(e) => {
-                                                    e.target.style.border = '1.5px solid rgba(0,0,0,0.08)';
-                                                    e.target.style.boxShadow = 'inset 0 2px 6px rgba(0,0,0,0.04)';
-                                                    e.target.style.background = 'rgba(0,0,0,0.018)';
-                                                }}
-                                                rows={4}
+                                                className="block w-full resize-none border-0 bg-transparent p-4 pb-1 text-[13px] font-medium min-h-[96px] focus:outline-none"
+                                                style={{ color: 'var(--neu-text)' }}
+                                                rows={3}
                                                 disabled={isSubmitting}
                                             />
+                                            <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
+                                                <div className="flex items-center gap-1">
+                                                    <button
+                                                        type="button"
+                                                        onClick={handlePickMedia}
+                                                        disabled={isSubmitting}
+                                                        className="flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-black/5 disabled:opacity-50"
+                                                        aria-label="Add a photo"
+                                                        title="Add a photo"
+                                                    >
+                                                        <ImageIcon size={19} />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => fileInputRef.current?.click()}
+                                                        disabled={isSubmitting}
+                                                        className="flex h-9 w-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-black/5 disabled:opacity-50"
+                                                        aria-label="Add a video"
+                                                        title="Add a video"
+                                                    >
+                                                        <Video size={19} />
+                                                    </button>
+                                                    <input
+                                                        ref={fileInputRef}
+                                                        type="file"
+                                                        accept="image/*,video/*"
+                                                        multiple
+                                                        onChange={handleFileSelect}
+                                                        className="hidden"
+                                                        disabled={isSubmitting}
+                                                    />
+                                                </div>
+                                                {shareInBox ? shareButton : null}
+                                            </div>
+                                          </div>
                                             <p className="text-[10px] mt-2 font-medium" style={{ color: 'var(--neu-text-muted)' }}>
                                                 {t('createPost.hashtagHint')}
                                             </p>
@@ -1677,58 +1720,12 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         )}
                                     </div>
 
-                                    {/* Footer Actions */}
-                                    <div className="p-4 px-6 pb-6 flex items-center justify-between border-t border-black/[0.04]  shrink-0 bg-white/95  backdrop-blur-md">
-                                        {/* Attachment Buttons */}
-                                        <div className="flex items-center gap-1.5">
-                                            <button
-                                                type="button"
-                                                onClick={handlePickMedia}
-                                                disabled={isSubmitting}
-                                                className="flex items-center justify-center w-9.5 h-9.5 rounded-full bg-black/5  hover:bg-black/10  transition-all text-primary disabled:opacity-50 cursor-pointer"
-                                                title="Add Photo"
-                                            >
-                                                <ImageIcon size={19} />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => fileInputRef.current?.click()}
-                                                disabled={isSubmitting}
-                                                className="flex items-center justify-center w-9.5 h-9.5 rounded-full bg-black/5  hover:bg-black/10  transition-all text-primary disabled:opacity-50 cursor-pointer"
-                                                title="Add Video"
-                                            >
-                                                <Video size={19} />
-                                            </button>
+                                    {/* Footer: only posts with extra fields keep Share at the bottom, after those fields. */}
+                                    {shareInBox ? null : (
+                                        <div className="p-3 px-6 pb-5 flex items-center justify-end border-t border-black/[0.04]  shrink-0 bg-white/95  backdrop-blur-md">
+                                            {shareButton}
                                         </div>
-                                        <input
-                                            ref={fileInputRef}
-                                            type="file"
-                                            accept="image/*,video/*"
-                                            multiple
-                                            onChange={handleFileSelect}
-                                            className="hidden"
-                                            disabled={isSubmitting}
-                                        />
-
-                                        {/* Submit Button */}
-                                        <button
-                                            type="submit"
-                                            disabled={isSubmitting || (!content.trim() && selectedFiles.length === 0)}
-                                            className="px-4 py-2 rounded-full disabled:opacity-40 flex items-center gap-2 cursor-pointer shadow-md hover:shadow-lg text-xs font-black bg-[#00B82E] hover:bg-[#00F53B] text-black active:scale-[0.97] transition-all"
-                                        >
-                                            {isSubmitting ? (
-                                                <>
-                                                    <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
-                                                    <span>Posting...</span>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <Send size={16} />
-                                                    <span>Share Update</span>
-                                                </>
-                                            )}
-                                        </button>
-                                    </div>
+                                    )}
                                 </form>
                             )}
                         </>
