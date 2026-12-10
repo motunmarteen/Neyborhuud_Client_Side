@@ -13,6 +13,7 @@ import { AppBottomSheet } from '@/components/ui/AppBottomSheet';
 import { avatarPortraitUrl } from '@/hooks/useAvatar';
 import { getErrorMessage } from '@/lib/error-handler';
 import { useHideShoutout, useSendShoutout, useShoutouts, useUserBadges } from '@/hooks/usePhase7';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 const SHOUTOUT_PRICE = 50;
 
@@ -96,7 +97,7 @@ export function ProfileRecognition({
       <div className="flex flex-col gap-2 rounded-2xl bg-[#F4F5F6] p-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[13px] font-bold text-gray-500">Shout-outs</p>
-          {!isOwnProfile && canAct ? (
+          {!isOwnProfile && canAct && !CREDIT_SPEND_PAUSED ? (
             <button
               type="button"
               onClick={() => setOpen(true)}

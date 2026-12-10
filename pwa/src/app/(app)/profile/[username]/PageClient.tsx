@@ -41,6 +41,7 @@ import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { useTipUser } from '@/hooks/useGamification';
 import { TipModal } from '@/components/gamification/TipModal';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 import { useInView } from 'react-intersection-observer';
 import apiClient from '@/lib/api-client';
 import { normalizeAuthUser, resolveUserAvatarUrl } from '@/lib/userAvatar';
@@ -1661,7 +1662,7 @@ export default function ProfilePage() {
             !isBlocked && !isBlockedByThem && currentUser
               ? { icon: 'handshake', label: vouchStatus?.hasVouched ? 'Remove your vouch' : 'Vouch for this neighbour', on: () => { setMoreOpen(false); handleVouchClick(); } }
               : null,
-            currentUser && !isBlocked ? { icon: 'toll', label: 'Send a tip', on: () => { setMoreOpen(false); setShowTipModal(true); } } : null,
+            currentUser && !isBlocked && !CREDIT_SPEND_PAUSED ? { icon: 'toll', label: 'Send a tip', on: () => { setMoreOpen(false); setShowTipModal(true); } } : null,
             { icon: 'share', label: 'Share profile', on: () => { setMoreOpen(false); void handleShareProfile(); } },
             currentUser && !isBlockedByThem ? { icon: 'block', label: isBlocked ? 'Unblock' : 'Block', danger: !isBlocked, on: () => { setMoreOpen(false); toggleBlock(); } } : null,
             currentUser ? { icon: 'flag', label: 'Report', danger: true, on: () => { setMoreOpen(false); setReportOpen(true); } } : null,

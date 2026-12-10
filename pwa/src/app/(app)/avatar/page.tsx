@@ -19,6 +19,7 @@ import { StickerPicker, stickerFile } from '@/components/avatar/StickerPicker';
 import { AppBottomSheet } from '@/components/ui/AppBottomSheet';
 import { useTranslation } from '@/lib/i18n';
 import { useAvatarCatalogue, useBuyAvatarItem, useMyAvatar, useSaveAvatar, type AvatarConfig, type AvatarItem } from '@/hooks/useAvatar';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 /** Parts of the wardrobe; labels are i18n keys avatar.tab.<key> and avatar.slot.<slot>. */
 const TABS: { key: string; slots: string[] }[] = [
@@ -206,7 +207,8 @@ export default function AvatarStudioPage() {
             <p className="rounded-2xl bg-white p-4 text-sm text-muted">{t('avatar.loading')}</p>
           ) : (
             current.slots.map((slot) => {
-              const items = cat.items.filter((i) => i.slot === slot);
+              // Paid items are hidden while HuudCredit is for earning only (lib/creditSpend).
+              const items = cat.items.filter((i) => i.slot === slot && (!CREDIT_SPEND_PAUSED || i.price === 0 || owned.has(i.id)));
               const swatches = items.every((i) => i.color);
               const label = t(`avatar.slot.${slot}`);
               return (

@@ -921,6 +921,7 @@ const en: Record<string, string> = {
     'comm.form.adminsPost': 'Only admins can post',
     'comm.form.submit': 'Create and open chat',
     'comm.form.cost': 'Costs 200 HuudCredit. You need at least 500.',
+    'comm.form.min': 'Free to start. You need at least 500 HuudCredit.',
     'comm.form.done': 'Community created',
     'comm.form.failed': 'Could not create it. Try again.',
     'comm.kind.security': 'Security',

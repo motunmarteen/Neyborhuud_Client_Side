@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { nhToast } from '@/lib/toast';
 import { apiMessage } from '@/lib/pollsApi';
 import { createLostFound, LF_CATEGORIES, MAX_PLEDGE, type LfKind } from '@/lib/lostFoundApi';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 import { useMyGamificationStats } from '@/hooks/useGamification';
 
 /**
@@ -87,7 +88,7 @@ export function CreateLostFoundSheet({ open, onClose }: { open: boolean; onClose
         body: body.trim() || undefined,
         mediaUrls: mediaUrls.length ? mediaUrls : undefined,
         secretDetail: secret.trim(),
-        pledge: kind === 'lost' && pledge > 0 ? pledge : undefined,
+        pledge: kind === 'lost' && pledge > 0 && !CREDIT_SPEND_PAUSED ? pledge : undefined,
       });
       nhToast.thanks(
         kind === 'lost'
@@ -219,7 +220,8 @@ export function CreateLostFoundSheet({ open, onClose }: { open: boolean; onClose
           <input value={secret} onChange={(e) => setSecret(e.target.value.slice(0, 300))} placeholder="Keep it short" className={field} />
         </label>
 
-        {kind === 'lost' ? (
+        {/* No HuudCredit pledges while it is for earning only (lib/creditSpend). */}
+        {kind === 'lost' && !CREDIT_SPEND_PAUSED ? (
           <div className="flex flex-col gap-2 rounded-2xl border border-line p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-navy">🪙 Thank-you pledge (optional)</span>

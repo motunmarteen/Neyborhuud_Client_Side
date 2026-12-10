@@ -15,16 +15,18 @@ import { usePaymentHistory, usePaymentStats } from "@/hooks/usePayments";
 import { PaymentReceiptSheet } from "@/components/payments/PaymentReceiptSheet";
 import { Payment } from "@/types/api";
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 type WalletTab = "overview" | "transactions" | "spends" | "tier";
 type TxType = "all" | "earned" | "spent";
 
-const WALLET_TABS: { id: WalletTab; label: string; icon: string }[] = [
+const WALLET_TABS = ([
   { id: "overview", label: "Overview", icon: "dashboard" },
   { id: "transactions", label: "History", icon: "receipt_long" },
   { id: "spends", label: "Spends", icon: "shopping_cart" },
   { id: "tier", label: "Activity tier", icon: "military_tech" },
-];
+  // No Spends tab while HuudCredit is for earning only (lib/creditSpend).
+] as { id: WalletTab; label: string; icon: string }[]).filter((w) => !(CREDIT_SPEND_PAUSED && w.id === "spends"));
 
 const TX_ICONS: Record<string, string> = {
   check_in: "today",
@@ -63,6 +65,7 @@ const PAYMENT_TYPE_ICONS: Record<string, string> = {
 };
 
 function parseWalletTab(value: string | null): WalletTab {
+  if (value === "spends" && CREDIT_SPEND_PAUSED) return "overview";
   if (value === "transactions" || value === "spends" || value === "tier") return value;
   return "overview";
 }
@@ -303,6 +306,17 @@ export default function WalletPage() {
               </div>
             </div>
 
+            {CREDIT_SPEND_PAUSED ? (
+              <div className="mod-card rounded-2xl p-4">
+                <h2 className="mb-1 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+                  <span aria-hidden>🪙</span>
+                  Keep earning
+                </h2>
+                <p className="text-sm" style={{ color: "var(--neu-text-muted)" }}>
+                  HuudCredit is for earning for now. Your balance is safe, and ways to use it will come later.
+                </p>
+              </div>
+            ) : (
             <div className="mod-card rounded-2xl p-4">
               <h2 className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
                 <span aria-hidden>🪙</span>
@@ -333,6 +347,7 @@ export default function WalletPage() {
                 View spend history
               </button>
             </div>
+            )}
           </>
         )}
 

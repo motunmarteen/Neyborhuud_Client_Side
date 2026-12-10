@@ -92,7 +92,7 @@ export default function AdsHubPage() {
             </ul>
           )}
           {pricing && !pricing.naira ? (
-            <p className="px-1 text-xs font-semibold text-muted">Paying in naira opens soon. For now, pay with HuudCredit.</p>
+            <p className="px-1 text-xs font-semibold text-muted">Adverts are paid in naira, not HuudCredit.</p>
           ) : null}
         </section>
 

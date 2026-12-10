@@ -349,15 +349,7 @@ export default function HelpRequestDetailPage() {
                       No bank details provided — contact the requestor directly.
                     </p>
                   )}
-                  {/* HC Payment — Coming Soon */}
-                  <div className="mt-1 flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-primary/40 bg-primary/5">
-                    <span className="text-primary text-lg">🪙</span>
-                    <div className="flex-1">
-                      <p className="text-[12px] font-bold text-primary">Pay with HuudCredit</p>
-                      <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>Coming soon: pay neighbours with HuudCredit</p>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-primary/10 text-primary">SOON</span>
-                  </div>
+                  {/* No "Pay with HuudCredit": it is for earning only (owner 2026-12-10, lib/creditSpend). */}
                 </div>
 
                 {/* Owner Status Controls */}

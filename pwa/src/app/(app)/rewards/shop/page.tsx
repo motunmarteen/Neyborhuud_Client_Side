@@ -12,13 +12,20 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { getErrorMessage } from '@/lib/error-handler';
 import { useBuyItem, useEquipItem, useShop, type ShopItem } from '@/hooks/usePhase7';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
+import { RedirectTo } from '@/components/navigation/RedirectTo';
 
 const SECTIONS: { kind: ShopItem['kind']; title: string; note: string }[] = [
   { kind: 'map_skin', title: 'Map skins', note: 'Changes how your map home looks, only on your phone.' },
   { kind: 'frame', title: 'Profile frames', note: 'A ring around your photo that neighbours see.' },
 ];
 
+/** While HuudCredit is for earning only (lib/creditSpend), old links go back to Rewards. */
 export default function ShopPage() {
+  return CREDIT_SPEND_PAUSED ? <RedirectTo href="/rewards" /> : <ShopPageOpen />;
+}
+
+function ShopPageOpen() {
   const { data, isLoading, isError, refetch } = useShop();
   const buy = useBuyItem();
   const equip = useEquipItem();

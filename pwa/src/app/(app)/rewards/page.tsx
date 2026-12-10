@@ -21,6 +21,7 @@ import { BadgesCard } from '@/components/gamification/BadgesCard';
 import { MissionsCard } from '@/components/gamification/MissionsCard';
 import type { Standing } from '@/lib/standing';
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 // Amounts and daily limits the server really pays (checked against the server's award
 // calls and huudcoin.ledger DAILY_CAPS). Phase 7 (2026-10-18): no coins for raw posts,
@@ -116,10 +117,12 @@ export default function RewardsPage() {
           </ul>
           <p className="px-1 text-xs font-semibold text-muted">
             HuudCredit rewards helping your neighbours, not noise: posts, comments and likes don&apos;t pay. It cannot be changed to naira.
+            {CREDIT_SPEND_PAUSED ? ' For now it is for earning only. Your balance is safe, and ways to use it will come later.' : null}
           </p>
         </section>
 
-        {/* Spend: the shop and community projects (Phase 7) */}
+        {/* Spend: the shop and community projects (Phase 7). Hidden while HuudCredit is for earning only. */}
+        {CREDIT_SPEND_PAUSED ? null : (
         <div className="grid grid-cols-2 gap-2">
           <Link href="/rewards/shop" className="flex flex-col gap-1 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)] hover:bg-background">
             <span aria-hidden className="text-2xl">🛍️</span>
@@ -132,9 +135,10 @@ export default function RewardsPage() {
             <span className="text-xs font-semibold text-muted">Help fund what your area needs</span>
           </Link>
         </div>
+        )}
 
         {/* Spend: map ads (2026-10-12); hidden while adverts are paused (lib/adsPaused). */}
-        {ADS_PAUSED ? null : (
+        {ADS_PAUSED || CREDIT_SPEND_PAUSED ? null : (
         <Link
           href="/ads"
           className="flex items-center gap-3 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)] transition-colors hover:bg-background"

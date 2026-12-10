@@ -14,6 +14,8 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { getErrorMessage } from '@/lib/error-handler';
 import { usePledge, useProjects, type Project } from '@/hooks/usePhase7';
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
+import { RedirectTo } from '@/components/navigation/RedirectTo';
 
 const AMOUNTS = [20, 50, 100, 200, 500];
 const STATUS: Record<Project['status'], string> = { open: 'Open', funded: '🎉 Funded', done: '✅ Done', cancelled: 'Cancelled' };
@@ -59,7 +61,12 @@ function ProjectCard({ p, onBack }: { p: Project; onBack: (p: Project) => void }
   );
 }
 
+/** While HuudCredit is for earning only (lib/creditSpend), old links go back to Rewards. */
 export default function ProjectsPage() {
+  return CREDIT_SPEND_PAUSED ? <RedirectTo href="/rewards" /> : <ProjectsPageOpen />;
+}
+
+function ProjectsPageOpen() {
   const { data, isLoading, isError, refetch } = useProjects();
   const [backing, setBacking] = useState<Project | null>(null);
   const [amount, setAmount] = useState(50);

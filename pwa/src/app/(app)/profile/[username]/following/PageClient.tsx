@@ -11,6 +11,8 @@ import {
   ProfileConnectionsPagination,
 } from '@/components/profile/browse/ProfileConnectionsLayout';
 import { useState } from 'react';
+import Link from 'next/link';
+import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { normalizeAuthUser } from '@/lib/userAvatar';
 import apiClient from '@/lib/api-client';
 import type { FollowerUser } from '@/types/follow';
@@ -24,6 +26,8 @@ export default function FollowingPage() {
   const username = params.username as string;
   const [page, setPage] = useState(1);
   const limit = 20;
+  const { user: me } = useClientAuthUser();
+  const isMe = !!me?.username && me.username.toLowerCase() === username?.toLowerCase();
 
   const {
     data: profileData,
@@ -96,11 +100,21 @@ export default function FollowingPage() {
       }
     >
       {following.length === 0 ? (
-        <ProfileConnectionsEmpty
-          icon="sync_alt"
-          title="Not following anyone yet"
-          description={`@${username} isn't following anyone yet.`}
-        />
+        isMe ? (
+          // Your own list: show where to find people (owner report 2026-12-10, "unable to follow").
+          <ProfileConnectionsEmpty
+            icon="sync_alt"
+            title="You follow nobody yet"
+            description="Follow neighbours to see their posts first."
+            action={<Link href="/friendship">Find neighbours to follow</Link>}
+          />
+        ) : (
+          <ProfileConnectionsEmpty
+            icon="sync_alt"
+            title="Not following anyone yet"
+            description={`@${username} isn't following anyone yet.`}
+          />
+        )
       ) : (
         <div className="divide-y divide-slate-100">
           {following.map((user) => (

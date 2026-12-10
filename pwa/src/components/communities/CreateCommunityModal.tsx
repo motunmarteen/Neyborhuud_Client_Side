@@ -11,6 +11,7 @@ import { useCreateHubCommunity } from '@/hooks/useHubCommunities';
 import { getErrorMessage } from '@/lib/error-handler';
 import { unwrapApiData } from '@/lib/apiPayload';
 import type { HubCategory, HubCommunity } from '@/types/hubCommunity';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 const CATEGORIES: { id: HubCategory; icon: string }[] = [
   { id: 'security', icon: 'shield' },
@@ -104,7 +105,8 @@ export function CreateCommunityModal({ isOpen, onClose }: CreateCommunityModalPr
           <Button type="submit" form="create-community" fullWidth loading={createHub.isPending} disabled={!name.trim()}>
             {t('comm.form.submit')}
           </Button>
-          <p className="mt-2 text-center text-xs text-muted">{t('comm.form.cost')}</p>
+          {/* Starting a community is free while HuudCredit is for earning only (lib/creditSpend). */}
+          <p className="mt-2 text-center text-xs text-muted">{t(CREDIT_SPEND_PAUSED ? 'comm.form.min' : 'comm.form.cost')}</p>
         </>
       }
     >

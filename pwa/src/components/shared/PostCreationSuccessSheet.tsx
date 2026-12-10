@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 type ContentType = 'job' | 'event' | 'marketplace' | 'service';
 
@@ -47,7 +48,8 @@ interface Props {
 }
 
 export function PostCreationSuccessSheet({ type, onDismiss }: Props) {
-  const promos = CROSS_PROMOS[type];
+  // No boosts: they are paused with adverts and HuudCredit is for earning only (lib/creditSpend).
+  const promos = CROSS_PROMOS[type].filter((p) => !(CREDIT_SPEND_PAUSED && p.icon === 'rocket_launch'));
 
   return (
     <div

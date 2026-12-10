@@ -15,6 +15,10 @@ import {
   AlertCircle,
   HelpCircle,
   CheckCircle2,
+  MailCheck,
+  AlertTriangle,
+  KeyRound,
+  Signpost,
 } from 'lucide-react';
 
 const ICON_MAP: Record<string, ComponentType<{ size?: number; className?: string; strokeWidth?: number }>> = {
@@ -33,6 +37,11 @@ const ICON_MAP: Record<string, ComponentType<{ size?: number; className?: string
   event: Calendar,
   error: AlertCircle,
   check: CheckCircle2,
+  // Names the sign-in screens use. A missing name used to show a "?" icon (2026-12-10).
+  mark_email_read: MailCheck,
+  warning: AlertTriangle,
+  key: KeyRound,
+  signpost: Signpost,
 };
 
 type AuthFlowHeroProps = {

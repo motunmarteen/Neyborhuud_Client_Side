@@ -16,6 +16,7 @@ import { AuthFlowPage } from '@/components/auth/AuthFlowPage';
 import { AuthFlowHero } from '@/components/auth/AuthFlowHero';
 import { AuthFlowLoading } from '@/components/auth/AuthFlowLoading';
 import { useMyGamificationStats } from '@/hooks/useGamification';
+import { useQueryClient } from '@tanstack/react-query';
 import {
     ArrowRight,
     Loader2,
@@ -52,6 +53,7 @@ function VerifyEmailContent() {
     const [resendCooldown, setResendCooldown] = useState(0);
     const [isResending, setIsResending] = useState(false);
     const [nextRoute, setNextRoute] = useState('/feed');
+    const queryClient = useQueryClient();
     const { data: gamificationStats } = useMyGamificationStats();
     const verifyCoinBalance =
         typeof gamificationStats?.totalHuudCoins === 'number'
@@ -67,6 +69,8 @@ function VerifyEmailContent() {
     const applyVerificationPayload = (user: unknown) => {
         setUsernameFromPayload(user, setUsername);
         setNextRoute(resolveNextRouteFromSession());
+        // Verifying pays HuudCredit: fetch the balance again so the card shows the new total.
+        void queryClient.invalidateQueries({ queryKey: ['gamification'] });
     };
 
     const verifyWithToken = async (verificationToken: string) => {

@@ -65,7 +65,7 @@ export function StandingCard({ standing }: { standing: Standing }) {
       {open ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-navy">
-            Impact grows when neighbours confirm you did something useful. It never goes down when you spend HuudCredit.
+            Impact grows when neighbours confirm you did something useful. It is separate from your HuudCredit balance.
           </p>
           <ul className="flex flex-col gap-1.5">
             {IMPACT_WAYS.map((w) => (

@@ -343,21 +343,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                 />
               </div>
 
-              {/* HuudCredit Coming Soon */}
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-primary/40 bg-primary/5">
-                <span className="text-primary text-xl">🪙</span>
-                <div className="flex-1">
-                  <p className="text-[12px] font-bold text-primary">
-                    Pay with HuudCredit
-                  </p>
-                  <p className="text-[11px] text-white/50">
-                    Coming soon: pay neighbours with HuudCredit
-                  </p>
-                </div>
-                <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-primary/10 text-primary whitespace-nowrap">
-                  SOON
-                </span>
-              </div>
+              {/* No "Pay with HuudCredit": it is for earning only (owner 2026-12-10, lib/creditSpend). */}
             </div>
           )}
         </div>

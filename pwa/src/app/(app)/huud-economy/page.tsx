@@ -18,6 +18,7 @@ import {
 import { useMyTrustProfile } from '@/hooks/useTrust';
 import { buildTrustEconomyModel, normalizeTrustScore } from '@/lib/trust-economy';
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { CREDIT_SPEND_PAUSED } from '@/lib/creditSpend';
 
 function PreviewStat({
   icon,
@@ -122,12 +123,14 @@ export default function HuudEconomyOverviewPage() {
             value={levelLabel((statsData as { standing?: Standing } | undefined)?.standing ?? { level: Number(statsData?.level ?? 1) })}
             href="/huud-economy/score"
           />
-          <PreviewStat
-            icon="shopping_cart"
-            label="Total spent"
-            value={`${totalSpent.toLocaleString()} HC`}
-            href="/huud-economy/wallet?tab=spends"
-          />
+          {CREDIT_SPEND_PAUSED ? null : (
+            <PreviewStat
+              icon="shopping_cart"
+              label="Total spent"
+              value={`${totalSpent.toLocaleString()} HC`}
+              href="/huud-economy/wallet?tab=spends"
+            />
+          )}
         </div>
 
         <div className="mod-card rounded-2xl p-4">

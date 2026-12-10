@@ -85,16 +85,19 @@ export function ProfileConnectionsEmpty({
   icon,
   title,
   description,
+  action,
 }: {
   icon: string;
   title: string;
   description: string;
+  action?: ReactNode;
 }) {
   return (
     <BrowseEmptyState
       icon={icon}
       title={title}
       description={description}
+      action={action}
       filledIcon
       className="!border-0 !shadow-none !bg-white py-12"
     />
