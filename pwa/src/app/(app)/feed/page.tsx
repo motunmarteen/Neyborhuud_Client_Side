@@ -498,7 +498,7 @@ function XFeedInner() {
                             <BackHomeStrip />
                             <FeedComposer
                               initial={started ? (currentAuthUser?.firstName || currentAuthUser?.username || 'Y').charAt(0).toUpperCase() : ''}
-                              onOpen={() => window.dispatchEvent(new CustomEvent('open-create-post'))}
+                              onOpen={() => /* the full Create menu (owner 2026-12-11: the ➕ left the bottom bar) */ window.dispatchEvent(new CustomEvent(OPEN_CREATE_SHEET))}
                             />
                             {/* One row of chips, as in the agreed design (owner review 2026-12-02); quick signals stay on the map card and in ➕. */}
                             <FeedTabs />

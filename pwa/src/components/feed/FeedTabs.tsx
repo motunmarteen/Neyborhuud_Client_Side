@@ -40,7 +40,7 @@ export function FeedComposer({ initial, onOpen }: { initial: string; onOpen: () 
         {initial}
       </span>
       <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-muted">What is happening around you?</span>
-      <span className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-xs font-extrabold text-white">+ Post</span>
+      <span className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-xs font-extrabold text-white">+ Create</span>
     </button>
   );
 }

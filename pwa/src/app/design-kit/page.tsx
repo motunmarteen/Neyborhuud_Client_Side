@@ -175,13 +175,14 @@ export default function DesignKitPage() {
           <MapAdsDemo />
         </Section>
 
-        <Section id="bottombar" title="Bottom bar (F-07)" note="My Huud · Feed · ➕ · Chats · Sentinel. It is live at the bottom of this page: tap ➕ for quick signals and create, hold Sentinel for a silent SOS.">
+        <Section id="bottombar" title="Bottom bar (F-07)" note="Icons only: My Huud · Feed · SOS · Chats · Sentinel. It is live at the bottom of this page: tap SOS to open it, press and hold for a silent SOS.">
           <ul className="flex flex-col gap-1.5 text-sm text-navy">
-            <li>🏠 <b>My Huud</b> — your area (the map home in Phase 3)</li>
-            <li>📰 <b>Feed</b> — everything neybors post, under the same live sky</li>
-            <li>➕ <b>Create</b> — one-tap signals, or post, sell, event, job, help…</li>
+            <li>🏠 <b>My Huud</b> — your area on the map</li>
+            <li>🗂️ <b>Feed</b> — everything neybors post (stacked cards icon)</li>
+            <li>🆘 <b>SOS</b> — raised in the middle. Tap opens SOS; hold until the ring fills for a silent SOS</li>
             <li>💬 <b>Chats</b> — messages and groups</li>
-            <li>🛡️ <b>Sentinel</b> — all the safety tools. Press and hold for a silent SOS. (Ask Huud is the 🔍 in the top bar.)</li>
+            <li>🛡️ <b>Sentinel</b> — all the safety tools. (Ask Huud is the 🔍 in the top bar.)</li>
+            <li>➕ <b>Create</b> is in the Feed&apos;s &ldquo;What is happening around you?&rdquo; card and on the map</li>
           </ul>
         </Section>
       </div>
