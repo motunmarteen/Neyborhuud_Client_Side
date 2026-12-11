@@ -7,6 +7,7 @@ import { useFollow } from '@/hooks/useFollow';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { VerifiedTick } from '@/components/ui/VerifiedTick';
+import { personName } from '@/lib/personName';
 
 interface Props {
   user: SearchUser;
@@ -55,7 +56,7 @@ export const UserSearchResult = ({ user, onClose }: Props) => {
 
   const displayName = user.name || (
     user.firstName && user.lastName
-      ? `${user.firstName} ${user.lastName}`
+      ? personName(user)
       : user.firstName || user.username
   );
 

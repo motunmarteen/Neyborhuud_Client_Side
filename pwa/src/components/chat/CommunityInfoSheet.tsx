@@ -15,6 +15,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { BottomSheetDragHandle } from '@/components/ui/BottomSheetDragHandle';
 import { useBottomSheetMount } from '@/hooks/useBottomSheetMount';
 import { useBottomSheetDrag } from '@/hooks/useBottomSheetDrag';
+import { personName } from '@/lib/personName';
 
 type Role = 'owner' | 'admin' | 'moderator' | 'member';
 
@@ -146,7 +147,7 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
           <div className="divide-y divide-line rounded-2xl border border-line">
             {members.map((m) => {
               const mid = m.id ?? m._id ?? m.userId;
-              const mname = [m.firstName, m.lastName].filter(Boolean).join(' ') || m.username || 'Member';
+              const mname = personName(m) || m.username || 'Member';
               const role: Role = m.role ?? 'member';
               const isSelf = mid === user?.id;
               return (

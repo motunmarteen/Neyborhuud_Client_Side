@@ -31,13 +31,14 @@ import { toast } from 'sonner';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SentinelHowItWorks } from '@/components/sentinel/SentinelHowItWorks';
 import { TellNeighbours } from '@/components/safety/TellNeighbours';
+import { personName } from '@/lib/personName';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function getReporterName(reporter: IncidentReport['reporterId'], isAnonymous: boolean): string {
   if (isAnonymous) return 'Anonymous';
   if (typeof reporter === 'string') return 'Resident';
-  return [reporter.firstName, reporter.lastName].filter(Boolean).join(' ') || reporter.username || 'Resident';
+  return personName(reporter) || reporter.username || 'Resident';
 }
 
 // ── Incident Card ─────────────────────────────────────────────────────────────

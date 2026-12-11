@@ -6,6 +6,7 @@ import { useBlockedUsers, useBlock } from '@/hooks/useBlock';
 import Link from 'next/link';
 import MapPinAvatar from '@/components/ui/MapPinAvatar';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
+import { personName } from '@/lib/personName';
 
 export default function BlockedUsersPage() {
     const router = useRouter();
@@ -84,7 +85,7 @@ export default function BlockedUsersPage() {
 function BlockedUserItem({ user }: { user: any }) {
     const { unblockUser, isPending } = useBlock(user._id);
     const displayName = user.firstName && user.lastName
-        ? `${user.firstName} ${user.lastName}`
+        ? personName(user)
         : user.firstName || user.username;
 
     return (

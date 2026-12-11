@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/Button';
 import { nhToast } from '@/lib/toast';
 import { apiMessage } from '@/lib/pollsApi';
 import { confirmReturn, getClaim, getCode, thankHelper, type LfClaim } from '@/lib/lostFoundApi';
+import { personName } from '@/lib/personName';
 
 type Person = { id: string; username: string; name: string };
 
@@ -65,7 +66,7 @@ export default function HandoverPage() {
       try {
         const res = await apiClient.get<any>('/search', { params: { q, type: 'users', limit: 5 } });
         const list = ((res as any)?.data?.users?.data ?? []) as any[];
-        setPeople(list.map((u) => ({ id: String(u._id ?? u.id), username: u.username, name: u.name || [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username })));
+        setPeople(list.map((u) => ({ id: String(u._id ?? u.id), username: u.username, name: personName(u) || u.name || u.username })));
       } catch {
         setPeople([]);
       }

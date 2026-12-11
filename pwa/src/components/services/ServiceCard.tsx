@@ -5,6 +5,7 @@ import { fromKobo } from "@/lib/currency";
 import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { personName } from '@/lib/personName';
 
 interface Props {
   service: Service;
@@ -25,7 +26,7 @@ function formatPrice(service: Service) {
 export default function ServiceCard({ service, onFavorite, favoriting }: Props) {
   const serviceId = service.id ?? (service as any)._id;
   const providerName = service.provider?.username
-    ? [service.provider.firstName, service.provider.lastName].filter(Boolean).join(" ") || service.provider.username
+    ? personName(service.provider) || service.provider.username
     : "Provider";
   const reviews = service.reviews ?? 0;
   const meta = [

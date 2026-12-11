@@ -23,6 +23,7 @@ import {
   SkipForward,
   ShieldCheck,
 } from 'lucide-react';
+import { personName } from '@/lib/personName';
 
 const TOKEN_KEY = 'neyborhuud_access_token';
 
@@ -53,6 +54,7 @@ export default function CompleteProfilePage() {
     const earnedProfileReward = rewardPaidBeforeSubmit === false && profileRewardPaid;
     const [formData, setFormData] = useState({
         firstName: '',
+        middleName: '',
         lastName: '',
         phone: '',
         gender: '',
@@ -64,7 +66,7 @@ export default function CompleteProfilePage() {
         Boolean(formData.firstName.trim() && formData.lastName.trim() && isPhoneValid);
     const displayName =
         formData.firstName && formData.lastName
-            ? `${formData.firstName} ${formData.lastName}`
+            ? personName(formData)
             : t('auth.profile.yours');
 
     useEffect(() => {
@@ -96,6 +98,7 @@ export default function CompleteProfilePage() {
                 setFormData((prev) => ({
                     firstName: user.firstName || user.first_name || prev.firstName,
                     lastName: user.lastName || user.last_name || prev.lastName,
+                    middleName: (user as { middleName?: string }).middleName || prev.middleName,
                     phone: resolveUserPhone(user) || prev.phone,
                     gender: user.gender || prev.gender,
                     dob: user.dateOfBirth?.slice(0, 10) || prev.dob,
@@ -334,22 +337,28 @@ export default function CompleteProfilePage() {
                 />
 
                 <div className="auth-signup-sheet-fields flex max-h-[44dvh] flex-col gap-4 overflow-y-auto overscroll-contain pb-1">
-                    <div className="grid grid-cols-2 gap-3">
-                        <PremiumInput
-                            label={t('auth.profile.first')}
-                            placeholder="Ada"
-                            className="py-0.5"
-                            value={formData.firstName}
-                            onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        />
-                        <PremiumInput
-                            label={t('auth.profile.last')}
-                            placeholder="Okafor"
-                            className="py-0.5"
-                            value={formData.lastName}
-                            onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        />
-                    </div>
+                    {/* Surname, Middle (other) name, First name: the order Nigerian forms use (owner 2026-12-11). */}
+                    <PremiumInput
+                        label={t('auth.profile.last')}
+                        placeholder="Okafor"
+                        className="py-0.5"
+                        value={formData.lastName}
+                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                    />
+                    <PremiumInput
+                        label={t('auth.profile.middle')}
+                        placeholder="Chiamaka"
+                        className="py-0.5"
+                        value={formData.middleName}
+                        onChange={(e) => setFormData({ ...formData, middleName: e.target.value })}
+                    />
+                    <PremiumInput
+                        label={t('auth.profile.first')}
+                        placeholder="Ada"
+                        className="py-0.5"
+                        value={formData.firstName}
+                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                    />
 
                     <PremiumInput
                         label={t('auth.profile.phone')}

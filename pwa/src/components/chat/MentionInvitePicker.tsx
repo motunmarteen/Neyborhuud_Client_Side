@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { followService } from '@/services/follow.service';
 import { useAuth } from '@/hooks/useAuth';
+import { personName } from '@/lib/personName';
 
 export type MentionPerson = { id: string; name: string; username?: string; avatarUrl?: string | null };
 
@@ -39,7 +40,7 @@ export function MentionInvitePicker({ query, excludeIds, onPick }: MentionInvite
     return list
       .map((u) => ({
         id: (u._id ?? u.id) as string,
-        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neybor',
+        name: personName(u) || u.username || 'Neybor',
         username: u.username as string | undefined,
         avatarUrl: (u.avatarUrl ?? u.profilePicture ?? null) as string | null,
       }))

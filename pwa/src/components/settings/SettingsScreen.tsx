@@ -14,6 +14,7 @@ import { isAdminUser } from '@/lib/adminAccess';
 import { EmailVerificationCard } from '@/components/auth/EmailVerificationCard';
 import { formatProfileBirthday, getZodiacFromBirthday } from '@/lib/profileSnapHelpers';
 import { savedAccessibility, setSaveData, applyTextSize as setRootTextSize } from '@/lib/calmMode';
+import { personName } from '@/lib/personName';
 
 export type SettingsTab = 'notifications' | 'privacy' | 'account' | 'language' | 'posts';
 
@@ -1086,7 +1087,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                                 <div className="mt-0.5 text-muted">
                                   {new Date(row.createdAt).toLocaleString()}
                                   {row.accessor &&
-                                    ` · ${row.accessor.firstName || ''} ${row.accessor.lastName || ''}`}
+                                    ` · ${personName(row.accessor)}`}
                                 </div>
                               </div>
                             ))

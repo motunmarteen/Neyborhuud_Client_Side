@@ -15,6 +15,7 @@ import { toast } from '@/lib/toast';
 import { chatService } from '@/services/chat.service';
 import { followService } from '@/services/follow.service';
 import { useAuth } from '@/hooks/useAuth';
+import { personName } from '@/lib/personName';
 
 const DURATIONS: { label: string; seconds: number }[] = [
   { label: '5 min', seconds: 5 * 60 },
@@ -54,7 +55,7 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
     return list
       .map((u) => ({
         id: u._id ?? u.id,
-        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neybor',
+        name: personName(u) || u.username || 'Neybor',
         avatarUrl: u.avatarUrl ?? u.profilePicture ?? null,
       }))
       .filter((p) => !q || p.name.toLowerCase().includes(q));

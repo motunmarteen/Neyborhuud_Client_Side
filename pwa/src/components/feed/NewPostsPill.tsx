@@ -8,6 +8,7 @@
 
 import type { Post, PostAuthor } from '@/types/api';
 import { resolveUserAvatarUrl } from '@/lib/userAvatar';
+import { personName } from '@/lib/personName';
 
 export function NewPostsPill({ posts, onShow }: { posts: Post[]; onShow: () => void }) {
   if (!posts.length) return null;
@@ -35,7 +36,7 @@ export function NewPostsPill({ posts, onShow }: { posts: Post[]; onShow: () => v
           {faces.length ? (
             faces.map((a, i) => {
               const src = resolveUserAvatarUrl(a);
-              const name = [a.firstName, a.lastName].filter(Boolean).join(' ') || a.name || a.username || '?';
+              const name = personName(a) || a.name || a.username || '?';
               return src ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={i} src={src} alt="" className="h-7 w-7 rounded-full object-cover ring-2 ring-white" />

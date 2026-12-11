@@ -14,6 +14,7 @@ import { safetyService, type CircleMember, type GuardianRelationship } from '@/s
 import { askText, buildAsks, buildPeople, type Ask, type Person } from '@/lib/myPeople';
 import { extractApiError } from '@/lib/safetyLocation';
 import { GuardianInviteCard } from '@/components/sentinel/dashboard/GuardianInviteCard';
+import { personName } from '@/lib/personName';
 
 const CARD = 'rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]';
 type Linker = { _id: string; firstName: string; lastName: string; username: string; avatarUrl?: string };
@@ -259,7 +260,7 @@ export function MyPeoplePanel() {
             ) : (
               <ul className="flex max-h-72 flex-col gap-2 overflow-y-auto">
                 {candidates.map((l) => {
-                  const name = `${l.firstName ?? ''} ${l.lastName ?? ''}`.trim() || `@${l.username}`;
+                  const name = personName(l) || `@${l.username}`;
                   const p = inList.get(l._id);
                   return (
                     <li key={l._id} className="flex flex-col gap-2 rounded-xl bg-white p-2.5">

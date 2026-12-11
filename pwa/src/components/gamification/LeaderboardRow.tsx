@@ -4,6 +4,7 @@ import Link from "next/link";
 import { rungFor } from "@/lib/standing";
 import Image from "next/image";
 import { LeaderboardEntry } from "@/types/api";
+import { personName } from '@/lib/personName';
 
 interface Props {
   entry: LeaderboardEntry;
@@ -39,7 +40,7 @@ function levelColor(level: number) {
 export default function LeaderboardRow({ entry, currentUserId }: Props) {
   const isMe = entry.userId === currentUserId;
   const displayName = entry.user
-    ? [entry.user.firstName, entry.user.lastName].filter(Boolean).join(" ") || entry.user.username
+    ? personName(entry.user) || entry.user.username
     : "Unknown";
 
   return (

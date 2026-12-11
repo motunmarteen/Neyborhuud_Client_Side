@@ -30,6 +30,7 @@ import {
   Video,
   Send,
 } from 'lucide-react';
+import { personName } from '@/lib/personName';
 
 interface CreatePostModalProps {
     isOpen: boolean;
@@ -878,7 +879,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-[13px] font-black text-navy">
-                                                        {user.firstName ? `${user.firstName} ${user.lastName}` : `@${user.username}`}
+                                                        {user.firstName ? personName(user) : `@${user.username}`}
                                                     </span>
                                                     <span
                                                         className="text-[10px] font-semibold mt-0.5 px-2 py-0.5 rounded-full inline-flex items-center gap-1 w-fit"

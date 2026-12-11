@@ -13,6 +13,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { GlobalSearch } from '@/components/GlobalSearch';
 import { NeyborHuudLogo } from '@/components/brand/NeyborHuudLogo';
 import MapPinAvatar from '@/components/ui/MapPinAvatar';
+import { personName } from '@/lib/personName';
 
 interface SidebarProps {
     onCreatePost?: () => void;
@@ -113,7 +114,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
 
     if (!isMounted) return null;
 
-    const userDisplayName = user ? (user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.firstName || user.username) : 'User';
+    const userDisplayName = user ? (user.firstName && user.lastName ? personName(user) : user.firstName || user.username) : 'User';
     const userHandle = user ? `@${user.username}` : '@username';
     const userInitial = userDisplayName[0]?.toUpperCase() || 'U';
 

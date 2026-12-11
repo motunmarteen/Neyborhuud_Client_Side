@@ -60,7 +60,8 @@ export function resolveProfilePersonalName(
   const firstName = String(source.firstName ?? source.first_name ?? '').trim();
   const lastName = String(source.lastName ?? source.last_name ?? '').trim();
   const middleName = String(source.middleName ?? '').trim();
-  const fromParts = [firstName, middleName, lastName].filter(Boolean).join(' ').trim();
+  // Surname, Middle (other) name, First name (owner 2026-12-11).
+  const fromParts = [lastName, middleName, firstName].filter(Boolean).join(' ').trim();
   if (fromParts && !isHandleLikeName(fromParts, username ?? source.username)) {
     return capitalizeName(fromParts);
   }

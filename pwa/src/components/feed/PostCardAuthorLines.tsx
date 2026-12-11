@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react';
 import type { PostAuthor } from '@/types/api';
 import { formatTimeAgo } from '@/utils/timeAgo';
 import { PostCardVerificationBadge } from '@/components/feed/PostCardVerificationBadge';
+import { personName } from '@/lib/personName';
 
 type PostCardAuthorLinesProps = {
   authorName: string;
@@ -39,7 +40,7 @@ export function PostCardAuthorLines({
   onProfileClick,
 }: PostCardAuthorLinesProps) {
   const place = locationLabel(postLocation, authorLocation);
-  const fullName = author ? [author.firstName, author.lastName].filter(Boolean).join(' ') : '';
+  const fullName = author ? personName(author) : '';
   const displayName = isAnonymousAuthor
     ? 'Anonymous Neyborh'
     : fullName || authorName || author?.name || author?.username || 'Anonymous';

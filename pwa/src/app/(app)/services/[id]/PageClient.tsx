@@ -15,6 +15,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { BoostModal } from "@/components/gamification/BoostModal";
 import { fromKobo } from "@/lib/currency";
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { personName } from '@/lib/personName';
 
 const DAY_FULL: Record<string, string> = {
   Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu",
@@ -66,7 +67,7 @@ export default function ServiceDetailPage() {
 
   const isOwner = user?.id === service.providerId || user?.id === service.userId;
   const providerName = service.provider
-    ? [service.provider.firstName, service.provider.lastName].filter(Boolean).join(" ") ||
+    ? personName(service.provider) ||
       service.provider.username
     : "Provider";
 

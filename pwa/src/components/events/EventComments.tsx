@@ -14,6 +14,7 @@ import { useEventComments, useEventCommentMutations } from "@/hooks/useEvents";
 import type { Comment } from "@/types/api";
 import { contentService } from "@/services/content.service";
 import { CommentLikeButton } from "@/components/feed/CommentLikeButton";
+import { personName } from '@/lib/personName';
 
 interface EventCommentsProps {
   eventId: string;
@@ -161,7 +162,7 @@ function EventCommentItem({
     (typeof comment.userId === "object" ? comment.userId : null);
   const authorId = author?.id || author?._id || "";
   const username = author?.username || "user";
-  const displayName = [author?.firstName, author?.lastName].filter(Boolean).join(" ") || username;
+  const displayName = personName(author) || username;
   const avatar = author?.avatarUrl || author?.avatar || null;
   const commentId = comment.id || comment._id || "";
   const likesCount = comment.likesCount || comment.likes || 0;

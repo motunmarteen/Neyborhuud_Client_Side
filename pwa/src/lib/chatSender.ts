@@ -1,5 +1,6 @@
 import type { ChatMessage, Conversation } from '@/types/api';
 import { isCommunityChat } from '@/lib/chatPaths';
+import { personName } from '@/lib/personName';
 
 type ParticipantLike = {
   id?: string;
@@ -20,7 +21,7 @@ export function resolveChatSenderLabel(
   const sender = msg.sender;
   if (sender?.username) return `@${sender.username}`;
 
-  const nameFromSender = [sender?.firstName, sender?.lastName].filter(Boolean).join(' ');
+  const nameFromSender = personName(sender);
   if (nameFromSender) return nameFromSender;
 
   const sid = String(msg.senderId ?? '');

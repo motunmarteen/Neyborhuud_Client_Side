@@ -6,6 +6,7 @@ import { BrowseTile } from "@/components/feed/BrowseTile";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { personName } from '@/lib/personName';
 
 interface JobCardProps {
   job: Job;
@@ -56,7 +57,7 @@ function timeAgo(dateStr: string) {
 export default function JobCard({ job, onApply, onSave }: JobCardProps) {
   const jobId = (job as any)._id ?? job.id;
   const employerName = job.employer
-    ? [job.employer.firstName, job.employer.lastName].filter(Boolean).join(" ") ||
+    ? personName(job.employer) ||
       job.employer.username
     : null;
 

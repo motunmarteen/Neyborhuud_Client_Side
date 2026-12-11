@@ -33,6 +33,7 @@ import { useTripMonitor } from '@/hooks/useTripMonitor';
 import { safetyService } from '@/services/safety.service';
 import { formatNaira } from '@/lib/currency';
 import { SharePickerSheet, SharePickerSearchInput, type SharePickerItem } from './SharePickerSheet';
+import { personName } from '@/lib/personName';
 
 // ─── MIME Whitelist (single source of truth for frontend validation) ──────────
 // "document" mirrors the backend's DOCUMENT_MIME_PREFIXES (chat.constants.ts)
@@ -344,7 +345,7 @@ function ContactShareModal({ onDone, onClose }: { onDone: (r: ActionResult) => v
       loading={loading}
       items={users.map((u): SharePickerItem => ({
         id: u._id,
-        title: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.name || u.username,
+        title: personName(u) || u.name || u.username,
         subtitle: u.username ? `@${u.username}` : undefined,
         thumbnail: u.avatarUrl ?? null,
         icon: '👤',

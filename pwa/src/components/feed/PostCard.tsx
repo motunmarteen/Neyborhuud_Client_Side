@@ -51,6 +51,7 @@ import { PostCardVerificationBadge } from '@/components/feed/PostCardVerificatio
 import { formatNaira } from '@/lib/currency';
 import { renderFormattedText } from '@/lib/renderFormattedText';
 import { resolveUserAvatarUrl } from '@/lib/userAvatar';
+import { personName } from '@/lib/personName';
 
 export type PostKind =
   | 'post'
@@ -494,7 +495,7 @@ function quotedSummary(post: Post, kind: PostKind): string | null {
 
 function QuotedPost({ post, onOpen }: { post: Post; onOpen?: () => void }) {
   const a = post.author as PostAuthor;
-  const name = [a?.firstName, a?.lastName].filter(Boolean).join(' ') || a?.name || a?.username || 'Neybor';
+  const name = personName(a) || a?.name || a?.username || 'Neybor';
   const kind = getPostKind(post);
   const badge = KIND_BADGE[kind];
   const summary = quotedSummary(post, kind);
@@ -684,7 +685,7 @@ export function PostCard({
   const [expanded, setExpanded] = useState(false);
 
   const author = post.author as PostAuthor & { location?: { lga?: string } };
-  const name = [author?.firstName, author?.lastName].filter(Boolean).join(' ') || author?.name || author?.username || 'Neybor';
+  const name = personName(author) || author?.name || author?.username || 'Neybor';
   const username = author?.username;
   const isAnonymous = !author?.id || author.id === 'anonymous';
   const avatar = resolveUserAvatarUrl(author);

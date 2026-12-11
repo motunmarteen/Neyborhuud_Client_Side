@@ -54,6 +54,7 @@ import {
   resolveOfferRole,
   type OfferRole,
 } from '@/lib/marketplaceMessages';
+import { personName } from '@/lib/personName';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -864,7 +865,7 @@ export default function ConversationPage() {
           senderId: replyingTo.senderId,
           senderName:
             replyingTo.sender?.firstName || replyingTo.sender?.lastName
-              ? [replyingTo.sender.firstName, replyingTo.sender.lastName].filter(Boolean).join(' ')
+              ? personName(replyingTo.sender)
               : replyingTo.sender?.username,
           contentPreview: replyingTo.isDeleted
             ? '[Message deleted]'
@@ -1414,7 +1415,7 @@ export default function ConversationPage() {
                 {replyingTo.senderId === user?.id
                   ? 'Yourself'
                   : (replyingTo.sender?.firstName || replyingTo.sender?.lastName
-                      ? [replyingTo.sender.firstName, replyingTo.sender.lastName].filter(Boolean).join(' ')
+                      ? personName(replyingTo.sender)
                       : replyingTo.sender?.username) || 'Neybor'}
               </p>
               <p className="truncate text-[12px] text-muted">

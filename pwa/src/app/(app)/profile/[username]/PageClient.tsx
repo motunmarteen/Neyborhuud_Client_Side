@@ -73,6 +73,7 @@ import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { VerifiedTick } from '@/components/ui/VerifiedTick';
+import { personName } from '@/lib/personName';
 
 type ProfileTab = 'posts' | 'listings' | 'trust' | 'about';
 
@@ -1751,7 +1752,7 @@ export default function ProfilePage() {
             id: profile.id,
             displayName:
               profile.firstName && profile.lastName
-                ? `${profile.firstName} ${profile.lastName}`
+                ? personName(profile)
                 : profile.firstName ?? profile.username ?? 'Neybor',
             username: profile.username,
             avatarUrl: profile.profilePicture || profile.avatarUrl || undefined,

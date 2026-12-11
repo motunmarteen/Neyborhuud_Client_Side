@@ -20,11 +20,12 @@ import {
 } from '@/types/incident';
 import { formatTimeAgo } from '@/utils/timeAgo';
 import { toast } from 'sonner';
+import { personName } from '@/lib/personName';
 
 function getReporterName(reporter: IncidentReport['reporterId'], isAnonymous: boolean): string {
   if (isAnonymous) return 'Anonymous Reporter';
   if (typeof reporter === 'string') return 'Resident';
-  return [reporter.firstName, reporter.lastName].filter(Boolean).join(' ') || reporter.username || 'Resident';
+  return personName(reporter) || reporter.username || 'Resident';
 }
 
 // ── Comment Component ──────────────────────────────────────────────────────────
@@ -38,7 +39,7 @@ function CommentItem({ comment, currentUserId, onDelete }: {
     ? 'Anonymous'
     : (typeof comment.authorId === 'string'
       ? 'Resident'
-      : [comment.authorId.firstName, comment.authorId.lastName].filter(Boolean).join(' ') || comment.authorId.username || 'Resident');
+      : personName(comment.authorId) || comment.authorId.username || 'Resident');
 
   const isOwner = currentUserId && (
     typeof comment.authorId === 'string'

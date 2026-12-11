@@ -6,13 +6,14 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fyiService } from "@/services/fyi.service";
 import { Post } from "@/types/api";
+import { personName } from '@/lib/personName';
 
 function normalizeFYIItem(item: any): Post {
   const authorId = item.authorId || {};
   const firstName = authorId.firstName || "";
   const lastName = authorId.lastName || "";
   const name =
-    `${firstName} ${lastName}`.trim() || authorId.username || "Unknown";
+    personName(authorId) || authorId.username || "Unknown";
 
   // Keep everything the server sent (metadata, Helpful, repost state...). This used to rebuild the
   // post from a few fields: Lost & Found showed as plain FYI and counts were always 0 (2026-12-02).

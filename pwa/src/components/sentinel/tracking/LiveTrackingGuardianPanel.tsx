@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { SentinelSectionHeader } from '@/components/sentinel/SentinelSectionHeader';
 import { kidnappingTrackingService, type GuardianWatchableSession } from '@/services/safety.service';
 import { emergencyTypeLabel } from '@/lib/liveTrackingFormat';
+import { personName } from '@/lib/personName';
 
 const LINKS = [
   {
@@ -63,7 +64,7 @@ function ActiveSessionsList() {
     <div className="grid gap-2">
       {sessions.map((s) => {
         const user = typeof s.userId === 'object' ? s.userId : null;
-        const name = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Someone you protect';
+        const name = personName(user) || 'Someone you protect';
         const live = s.status === 'active' || s.status === 'lost_signal';
         return (
           <Link

@@ -8,6 +8,7 @@
  */
 
 import type { CircleMember, GuardianRelationship } from '@/services/safety.service';
+import { personName } from '@/lib/personName';
 
 export type Perm = 'on' | 'asked' | 'off';
 
@@ -29,7 +30,7 @@ type Who = { _id: string; firstName?: string; lastName?: string; username?: stri
 
 const idOf = (v: string | Who | null | undefined) => (typeof v === 'string' ? v : v?._id ?? '');
 const objOf = (v: string | Who | null | undefined): Who | null => (v && typeof v === 'object' ? v : null);
-const nameOf = (o: Who | null) => `${o?.firstName ?? ''} ${o?.lastName ?? ''}`.trim() || (o?.username ? `@${o.username}` : '') || o?.email || 'Someone';
+const nameOf = (o: Who | null) => personName(o) || (o?.username ? `@${o.username}` : '') || o?.email || 'Someone';
 
 const permOf = (status: string): Perm => (status === 'accepted' ? 'on' : status === 'pending' ? 'asked' : 'off');
 

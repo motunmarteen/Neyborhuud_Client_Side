@@ -34,6 +34,7 @@ import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { authService } from '@/services/auth.service';
 import { isAdminUser } from '@/lib/adminAccess';
 import { resolveUserAvatarUrl } from '@/lib/userAvatar';
+import { personName } from '@/lib/personName';
 
 type Row = { href: string; label: string; hint?: string; icon: ReactNode; tone?: string };
 
@@ -106,7 +107,7 @@ function SettingsRow({ row }: { row: Row }) {
 export default function SettingsPage() {
   const router = useRouter();
   const { user, mounted } = useClientAuthUser();
-  const name = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || (user?.username ? `@${user.username}` : '');
+  const name = personName(user) || (user?.username ? `@${user.username}` : '');
   const avatar = user ? resolveUserAvatarUrl({ profilePicture: (user as { profilePicture?: string }).profilePicture, avatarUrl: user.avatarUrl }) : null;
   const groups = isAdminUser(user)
     ? [...GROUPS, { title: 'Admin', rows: [{ href: '/admin', label: 'Admin panel', icon: <Shield size={19} /> }] }]

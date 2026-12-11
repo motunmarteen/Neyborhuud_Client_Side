@@ -28,6 +28,7 @@ import { resolveUserAvatarUrl } from '@/lib/userAvatar';
 import { usePostMutations } from '@/hooks/usePosts';
 import { apiMessage, votePoll } from '@/lib/pollsApi';
 import { StickerReplySheet } from '@/components/feed/StickerReplySheet';
+import { personName } from '@/lib/personName';
 
 interface XPostCardProps {
   post: Post;
@@ -75,7 +76,7 @@ export function XPostCard({
   const { sharePost, unsharePost } = usePostMutations();
 
   const author = post.author as PostAuthor;
-  const fullName = author ? [author.firstName, author.lastName].filter(Boolean).join(' ') : '';
+  const fullName = author ? personName(author) : '';
   const authorName = fullName || author?.name || author?.username || 'Anonymous';
   const authorUsername = author?.username || 'user';
   const authorAvatar = resolveUserAvatarUrl(author);

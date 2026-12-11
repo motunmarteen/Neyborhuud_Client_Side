@@ -6,6 +6,7 @@ import type { Post, PostAuthor } from '@/types/api';
 import { PostCardMediaSlider, type PostCardMediaItem } from '@/components/feed/PostCardMediaSlider';
 import { PostCardVerificationBadge } from '@/components/feed/PostCardVerificationBadge';
 import { formatTimeAgo } from '@/utils/timeAgo';
+import { personName } from '@/lib/personName';
 
 type QuotedPostEmbedProps = {
   post: Post;
@@ -23,7 +24,7 @@ function toMediaItems(post: Post): PostCardMediaItem[] {
 
 export function QuotedPostEmbed({ post, compact = true, onClick }: QuotedPostEmbedProps) {
   const author = post.author as PostAuthor;
-  const fullName = author ? [author.firstName, author.lastName].filter(Boolean).join(' ') : '';
+  const fullName = author ? personName(author) : '';
   const authorDisplayName = fullName || author?.name || author?.username || 'Anonymous';
   const authorUsername = author?.username || 'user';
   const authorAvatar = author?.avatarUrl || author?.profilePicture || null;

@@ -28,6 +28,7 @@ import {
   Clock,
   ArrowLeft,
 } from "lucide-react";
+import { personName } from '@/lib/personName';
 
 const TYPE_COLORS: Record<string, string> = {
   community: "bg-brand-blue/20 text-brand-blue",
@@ -316,7 +317,7 @@ function AttendeesModal({
             attendees.map((a: any) => {
               const u = a.userId ?? a;
               const name =
-                [u.firstName, u.lastName].filter(Boolean).join(" ") ||
+                personName(u) ||
                 u.username ||
                 "User";
               return (

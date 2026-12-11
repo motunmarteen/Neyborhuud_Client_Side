@@ -153,7 +153,7 @@ export default function EditProfilePage() {
             {lastError ? <p role="alert" className="mt-1 text-[13px] font-bold text-brand-red">{lastError}</p> : null}
           </div>
           <div>
-            <label htmlFor="pf-middle" className={glassLabel}>Middle name <span className="font-normal text-muted">(optional)</span></label>
+            <label htmlFor="pf-middle" className={glassLabel}>Middle name (other name) <span className="font-normal text-muted">optional</span></label>
             <input id="pf-middle" className={glassField} value={middleName} onChange={(e) => setMiddleName(e.target.value)} autoComplete="additional-name" maxLength={40} />
           </div>
           <div>

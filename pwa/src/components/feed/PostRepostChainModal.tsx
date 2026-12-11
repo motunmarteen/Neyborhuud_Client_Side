@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { BottomSheetOverlay } from '@/components/ui/BottomSheetOverlay';
 import { contentService } from '@/services/content.service';
 import { toast } from 'sonner';
+import { personName } from '@/lib/personName';
 
 interface ChainItem {
     postId: string;
@@ -118,7 +119,7 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
                                 const isOrigin = idx === 0;
                                 const isLast = idx === chain.length - 1;
                                 const author = item.author;
-                                const authorName = author ? [author.firstName, author.lastName].filter(Boolean).join(' ') || author.name || author.username : 'Anonymous';
+                                const authorName = author ? personName(author) || author.name || author.username : 'Anonymous';
                                 const username = author?.username || 'anonymous';
                                 const avatar = author?.avatarUrl || null;
                                 const dateStr = new Date(item.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });

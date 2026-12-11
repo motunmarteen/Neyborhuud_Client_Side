@@ -16,6 +16,7 @@ import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { normalizeAuthUser } from '@/lib/userAvatar';
 import apiClient from '@/lib/api-client';
 import type { FollowerUser } from '@/types/follow';
+import { personName } from '@/lib/personName';
 
 function resolveProfileUserId(profile: { id?: string; _id?: string } | null | undefined) {
   return profile?.id || profile?._id || null;
@@ -74,7 +75,7 @@ export default function FollowingPage() {
 
   const displayName =
     profile?.firstName && profile?.lastName
-      ? `${profile.firstName} ${profile.lastName}`
+      ? personName(profile)
       : profile?.firstName || profile?.username || username;
 
   return (

@@ -19,6 +19,7 @@ import {
   FeedTab,
   ContentType,
 } from "@/types/api";
+import { personName } from '@/lib/personName';
 
 /**
  * Normalize a single feed item from API shape to Post.
@@ -132,7 +133,7 @@ function normalizeFeedItem(item: any): Post {
     quotedPost: item?.quotedPost ? normalizeFeedItem(item.quotedPost) : undefined,
     repostedBy: item?.repostedBy ? {
       id: item.repostedBy._id?.toString() || item.repostedBy.id,
-      name: [item.repostedBy.firstName, item.repostedBy.lastName].filter(Boolean).join(" ").trim() || item.repostedBy.name || item.repostedBy.username,
+      name: personName(item.repostedBy) || item.repostedBy.name || item.repostedBy.username,
       username: item.repostedBy.username,
       avatarUrl: item.repostedBy.avatarUrl || item.repostedBy.profilePicture
     } : undefined,

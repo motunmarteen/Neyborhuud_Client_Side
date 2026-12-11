@@ -40,6 +40,7 @@ import { getApiErrorMessage, getApiErrorStatus } from "@/lib/apiErrors";
 function buildProfilePatchForServer(data: {
   firstName: string;
   lastName: string;
+  middleName?: string;
   phone?: string;
   gender?: string;
   dob?: string;
@@ -50,6 +51,7 @@ function buildProfilePatchForServer(data: {
     first_name: data.firstName.trim(),
     last_name: data.lastName.trim(),
   };
+  if (data.middleName?.trim()) patch.middleName = data.middleName.trim();
   const phone = data.phone?.trim();
   if (phone) {
     patch.phoneNumber = phone;
@@ -184,6 +186,8 @@ function persistProfileUploadUser(userFragment?: Partial<User> | null): User | n
 type CompleteProfileInput = {
   firstName: string;
   lastName: string;
+  /** Middle name, also called other name. Optional. */
+  middleName?: string;
   phone?: string;
   gender?: string;
   dob?: string;
@@ -195,6 +199,7 @@ function buildCompleteProfilePayload(data: CompleteProfileInput) {
     firstName: data.firstName.trim(),
     lastName: data.lastName.trim(),
   };
+  if (data.middleName?.trim()) payload.middleName = data.middleName.trim();
   const phone = data.phone?.trim();
   if (phone) payload.phoneNumber = phone;
   if (data.gender) payload.gender = data.gender;
@@ -715,6 +720,7 @@ export const authService = {
           buildProfilePatchForServer({
             firstName: data.firstName,
             lastName: data.lastName,
+            middleName: data.middleName,
             phone,
             gender: data.gender,
             dob: data.dob,

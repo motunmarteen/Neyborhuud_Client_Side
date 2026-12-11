@@ -17,6 +17,7 @@ import { useHubCommunity, useHubCommunityMembers, useJoinHubCommunity, useLeaveH
 import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
+import { personName } from '@/lib/personName';
 
 const MEMBERS_SHOWN = 12;
 
@@ -114,7 +115,7 @@ export default function CommunityDetailPage() {
           <h2 className="mb-2 px-1 font-heading text-base font-extrabold text-navy">{t('comm.membersTitle')}</h2>
           <ul className={LIST_CLASS}>
             {members.slice(0, MEMBERS_SHOWN).map((m) => {
-              const name = [m.firstName, m.lastName].filter(Boolean).join(' ') || (m.username ? `@${m.username}` : t('comm.member'));
+              const name = personName(m) || (m.username ? `@${m.username}` : t('comm.member'));
               const row = (
                 <>
                   <RowAvatar name={name} src={(m as { avatarUrl?: string | null }).avatarUrl} />

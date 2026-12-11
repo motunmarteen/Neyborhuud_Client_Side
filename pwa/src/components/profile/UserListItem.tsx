@@ -10,6 +10,7 @@ import { useFollow } from '@/hooks/useFollow';
 import type { FollowerUser } from '@/types/follow';
 import MapPinAvatar from '@/components/ui/MapPinAvatar';
 import { VerifiedTick } from '@/components/ui/VerifiedTick';
+import { personName } from '@/lib/personName';
 
 interface UserListItemProps {
   user: FollowerUser;
@@ -19,7 +20,7 @@ export function UserListItem({ user }: UserListItemProps) {
   // Get display name
   const displayName =
     user.firstName && user.lastName
-      ? `${user.firstName} ${user.lastName}`
+      ? personName(user)
       : user.firstName || user.username;
 
   const userInitial = displayName[0]?.toUpperCase() || 'U';

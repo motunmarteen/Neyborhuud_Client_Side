@@ -10,7 +10,7 @@
  *   1a. In Nigeria: move the map so the pin sits on your home (only you see the exact spot),
  *       or choose from a list.
  *   1b. Outside Nigeria: State, then Local Government, then LCDA or area. No map pin.
- *   2. You: first name, email, password; your @name is made for you (you can change it);
+ *   2. You: surname, middle (other) name, first name, email, password; your @name is made for you (you can change it);
  *      the invite code from the link is kept.
  * The account opens straight away. The email code comes later (welcome quest), so nobody is
  * stuck if an email is slow. "Continue with Google" shows only once Google sign-in keys exist.
@@ -75,6 +75,8 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   const [home, setHome] = useState<{ lat: number; lng: number } | null>(null);
   const [zoom, setZoom] = useState(() => map?.getZoom() ?? 0);
   const [first, setFirst] = useState('');
+  const [surname, setSurname] = useState('');
+  const [middle, setMiddle] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -174,7 +176,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   const policy = useMemo(() => evaluatePasswordPolicy(password, { email, username }), [password, email, username]);
   const nameOk = nameCheck.status === 'valid';
   const emailOk = emailCheck.status === 'valid';
-  const ready = first.trim().length >= 2 && emailOk && nameOk && policy.ok && agree && !busy;
+  const ready = first.trim().length >= 2 && surname.trim().length >= 2 && emailOk && nameOk && policy.ok && agree && !busy;
 
   const hint = (() => {
     if (first.trim().length < 2) return 'Tell us your first name';
@@ -236,6 +238,8 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         email: email.trim().toLowerCase(),
         password,
         firstName: first.trim(),
+        lastName: surname.trim(),
+        ...(middle.trim() ? { middleName: middle.trim() } : {}),
         agreeToTerms: true,
         agreeToPrivacy: true,
         consentMarketing: false,
@@ -526,6 +530,17 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         </>
       ) : null}
 
+      {/* Surname, Middle (other) name, First name: the order Nigerian forms use (owner 2026-12-11). */}
+      <label className="flex flex-col gap-1">
+        <span className="text-sm font-bold text-navy">Surname</span>
+        <input className={INPUT} value={surname} onChange={(e) => setSurname(e.target.value)} autoComplete="family-name" maxLength={40} placeholder="Okafor" />
+      </label>
+      <label className="flex flex-col gap-1">
+        <span className="text-sm font-bold text-navy">
+          Middle name (other name) <span className="font-normal text-muted">optional</span>
+        </span>
+        <input className={INPUT} value={middle} onChange={(e) => setMiddle(e.target.value)} autoComplete="additional-name" maxLength={40} placeholder="Chiamaka" />
+      </label>
       <label className="flex flex-col gap-1">
         <span className="text-sm font-bold text-navy">First name</span>
         <input className={INPUT} value={first} onChange={(e) => setFirst(e.target.value)} autoComplete="given-name" maxLength={40} placeholder="Ada" />

@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { Bell, MapPin, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
 import { PostCardVerificationBadge } from './PostCardVerificationBadge';
 import { CommentLikeButton } from './CommentLikeButton';
+import { personName } from '@/lib/personName';
 
 
 interface CommentItemProps {
@@ -27,7 +28,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({ comment, postId, isRep
     const authorId = author?.id || author?._id || (typeof comment.userId === 'string' ? comment.userId : '');
     const username = author?.username || 'user';
     const avatarUrl = author?.avatarUrl || null;
-    const displayName = [author?.firstName, author?.lastName].filter(Boolean).join(' ') || username;
+    const displayName = personName(author) || username;
 
     const isAuthor = user?.id === authorId;
     const replyCount = comment.replies?.length || 0;

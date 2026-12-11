@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import type { HubCommunity } from '@/types/hubCommunity';
+import { personName } from '@/lib/personName';
 
 const ADMIN_ROLES = ['owner', 'admin', 'moderator'];
 
@@ -74,7 +75,7 @@ export function CommunityHubAdminPanel({ hub }: { hub: HubCommunity }) {
           <h2 className="mb-2 px-1 font-heading text-base font-extrabold text-navy">{t('comm.admin.waiting', { count: requests.length })}</h2>
           <ul className={LIST_CLASS}>
             {requests.map((r) => {
-              const name = [r.firstName, r.lastName].filter(Boolean).join(' ') || `@${r.username ?? ''}`;
+              const name = personName(r) || `@${r.username ?? ''}`;
               return (
                 <li key={r.id} className="border-b border-line/60 px-4 py-3 last:border-0">
                   <div className="flex items-center gap-3">

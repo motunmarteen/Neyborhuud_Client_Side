@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api-client';
+import { personName } from '@/lib/personName';
 
 /**
  * Ask Huud: the one box for every search and question (renamed from Ask Sentinel, owner
@@ -116,7 +117,7 @@ async function legacySearch(query: string): Promise<AskResult> {
   const d = (res as any)?.data ?? {};
   const byGroup: Partial<Record<ResultGroup, (AskFeature | AskPerson | AskPlace | AskPost)[]>> = {};
   byGroup.people = (d.users?.data ?? []).map((u: any) => ({
-    id: String(u._id ?? u.id), username: u.username, name: u.name || [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username,
+    id: String(u._id ?? u.id), username: u.username, name: personName(u) || u.name || u.username,
     avatarUrl: u.avatarUrl ?? null, isVerified: !!u.isVerified, area: null,
   }));
   byGroup.places = (d.locations?.data ?? []).filter((l: any) => l.lga).map((l: any) => ({ lga: l.lga, state: l.state ?? null, people: l.userCount ?? 0 }));
@@ -124,7 +125,7 @@ async function legacySearch(query: string): Promise<AskResult> {
     const g = GROUP_OF[p.contentType] ?? 'posts';
     (byGroup[g] ??= []).push({
       id: p.id, contentType: p.contentType ?? 'post', title: p.title ?? null, content: p.content ?? '', media: (p.mediaUrls ?? []).slice(0, 1),
-      author: p.author ? { id: String(p.author._id ?? p.author.id), username: p.author.username, name: p.author.name || [p.author.firstName, p.author.lastName].filter(Boolean).join(' '), avatarUrl: p.author.avatarUrl ?? null, isVerified: !!p.author.isVerified } : null,
+      author: p.author ? { id: String(p.author._id ?? p.author.id), username: p.author.username, name: personName(p.author) || p.author.name, avatarUrl: p.author.avatarUrl ?? null, isVerified: !!p.author.isVerified } : null,
       area: null, price: null, likes: p.likes ?? 0, comments: p.comments ?? 0, createdAt: p.createdAt,
     });
   }

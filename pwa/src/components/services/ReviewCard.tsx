@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { personName } from '@/lib/personName';
 
 interface ReviewItem {
   id: string;
@@ -48,7 +49,7 @@ function StarDisplay({ rating }: { rating: number }) {
 
 export default function ReviewCard({ review }: Props) {
   const name = review.reviewer
-    ? [review.reviewer.firstName, review.reviewer.lastName].filter(Boolean).join(" ") ||
+    ? personName(review.reviewer) ||
       review.reviewer.username ||
       "Anonymous"
     : "Anonymous";

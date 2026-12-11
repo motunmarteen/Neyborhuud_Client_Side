@@ -20,6 +20,7 @@ import { ChipRow, FilterChip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatNaira } from "@/lib/currency";
 import { formatTimeAgo } from "@/utils/timeAgo";
+import { personName } from '@/lib/personName';
 
 type Filter = "all" | "buying" | "selling";
 const FILTERS: [Filter, string][] = [
@@ -31,7 +32,7 @@ const FILTERS: [Filter, string][] = [
 function DealRow({ deal, onOpen }: { deal: MyDeal; onOpen: () => void }) {
   const meta = STATUS_META[deal.dealStatus];
   const who =
-    [deal.counterparty?.firstName, deal.counterparty?.lastName].filter(Boolean).join(" ") ||
+    personName(deal.counterparty) ||
     (deal.counterparty?.username ? `@${deal.counterparty.username}` : "a neybor");
   const photo = deal.product?.images?.[0];
 

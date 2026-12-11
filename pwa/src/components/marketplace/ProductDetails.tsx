@@ -16,6 +16,7 @@ import { ProductComments } from "./ProductComments";
 import { BuyerIntentActions } from "./BuyerIntentActions";
 import { SellerBadge } from "./SellerBadge";
 import { fromKobo } from "@/lib/currency";
+import { personName } from '@/lib/personName';
 
 interface ProductDetailsProps {
   productId: string;
@@ -293,7 +294,7 @@ export function ProductDetails({
                   <div>
                     <p className="font-semibold">
                       {product.seller.username ||
-                        `${product.seller.firstName || ""} ${product.seller.lastName || ""}`.trim() ||
+                        personName(product.seller) ||
                         "Seller"}
                     </p>
                     <SellerBadge

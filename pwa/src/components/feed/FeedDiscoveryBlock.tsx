@@ -13,6 +13,7 @@ import { useFollow } from "@/hooks/useFollow";
 import MapPinAvatar from "@/components/ui/MapPinAvatar";
 import { GREEN_ROLE } from "@/lib/green-scale";
 import { fromKobo } from "@/lib/currency";
+import { personName } from '@/lib/personName';
 
 export type FeedDiscoveryItem = Extract<
   DiscoveryFeedItem,
@@ -342,7 +343,7 @@ function NeighborFollowCard({ user, currentUserId }: { user: User; currentUserId
   const isOwnProfile = currentUserId === userId;
   const { isFollowing, toggleFollow, isPending } = useFollow(userId, { enabled: !isOwnProfile && !!currentUserId });
   const displayName = user.firstName && user.lastName
-    ? `${user.firstName} ${user.lastName}`
+    ? personName(user)
     : user.firstName || user.username || "Neybor";
   const userInitial = displayName[0]?.toUpperCase() || "U";
 
@@ -499,7 +500,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
     const job = item.data;
     const jobId = job.id ?? (job as any)._id;
     const employerName = job.employer
-      ? [job.employer.firstName, job.employer.lastName].filter(Boolean).join(" ") ||
+      ? personName(job.employer) ||
         job.employer.username
       : null;
     const salary = formatSalary(job);

@@ -15,6 +15,7 @@ import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { RowsSkeleton } from "@/components/friendship/PeopleRows";
 import { ADS_PAUSED } from '@/lib/adsPaused';
+import { personName } from '@/lib/personName';
 
 
 function formatDate(d: string) {
@@ -58,7 +59,7 @@ export default function JobDetailPage() {
 
   const isOwner = user?.id === job.employerId;
   const employerName = job.employer
-    ? [job.employer.firstName, job.employer.lastName].filter(Boolean).join(" ") ||
+    ? personName(job.employer) ||
       job.employer.username
     : null;
 

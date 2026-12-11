@@ -8,13 +8,14 @@ import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from "@tansta
 import { helpRequestService } from "@/services/help-request.service";
 import { Post } from "@/types/api";
 import { toast } from "sonner";
+import { personName } from '@/lib/personName';
 
 function normalizeHelpRequestItem(item: any): Post {
   const authorId = item.authorId || {};
   const firstName = authorId.firstName || "";
   const lastName = authorId.lastName || "";
   const name =
-    `${firstName} ${lastName}`.trim() || authorId.username || "Unknown";
+    personName(authorId) || authorId.username || "Unknown";
 
   // Keep everything the server sent (repost state, author details...), 2026-12-02.
   return {

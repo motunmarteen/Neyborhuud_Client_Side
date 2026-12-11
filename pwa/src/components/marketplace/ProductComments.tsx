@@ -10,6 +10,7 @@ import { formatTimeAgo } from "@/utils/timeAgo";
 import { Comment } from "@/types/api";
 import { contentService } from "@/services/content.service";
 import { CommentLikeButton } from "@/components/feed/CommentLikeButton";
+import { personName } from '@/lib/personName';
 
 interface ProductCommentsProps {
   productId: string;
@@ -185,7 +186,7 @@ interface CommentItemProps {
 function CommentItem({ comment, onReply, currentUserId }: CommentItemProps) {
   const user = comment.user || (comment as any).author || (typeof comment.userId === 'object' ? comment.userId : null);
   const username = user?.username || "Anonymous";
-  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || username;
+  const displayName = personName(user) || username;
   const avatar = user?.avatar || user?.avatarUrl;
   const commentId = comment.id || comment._id || "";
   const likesCount = comment.likesCount || comment.likes || 0;

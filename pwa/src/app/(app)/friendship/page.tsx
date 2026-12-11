@@ -25,6 +25,7 @@ import { chatThreadPath } from '@/lib/chatPaths';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { VerifiedTick } from '@/components/ui/VerifiedTick';
+import { personName } from '@/lib/personName';
 
 type Tab = 'near_me' | 'following' | 'followers';
 const TABS: Tab[] = ['near_me', 'following', 'followers'];
@@ -45,7 +46,7 @@ type Person = {
 };
 
 const idOf = (p: Person) => p._id || p.id || '';
-const nameOf = (p: Person) => [p.firstName, p.lastName].filter(Boolean).join(' ') || `@${p.username}`;
+const nameOf = (p: Person) => personName(p) || `@${p.username}`;
 const listOf = (d: unknown, key: string) => (d as { data?: Record<string, Person[]> } | null | undefined)?.data?.[key] ?? [];
 
 function People() {
