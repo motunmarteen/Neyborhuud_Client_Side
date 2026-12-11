@@ -264,7 +264,7 @@ export function useProductLike(productId: string) {
   const { enqueue } = useMarketplaceOfflineQueue();
 
   return useMutation({
-    mutationFn: () => marketplaceService.toggleLike(productId),
+    mutationFn: (liked?: boolean) => marketplaceService.toggleLike(productId, liked),
     onMutate: async () => {
       // Cancel outgoing refetches
       await queryClient.cancelQueries({
@@ -351,12 +351,12 @@ export function useProductLike(productId: string) {
         previousSaved,
       };
     },
-    onError: (error: any, _, context: any) => {
+    onError: (error: any, liked, context: any) => {
       // Offline / network failure: keep the optimistic UI as-is and queue the
       // action for replay when connectivity returns, instead of rolling back
       // (which would flip the like state right back in front of the user).
       if (typeof navigator !== "undefined" && !navigator.onLine) {
-        enqueue({ type: "like", productId });
+        enqueue({ type: "like", productId, liked });
         return;
       }
 

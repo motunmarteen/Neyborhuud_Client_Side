@@ -97,7 +97,7 @@ export function HuudPassportCard({ passport, onShare }: HuudPassportProps) {
           <div className="rounded-xl bg-emerald-950/40 p-2.5 border border-emerald-500/10">
             <p className="text-[9px] font-bold text-emerald-300/60">Proof Level</p>
             <p className="text-xs font-black text-emerald-200 mt-0.5 flex items-center gap-1">
-              <span className="material-symbols-outlined text-[14px] text-emerald-400">verified</span>
+              <span className="material-symbols-outlined text-[14px] text-emerald-400">task_alt</span>
               L{passport.addressProofLevel} Verified
             </p>
             <p className="text-[8px] text-emerald-200/50 mt-0.5 truncate">

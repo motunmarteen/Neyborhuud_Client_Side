@@ -5,7 +5,6 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { BadgeCheck } from 'lucide-react';
 import { chatService } from '@/services/chat.service';
 import { useClientAuthUser } from '@/hooks/useClientAuthUser';
 import { chatThreadPath, isCommunityChat } from '@/lib/chatPaths';
@@ -16,6 +15,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { FilterChip } from '@/components/ui/Chip';
 import { LIST_CLASS, RowAvatar, RowsSkeleton } from '@/components/friendship/PeopleRows';
 import type { Conversation } from '@/types/api';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 /** What a chat is about. "chats" = plain chats between people (the key stays for old links). */
 type Kind = 'chats' | 'groups' | 'emergency' | 'market' | 'jobs' | 'services' | 'events';
@@ -43,6 +43,8 @@ type Row = {
   /** What a market, job, service or event chat is about, e.g. the item's name. */
   topic: string | null;
   verified: boolean;
+  /** For the blue tick (lib/verifiedAccounts). */
+  username?: string;
   danger: boolean;
   unread: number;
   preview: string;
@@ -87,6 +89,7 @@ export function ChatsStream({ search }: { search?: string }) {
         kind,
         topic,
         verified: !!other?.isVerified,
+        username: other?.username,
         danger,
         unread: c.unreadCount ?? 0,
         preview: c.lastMessage?.content || (community ? t('chats.noMessages') : t('chats.sayHello')),
@@ -148,7 +151,7 @@ export function ChatsStream({ search }: { search?: string }) {
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1">
                     <span className={`truncate text-[15px] ${row.unread ? 'font-extrabold' : 'font-bold'} ${row.danger ? 'text-brand-red' : 'text-navy'}`}>{row.name}</span>
-                    {row.verified ? <BadgeCheck size={15} className="shrink-0 text-brand-green-dark" aria-label={t('people.verified')} /> : null}
+                    <VerifiedTick username={row.username} size={15} />
                   </span>
                   {row.topic ? (
                     <span className="block truncate text-[12px] font-bold text-brand-green-dark">

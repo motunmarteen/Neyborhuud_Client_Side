@@ -17,7 +17,7 @@ export function SentinelHubTabBanner({ tab, count }: SentinelHubTabBannerProps) 
       <div className="relative flex items-end justify-between gap-3">
         <div>
           <p className="text-[13px] font-bold text-primary">{meta.title}</p>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-0.5 text-sm text-muted">
             {meta.subtitle}
           </p>
         </div>

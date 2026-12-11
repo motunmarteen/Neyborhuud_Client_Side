@@ -31,7 +31,7 @@ export function SosGuardiansFeed() {
   }, []);
 
   if (feed === null) {
-    return <div className="animate-pulse bg-gray-50/30 h-24 border-y border-gray-100" />;
+    return <div className="animate-pulse bg-gray-50/30 h-24 border-y border-line" />;
   }
 
   return (
@@ -49,7 +49,7 @@ export function SosGuardiansFeed() {
       </div>
 
       {feed.length === 0 ? (
-        <div className="bg-white py-8 border-y border-gray-100">
+        <div className="bg-white py-8 border-y border-line">
           <BrowseEmptyState
             className="flex flex-col items-center gap-3 bg-white px-6 py-6 text-center rounded-none shadow-none border-0"
             icon="groups"
@@ -66,25 +66,25 @@ export function SosGuardiansFeed() {
           />
         </div>
       ) : (
-        <ul className="flex flex-col bg-white border-y border-gray-100">
+        <ul className="flex flex-col bg-white border-y border-line">
           {feed.slice(0, 6).map((s, idx) => (
             <li
               key={`${s.userId ?? idx}-${s.lastUpdatedAt ?? idx}`}
-              className="flex items-center gap-4 py-4.5 px-6 border-b border-gray-100 last:border-b-0 hover:bg-gray-50/50 transition-colors bg-white rounded-none"
+              className="flex items-center gap-4 py-4.5 px-6 border-b border-line last:border-b-0 hover:bg-gray-50/50 transition-colors bg-white rounded-none"
             >
               <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusDot(String(s.currentStatus))}`} />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold capitalize text-gray-800">
+                <p className="text-sm font-bold capitalize text-navy">
                   {String(s.currentStatus).replace(/_/g, ' ')}
                 </p>
                 {s.customMessage ? (
-                  <p className="truncate text-xs text-gray-500 mt-0.5">
+                  <p className="truncate text-xs text-muted mt-0.5">
                     {s.customMessage}
                   </p>
                 ) : null}
               </div>
               {s.lastUpdatedAt ? (
-                <span className="shrink-0 text-xs tabular-nums text-gray-400">
+                <span className="shrink-0 text-xs tabular-nums text-muted">
                   {new Date(s.lastUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               ) : null}

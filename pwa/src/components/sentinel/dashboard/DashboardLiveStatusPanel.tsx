@@ -170,11 +170,11 @@ export function DashboardLiveStatusPanel({
         />
 
         {loadingStatus ? (
-          <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-xs text-muted">
             Loading your current status…
           </p>
         ) : lastUpdatedAt ? (
-          <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-xs text-muted">
             Last updated {new Date(lastUpdatedAt).toLocaleString()}
           </p>
         ) : null}
@@ -186,14 +186,14 @@ export function DashboardLiveStatusPanel({
         ) : null}
 
         {locationHint && !successMessage ? (
-          <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-xs text-muted">
             {locationHint}
           </p>
         ) : null}
 
         <div className="flex flex-wrap items-center gap-3">
           <ImOkButton onDone={() => { void onRefresh(); void loadMyStatus(); }} />
-          <span className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>One tap: safe status, plus any check-in or trip timer.</span>
+          <span className="text-xs text-muted">One tap: safe status, plus any check-in or trip timer.</span>
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-3">
           <BrowseSelect
@@ -207,8 +207,7 @@ export function DashboardLiveStatusPanel({
             value={myStatusMessage}
             onChange={(e) => setMyStatusMessage(e.target.value)}
             placeholder="Optional message for guardians"
-            className="mod-inset w-full min-w-0 rounded-xl px-3 py-2.5 text-sm md:col-span-2"
-            style={{ color: 'var(--neu-text)' }}
+            className="mod-inset w-full min-w-0 rounded-xl px-3 py-2.5 text-sm md:col-span-2 text-navy"
             disabled={busy}
             maxLength={280}
           />
@@ -227,7 +226,7 @@ export function DashboardLiveStatusPanel({
         >
           {busy ? 'Updating…' : 'Update live status'}
         </button>
-        <p className="text-[11px] leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="text-[11px] leading-relaxed text-muted">
           Requires at least one accepted guardian. Location is shared from GPS when available, otherwise from your
           profile.
         </p>
@@ -239,7 +238,7 @@ export function DashboardLiveStatusPanel({
           subtitle="From users who made you a guardian, or added you to their Safety Circle"
         />
         {statusFeed.length === 0 ? (
-          <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-sm text-muted">
             No status updates yet. When someone makes you a guardian or adds you to their Safety
             Circle, their status appears here.
           </p>
@@ -254,7 +253,7 @@ export function DashboardLiveStatusPanel({
                   className="mod-inset flex flex-wrap items-start justify-between gap-2 rounded-xl p-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-bold capitalize" style={{ color: 'var(--neu-text)' }}>
+                    <p className="text-sm font-bold capitalize text-navy">
                       {String(s.currentStatus).replace(/_/g, ' ')}
                       <span
                         className={`ml-2 text-[10px] font-bold ${isLive ? 'text-primary' : ''}`}
@@ -264,11 +263,11 @@ export function DashboardLiveStatusPanel({
                       </span>
                     </p>
                     {s.customMessage ? (
-                      <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                      <p className="text-xs text-muted">
                         {s.customMessage}
                       </p>
                     ) : null}
-                    <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="text-[11px] text-muted">
                       {new Date(s.lastUpdatedAt).toLocaleString()}
                       {coords ? ` · ${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}` : ''}
                     </p>

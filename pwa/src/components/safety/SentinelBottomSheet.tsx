@@ -54,7 +54,7 @@ export function SentinelBottomSheet() {
       onClick={closeSheet}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[rgba(29,36,51,0.38)]" aria-hidden="true" />
 
       {/* Sheet Panel */}
       <div 

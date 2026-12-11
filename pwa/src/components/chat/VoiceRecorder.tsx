@@ -160,18 +160,18 @@ export default function VoiceRecorder({ onDone, onClose }: Props) {
     >
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
-          <p className="font-semibold text-[var(--neu-text-muted)]">
+          <p className="font-semibold text-muted">
             {state === 'idle' ? '🎤 Record Voice Note' : state === 'recording' ? '🔴 Recording…' : '🎤 Preview'}
           </p>
           {state !== 'recording' && (
-            <button onClick={onClose} className="text-[var(--neu-text-muted)] hover:text-[var(--neu-text-muted)] text-xl leading-none">×</button>
+            <button onClick={onClose} className="text-muted hover:text-[var(--neu-text-muted)] text-xl leading-none">×</button>
           )}
         </div>
 
         {/* Idle */}
         {state === 'idle' && (
           <div className="flex flex-col items-center gap-4 py-4">
-            <p className="text-sm text-[var(--neu-text-muted)] text-center">Tap the mic to start recording. Max 60 seconds.</p>
+            <p className="text-sm text-muted text-center">Tap the mic to start recording. Max 60 seconds.</p>
             <button
               onClick={startRecording}
               className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-red text-4xl shadow-lg hover:bg-brand-red active:scale-95 transition-all"
@@ -199,7 +199,7 @@ export default function VoiceRecorder({ onDone, onClose }: Props) {
             </div>
 
             <p className="text-2xl font-mono font-bold text-navy tabular-nums">{fmt(elapsed)}</p>
-            <p className="text-xs text-[var(--neu-text-muted)]">Max 1 min · tap to stop</p>
+            <p className="text-xs text-muted">Max 1 min · tap to stop</p>
 
             <button
               onClick={stopRecording}
@@ -214,12 +214,12 @@ export default function VoiceRecorder({ onDone, onClose }: Props) {
         {state === 'preview' && audioUrl && (
           <div className="flex flex-col gap-4">
             <audio controls src={audioUrl} className="w-full rounded-xl" />
-            <p className="text-center text-sm text-[var(--neu-text-muted)]">Duration: {fmt(elapsed)}</p>
+            <p className="text-center text-sm text-muted">Duration: {fmt(elapsed)}</p>
 
             <div className="flex gap-3">
               <button
                 onClick={discard}
-                className="flex-1 rounded-xl bg-background py-3 text-sm font-medium text-[var(--neu-text-muted)] hover:bg-brand-surface transition-colors"
+                className="flex-1 rounded-xl bg-background py-3 text-sm font-medium text-muted hover:bg-brand-surface transition-colors"
               >
                 Delete
               </button>

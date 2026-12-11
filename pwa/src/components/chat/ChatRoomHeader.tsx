@@ -42,7 +42,7 @@ export function ChatRoomHeader({
   onVideoCall,
 }: ChatRoomHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 pt-[var(--safe-top)] backdrop-blur-2xl border-b border-black/[0.06] shadow-xs select-none">
+    <header className="sticky top-0 z-40 w-full bg-white/95 pt-[var(--safe-top)] backdrop-blur-2xl border-b border-line shadow-xs select-none">
       <div className="mx-auto flex w-full max-w-[600px] px-2 sm:px-3 h-14 items-center justify-between gap-2 sm:gap-3">
         {/* Back Button */}
         {onBack ? (
@@ -76,7 +76,7 @@ export function ChatRoomHeader({
           aria-label={onCommunityInfo ? 'Community info' : undefined}
         >
           {avatarUrl ? (
-            <div className="relative h-10 w-10 shrink-0 rounded-full overflow-hidden border border-black/[0.08] shadow-xs">
+            <div className="relative h-10 w-10 shrink-0 rounded-full overflow-hidden border border-line shadow-xs">
               <Image
                 src={avatarUrl}
                 alt=""

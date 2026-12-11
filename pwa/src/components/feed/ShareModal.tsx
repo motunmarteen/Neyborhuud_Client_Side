@@ -276,7 +276,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
       ariaLabel="Share post"
       zIndexClass="z-[300]"
       alignClass="items-end justify-center sm:items-center"
-      backdropClassName="bg-black/60 backdrop-blur-sm"
+      backdropClassName="bg-[rgba(29,36,51,0.38)]"
       panelClassName="w-full max-w-sm rounded-t-3xl bg-white pb-safe shadow-2xl  sm:rounded-3xl"
       handleClassName="pt-2 pb-0"
     >
@@ -313,16 +313,16 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
           {/* Header */}
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <p className="text-lg font-black text-[var(--neu-text-muted)] ">Share Post</p>
+              <p className="text-lg font-black text-muted ">Share Post</p>
               {alert && alert !== 'confirmed' ? (
-                <p className="text-xs text-[var(--neu-text-muted)] ">Shared as {alert === 'disputed' ? 'Disputed' : 'Unconfirmed'} · no HuudCredit until confirmed</p>
+                <p className="text-xs text-muted ">Shared as {alert === 'disputed' ? 'Disputed' : 'Unconfirmed'} · no HuudCredit until confirmed</p>
               ) : (
-                <p className="text-xs text-[var(--neu-text-muted)] ">Earn <span className="font-black text-status-warning">+5 HuudCredit</span> per share</p>
+                <p className="text-xs text-muted ">Earn <span className="font-black text-status-warning">+5 HuudCredit</span> per share</p>
               )}
             </div>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-surface  text-[var(--neu-text-muted)] hover:bg-brand-surface  transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-surface  text-muted hover:bg-brand-surface  transition-colors"
               aria-label="Close"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
@@ -344,7 +344,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
                     : p.icon
                   }
                 </div>
-                <span className="text-[10px] font-bold text-[var(--neu-text-secondary)]  text-center leading-tight">{p.label}</span>
+                <span className="text-[10px] font-bold text-muted  text-center leading-tight">{p.label}</span>
               </button>
             ))}
           </div>
@@ -352,17 +352,17 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
           {/* Divider */}
           <div className="relative mb-4">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-black/[0.08] " />
+              <div className="w-full border-t border-line " />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white  px-3 text-xs text-[var(--neu-text-muted)]">or</span>
+              <span className="bg-white  px-3 text-xs text-muted">or</span>
             </div>
           </div>
 
           {/* Copy link row */}
-          <div className="flex items-center gap-2 rounded-2xl bg-brand-surface  border border-black/[0.08]  p-3">
-            <span className="material-symbols-outlined text-[18px] text-[var(--neu-text-muted)] shrink-0">link</span>
-            <p className="flex-1 truncate text-xs text-[var(--neu-text-muted)] ">
+          <div className="flex items-center gap-2 rounded-2xl bg-brand-surface  border border-line  p-3">
+            <span className="material-symbols-outlined text-[18px] text-muted shrink-0">link</span>
+            <p className="flex-1 truncate text-xs text-muted ">
               {earnedLink ?? (alert ? `app.neyborhuud.com/alert/${postId}` : `app.neyborhuud.com/feed?post=${postId}`)}
             </p>
             <button
@@ -390,7 +390,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
           )}
 
           {/* Points note */}
-          <p className="mt-3 text-center text-[10px] text-[var(--neu-text-muted)] ">
+          <p className="mt-3 text-center text-[10px] text-muted ">
             Your personal referral link is attached to every share.
             New sign-ups via your link count toward your growth streak.
           </p>

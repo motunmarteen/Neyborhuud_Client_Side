@@ -82,16 +82,16 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
     <div className="fixed inset-0 z-[80] flex items-end justify-center">
       <button type="button" className="absolute inset-0 bg-black/40" onClick={onClose} aria-label="Close" />
       <div className="relative w-full max-w-[480px] rounded-t-[28px] bg-white p-5 pb-8 shadow-2xl">
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-200" />
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line" />
 
         <div className="mb-1 flex items-center gap-2">
           <span className="material-symbols-outlined text-[22px] text-[#0E8A3E]">visibility</span>
-          <h2 className="text-[17px] font-bold text-slate-900">Invite to witness</h2>
+          <h2 className="text-[17px] font-bold text-navy">Invite to witness</h2>
         </div>
-        <p className="mb-4 text-[13px] leading-relaxed text-slate-500">
+        <p className="mb-4 text-[13px] leading-relaxed text-muted">
           {target ? (
             <>
-              <span className="font-semibold text-slate-700">{target.name}</span> will join this chat for the time you
+              <span className="font-semibold text-navy">{target.name}</span> will join this chat for the time you
               choose.
             </>
           ) : (
@@ -109,27 +109,27 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search people you follow…"
-              className="mb-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-[#00B82E] focus:outline-none"
+              className="mb-2 w-full rounded-xl border border-line bg-background px-3 py-2 text-sm text-navy placeholder-slate-400 focus:border-[#00B82E] focus:outline-none"
             />
-            <div className="mb-4 max-h-[220px] divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100">
+            <div className="mb-4 max-h-[220px] divide-y divide-line overflow-y-auto rounded-xl border border-line">
               {candidates.length === 0 ? (
-                <p className="px-3 py-6 text-center text-[13px] text-slate-400">No matches in your network.</p>
+                <p className="px-3 py-6 text-center text-[13px] text-muted">No matches in your network.</p>
               ) : (
                 candidates.map((p) => (
                   <button
                     key={p.id}
                     type="button"
                     onClick={() => setPicked(p)}
-                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-slate-50"
+                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-background"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background">
                       {p.avatarUrl ? (
                         <Image src={p.avatarUrl} alt={p.name} width={36} height={36} className="h-full w-full object-cover" />
                       ) : (
-                        <span className="text-[13px] font-bold text-slate-400">{p.name[0]?.toUpperCase()}</span>
+                        <span className="text-[13px] font-bold text-muted">{p.name[0]?.toUpperCase()}</span>
                       )}
                     </span>
-                    <span className="truncate text-[14px] font-semibold text-slate-800">{p.name}</span>
+                    <span className="truncate text-[14px] font-semibold text-navy">{p.name}</span>
                   </button>
                 ))
               )}
@@ -146,7 +146,7 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
           </button>
         )}
 
-        <p className="mb-2 text-[12px] font-bold text-slate-400">How long?</p>
+        <p className="mb-2 text-[12px] font-bold text-muted">How long?</p>
         <div className="mb-5 grid grid-cols-4 gap-2">
           {DURATIONS.map((d) => (
             <button
@@ -156,7 +156,7 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
               className={`rounded-xl py-2.5 text-[13px] font-bold transition-all ${
                 duration === d.seconds
                   ? 'bg-[#00B82E] text-white shadow'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-background text-muted hover:bg-slate-200'
               }`}
             >
               {d.label}
@@ -172,7 +172,7 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl bg-slate-100 py-3 text-sm font-bold text-slate-600 active:scale-95"
+            className="flex-1 rounded-xl bg-background py-3 text-sm font-bold text-muted active:scale-95"
           >
             Cancel
           </button>

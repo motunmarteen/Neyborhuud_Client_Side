@@ -128,8 +128,8 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
       handleClassName="pt-2 pb-0"
     >
       <div className="mb-4 flex items-center justify-between">
-        <p className="font-semibold text-[var(--neu-text-muted)]">{title}</p>
-        <button type="button" onClick={onClose} className="text-[var(--neu-text-muted)] hover:text-[var(--neu-text-muted)] text-xl leading-none">×</button>
+        <p className="font-semibold text-muted">{title}</p>
+        <button type="button" onClick={onClose} className="text-muted hover:text-[var(--neu-text-muted)] text-xl leading-none">×</button>
       </div>
       {children}
     </BottomSheetOverlay>
@@ -183,25 +183,25 @@ function LocationModal({ onDone, onClose }: { onDone: (r: ActionResult) => void;
         <button
           type="button"
           onClick={() => setMode('static')}
-          className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${mode === 'static' ? 'bg-brand-blue text-white' : 'text-[var(--neu-text-muted)]'}`}
+          className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${mode === 'static' ? 'bg-brand-blue text-white' : 'text-muted'}`}
         >
           Current location
         </button>
         <button
           type="button"
           onClick={() => setMode('live')}
-          className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${mode === 'live' ? 'bg-brand-blue text-white' : 'text-[var(--neu-text-muted)]'}`}
+          className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${mode === 'live' ? 'bg-brand-blue text-white' : 'text-muted'}`}
         >
           Share live location
         </button>
       </div>
-      {loading && <p className="text-sm text-[var(--neu-text-muted)]">Detecting location…</p>}
+      {loading && <p className="text-sm text-muted">Detecting location…</p>}
       {error && <p className="text-sm text-brand-red">{error}</p>}
       {loc && (
-        <div className="mb-4 rounded-xl bg-background p-3 text-sm text-[var(--neu-text-muted)]">
-          <p className="font-mono text-xs text-[var(--neu-text-muted)]">{loc.lat.toFixed(5)}, {loc.lng.toFixed(5)}</p>
+        <div className="mb-4 rounded-xl bg-background p-3 text-sm text-muted">
+          <p className="font-mono text-xs text-muted">{loc.lat.toFixed(5)}, {loc.lng.toFixed(5)}</p>
           <input
-            className="mt-2 w-full rounded bg-background px-3 py-1.5 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+            className="mt-2 w-full rounded bg-background px-3 py-1.5 text-sm text-navy placeholder:text-muted focus:outline-none"
             placeholder="Add address label (optional)"
             defaultValue={loc.address}
             onChange={(e) => setLoc((l) => l ? { ...l, address: e.target.value } : l)}
@@ -210,20 +210,20 @@ function LocationModal({ onDone, onClose }: { onDone: (r: ActionResult) => void;
       )}
       {mode === 'live' && (
         <div className="mb-4">
-          <p className="mb-2 text-xs text-[var(--neu-text-muted)] opacity-70">Share for</p>
+          <p className="mb-2 text-xs text-muted opacity-70">Share for</p>
           <div className="flex gap-2">
             {LIVE_DURATION_PRESETS.map((p) => (
               <button
                 key={p.minutes}
                 type="button"
                 onClick={() => setDuration(p.minutes)}
-                className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${duration === p.minutes ? 'bg-brand-blue text-white' : 'bg-background text-[var(--neu-text-muted)]'}`}
+                className={`flex-1 rounded-lg py-1.5 text-xs font-medium ${duration === p.minutes ? 'bg-brand-blue text-white' : 'bg-background text-muted'}`}
               >
                 {p.label}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-[var(--neu-text-muted)] opacity-60">
+          <p className="mt-2 text-[10px] text-muted opacity-60">
             Your location updates in this chat until it expires or you stop sharing.
           </p>
         </div>
@@ -282,7 +282,7 @@ function PollModal({ onDone, onClose }: { onDone: (r: ActionResult) => void; onC
   return (
     <Modal title="📊 Create Poll" onClose={onClose}>
       <input
-        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none"
         placeholder="Poll question…"
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
@@ -292,14 +292,14 @@ function PollModal({ onDone, onClose }: { onDone: (r: ActionResult) => void; onC
         {options.map((o, i) => (
           <div key={i} className="flex gap-2">
             <input
-              className="flex-1 rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+              className="flex-1 rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none"
               placeholder={`Option ${i + 1}`}
               value={o}
               onChange={(e) => setOptions((prev) => prev.map((v, idx) => idx === i ? e.target.value : v))}
               maxLength={100}
             />
             {options.length > 2 && (
-              <button onClick={() => setOptions((prev) => prev.filter((_, idx) => idx !== i))} className="text-[var(--neu-text-muted)] hover:text-brand-red">✕</button>
+              <button onClick={() => setOptions((prev) => prev.filter((_, idx) => idx !== i))} className="text-muted hover:text-brand-red">✕</button>
             )}
           </div>
         ))}
@@ -307,11 +307,11 @@ function PollModal({ onDone, onClose }: { onDone: (r: ActionResult) => void; onC
       {options.length < 10 && (
         <button onClick={() => setOptions((prev) => [...prev, ''])} className="mb-3 text-xs text-brand-blue hover:underline">+ Add option</button>
       )}
-      <label className="mb-2 flex items-center gap-2 text-sm text-[var(--neu-text-muted)]">
+      <label className="mb-2 flex items-center gap-2 text-sm text-muted">
         <input type="checkbox" checked={allowMultiple} onChange={(e) => setAllowMultiple(e.target.checked)} className="accent-brand-blue" />
         Allow multiple answers
       </label>
-      <label className="mb-4 flex items-center gap-2 text-sm text-[var(--neu-text-muted)]">
+      <label className="mb-4 flex items-center gap-2 text-sm text-muted">
         <input type="checkbox" checked={isAnonymous} onChange={(e) => setIsAnonymous(e.target.checked)} className="accent-brand-blue" />
         Anonymous voting
       </label>
@@ -373,7 +373,7 @@ function SOSModal({ onDone, onClose }: { onDone: (r: ActionResult) => void; onCl
     <Modal title="🆘 Send SOS Context" onClose={onClose}>
       <p className="mb-3 text-xs text-brand-red">This shares emergency context with chat participants.</p>
       <input
-        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none"
         placeholder="Emergency ID / Reference (optional)"
         value={ref}
         onChange={(e) => setRef(e.target.value)}
@@ -382,7 +382,7 @@ function SOSModal({ onDone, onClose }: { onDone: (r: ActionResult) => void; onCl
       <select
         value={severity}
         onChange={(e) => setSeverity(e.target.value)}
-        className="mb-4 w-full rounded-xl bg-background px-3 py-2 text-sm text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-4 w-full rounded-xl bg-background px-3 py-2 text-sm text-muted focus:outline-none"
       >
         <option value="low">Low</option>
         <option value="medium">Medium</option>
@@ -412,13 +412,13 @@ function TrackingModal({ onDone, onClose }: { onDone: (r: ActionResult) => void;
   return (
     <Modal title="📡 Share Tracking Session" onClose={onClose}>
       <input
-        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none"
         placeholder="Tracking session ID"
         value={sessionRef}
         onChange={(e) => setSessionRef(e.target.value)}
         maxLength={24}
       />
-      <label className="mb-4 flex items-center gap-2 text-sm text-[var(--neu-text-muted)]">
+      <label className="mb-4 flex items-center gap-2 text-sm text-muted">
         <input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} className="accent-brand-blue" />
         Share as live session
       </label>
@@ -447,7 +447,7 @@ function KidnappingModal({ onDone, onClose }: { onDone: (r: ActionResult) => voi
     <Modal title="🚨 Kidnapping Alert" onClose={onClose}>
       <p className="mb-3 text-xs text-brand-red">Only share with verified responders or family contacts.</p>
       <input
-        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-3 w-full rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none"
         placeholder="Tracking session reference"
         value={sessionRef}
         onChange={(e) => setSessionRef(e.target.value)}
@@ -456,7 +456,7 @@ function KidnappingModal({ onDone, onClose }: { onDone: (r: ActionResult) => voi
       <select
         value={status}
         onChange={(e) => setStatus(e.target.value)}
-        className="mb-4 w-full rounded-xl bg-background px-3 py-2 text-sm text-[var(--neu-text-muted)] focus:outline-none"
+        className="mb-4 w-full rounded-xl bg-background px-3 py-2 text-sm text-muted focus:outline-none"
       >
         <option value="active">Active / Ongoing</option>
         <option value="suspected">Suspected</option>
@@ -646,13 +646,13 @@ function TripShareModal({ onDone, onClose }: { onDone: (r: ActionResult) => void
   return (
     <Modal title="🧭 Share Trip Status" onClose={onClose}>
       {!hasActiveTrip ? (
-        <p className="text-sm text-[var(--neu-text-muted)]">You don&apos;t have an active Safe Trip right now. Start one from the Sentinel tab to share it here.</p>
+        <p className="text-sm text-muted">You don&apos;t have an active Safe Trip right now. Start one from the Sentinel tab to share it here.</p>
       ) : (
         <>
-          <p className="mb-3 text-xs text-[var(--neu-text-muted)] opacity-70">
+          <p className="mb-3 text-xs text-muted opacity-70">
             Shares your live trip status so this chat can follow along — they won&apos;t become a Guardian.
           </p>
-          <div className="mb-4 rounded-xl bg-background p-3 text-sm text-[var(--neu-text-muted)]">
+          <div className="mb-4 rounded-xl bg-background p-3 text-sm text-muted">
             <p className="font-medium">{(trip as any).originLocation?.address ?? 'Origin'} → {(trip as any).destinationLocation?.address ?? 'Destination'}</p>
             <p className="mt-1 text-xs opacity-70">Status: {trip!.status}</p>
           </div>

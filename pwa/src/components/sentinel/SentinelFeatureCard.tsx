@@ -26,7 +26,7 @@ const ACCENT: Record<
     glow: 'group-hover:shadow-[0_8px_24px_rgba(220,38,38,0.12)]',
   },
   muted: {
-    icon: 'text-[var(--neu-text-muted)] bg-[var(--neu-shadow-dark)]/25',
+    icon: 'text-muted bg-[var(--neu-shadow-dark)]/25',
     ring: 'ring-black/5 hover:ring-black/10',
     glow: 'group-hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)]',
   },
@@ -88,13 +88,12 @@ export function SentinelFeatureCard({ feature, compact = false }: SentinelFeatur
 
       <div className={`min-w-0 flex-1 ${compact ? '' : 'mt-2'}`}>
         <h3
-          className={`font-bold leading-snug ${compact ? 'text-sm' : 'text-[15px]'}`}
-          style={{ color: 'var(--neu-text)' }}
+          className={`font-bold leading-snug text-navy ${compact ? 'text-sm' : 'text-[15px]'}`}
         >
           {feature.label}
         </h3>
         {!compact ? (
-          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted">
             {feature.tagline}
           </p>
         ) : null}

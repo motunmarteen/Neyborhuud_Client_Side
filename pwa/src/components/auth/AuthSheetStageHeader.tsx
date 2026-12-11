@@ -69,9 +69,9 @@ export function AuthSheetStageHeader({
               </>
             ) : null}
           </div>
-          <h2 className="truncate text-[1.35rem] font-black tracking-tight text-[#1D2433]">{title}</h2>
+          <h2 className="truncate text-[1.35rem] font-black tracking-tight text-navy">{title}</h2>
           {meta ? (
-            <p className="truncate text-xs font-medium text-[#5B6478]">{meta}</p>
+            <p className="truncate text-xs font-medium text-muted">{meta}</p>
           ) : null}
         </div>
       </div>

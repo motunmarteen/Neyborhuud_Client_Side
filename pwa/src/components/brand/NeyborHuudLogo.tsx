@@ -59,10 +59,10 @@ export function NeyborHuudLogo({
         tone === 'light'
             ? 'text-white'
             : tone === 'dark'
-              ? 'text-slate-900'
+              ? 'text-navy'
               : tone === 'hero'
                 ? 'text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]'
-                : 'text-slate-900 ';
+                : 'text-navy ';
 
     const huudColor =
         tone === 'light'

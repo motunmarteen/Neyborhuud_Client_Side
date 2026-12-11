@@ -81,13 +81,13 @@ export function ActiveCallView() {
       <div className="fixed bottom-20 right-4 z-50 flex items-center gap-3 bg-slate-900/95 backdrop-blur-2xl border border-white/20 text-white px-4 py-2.5 rounded-full shadow-2xl animate-in slide-in-from-bottom duration-300 select-none">
         <div className="h-2.5 w-2.5 rounded-full bg-[#00B82E] animate-pulse" />
         <span className="text-xs font-bold truncate max-w-[100px]">{target.name}</span>
-        <span className="text-xs font-semibold text-slate-300">
+        <span className="text-xs font-semibold text-muted">
           {callStatus === 'connected' ? formatTime(callDuration) : 'Ringing…'}
         </span>
         <button
           type="button"
           onClick={() => setIsMinimized(false)}
-          className="p-1 text-slate-300 hover:text-white transition-colors cursor-pointer"
+          className="p-1 text-muted hover:text-white transition-colors cursor-pointer"
           aria-label="Expand call"
         >
           <Maximize2 size={16} strokeWidth={2.2} />

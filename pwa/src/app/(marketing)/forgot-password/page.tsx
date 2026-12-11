@@ -181,7 +181,7 @@ export default function ForgotPasswordPage() {
                         autoComplete="email"
                         inputMode="email"
                     />
-                    <p className="text-center text-[10px] font-medium leading-relaxed text-[var(--neu-text-muted)]">
+                    <p className="text-center text-[10px] font-medium leading-relaxed text-muted">
                         {t('auth.forgot.hint')}
                     </p>
                 </form>

@@ -94,15 +94,14 @@ export default function MyBookingsPage() {
                     <div className="flex-1 min-w-0">
                       <Link
                         href={`/services/${serviceId}`}
-                        className="text-base font-semibold line-clamp-1 hover:underline transition-colors"
-                        style={{ color: "var(--neu-text)" }}
+                        className="text-base font-semibold line-clamp-1 hover:underline transition-colors text-navy"
                       >
                         {service?.title ?? "Service"}
                       </Link>
-                      <p className="text-sm mt-0.5" style={{ color: "var(--neu-text-muted)" }}>
+                      <p className="text-sm mt-0.5 text-muted">
                         {formatDateTime(displayDateTime)}
                       </p>
-                      <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--neu-text)" }}>
+                      <p className="text-sm font-semibold mt-0.5 text-navy">
                         {formatNaira(booking.priceAtBooking)}
                       </p>
                     </div>
@@ -115,7 +114,7 @@ export default function MyBookingsPage() {
                   </div>
 
                   {booking.note && (
-                    <p className="text-sm mt-3 line-clamp-2" style={{ color: "var(--neu-text-muted)" }}>{booking.note}</p>
+                    <p className="text-sm mt-3 line-clamp-2 text-muted">{booking.note}</p>
                   )}
 
                   <div className="mt-3 pt-3 flex items-center gap-4" style={{ borderTop: "1px solid var(--neu-shadow-dark)" }}>
@@ -151,8 +150,7 @@ export default function MyBookingsPage() {
                 <button
                   onClick={() => fetchNextPage()}
                   disabled={isFetchingNextPage}
-                  className="px-8 py-3 mod-chip disabled:opacity-50 rounded-xl font-semibold transition-all text-sm"
-                  style={{ color: "var(--neu-text)" }}
+                  className="px-8 py-3 mod-chip disabled:opacity-50 rounded-xl font-semibold transition-all text-sm text-navy"
                 >
                   {isFetchingNextPage ? "Loading…" : "Load More"}
                 </button>
@@ -162,9 +160,9 @@ export default function MyBookingsPage() {
             {/* Empty */}
             {!isLoading && bookings.length === 0 && (
               <div className="text-center py-16">
-                <span className="material-symbols-outlined text-6xl mb-4" style={{ color: "var(--neu-text-muted)" }}>calendar_month</span>
-                <h3 className="text-xl font-semibold mb-2" style={{ color: "var(--neu-text)" }}>No bookings yet</h3>
-                <p className="mb-6" style={{ color: "var(--neu-text-muted)" }}>Find local services and book them</p>
+                <span className="material-symbols-outlined text-6xl mb-4 text-muted">calendar_month</span>
+                <h3 className="text-xl font-semibold mb-2 text-navy">No bookings yet</h3>
+                <p className="mb-6 text-muted">Find local services and book them</p>
                 <Link
                   href="/services"
                   className="inline-block px-6 py-3 mod-chip mod-chip-active text-primary rounded-xl font-semibold transition-all"

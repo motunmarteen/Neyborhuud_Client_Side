@@ -47,12 +47,12 @@ export function IncomingCallModal() {
           <ShieldCheck size={14} className="text-[#00B82E] shrink-0" />
           <span>Verified Resident • 📍 {caller.huud || 'Your Huud'}</span>
           {caller.trustScore ? (
-            <span className="text-slate-300 font-bold">({caller.trustScore} Trust)</span>
+            <span className="text-muted font-bold">({caller.trustScore} Trust)</span>
           ) : null}
         </div>
 
         {/* Call Type Indicator */}
-        <p className="text-sm font-medium text-slate-300 mb-10 flex items-center gap-1.5">
+        <p className="text-sm font-medium text-muted mb-10 flex items-center gap-1.5">
           {isVideo ? <Video size={16} className="text-emerald-400" /> : <Phone size={16} className="text-emerald-400" />}
           <span>Incoming {isVideo ? 'Video Call' : 'Voice Call'}…</span>
         </p>
@@ -69,7 +69,7 @@ export function IncomingCallModal() {
             <div className="h-16 w-16 rounded-full bg-rose-600 hover:bg-rose-500 active:scale-90 text-white flex items-center justify-center shadow-lg shadow-rose-950/50 transition-all">
               <PhoneOff size={28} strokeWidth={2.4} />
             </div>
-            <span className="text-[13px] font-bold text-slate-400 group-hover:text-white">
+            <span className="text-[13px] font-bold text-muted group-hover:text-white">
               Decline
             </span>
           </button>

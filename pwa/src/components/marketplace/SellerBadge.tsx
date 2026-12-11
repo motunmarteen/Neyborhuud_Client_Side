@@ -46,7 +46,7 @@ export function SellerBadge({
       </span>
 
       {showProgress && !vouched && status.vouchesNeeded > 0 && (
-        <span className="text-[10px] font-medium text-gray-400">
+        <span className="text-[10px] font-medium text-muted">
           {status.vouchesNeeded} more vouch{status.vouchesNeeded === 1 ? '' : 'es'} to unlock full store
         </span>
       )}

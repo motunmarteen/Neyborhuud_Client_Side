@@ -52,7 +52,7 @@ export default function SavedJobsPage() {
           })}
           <div ref={ref} className="col-span-full flex justify-center py-2">
             {isFetchingNextPage && (
-              <div className="flex items-center gap-2 text-sm" style={{ color: "var(--neu-text-muted)" }}>
+              <div className="flex items-center gap-2 text-sm text-muted">
                 <span className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
                 Loading more…
               </div>
@@ -64,12 +64,12 @@ export default function SavedJobsPage() {
       {!isLoading && savedItems.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 mod-card rounded-2xl">
           <div className="w-16 h-16 rounded-full mod-inset flex items-center justify-center mb-4">
-            <span className="material-symbols-outlined text-4xl" style={{ color: "var(--neu-text-muted)" }}>
+            <span className="material-symbols-outlined text-4xl text-muted">
               bookmark_border
             </span>
           </div>
-          <p className="text-base font-bold mb-2" style={{ color: "var(--neu-text)" }}>No saved jobs yet</p>
-          <p className="text-sm mb-6" style={{ color: "var(--neu-text-muted)" }}>
+          <p className="text-base font-bold mb-2 text-navy">No saved jobs yet</p>
+          <p className="text-sm mb-6 text-muted">
             Bookmark jobs to revisit them later
           </p>
           <Link

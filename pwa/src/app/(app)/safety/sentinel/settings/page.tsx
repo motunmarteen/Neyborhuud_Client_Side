@@ -120,7 +120,7 @@ export default function SentinelSettingsPage() {
       </SentinelHowItWorks>
 
       {loading ? (
-        <div className="mod-card animate-pulse rounded-2xl py-12 text-center text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+        <div className="mod-card animate-pulse rounded-2xl py-12 text-center text-sm text-muted">
           Loading…
         </div>
       ) : (
@@ -149,8 +149,8 @@ export default function SentinelSettingsPage() {
                     minSeverity === opt.value ? 'ring-2 ring-brand-blue' : ''
                   }`}
                 >
-                  <p className="text-sm font-semibold" style={{ color: 'var(--neu-text)' }}>{opt.label}</p>
-                  <p className="mt-0.5 text-xs" style={{ color: 'var(--neu-text-muted)' }}>{opt.description}</p>
+                  <p className="text-sm font-semibold text-navy">{opt.label}</p>
+                  <p className="mt-0.5 text-xs text-muted">{opt.description}</p>
                 </button>
               ))}
             </div>
@@ -161,7 +161,7 @@ export default function SentinelSettingsPage() {
               <p className="text-[13px] font-bold text-brand-blue">
                 Sensitivity
               </p>
-              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 A personal floor on the underlying 0-10 threat score. Raise it if Sentinel feels too noisy for your
                 area; leave it at 0 to see every advisory that clears the severity filter above. This does not change
                 how anything is scored — it only changes what reaches you.
@@ -181,11 +181,11 @@ export default function SentinelSettingsPage() {
                 className="w-full accent-primary"
                 aria-label="Sentinel sensitivity threshold"
               />
-              <span className="w-10 shrink-0 text-right text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <span className="w-10 shrink-0 text-right text-sm font-bold text-navy">
                 {sensitivity === 0 ? 'All' : sensitivity}
               </span>
             </div>
-            <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[11px] text-muted">
               {sensitivity === 0
                 ? 'Every advisory that passes the severity filter reaches you.'
                 : `Only advisories scoring ${sensitivity}/10 or higher reach you.`}
@@ -194,8 +194,8 @@ export default function SentinelSettingsPage() {
 
           <section className="mod-card flex items-center justify-between gap-3 rounded-2xl p-4">
             <div>
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>Include my work area</p>
-              <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-sm font-bold text-navy">Include my work area</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
                 Also notify me about advisories in my saved work-area LGA, not just home.
               </p>
             </div>
@@ -225,7 +225,7 @@ export default function SentinelSettingsPage() {
           <section className="mod-card space-y-3 rounded-2xl p-4" aria-labelledby="nearby-h">
             <div>
               <p id="nearby-h" className="text-[13px] font-bold text-brand-blue">Nearby neybors</p>
-              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 The closest help is often a neybor. Both of these are off unless you turn them on. Neybors only
                 ever see a rough area (about 200 m) and how far away it is, never your name, exact spot or phone.
                 A silent SOS never goes to neybors.
@@ -239,8 +239,8 @@ export default function SentinelSettingsPage() {
             ).map(([label, sub, on, set]) => (
               <div key={label} className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>{label}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>{sub}</p>
+                  <p className="text-sm font-bold text-navy">{label}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{sub}</p>
                 </div>
                 <button
                   type="button"
@@ -258,10 +258,10 @@ export default function SentinelSettingsPage() {
           </section>
 
           <section className="mod-card space-y-1 rounded-2xl p-4">
-            <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+            <p className="text-sm font-bold text-navy">
               Emergency services logging
             </p>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs leading-relaxed text-muted">
               {emergencyServicesEnabled ? 'Enabled' : 'Disabled'} — this only records which agency an incident
               would be assigned to. <strong>It does not actually notify or dispatch anyone</strong> — automatic
               agency contact isn&apos;t connected yet. Manage this in{' '}

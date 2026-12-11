@@ -15,12 +15,12 @@ function RankDisplay({ rank }: { rank: number }) {
   if (rank === 2) return <span className="text-2xl">🥈</span>;
   if (rank === 3) return <span className="text-2xl">🥉</span>;
   return (
-    <span className="w-8 text-center text-sm font-bold text-[var(--neu-text-muted)]">#{rank}</span>
+    <span className="w-8 text-center text-sm font-bold text-muted">#{rank}</span>
   );
 }
 
 const LEVEL_COLORS = [
-  "mod-chip text-[var(--neu-text-muted)]",
+  "mod-chip text-muted",
   "mod-chip mod-chip-active text-primary",
   "mod-chip text-brand-blue",
   "mod-chip text-brand-blue",
@@ -52,7 +52,7 @@ export default function LeaderboardRow({ entry, currentUserId }: Props) {
         <RankDisplay rank={entry.rank} />
       </div>
 
-      <div className="mod-inset flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-bold text-[var(--neu-text)]">
+      <div className="mod-inset flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-bold text-navy">
         {(entry.user?.avatarUrl ?? entry.user?.profilePicture) ? (
           <Image
             src={(entry.user.avatarUrl ?? entry.user.profilePicture)!}
@@ -69,22 +69,22 @@ export default function LeaderboardRow({ entry, currentUserId }: Props) {
       <div className="min-w-0 flex-1">
         <Link
           href={`/profile/${entry.user?.username ?? ""}`}
-          className="block truncate text-sm font-semibold text-[var(--neu-text)] transition-colors hover:text-primary"
+          className="block truncate text-sm font-semibold text-navy transition-colors hover:text-primary"
         >
           {displayName}
           {isMe && <span className="ml-1 text-xs text-primary">(You)</span>}
         </Link>
-        <p className="truncate text-xs text-[var(--neu-text-muted)]">@{entry.user?.username ?? "—"}</p>
+        <p className="truncate text-xs text-muted">@{entry.user?.username ?? "—"}</p>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${levelColor(entry.level)}`}>
           <span aria-hidden>{rungFor(entry.level).emoji} </span>Lv {entry.level}
         </span>
-        <span className="text-sm font-bold tabular-nums" style={{ color: "var(--neu-text)" }}>
+        <span className="text-sm font-bold tabular-nums text-navy">
           {(entry.points ?? 0).toLocaleString()}
         </span>
-        <span className="text-xs text-[var(--neu-text-muted)]">pts</span>
+        <span className="text-xs text-muted">pts</span>
       </div>
     </div>
   );

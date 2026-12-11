@@ -127,7 +127,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                     {emergencyActionDefs.length > 0 && (
                         <div className="mb-3">
                             <div className="flex items-center justify-between mb-2.5">
-                                <span className="text-[13px] font-extrabold text-[var(--neu-text-secondary)] flex items-center gap-1.5 opacity-80">
+                                <span className="text-[13px] font-extrabold text-muted flex items-center gap-1.5 opacity-80">
                                     <Zap size={13} className="text-primary" />
                                     Quick Status Update
                                 </span>
@@ -150,18 +150,18 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                                             className={`flex-shrink-0 relative overflow-hidden group flex flex-col items-center justify-center w-[76px] h-[84px] rounded-2xl border transition-all duration-300 disabled:opacity-50 active:scale-95 ${
                                                 isActive 
                                                     ? `${a.bgClass} ${a.borderClass} shadow-sm` 
-                                                    : 'bg-[var(--neu-bg)] border-black/5  hover:bg-black/[0.03] '
+                                                    : 'bg-white border-black/5  hover:bg-background '
                                             }`}
                                         >
                                             {isActive && (
                                                 <div className={`absolute top-0 left-0 right-0 h-1 ${a.accentClass}`} />
                                             )}
                                             <div className={`w-9 h-9 rounded-full flex items-center justify-center mb-1.5 transition-colors ${
-                                                isActive ? `${a.bgClass} ${a.colorClass}` : 'bg-black/5  text-[var(--neu-text-secondary)] group-hover:bg-black/10 '
+                                                isActive ? `${a.bgClass} ${a.colorClass}` : 'bg-black/5  text-muted group-hover:bg-black/10 '
                                             }`}>
                                                 <a.Icon size={18} />
                                             </div>
-                                            <span className={`text-[11px] font-bold tracking-tight ${isActive ? a.colorClass : 'text-[var(--neu-text)]'}`}>
+                                            <span className={`text-[11px] font-bold tracking-tight ${isActive ? a.colorClass : 'text-navy'}`}>
                                                 {a.label}
                                             </span>
                                         </button>
@@ -207,7 +207,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                                 value={tempUrl}
                                 onChange={(e) => setTempUrl(e.target.value)}
                                 placeholder="Paste image URL..."
-                                className="neu-input flex-1 rounded-lg p-2 text-xs text-[var(--neu-text)] transition-all placeholder:text-[var(--neu-text-muted)]"
+                                className="neu-input flex-1 rounded-lg p-2 text-xs text-navy transition-all placeholder:text-muted"
                                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addMediaUrl())}
                             />
                             <button
@@ -220,7 +220,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                             <button
                                 type="button"
                                 onClick={() => setShowMediaInput(false)}
-                                className="text-xs text-[var(--neu-text-muted)] transition-colors hover:text-[var(--neu-text)]"
+                                className="text-xs text-muted transition-colors hover:text-navy"
                             >
                                 Cancel
                             </button>
@@ -246,7 +246,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                     )}
 
                     {/* Pill input — Facebook/Instagram hybrid */}
-                    <div className="flex items-end gap-2 rounded-[24px] border border-black/[0.06] bg-black/[0.03] px-2 py-1 transition-all focus-within:border-black/10   ">
+                    <div className="flex items-end gap-2 rounded-[24px] border border-line bg-background px-2 py-1 transition-all focus-within:border-black/10   ">
                         <label htmlFor="comment-input" className="sr-only">Write a comment</label>
                         <textarea
                             id="comment-input"
@@ -262,7 +262,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                             }}
                             placeholder={placeholder}
                             aria-label="Write a comment"
-                            className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-[var(--neu-text)] placeholder:text-[var(--neu-text-muted)] focus:outline-none focus:ring-0"
+                            className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-navy placeholder:text-muted focus:outline-none focus:ring-0"
                             rows={1}
                             onInput={(e) => {
                                 const target = e.target as HTMLTextAreaElement;
@@ -276,7 +276,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                             <button
                                 type="button"
                                 onClick={() => setShowMediaInput(!showMediaInput)}
-                                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--neu-text-secondary)] transition-colors hover:bg-black/5 hover:text-primary "
+                                className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-primary "
                                 title="Add photo"
                                 disabled={isCreating}
                             >
@@ -299,7 +299,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                             ) : (
                                 <button
                                     type="button"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--neu-text-secondary)] transition-colors hover:bg-black/5 hover:text-primary "
+                                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-primary "
                                     title="Sticker"
                                     aria-label="Sticker"
                                     onClick={() => setStickerOpen(true)}

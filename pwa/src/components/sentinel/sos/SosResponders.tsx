@@ -85,7 +85,7 @@ export function SosResponders({
   // Silent SOS: keep it quiet and plain, nothing that looks like an alarm.
   if (silent) {
     return coming.length ? (
-      <p className={`px-6 py-3 text-[13px] text-gray-500 ${className}`}>
+      <p className={`px-6 py-3 text-[13px] text-muted ${className}`}>
         {coming.length} {coming.length === 1 ? 'person has' : 'people have'} seen it.
       </p>
     ) : null;

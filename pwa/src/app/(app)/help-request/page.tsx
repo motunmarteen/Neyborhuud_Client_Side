@@ -113,7 +113,7 @@ function HelpRequestPageInner() {
                 <XPostCard
                   post={post}
                   currentUserId={user?.id ? String(user.id) : undefined}
-                  onLike={() => cardActions.like(post)}
+                  onLike={(next) => cardActions.like(post, next)}
                   onSave={(next) => cardActions.save(post, next)}
                   onShare={() => undefined}
                   onComment={() => {

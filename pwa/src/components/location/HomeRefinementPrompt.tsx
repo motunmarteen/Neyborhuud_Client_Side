@@ -57,7 +57,7 @@ export function HomeRefinementPrompt({ hint, currentHome, onDone }: Props) {
           <span className="material-symbols-outlined text-[40px] text-primary">home_pin</span>
         </div>
         <h2 className="mb-2 text-center text-lg font-bold">Update home address?</h2>
-        <p className="mb-3 text-center text-sm" style={{ color: "var(--neu-text-secondary)" }}>
+        <p className="mb-3 text-center text-sm text-muted">
           We noticed you&apos;re often near <strong>{pending}</strong> ({progress}).
           {currentHome ? (
             <>
@@ -66,7 +66,7 @@ export function HomeRefinementPrompt({ hint, currentHome, onDone }: Props) {
             </>
           ) : null}
         </p>
-        <p className="mb-5 text-center text-xs" style={{ color: "var(--neu-text-muted)" }}>
+        <p className="mb-5 text-center text-xs text-muted">
           Saved work and chill spots are never changed. Only your home address updates if you confirm.
         </p>
         <button
@@ -88,8 +88,7 @@ export function HomeRefinementPrompt({ hint, currentHome, onDone }: Props) {
           type="button"
           onClick={handleDismiss}
           disabled={dismiss.isPending}
-          className="w-full py-2 text-sm"
-          style={{ color: "var(--neu-text-muted)" }}
+          className="w-full py-2 text-sm text-muted"
         >
           Not now
         </button>

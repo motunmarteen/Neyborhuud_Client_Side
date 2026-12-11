@@ -48,7 +48,7 @@ const STATUS_BADGE: Record<Emergency['status'], string> = {
   active:      'bg-status-danger/15 text-status-danger border border-status-danger/40',
   responding:  'bg-status-warning/15 text-status-warning border border-status-warning/40',
   resolved:    'bg-status-success/10 text-status-success border border-status-success/40',
-  false_alarm: 'bg-background text-[var(--neu-text-muted)] border border-black/[0.08]',
+  false_alarm: 'bg-background text-muted border border-line',
 };
 
 const SOURCE_LABEL: Record<EmergencySource, { icon: string; label: string }> = {
@@ -62,7 +62,7 @@ const DISPATCH_BADGE: Record<DispatchStatus, string> = {
   pending:      'bg-amber-soft text-amber-ink border border-transparent',
   sent:         'bg-status-success/10 text-status-success border border-status-success/40',
   failed:       'bg-status-danger/12 text-status-danger border border-status-danger/40',
-  not_required: 'bg-background text-[var(--neu-text-muted)] border border-black/[0.08]',
+  not_required: 'bg-background text-muted border border-line',
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -253,7 +253,7 @@ export default function EmergencyPage() {
               <div className="neu-card-sm rounded-2xl p-5 border border-status-danger/30">
                 <h2 className="mb-3 font-semibold text-brand-red">🔴 Active Emergencies</h2>
                 {activeLoading ? (
-                  <p className="text-sm text-[var(--neu-text-muted)]">Loading…</p>
+                  <p className="text-sm text-muted">Loading…</p>
                 ) : (
                   <div className="flex flex-col gap-2">
                     {active.map((em) => {
@@ -264,11 +264,11 @@ export default function EmergencyPage() {
                           <span className="text-lg">{typeInfo?.icon ?? '⚠️'}</span>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-bold text-navy">{typeInfo?.label ?? em.type}</p>
-                            <p className="text-xs text-[var(--neu-text-muted)] truncate">{em.description || em.location?.address || '—'}</p>
+                            <p className="text-xs text-muted truncate">{em.description || em.location?.address || '—'}</p>
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             {src && (
-                              <span className="rounded-full bg-background border border-black/[0.08] px-2 py-0.5 text-xs text-[var(--neu-text-muted)]">
+                              <span className="rounded-full bg-background border border-line px-2 py-0.5 text-xs text-muted">
                                 {src.icon} {src.label}
                               </span>
                             )}
@@ -295,30 +295,30 @@ export default function EmergencyPage() {
             {/* Only once there is something to count. */}
             {(stats?.totalEmergencies ?? 0) > 0 && (
               <div className="neu-card-sm rounded-2xl p-5">
-                <h2 className="mb-3 font-semibold text-[var(--neu-text)]">Your reports so far</h2>
+                <h2 className="mb-3 font-semibold text-navy">Your reports so far</h2>
                 {statsLoading && !stats ? (
-                  <p className="text-sm text-[var(--neu-text-muted)]">Loading…</p>
+                  <p className="text-sm text-muted">Loading…</p>
                 ) : stats ? (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                     <div className="rounded-lg bg-background p-3 text-center">
-                      <p className="text-lg font-bold text-[var(--neu-text)]">{stats.totalEmergencies}</p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">Total reports</p>
+                      <p className="text-lg font-bold text-navy">{stats.totalEmergencies}</p>
+                      <p className="text-[10px] text-muted">Total reports</p>
                     </div>
                     <div className="rounded-lg bg-background p-3 text-center">
                       <p className="text-lg font-bold text-status-danger">{stats.activeEmergencies}</p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">Active</p>
+                      <p className="text-[10px] text-muted">Active</p>
                     </div>
                     <div className="rounded-lg bg-background p-3 text-center">
                       <p className="text-lg font-bold text-status-success">{stats.resolvedEmergencies}</p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">Resolved</p>
+                      <p className="text-[10px] text-muted">Resolved</p>
                     </div>
                     <div className="rounded-lg bg-background p-3 text-center">
                       <p className="text-lg font-bold text-status-warning">{stats.falseAlarms}</p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">False alarms</p>
+                      <p className="text-[10px] text-muted">False alarms</p>
                     </div>
                     <div className="rounded-lg bg-background p-3 text-center">
                       <p className="text-lg font-bold text-brand-blue">{stats.avgResponseTimeMinutes}m</p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">Avg. resolution time</p>
+                      <p className="text-[10px] text-muted">Avg. resolution time</p>
                     </div>
                   </div>
                 ) : null}
@@ -327,12 +327,12 @@ export default function EmergencyPage() {
 
             {/* Recent emergencies */}
             <div className="neu-card-sm rounded-2xl p-5">
-              <h2 className="mb-4 font-semibold text-[var(--neu-text)]">Your recent reports</h2>
+              <h2 className="mb-4 font-semibold text-navy">Your recent reports</h2>
 
               {historyLoading ? (
-                <p className="text-sm text-[var(--neu-text-muted)]">Loading…</p>
+                <p className="text-sm text-muted">Loading…</p>
               ) : history.length === 0 ? (
-                <p className="text-sm text-[var(--neu-text-muted)]">No recent emergencies.</p>
+                <p className="text-sm text-muted">No recent emergencies.</p>
               ) : (
                 <div className="flex flex-col gap-3">
                   {history.map((em) => {
@@ -340,7 +340,7 @@ export default function EmergencyPage() {
                     return (
                       <div
                         key={em._id}
-                        className="flex flex-col gap-2 rounded-xl border border-black/[0.08] bg-background p-4"
+                        className="flex flex-col gap-2 rounded-xl border border-line bg-background p-4"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2">
@@ -355,7 +355,7 @@ export default function EmergencyPage() {
                                 )}
                               </p>
                               {em.description && (
-                                <p className="text-xs text-[var(--neu-text-muted)] mt-0.5">{em.description}</p>
+                                <p className="text-xs text-muted mt-0.5">{em.description}</p>
                               )}
                             </div>
                           </div>
@@ -365,14 +365,14 @@ export default function EmergencyPage() {
                         </div>
 
                         {/* Agency + source + dispatch info */}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--neu-text-muted)]">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                           {em.assignedAgency && (
                             <span className="flex items-center gap-1">
                               🏛️ <strong className="text-brand-blue">{em.assignedAgency}</strong>
                             </span>
                           )}
                           {em.source && SOURCE_LABEL[em.source] && (
-                            <span className="rounded-full bg-background border border-black/[0.08] px-2 py-0.5">
+                            <span className="rounded-full bg-background border border-line px-2 py-0.5">
                               {SOURCE_LABEL[em.source].icon} {SOURCE_LABEL[em.source].label}
                             </span>
                           )}
@@ -414,7 +414,7 @@ export default function EmergencyPage() {
                             </button>
                             <button
                               onClick={() => handleResolve(em._id)}
-                              className="flex-1 rounded-lg bg-background py-1.5 text-xs font-medium text-[var(--neu-text-muted)] hover:bg-brand-surface"
+                              className="flex-1 rounded-lg bg-background py-1.5 text-xs font-medium text-muted hover:bg-brand-surface"
                             >
                               ✓ Resolve
                             </button>
@@ -439,7 +439,7 @@ export default function EmergencyPage() {
                                   loadReplay(em._id);
                                 }
                               }}
-                              className="w-full rounded-lg border border-black/[0.08] py-1.5 text-xs font-medium text-[var(--neu-text-muted)] hover:border-brand-blue hover:text-brand-blue transition-colors"
+                              className="w-full rounded-lg border border-line py-1.5 text-xs font-medium text-muted hover:border-brand-blue hover:text-brand-blue transition-colors"
                             >
                               {replayLoading[em._id]
                                 ? '⏳ Loading timeline…'
@@ -449,7 +449,7 @@ export default function EmergencyPage() {
                             </button>
 
                             {replayOpen[em._id] && !replayLoading[em._id] && (
-                              <div className="mt-2 rounded-xl border border-black/[0.08] bg-background p-3">
+                              <div className="mt-2 rounded-xl border border-line bg-background p-3">
                                 {!replayData[em._id] ? (
                                   <p className="text-xs text-brand-red">Failed to load timeline.</p>
                                 ) : (
@@ -464,7 +464,7 @@ export default function EmergencyPage() {
                                       ].map(({ label, value }) => (
                                         <div key={label} className="rounded-lg bg-background p-2 text-center">
                                           <p className="text-base font-bold text-brand-blue">{value}</p>
-                                          <p className="text-[10px] text-[var(--neu-text-muted)]">{label}</p>
+                                          <p className="text-[10px] text-muted">{label}</p>
                                         </div>
                                       ))}
                                     </div>
@@ -494,13 +494,13 @@ export default function EmergencyPage() {
                                           >
                                             <span className="shrink-0 text-sm">{icon}</span>
                                             <div className="min-w-0 flex-1">
-                                              <p className="truncate text-xs text-[var(--neu-text-muted)]">
+                                              <p className="truncate text-xs text-muted">
                                                 {entry.data?.content
                                                   ?? entry.data?.event
                                                   ?? entry.data?.address
                                                   ?? `${entry.source} · ${entry.type.replace('_', ' ')}`}
                                               </p>
-                                              <p className="text-[10px] text-[var(--neu-text-muted)]">
+                                              <p className="text-[10px] text-muted">
                                                 {new Date(entry.timestamp).toLocaleTimeString('en-NG', {
                                                   hour: '2-digit',
                                                   minute: '2-digit',

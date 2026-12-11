@@ -435,7 +435,7 @@ function PickCommunityContent() {
               >
                 <div
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-all ${
-                    selectedId ? 'bg-primary text-black font-bold' : 'bg-charcoal/5  text-[var(--neu-text-muted)]'
+                    selectedId ? 'bg-primary text-black font-bold' : 'bg-charcoal/5  text-muted'
                   }`}
                 >
                   {selectedId ? <Check className="w-4 h-4" aria-hidden="true" /> : <MapPin className="w-4 h-4" aria-hidden="true" />}
@@ -445,12 +445,12 @@ function PickCommunityContent() {
                     {selectedOption?.name}
                   </span>
                 ) : (
-                  <span className="flex-1 text-left text-sm text-[var(--neu-text-muted)]">
+                  <span className="flex-1 text-left text-sm text-muted">
                     Select your area
                   </span>
                 )}
                 <ChevronDown
-                  className={`w-4 h-4 shrink-0 text-[var(--neu-text-muted)] transition-transform duration-200 ${
+                  className={`w-4 h-4 shrink-0 text-muted transition-transform duration-200 ${
                     dropdownOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -461,20 +461,20 @@ function PickCommunityContent() {
                 <div className="mt-2 overflow-hidden rounded-2xl border border-charcoal/10  bg-white  shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
                   <div className="border-b border-charcoal/10  px-3 pb-2 pt-3">
                     <div className="flex items-center gap-2 rounded-xl border border-charcoal/10  bg-brand-surface  px-3 py-2">
-                      <Search className="w-4 h-4 text-[var(--neu-text-muted)] shrink-0" aria-hidden="true" />
+                      <Search className="w-4 h-4 text-muted shrink-0" aria-hidden="true" />
                       <input
                         type="text"
                         placeholder={t('auth.pick.search')}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         autoFocus
-                        className="w-full border-0 bg-transparent text-sm text-brand-black  outline-none placeholder:text-[var(--neu-text-muted)] focus:outline-none"
+                        className="w-full border-0 bg-transparent text-sm text-brand-black  outline-none placeholder:text-muted focus:outline-none"
                       />
                       {search ? (
                         <button
                           type="button"
                           onClick={() => setSearch('')}
-                          className="text-[var(--neu-text-muted)] hover:text-brand-black  transition-colors"
+                          className="text-muted hover:text-brand-black  transition-colors"
                           aria-label={t('auth.pick.clear')}
                         >
                           <X className="w-4 h-4" aria-hidden="true" />
@@ -485,7 +485,7 @@ function PickCommunityContent() {
 
                   <ul className="max-h-48 overflow-y-auto py-1 sm:max-h-56 divide-y divide-charcoal/5 ">
                     {filtered.length === 0 ? (
-                      <li className="px-4 py-5 text-center text-sm text-[var(--neu-text-muted)]">
+                      <li className="px-4 py-5 text-center text-sm text-muted">
                         No areas match &ldquo;{search}&rdquo;
                       </li>
                     ) : (
@@ -516,7 +516,7 @@ function PickCommunityContent() {
                                 ) : null}
                               </div>
                               <span className="flex-1 truncate text-sm">{o.name}</span>
-                              <span className="shrink-0 text-[13px] font-bold px-1.5 py-0.5 rounded bg-black/5  text-[var(--neu-text-muted)]">
+                              <span className="shrink-0 text-[13px] font-bold px-1.5 py-0.5 rounded bg-black/5  text-muted">
                                 {o.kind === 'ward' ? 'Ward' : o.kind === 'lcda' ? 'LCDA' : 'LGA'}
                               </span>
                             </button>
@@ -545,7 +545,7 @@ function PickCommunityContent() {
                 <span>{error}</span>
               </div>
             ) : (
-              <p className="text-center text-[11px] font-medium leading-relaxed text-[var(--neu-text-muted)]">
+              <p className="text-center text-[11px] font-medium leading-relaxed text-muted">
                 {isChangingCommunity
                   ? t('auth.pick.movedHint')
                   : t('auth.pick.hint')}

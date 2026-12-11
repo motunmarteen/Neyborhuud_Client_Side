@@ -634,14 +634,14 @@ export function FeedSkyHero({ below, onOpenWhoIsInMyHuud, onOpenAskSentinel }: F
                   }}
                   className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
                     selectedCategory === tab.key
-                      ? 'bg-white text-slate-900 shadow-md ring-1 ring-white/50'
+                      ? 'bg-white text-navy shadow-md ring-1 ring-white/50'
                       : 'bg-black/30 hover:bg-black/45 text-white/90 border border-white/15 backdrop-blur-md'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`px-1.5 py-0.2 rounded-full text-[9px] font-black ${
-                      selectedCategory === tab.key ? 'bg-slate-900/15 text-slate-900' : 'bg-white/15 text-white'
+                      selectedCategory === tab.key ? 'bg-slate-900/15 text-navy' : 'bg-white/15 text-white'
                     }`}
                   >
                     {tab.count}
@@ -682,7 +682,7 @@ export function FeedSkyHero({ below, onOpenWhoIsInMyHuud, onOpenAskSentinel }: F
                     )}
                     {activeSignal.isVerified && (
                       <span className="text-[10px] text-emerald-400 flex items-center gap-0.5 font-bold">
-                        <span className="material-symbols-outlined text-[13px]">verified</span>
+                        <span className="material-symbols-outlined text-[13px]">task_alt</span>
                         Confirmed
                       </span>
                     )}
@@ -775,7 +775,7 @@ export function FeedSkyHero({ below, onOpenWhoIsInMyHuud, onOpenAskSentinel }: F
       </div>
 
       {/* Below slot — ticker renders cleanly connected */}
-      {below && <div className="w-full border-t border-black/[0.08] relative z-20 bg-white">{below}</div>}
+      {below && <div className="w-full border-t border-line relative z-20 bg-white">{below}</div>}
     </section>
   );
 }

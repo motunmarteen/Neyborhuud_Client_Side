@@ -52,8 +52,8 @@ function EditMessageSheetInner({ msg, onCancel, onSave }: Props & { msg: ChatMes
       <button type="button" className="absolute inset-0 cursor-default" aria-label="Cancel editing" onClick={onCancel} />
       <div className="relative w-full max-w-lg rounded-t-3xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-bold text-gray-900">Edit message</h2>
-          <span className="text-[11px] text-gray-400">You can edit for 15 minutes after sending</span>
+          <h2 className="text-base font-bold text-navy">Edit message</h2>
+          <span className="text-[11px] text-muted">You can edit for 15 minutes after sending</span>
         </div>
         <textarea
           ref={inputRef}
@@ -62,7 +62,7 @@ function EditMessageSheetInner({ msg, onCancel, onSave }: Props & { msg: ChatMes
           maxLength={5000}
           aria-label="Message text"
           rows={4}
-          className="w-full resize-none rounded-2xl border border-gray-200 px-3 py-2 text-[15px] text-gray-900 outline-none focus:border-emerald-500"
+          className="w-full resize-none rounded-2xl border border-line px-3 py-2 text-[15px] text-navy outline-none focus:border-emerald-500"
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
@@ -72,7 +72,7 @@ function EditMessageSheetInner({ msg, onCancel, onSave }: Props & { msg: ChatMes
           }}
         />
         <div className="mt-3 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100">
+          <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm font-semibold text-muted hover:bg-background">
             Cancel
           </button>
           <button

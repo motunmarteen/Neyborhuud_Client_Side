@@ -114,8 +114,7 @@ export default function DailyCheckInModal() {
 
         <button
           onClick={handleDismiss}
-          className="absolute right-3 top-3 rounded-full p-1.5 transition-colors hover:bg-brand-surface"
-          style={{ color: "var(--neu-text-muted)" }}
+          className="absolute right-3 top-3 rounded-full p-1.5 transition-colors hover:bg-brand-surface text-muted"
           aria-label="Close check-in"
         >
           <span className="material-symbols-outlined text-[18px]">close</span>
@@ -125,7 +124,7 @@ export default function DailyCheckInModal() {
 
         {claimed ? (
           <>
-            <h2 className="mb-1 text-xl font-extrabold" style={{ color: "var(--neu-text)" }}>
+            <h2 className="mb-1 text-xl font-extrabold text-navy">
               🔥 Day {currentStreak} done!
             </h2>
             <p className="mb-1 text-2xl font-bold text-status-warning">+{coins.toLocaleString()} HuudCredit</p>
@@ -135,12 +134,12 @@ export default function DailyCheckInModal() {
               </p>
             ) : null}
             {rewardData?.totalHuudCoins != null && (
-              <p className="mb-2 text-xs" style={{ color: "var(--neu-text-muted)" }}>
+              <p className="mb-2 text-xs text-muted">
                 You now have {rewardData.totalHuudCoins.toLocaleString()} HuudCredit
               </p>
             )}
             {rewardData?.nextMilestone && rewardData.nextMilestoneReward ? (
-              <p className="mb-5 text-xs" style={{ color: "var(--neu-text-muted)" }}>
+              <p className="mb-5 text-xs text-muted">
                 Check in every day: day {rewardData.nextMilestone} pays +{rewardData.nextMilestoneReward} extra.
               </p>
             ) : (
@@ -155,10 +154,10 @@ export default function DailyCheckInModal() {
           </>
         ) : (
           <>
-            <h2 className="mb-1 text-xl font-extrabold" style={{ color: "var(--neu-text)" }}>
+            <h2 className="mb-1 text-xl font-extrabold text-navy">
               Daily Check-In
             </h2>
-            <p className="mb-3 text-sm" style={{ color: "var(--neu-text-secondary)" }}>
+            <p className="mb-3 text-sm text-muted">
               {streakBroken
                 ? "You missed a day, so your streak starts again at day 1."
                 : streakCount > 0
@@ -169,7 +168,7 @@ export default function DailyCheckInModal() {
             <div className="mb-1 flex items-center justify-center gap-2 text-lg font-semibold text-brand-green-dark">
               {!streakBroken && streakCount > 0 ? `🔥 ${streakCount}-day streak` : '🌱 Start your streak today'}
             </div>
-            <p className="mb-5 text-xs" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="mb-5 text-xs text-muted">
               {todayCoins ? `Check in now: +${todayCoins} HuudCredit. ` : ""}
               {nextMilestone && nextMilestoneReward > 0
                 ? `Day ${nextMilestone} pays +${nextMilestoneReward} extra.`
@@ -184,8 +183,7 @@ export default function DailyCheckInModal() {
             </button>
             <button
               onClick={handleDismiss}
-              className="w-full py-2 text-xs transition-colors hover:opacity-80"
-              style={{ color: "var(--neu-text-muted)" }}
+              className="w-full py-2 text-xs transition-colors hover:opacity-80 text-muted"
             >
               Remind me later
             </button>

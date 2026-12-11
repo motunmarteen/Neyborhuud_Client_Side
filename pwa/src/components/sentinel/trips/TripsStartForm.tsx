@@ -156,7 +156,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
   return (
     <div className="mod-card rounded-2xl p-4">
       <p className="text-[13px] font-bold text-primary">Start a safe trip</p>
-      <p className="mt-1 text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="mt-1 text-sm text-muted">
         Guardians are notified and monitoring begins as soon as you start.
       </p>
 
@@ -166,7 +166,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
             type="button"
             onClick={() => setMode('now')}
             className={`flex-1 rounded-lg py-2 text-sm font-semibold ${
-              mode === 'now' ? 'mod-chip mod-chip-active text-primary' : 'text-[var(--neu-text-muted)]'
+              mode === 'now' ? 'mod-chip mod-chip-active text-primary' : 'text-muted'
             }`}
           >
             Start now
@@ -175,7 +175,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
             type="button"
             onClick={() => setMode('later')}
             className={`flex-1 rounded-lg py-2 text-sm font-semibold ${
-              mode === 'later' ? 'mod-chip mod-chip-active text-primary' : 'text-[var(--neu-text-muted)]'
+              mode === 'later' ? 'mod-chip mod-chip-active text-primary' : 'text-muted'
             }`}
           >
             Plan for later
@@ -183,7 +183,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         </div>
       ) : null}
       {mode === 'later' && onPlan ? (
-        <p className="mt-2 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="mt-2 text-xs text-muted">
           Saves the trip without notifying guardians or starting monitoring yet. Activate it from the Trip tab
           whenever you&apos;re ready to actually leave.
         </p>
@@ -280,7 +280,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         </div>
 
         <div>
-          <label className="text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+          <label className="text-xs font-medium text-muted">
             Expected arrival
           </label>
           <input
@@ -295,7 +295,7 @@ export function TripsStartForm({ onStart, onPlan, disabled }: TripsStartFormProp
         </div>
 
         <div>
-          <label className="text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+          <label className="text-xs font-medium text-muted">
             Check-in interval
           </label>
           <select

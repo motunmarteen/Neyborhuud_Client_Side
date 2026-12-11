@@ -358,16 +358,16 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
 
     if (!canPost) {
         return (
-            <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)]">
                 <div className="bg-white  rounded-t-[32px] w-full max-w-md p-8 flex flex-col items-center text-center shadow-2xl">
                     <div className="w-12 h-1 bg-black/10  rounded-full mx-auto mb-6 shrink-0" />
                     <div className="w-16 h-16 rounded-full bg-brand-red/10 flex items-center justify-center mb-4">
                         <Globe className="w-8 h-8 text-brand-red" />
                     </div>
-                    <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--neu-text)' }}>
+                    <h3 className="text-lg font-bold mb-2 text-navy">
                         {t('createPost.nigeriaOnly')}
                     </h3>
-                    <p className="text-sm mb-6" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="text-sm mb-6 text-muted">
                         {t('createPost.canInteract')}
                     </p>
                     <button
@@ -714,7 +714,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
 
     return createPortal(
         <AnimatePresence>
-            <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-md">
+            <div className="fixed inset-0 z-[100] flex items-end justify-center bg-[rgba(29,36,51,0.38)]">
                 {/* Backdrop Layer */}
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -732,7 +732,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                     animate={{ y: 0 }}
                     exit={{ y: '100%' }}
                     transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-                    className="relative z-10 w-full max-w-[560px] flex flex-col max-h-[92vh] overflow-hidden rounded-t-[28px] sm:rounded-2xl bg-white border border-black/[0.08] shadow-2xl"
+                    className="relative z-10 w-full max-w-[560px] flex flex-col max-h-[92vh] overflow-hidden rounded-t-[28px] sm:rounded-2xl bg-white border border-line shadow-2xl"
                 >
                     {/* Handle pill */}
                     <div
@@ -744,8 +744,8 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                             <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/60 flex items-center justify-center mb-3">
                                 <CheckCircle2 className="w-8 h-8 text-[#0E8A3E]" />
                             </div>
-                            <h3 className="text-base font-black text-[#1D2433]">{t('createPost.postShared')}</h3>
-                            <p className="text-xs text-[#5B6478] mt-1 font-medium">{t('createPost.willAppear')}</p>
+                            <h3 className="text-base font-black text-navy">{t('createPost.postShared')}</h3>
+                            <p className="text-xs text-muted mt-1 font-medium">{t('createPost.willAppear')}</p>
                         </div>
                     ) : (
                         <>
@@ -759,13 +759,13 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 <p className="text-[13px] font-extrabold text-[#9AA3B1]">
                                                     Create post
                                                 </p>
-                                                <h2 className="text-base font-black tracking-tight text-[#1D2433] mt-0.5">
+                                                <h2 className="text-base font-black tracking-tight text-navy mt-0.5">
                                                     What is happening around you today?
                                                 </h2>
                                             </div>
                                             <button
                                                 onClick={handleClose}
-                                                className="w-8 h-8 rounded-xl flex items-center justify-center bg-black/[0.04] hover:bg-black/[0.08] text-[#5B6478] hover:text-[#1D2433] transition-all cursor-pointer shrink-0 mt-0.5"
+                                                className="w-8 h-8 rounded-xl flex items-center justify-center bg-background hover:bg-black/[0.08] text-muted hover:text-[#1D2433] transition-all cursor-pointer shrink-0 mt-0.5"
                                             >
                                                 <X size={18} />
                                             </button>
@@ -780,7 +780,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     key={pt.value}
                                                     type="button"
                                                     onClick={() => handleSelectPostType(pt.value)}
-                                                    className="group relative flex flex-col items-start gap-2.5 p-3.5 rounded-2xl cursor-pointer transition-all duration-150 hover:border-black/[0.14] active:scale-[0.98] text-left bg-white border border-black/[0.08] shadow-xs"
+                                                    className="group relative flex flex-col items-start gap-2.5 p-3.5 rounded-2xl cursor-pointer transition-all duration-150 hover:border-black/[0.14] active:scale-[0.98] text-left bg-white border border-line shadow-xs"
                                                 >
                                                     {/* Icon container */}
                                                     <div
@@ -790,8 +790,8 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                     {/* Label & description */}
                                                     <div className="flex-1 min-w-0">
-                                                        <h4 className="text-xs font-black text-[#1D2433] tracking-tight">{pt.label}</h4>
-                                                        <p className="text-[11px] text-[#5B6478] mt-0.5 leading-snug font-medium line-clamp-2">{pt.desc}</p>
+                                                        <h4 className="text-xs font-black text-navy tracking-tight">{pt.label}</h4>
+                                                        <p className="text-[11px] text-muted mt-0.5 leading-snug font-medium line-clamp-2">{pt.desc}</p>
                                                     </div>
                                                 </button>
                                             );
@@ -831,7 +831,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                          (contentType === 'fyi' && fyiSubtype === 'alert') ? '⚠️' :
                                                          POST_TYPES.find(p => p.value === contentType)?.icon || '📝'}
                                                     </span>
-                                                    <h3 className="text-[15px] font-black capitalize tracking-tight" style={{ color: 'var(--neu-text)' }}>
+                                                    <h3 className="text-[15px] font-black capitalize tracking-tight text-navy">
                                                         {contentType === 'emergency' ? 'Safety Alert' :
                                                          (contentType === 'fyi' && fyiSubtype === 'alert') ? 'Urgent Alert' :
                                                          `Create ${contentType.replace('_', ' ')}`}
@@ -877,7 +877,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     )}
                                                 </div>
                                                 <div className="flex flex-col">
-                                                    <span className="text-[13px] font-black" style={{ color: 'var(--neu-text)' }}>
+                                                    <span className="text-[13px] font-black text-navy">
                                                         {user.firstName ? `${user.firstName} ${user.lastName}` : `@${user.username}`}
                                                     </span>
                                                     <span
@@ -893,7 +893,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
 
                                         {/* Content box: photo, video and (for a plain post) Share sit inside it to save space (owner 2026-12-10). */}
                                         <div>
-                                          <div className="rounded-2xl border-[1.5px] border-black/[0.08] bg-black/[0.018] shadow-[inset_0_2px_6px_rgba(0,0,0,0.04)] transition-all duration-200 focus-within:border-[rgba(0,196,49,0.45)] focus-within:bg-white/90 focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,0.03),0_0_0_3px_rgba(0,196,49,0.08)]">
+                                          <div className="rounded-2xl border-[1.5px] border-line bg-black/[0.018] shadow-[inset_0_2px_6px_rgba(0,0,0,0.04)] transition-all duration-200 focus-within:border-[rgba(0,196,49,0.45)] focus-within:bg-white/90 focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,0.03),0_0_0_3px_rgba(0,196,49,0.08)]">
                                             <textarea
                                                 value={content}
                                                 onChange={(e) => setContent(e.target.value)}
@@ -907,8 +907,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     (contentType === 'fyi' && fyiSubtype === 'alert') ? 'Describe the critical threat or alert detail...' :
                                                     t('feed.composerPlaceholder')
                                                 }
-                                                className="block w-full resize-none border-0 bg-transparent p-4 pb-1 text-[13px] font-medium min-h-[96px] focus:outline-none"
-                                                style={{ color: 'var(--neu-text)' }}
+                                                className="block w-full resize-none border-0 bg-transparent p-4 pb-1 text-[13px] font-medium min-h-[96px] focus:outline-none text-navy"
                                                 rows={3}
                                                 disabled={isSubmitting}
                                             />
@@ -947,7 +946,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 {shareInBox ? shareButton : null}
                                             </div>
                                           </div>
-                                            <p className="text-[10px] mt-2 font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+                                            <p className="text-[10px] mt-2 font-medium text-muted">
                                                 {t('createPost.hashtagHint')}
                                             </p>
                                         </div>
@@ -983,7 +982,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                             <div className="flex flex-col gap-3.5 p-4 rounded-2xl bg-black/[0.01]  border border-black/[0.05]  shadow-sm animate-fadeIn">
                                                 {!defaultFyiSubtype && (
                                                     <div>
-                                                        <label className="block text-[13px] font-bold mb-1.5" style={{ color: 'var(--neu-text-muted)' }}>
+                                                        <label className="block text-[13px] font-bold mb-1.5 text-muted">
                                                             FYI Subtype
                                                         </label>
                                                         <PostFormSelect
@@ -1000,7 +999,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 )}
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1.5" style={{ color: 'var(--neu-text-muted)' }}>
+                                                    <label className="block text-[13px] font-bold mb-1.5 text-muted">
                                                         Contact Info (optional)
                                                     </label>
                                                     <input
@@ -1018,12 +1017,12 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         {/* Event-Specific Fields */}
                                         {contentType === 'event' && (
                                             <div className="flex flex-col gap-3.5 p-4 rounded-2xl bg-black/[0.01]  border border-black/[0.05]  shadow-sm animate-fadeIn">
-                                                <label className="block text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <label className="block text-[13px] font-bold text-muted">
                                                     📅 Event Schedule &amp; venue
                                                 </label>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Date *</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Date *</label>
                                                         <input
                                                             type="date"
                                                             value={eventDate}
@@ -1034,7 +1033,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Time</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Time</label>
                                                         <input
                                                             type="time"
                                                             value={eventTime}
@@ -1045,7 +1044,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Venue Name *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Venue Name *</label>
                                                     <input
                                                         type="text"
                                                         value={venueName}
@@ -1057,7 +1056,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Venue Address</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Venue Address</label>
                                                     <input
                                                         type="text"
                                                         value={venueAddress}
@@ -1069,7 +1068,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Ticket Access</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Ticket Access</label>
                                                         <PostFormSelect
                                                             value={ticketInfo}
                                                             onChange={(v) => setTicketInfo(v as 'free' | 'paid')}
@@ -1082,7 +1081,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                     {ticketInfo === 'paid' && (
                                                         <div className="flex-1">
-                                                            <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Price (₦) *</label>
+                                                            <label className="block text-[13px] font-bold mb-1 text-muted">Price (₦) *</label>
                                                             <input
                                                                 type="number"
                                                                 value={ticketPrice}
@@ -1098,7 +1097,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Max Capacity</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Max Capacity</label>
                                                         <input
                                                             type="number"
                                                             value={capacity}
@@ -1110,7 +1109,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Category</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Category</label>
                                                         <PostFormSelect
                                                             value={eventCategory}
                                                             onChange={(v) => setEventCategory(v)}
@@ -1126,7 +1125,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Organizer</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Organizer</label>
                                                     <input
                                                         type="text"
                                                         value={organizer}
@@ -1142,12 +1141,12 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         {/* Marketplace-Specific Fields */}
                                         {contentType === 'marketplace' && (
                                             <div className="flex flex-col gap-3.5 p-4 rounded-2xl bg-black/[0.01]  border border-black/[0.05]  shadow-sm animate-fadeIn">
-                                                <label className="block text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <label className="block text-[13px] font-bold text-muted">
                                                     🛒 Marketplace Details
                                                 </label>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Price (₦) *</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Price (₦) *</label>
                                                         <input
                                                             type="number"
                                                             value={price}
@@ -1175,7 +1174,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Category *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Category *</label>
                                                     <PostFormSelect
                                                         value={itemCategory}
                                                         onChange={(v) => setItemCategory(v)}
@@ -1194,7 +1193,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Condition *</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Condition *</label>
                                                         <PostFormSelect
                                                             value={itemCondition}
                                                             onChange={(v) => setItemCondition(v as any)}
@@ -1208,7 +1207,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Delivery Option</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Delivery Option</label>
                                                         <PostFormSelect
                                                             value={deliveryOption}
                                                             onChange={(v) => setDeliveryOption(v as any)}
@@ -1222,7 +1221,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Contact Method</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Contact Method</label>
                                                     <input
                                                         type="text"
                                                         value={contactMethod}
@@ -1264,7 +1263,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 {/* Step 1: Category */}
                                                 {hrStep === 1 && (
                                                     <>
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">
                                                             Help Category
                                                         </label>
                                                         <PostFormSelect
@@ -1292,7 +1291,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 {/* Step 2: Goal */}
                                                 {hrStep === 2 && (
                                                     <>
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">
                                                             Target Amount (₦)
                                                         </label>
                                                         <div className="relative">
@@ -1330,11 +1329,11 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 {/* Step 3: Bank account details */}
                                                 {hrStep === 3 && (
                                                     <div className="space-y-3">
-                                                        <label className="block text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+                                                        <label className="block text-[13px] font-bold text-muted">
                                                             Settlement Account Details
                                                         </label>
                                                         <div>
-                                                            <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Bank Name</label>
+                                                            <label className="block text-[13px] font-bold mb-1 text-muted">Bank Name</label>
                                                             <input
                                                                 type="text"
                                                                 value={bankName}
@@ -1345,7 +1344,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                             />
                                                         </div>
                                                         <div>
-                                                            <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Account Name</label>
+                                                            <label className="block text-[13px] font-bold mb-1 text-muted">Account Name</label>
                                                             <input
                                                                 type="text"
                                                                 value={accountName}
@@ -1356,7 +1355,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                             />
                                                         </div>
                                                         <div>
-                                                            <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Account Number</label>
+                                                            <label className="block text-[13px] font-bold mb-1 text-muted">Account Number</label>
                                                             <input
                                                                 type="text"
                                                                 value={accountNumber}
@@ -1383,11 +1382,11 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         {/* Services-Specific Fields */}
                                         {contentType === 'services' && (
                                             <div className="flex flex-col gap-3.5 p-4 rounded-2xl bg-black/[0.01]  border border-black/[0.05]  shadow-sm animate-fadeIn">
-                                                <label className="block text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <label className="block text-[13px] font-bold text-muted">
                                                     🛠️ Service Details
                                                 </label>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Service Name *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Service Name *</label>
                                                     <input
                                                         type="text"
                                                         value={serviceName}
@@ -1400,7 +1399,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Category</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Category</label>
                                                         <PostFormSelect
                                                             value={serviceCategory}
                                                             onChange={(v) => setServiceCategory(v)}
@@ -1417,7 +1416,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Availability</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Availability</label>
                                                         <PostFormSelect
                                                             value={serviceAvailability}
                                                             onChange={(v) => setServiceAvailability(v)}
@@ -1432,7 +1431,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Rate (₦)</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Rate (₦)</label>
                                                         <input
                                                             type="number"
                                                             value={serviceRate}
@@ -1444,7 +1443,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Rate Type</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Rate Type</label>
                                                         <PostFormSelect
                                                             value={serviceRateType}
                                                             onChange={(v) => setServiceRateType(v)}
@@ -1458,7 +1457,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Service Area</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Service Area</label>
                                                     <input
                                                         type="text"
                                                         value={serviceArea}
@@ -1469,7 +1468,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Contact Details *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Contact Details *</label>
                                                     <input
                                                         type="text"
                                                         value={contactDetails}
@@ -1486,11 +1485,11 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         {/* Job-Specific Fields */}
                                         {contentType === 'job' && (
                                             <div className="flex flex-col gap-3.5 p-4 rounded-2xl bg-black/[0.01]  border border-black/[0.05]  shadow-sm animate-fadeIn">
-                                                <label className="block text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <label className="block text-[13px] font-bold text-muted">
                                                     💼 Job Details
                                                 </label>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Job Title *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Job Title *</label>
                                                     <input
                                                         type="text"
                                                         value={jobTitle}
@@ -1503,7 +1502,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Job Type</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Job Type</label>
                                                         <PostFormSelect
                                                             value={jobType}
                                                             onChange={(v) => setJobType(v)}
@@ -1518,7 +1517,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Work Mode</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Work Mode</label>
                                                         <PostFormSelect
                                                             value={workMode}
                                                             onChange={(v) => setWorkMode(v)}
@@ -1532,7 +1531,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Salary / Compensation</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Salary / Compensation</label>
                                                     <input
                                                         type="text"
                                                         value={salary}
@@ -1543,7 +1542,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Requirements / Key Skills</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Requirements / Key Skills</label>
                                                     <textarea
                                                         value={jobRequirements}
                                                         onChange={(e) => setJobRequirements(e.target.value)}
@@ -1554,7 +1553,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Contact / Apply details *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Contact / Apply details *</label>
                                                     <input
                                                         type="text"
                                                         value={contactDetails}
@@ -1575,7 +1574,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     🚨 Incident / Threat Log Details
                                                 </label>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Hazard / Incident Type</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Hazard / Incident Type</label>
                                                     <PostFormSelect
                                                         value={hazardType}
                                                         onChange={(v) => setHazardType(v)}
@@ -1592,7 +1591,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Time of Incident</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Time of Incident</label>
                                                         <input
                                                             type="text"
                                                             value={incidentTime}
@@ -1603,7 +1602,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Urgency Level</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Urgency Level</label>
                                                         <PostFormSelect
                                                             value={priority}
                                                             onChange={(v) => setPriority(v as any)}
@@ -1617,7 +1616,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Location / Nearby Landmark *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Location / Nearby Landmark *</label>
                                                     <input
                                                         type="text"
                                                         value={incidentLocation}
@@ -1629,7 +1628,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Recommended Precautions / Actions</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Recommended Precautions / Actions</label>
                                                     <input
                                                         type="text"
                                                         value={recommendedAction}
@@ -1650,7 +1649,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                 </label>
                                                 <div className="flex gap-2">
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Alert Type</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Alert Type</label>
                                                         <PostFormSelect
                                                             value={alertType}
                                                             onChange={(v) => setAlertType(v)}
@@ -1665,7 +1664,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Urgency Level</label>
+                                                        <label className="block text-[13px] font-bold mb-1 text-muted">Urgency Level</label>
                                                         <PostFormSelect
                                                             value={priority}
                                                             onChange={(v) => setPriority(v as any)}
@@ -1678,7 +1677,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Affected Area *</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Affected Area *</label>
                                                     <input
                                                         type="text"
                                                         value={affectedArea}
@@ -1690,7 +1689,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[13px] font-bold mb-1" style={{ color: 'var(--neu-text-muted)' }}>Recommended Precautions</label>
+                                                    <label className="block text-[13px] font-bold mb-1 text-muted">Recommended Precautions</label>
                                                     <input
                                                         type="text"
                                                         value={recommendedPrecautions}
@@ -1706,7 +1705,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
                                         {/* Upload Progress Bar */}
                                         {uploadProgress > 0 && uploadProgress < 100 && (
                                             <div className="space-y-1.5">
-                                                <div className="flex justify-between text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <div className="flex justify-between text-xs text-muted">
                                                     <span>Uploading media...</span>
                                                     <span>{uploadProgress}%</span>
                                                 </div>
@@ -1722,7 +1721,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
 
                                     {/* Footer: only posts with extra fields keep Share at the bottom, after those fields. */}
                                     {shareInBox ? null : (
-                                        <div className="p-3 px-6 pb-5 flex items-center justify-end border-t border-black/[0.04]  shrink-0 bg-white/95  backdrop-blur-md">
+                                        <div className="p-3 px-6 pb-5 flex items-center justify-end border-t border-line  shrink-0 bg-white/95  backdrop-blur-md">
                                             {shareButton}
                                         </div>
                                     )}

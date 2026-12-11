@@ -30,10 +30,10 @@ export function LiveTrackingPageHero({ session, wsConnected, queuedCount, isOnli
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-bold text-brand-red">Live tracking</p>
-          <h1 className="mt-1 text-lg font-extrabold leading-snug" style={{ color: 'var(--neu-text)' }}>
+          <h1 className="mt-1 text-lg font-extrabold leading-snug text-navy">
             {live ? 'Session active — guardians can follow you' : 'High-risk continuous location sharing'}
           </h1>
-          <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
             {live && session
               ? `${emergencyTypeLabel(session.emergencyType)} · ping every ${session.intervalSeconds}s${
                   session.status === 'lost_signal' ? ' · signal lost' : ''

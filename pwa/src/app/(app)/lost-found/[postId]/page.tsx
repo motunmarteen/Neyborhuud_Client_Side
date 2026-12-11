@@ -120,7 +120,7 @@ export default function LostFoundItemPage() {
         {/* Real actions (they were placeholders that did nothing, owner review 2026-12-02). */}
         <PostCard
           post={post}
-          onLike={() => cardActions.like(post)}
+          onLike={(next) => cardActions.like(post, next)}
           onHelpful={() => cardActions.helpful(post)}
           onSave={(next) => cardActions.save(post, next)}
           onComment={() => router.push(`/feed?post=${postId}`)}

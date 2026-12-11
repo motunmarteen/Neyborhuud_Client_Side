@@ -9904,3 +9904,51 @@ html[data-celebrate] body {
 @media (prefers-reduced-motion: reduce) {
   .nh-new-pill, .nh-new-post > article, .nh-new-post::after { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   OLD CLASSES → DESIGN KIT (owner 2026-12-11: "pages not in line with our design kit").
+   Many screens still use the older soft-shadow (neumorphic) and glass classes. Rather than leave
+   them looking raised and grey, every one now draws the kit's look: white cards with one soft
+   shadow, a pale well (#F1F4F8) for inputs and insets, a navy scrim, and line-coloured dividers.
+   New code uses components/ui (Card, Chip, AppBottomSheet) instead of these classes.
+   ═══════════════════════════════════════════════════════ */
+.neumorphic,
+.neumorphic-btn,
+.neu-card,
+.neu-card-raised,
+.neu-card-sm,
+.neu-modal {
+  background: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 10px rgba(29, 36, 51, 0.06);
+}
+.neu-modal { box-shadow: 0 20px 50px rgba(29, 36, 51, 0.18); }
+.neu-nav { background: #FFFFFF; box-shadow: 0 6px 18px rgba(29, 36, 51, 0.12); }
+.neumorphic-inset,
+.neu-socket {
+  background: #F1F4F8;
+  box-shadow: none;
+}
+.neu-input {
+  background: #F1F4F8;
+  color: #1D2433;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.neu-input:focus,
+.neu-input:focus-within {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(0, 184, 46, 0.35);
+}
+input.neu-input:focus,
+textarea.neu-input:focus { border-bottom: 1px solid transparent !important; }
+.neu-input:focus-within::after { display: none; }
+.neu-input::placeholder { color: #5B6478; }
+.mod-modal {
+  background: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 20px 50px rgba(29, 36, 51, 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.mod-divider { background: #DDE3EC; }

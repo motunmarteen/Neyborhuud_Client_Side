@@ -48,21 +48,21 @@ export default function StreakCard({
             🔥
           </div>
           <div>
-            <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--neu-text)" }}>
+            <p className="text-2xl font-extrabold tabular-nums text-navy">
               {streak}
               <span className="ml-1 text-base font-semibold text-brand-green-dark">
                 day{streak !== 1 ? "s" : ""} in a row
               </span>
             </p>
-            <p className="text-xs text-[var(--neu-text-muted)]">{status}</p>
+            <p className="text-xs text-muted">{status}</p>
           </div>
         </div>
 
         {hasNext ? (
           <div className="text-right">
-            <p className="text-xs text-[var(--neu-text-muted)]">Day {nextMilestone} bonus</p>
+            <p className="text-xs text-muted">Day {nextMilestone} bonus</p>
             <p className="text-sm font-bold text-primary">+{nextReward} 🪙</p>
-            <p className="text-[11px] text-[var(--neu-text-muted)]">
+            <p className="text-[11px] text-muted">
               {daysLeft} day{daysLeft !== 1 ? "s" : ""} away
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function StreakCard({
 
       {hasNext ? (
         <div className="mb-4">
-          <div className="mb-1 flex justify-between text-[10px] text-[var(--neu-text-muted)]">
+          <div className="mb-1 flex justify-between text-[10px] text-muted">
             <span>Day {streak}</span>
             <span>Day {nextMilestone}</span>
           </div>
@@ -84,7 +84,7 @@ export default function StreakCard({
         </div>
       ) : null}
 
-      <p className="mb-3 text-[11px] text-[var(--neu-text-muted)]">
+      <p className="mb-3 text-[11px] text-muted">
         Every check-in pays 10 HuudCredit. Days 7, 14, 21… and every 30th day pay extra.
         {lastCheckIn ? (
           <>

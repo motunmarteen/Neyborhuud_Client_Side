@@ -80,7 +80,7 @@ export function BoostModal({
       ariaLabel={`Boost ${type}`}
       zIndexClass="z-50"
       alignClass="items-end justify-center sm:items-center"
-      backdropClassName="bg-black/70 backdrop-blur-sm"
+      backdropClassName="bg-[rgba(29,36,51,0.38)]"
       panelClassName="w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
       handleClassName="pt-2 pb-0"
     >
@@ -127,8 +127,8 @@ export function BoostModal({
           {done ? (
             <div className="py-4 text-center">
               <div className="mb-3 text-5xl animate-bounce">🚀</div>
-              <h3 className="text-lg font-black text-[var(--neu-text-muted)]">Boost Active!</h3>
-              <p className="mt-1 text-sm text-[var(--neu-text-muted)]">
+              <h3 className="text-lg font-black text-muted">Boost Active!</h3>
+              <p className="mt-1 text-sm text-muted">
                 <span className="font-bold text-amber-600">🪙 {selectedOpt.coins.toLocaleString()} HuudCredit</span> deducted.
                 Your {type} is now featured for{" "}
                 <strong>{selectedDays} {selectedDays === 1 ? "day" : "days"}</strong>.
@@ -155,12 +155,12 @@ export function BoostModal({
 
               {/* Boost perks */}
               <div className="mb-4 rounded-2xl bg-brand-surface px-4 py-3">
-                <p className="mb-2 text-[13px] font-bold text-[var(--neu-text-muted)]">
+                <p className="mb-2 text-[13px] font-bold text-muted">
                   What you get
                 </p>
                 <ul className="space-y-1">
                   {perks.map((perk) => (
-                    <li key={perk} className="flex items-center gap-2 text-sm text-[var(--neu-text-muted)]">
+                    <li key={perk} className="flex items-center gap-2 text-sm text-muted">
                       {perk}
                     </li>
                   ))}
@@ -168,7 +168,7 @@ export function BoostModal({
               </div>
 
               {/* Duration options */}
-              <p className="mb-3 text-[13px] font-bold text-[var(--neu-text-muted)]">
+              <p className="mb-3 text-[13px] font-bold text-muted">
                 Choose duration
               </p>
               <div className={`grid gap-3 mb-5 ${options.length <= 2 ? "grid-cols-2" : "grid-cols-2"}`}>
@@ -184,8 +184,8 @@ export function BoostModal({
                         ${isSelected
                           ? `border-current bg-gradient-to-br ${meta.gradient} text-white shadow-lg`
                           : affordable
-                            ? "border-black/[0.08] bg-white text-[var(--neu-text-muted)] hover:border-black/[0.08] hover:bg-brand-surface"
-                            : "border-black/[0.08] bg-brand-surface text-[var(--neu-text-muted)] cursor-not-allowed"
+                            ? "border-line bg-white text-muted hover:border-black/[0.08] hover:bg-brand-surface"
+                            : "border-line bg-brand-surface text-muted cursor-not-allowed"
                         }`}
                     >
                       {opt.badge && (
@@ -194,7 +194,7 @@ export function BoostModal({
                         </span>
                       )}
                       <span className="text-base font-black">{opt.label}</span>
-                      <span className={`mt-0.5 text-xs ${isSelected ? "opacity-80" : "text-[var(--neu-text-muted)]"}`}>
+                      <span className={`mt-0.5 text-xs ${isSelected ? "opacity-80" : "text-muted"}`}>
                         🪙 {opt.coins.toLocaleString()} coins
                       </span>
                     </button>

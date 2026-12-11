@@ -22,10 +22,10 @@ export function NewsArticleRow({ article }: NewsArticleRowProps) {
       href={article.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-white  border border-black/[0.06]  hover:border-black/[0.12]  shadow-sm hover:shadow transition-all active:scale-[0.99]"
+      className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-white  border border-line  hover:border-black/[0.12]  shadow-sm hover:shadow transition-all active:scale-[0.99]"
     >
       {article.imageUrl ? (
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100 ">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-background ">
           <Image
             src={article.imageUrl}
             alt=""
@@ -45,28 +45,28 @@ export function NewsArticleRow({ article }: NewsArticleRowProps) {
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 mb-1">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[13px] font-bold bg-slate-100  text-slate-700  border border-black/[0.04] ">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[13px] font-bold bg-background  text-navy  border border-line ">
             {article.sourceName}
           </span>
           {date ? (
-            <span className="text-[11px] font-medium text-slate-400 ">
+            <span className="text-[11px] font-medium text-muted ">
               {date}
             </span>
           ) : null}
         </div>
 
-        <p className="line-clamp-2 text-sm font-extrabold leading-snug text-slate-900  group-hover:text-[#00B82E] transition-colors">
+        <p className="line-clamp-2 text-sm font-extrabold leading-snug text-navy  group-hover:text-[#00B82E] transition-colors">
           {article.title}
         </p>
 
         {article.description ? (
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500 ">
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted ">
             {article.description}
           </p>
         ) : null}
       </div>
 
-      <div className="shrink-0 p-1 rounded-lg text-slate-400 group-hover:text-[#00B82E] transition-colors">
+      <div className="shrink-0 p-1 rounded-lg text-muted group-hover:text-[#00B82E] transition-colors">
         <ExternalLink size={16} />
       </div>
     </a>

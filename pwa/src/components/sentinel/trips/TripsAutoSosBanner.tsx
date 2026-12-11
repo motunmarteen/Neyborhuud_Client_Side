@@ -15,7 +15,7 @@ export function TripsAutoSosBanner({ onCheckIn }: TripsAutoSosBannerProps) {
         </span>
         <p className="text-sm font-bold text-brand-red">SOS activated automatically</p>
       </div>
-      <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="mt-2 text-xs leading-relaxed text-muted">
         A silent SOS was triggered after multiple missed check-ins. Your guardians receive trip details and your last
         known location. Check in if you are safe.
       </p>

@@ -30,11 +30,11 @@ export function ProductEngagement({
       // User not authenticated
       return;
     }
-    toggleLike();
+    toggleLike(!isLiked);
   };
 
   return (
-    <div className="flex items-center gap-4 border-t border-black/[0.08] pt-4">
+    <div className="flex items-center gap-4 border-t border-line pt-4">
       {/* Like Button */}
       <button
         onClick={handleLikeClick}
@@ -46,7 +46,7 @@ export function ProductEngagement({
           className={`w-6 h-6 transition-all ${
             isLiked
               ? "text-brand-red fill-current scale-110"
-              : "text-[var(--neu-text-muted)] group-hover:text-brand-red group-hover:scale-110"
+              : "text-muted group-hover:text-brand-red group-hover:scale-110"
           }`}
           fill={isLiked ? "currentColor" : "none"}
           viewBox="0 0 24 24"
@@ -59,7 +59,7 @@ export function ProductEngagement({
             d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
           />
         </svg>
-        <span className={isLiked ? "text-brand-red font-semibold" : "text-[var(--neu-text-muted)]"}>
+        <span className={isLiked ? "text-brand-red font-semibold" : "text-muted"}>
           {likesCount > 0 ? likesCount : "Like"}
         </span>
       </button>
@@ -71,7 +71,7 @@ export function ProductEngagement({
         aria-label="View comments"
       >
         <svg
-          className="w-6 h-6 text-[var(--neu-text-muted)] group-hover:text-brand-blue transition-colors"
+          className="w-6 h-6 text-muted group-hover:text-brand-blue transition-colors"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -83,7 +83,7 @@ export function ProductEngagement({
             d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
           />
         </svg>
-        <span className="text-[var(--neu-text-muted)]">
+        <span className="text-muted">
           {commentsCount > 0 ? commentsCount : "Comment"}
         </span>
       </button>

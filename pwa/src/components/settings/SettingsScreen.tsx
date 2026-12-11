@@ -816,7 +816,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                 ) : null}
                 <input
                   type="text"
-                  className="mb-3 w-full rounded-2xl border border-gray-100 bg-white px-4 py-3 text-sm shadow-[0_2px_8px_rgba(0,0,0,0.01)] focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="mb-3 w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm shadow-[0_2px_8px_rgba(0,0,0,0.01)] focus:outline-none focus:ring-2 focus:ring-slate-900/10"
                   placeholder="new_handle"
                   autoComplete="username"
                   value={newUsernameDraft}
@@ -855,7 +855,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                   {usernameSaving ? 'Saving…' : 'Update username'}
                 </button>
                 {usernameTimeline.length > 0 ? (
-                  <div className="mt-4 border-t border-gray-100 pt-4">
+                  <div className="mt-4 border-t border-line pt-4">
                     <p className="text-[13px] font-bold text-muted mb-2">
                       Handle timeline
                     </p>
@@ -889,14 +889,14 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                     Your username is the referral code on this app. Friends who sign up from your link
                     attach you as inviter. You both get 50 HuudCredit once they help a neybor or finish a deal.
                   </p>
-                  <div className="mb-3 break-all rounded-2xl border border-transparent bg-background px-3 py-2 text-[11px] font-mono text-gray-700">
+                  <div className="mb-3 break-all rounded-2xl border border-transparent bg-background px-3 py-2 text-[11px] font-mono text-navy">
                     {typeof window !== 'undefined'
                       ? `${window.location.origin}/signup?ref=${encodeURIComponent(String(user.username))}`
                       : `/signup?ref=${encodeURIComponent(String(user.username))}`}
                   </div>
                   <button
                     type="button"
-                    className="w-full rounded-full border border-gray-200 bg-white hover:bg-gray-50 py-2 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(0,0,0,0.01)] transition-all duration-200"
+                    className="w-full rounded-full border border-line bg-white hover:bg-background py-2 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(0,0,0,0.01)] transition-all duration-200"
                     onClick={() => {
                       const url = `${window.location.origin}/signup?ref=${encodeURIComponent(String(user.username))}`;
                       void navigator.clipboard.writeText(url);
@@ -920,7 +920,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                   type="button"
                   disabled={accountActionLoading !== null}
                   onClick={() => void handleExportMyData()}
-                  className="flex w-full items-center gap-3 py-3 text-left text-gray-700 hover:text-brand-green-dark transition-colors disabled:opacity-50"
+                  className="flex w-full items-center gap-3 py-3 text-left text-navy hover:text-brand-green-dark transition-colors disabled:opacity-50"
                 >
                   <span className="material-symbols-outlined" aria-hidden="true">download</span>
                   <span className="text-sm font-bold">
@@ -945,7 +945,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
           {activeTab === 'privacy' ? (
             <div className="space-y-6">
               <Section title="Who can see your profile" description="Private: only your name and photo show. Friends: people you follow who follow you back.">
-                <div className="flex gap-1 rounded-full p-1 bg-gray-50 border border-gray-100">
+                <div className="flex gap-1 rounded-full p-1 bg-background border border-line">
                   {[
                     { value: 'public', label: 'Public' },
                     { value: 'friends', label: 'Friends' },
@@ -1016,7 +1016,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                       const dpActive = dp?.granted === true;
                       const dpGrantedAtLabel = formatConsentGrantedAt(dp);
                       return (
-                        <div className="mb-2 border-b border-gray-100 py-3">
+                        <div className="mb-2 border-b border-line py-3">
                           <p className="text-sm font-bold text-navy">Essential data processing</p>
                           <p className="mt-1 text-[10px] text-muted">
                             {dpActive
@@ -1057,7 +1057,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                       label="Trusted partners"
                       description="Limited sharing where described in the Privacy Policy"
                     />
-                    <div className="mt-4 border-t border-gray-100 pt-3">
+                    <div className="mt-4 border-t border-line pt-3">
                       <button
                         type="button"
                         className="flex items-center gap-2 text-xs font-bold text-brand-green-dark"
@@ -1080,7 +1080,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                             <p className="text-[10px] text-muted">No access events recorded yet.</p>
                           ) : (
                             accessLogEntries.map((row) => (
-                              <div key={row.id} className="rounded-lg bg-gray-50 px-3 py-2 text-[10px]">
+                              <div key={row.id} className="rounded-lg bg-background px-3 py-2 text-[10px]">
                                 <span className="font-bold text-navy">{row.accessType}</span>
                                 {row.reason && <span className="text-muted"> — {row.reason}</span>}
                                 <div className="mt-0.5 text-muted">
@@ -1120,7 +1120,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                         setLanguage(lang);
                         toast.success(t('settings.languageSaved'));
                       }}
-                      className="flex w-full items-center justify-between rounded-2xl border border-gray-100 bg-white px-4 py-4 text-sm font-bold text-navy hover:bg-gray-50 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.01)]"
+                      className="flex w-full items-center justify-between rounded-2xl border border-line bg-white px-4 py-4 text-sm font-bold text-navy hover:bg-background transition-all shadow-[0_2px_8px_rgba(0,0,0,0.01)]"
                     >
                       <span className="inline-flex items-center gap-3">
                         <span className="text-base">{lang === 'en' ? '🇬🇧' : '🇳🇬'}</span>
@@ -1146,7 +1146,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                       className={`flex-1 rounded-xl py-2.5 text-sm font-bold capitalize transition-all ${
                         textSize === size
                           ? 'bg-navy text-white'
-                          : 'border border-gray-100 bg-white text-muted hover:text-navy'
+                          : 'border border-line bg-white text-muted hover:text-navy'
                       }`}
                     >
                       {size}
@@ -1167,7 +1167,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
           {activeTab === 'posts' ? (
             <div className="space-y-6">
               <Section title="New posts start with" description="What a new post is set to before you change it.">
-                <div className="border-b border-gray-100 py-4">
+                <div className="border-b border-line py-4">
                   <label className="block text-sm font-bold text-navy mb-2">
                     Default Language
                   </label>
@@ -1183,7 +1183,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                   </select>
                 </div>
 
-                <div className="border-b border-gray-100 py-4">
+                <div className="border-b border-line py-4">
                   <label className="block text-sm font-bold text-navy mb-2">
                     Default Visibility
                   </label>
@@ -1198,7 +1198,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                   </select>
                 </div>
 
-                <div className="border-b border-gray-100 py-4">
+                <div className="border-b border-line py-4">
                   <label className="block text-sm font-bold text-navy mb-2">
                     Default Priority (General Posts)
                   </label>

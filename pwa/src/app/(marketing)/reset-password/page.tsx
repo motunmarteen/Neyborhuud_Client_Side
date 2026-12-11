@@ -144,7 +144,7 @@ function ResetPasswordContent() {
                     />
                     <PasswordStrengthMeter password={password} showChecklist={false} />
                     {!isPassValid && password.length > 0 ? (
-                        <p className="px-1 text-[10px] text-[var(--neu-text-muted)]">{policy.message}</p>
+                        <p className="px-1 text-[10px] text-muted">{policy.message}</p>
                     ) : null}
                     <PremiumInput
                         label={t('auth.reset.confirm')}

@@ -12,6 +12,8 @@ import Image from "next/image";
 import { formatTimeAgo } from "@/utils/timeAgo";
 import { useEventComments, useEventCommentMutations } from "@/hooks/useEvents";
 import type { Comment } from "@/types/api";
+import { contentService } from "@/services/content.service";
+import { CommentLikeButton } from "@/components/feed/CommentLikeButton";
 
 interface EventCommentsProps {
   eventId: string;
@@ -46,9 +48,9 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
   };
 
   return (
-    <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-      <h2 className="text-sm font-black tracking-wide text-slate-900">
-        Discussion {total > 0 && <span className="tabular-nums opacity-60">({total})</span>}
+    <div className="rounded-[22px] bg-white p-5 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+      <h2 className="font-heading text-[17px] font-extrabold text-navy">
+        Comments{total > 0 && <span className="ml-1 text-[15px] font-bold text-muted tabular-nums">({total})</span>}
       </h2>
 
       {/* Composer — unified pill */}
@@ -61,7 +63,7 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
                 type="button"
                 onClick={() => insertEmoji(emoji)}
                 disabled={addComment.isPending}
-                className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[16px] leading-none transition-transform hover:bg-black/5 active:scale-90 disabled:opacity-50"
+                className="flex-shrink-0 rounded-full px-1.5 py-0.5 text-[16px] leading-none transition-transform hover:bg-background active:scale-90 disabled:opacity-50"
                 aria-label={`Add ${emoji}`}
               >
                 {emoji}
@@ -69,7 +71,7 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
             ))}
           </div>
 
-          <div className="flex items-end gap-2 rounded-[24px] border border-black/[0.06] bg-black/[0.03] px-2 py-1 transition-all focus-within:border-black/10   ">
+          <div className="flex items-end gap-2 rounded-[24px] border border-line bg-background px-2 py-1 transition-all focus-within:border-primary/40">
             <textarea
               ref={textareaRef}
               value={body}
@@ -84,7 +86,7 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
               aria-label="Add a comment"
               rows={1}
               maxLength={2000}
-              className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-[var(--neu-text)] placeholder:text-[var(--neu-text-muted)] focus:outline-none focus:ring-0"
+              className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-navy placeholder:text-muted focus:outline-none focus:ring-0"
               onInput={(e) => {
                 const t = e.target as HTMLTextAreaElement;
                 t.style.height = "auto";
@@ -107,8 +109,8 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
           </div>
         </form>
       ) : (
-        <div className="mt-3 rounded-xl border border-black/5 bg-black/[0.03] p-4 text-center text-[13px] text-[var(--neu-text-muted)]  ">
-          Log in to join the discussion.
+        <div className="mt-3 rounded-2xl bg-background p-4 text-center text-[13px] text-muted">
+          Sign in to join the conversation.
         </div>
       )}
 
@@ -119,12 +121,13 @@ export function EventComments({ eventId, organizerId, currentUserId }: EventComm
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
           </div>
         ) : comments.length === 0 ? (
-          <div className="py-10 text-center text-[var(--neu-text-muted)]">
-            <span className="material-symbols-outlined text-3xl opacity-40">celebration</span>
-            <p className="mt-2 text-sm">No comments yet — start the conversation.</p>
+          <div className="py-10 text-center text-muted">
+            <span className="material-symbols-outlined text-3xl text-brand-green-dark opacity-60" aria-hidden>celebration</span>
+            <p className="mt-2 text-[15px] font-bold text-navy">No comments yet</p>
+            <p className="text-sm text-muted">Be the first to say something.</p>
           </div>
         ) : (
-          <div className="divide-y divide-black/[0.04] ">
+          <div className="divide-y divide-line ">
             {comments.map((comment) => (
               <EventCommentItem
                 key={comment.id || comment._id}
@@ -168,88 +171,57 @@ function EventCommentItem({
 
   return (
     <div className="flex gap-2.5 py-2">
-      {/* Avatar — feed-aligned */}
       <Link href={`/profile/${username}`} className="flex-shrink-0">
-        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-white/60 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]   ">
-          {avatar ? (
-            <Image src={avatar} alt={username} width={40} height={40} className="h-full w-full object-cover" />
-          ) : (
-            <span className="text-[15px] font-bold text-[#5B6478] ">
-              {username[0]?.toUpperCase()}
-            </span>
-          )}
+        <div className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-green-soft font-heading text-[15px] font-extrabold text-brand-green-dark">
+          <span aria-hidden>{displayName.charAt(0).toUpperCase()}</span>
+          {avatar ? <Image src={avatar} alt="" fill sizes="40px" className="object-cover" /> : null}
         </div>
       </Link>
 
-      {/* Content */}
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            {/* Bubble (Facebook style) */}
-            <div className="inline-block max-w-full rounded-[18px] bg-black/[0.045] px-3.5 py-2 ">
-              <Link
-                href={`/profile/${username}`}
-                className="mr-1.5 text-[14px] font-semibold leading-[1.45] text-[#050505] hover:underline "
-              >
-                {displayName}
-              </Link>
-              {isOrganizer && (
-                <span className="mr-1.5 inline-flex items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-px align-middle text-[10px] font-bold text-primary">
-                  <span className="material-symbols-outlined text-[12px]">verified</span>
-                  Organizer
-                </span>
-              )}
-              <span className="text-[12px] font-normal text-[#5B6478] ">@{username}</span>
-              <span className="ml-1.5 whitespace-pre-wrap break-words text-[14px] font-normal leading-[1.45] text-[#050505] ">
-                {comment.body}
-              </span>
+            <div className="inline-block max-w-full rounded-[18px] bg-background px-3.5 py-2">
+              <p className="flex min-w-0 items-center gap-1 text-[14px] leading-5">
+                <Link href={`/profile/${username}`} className="min-w-0 truncate font-extrabold text-navy hover:underline">
+                  {displayName}
+                </Link>
+                {isOrganizer && (
+                  <span className="shrink-0 rounded-full bg-green-soft px-2 py-px text-[11px] font-bold text-brand-green-dark">Organiser</span>
+                )}
+                <span className="min-w-0 truncate text-[13px] text-muted">@{username}</span>
+              </p>
+              <p className="whitespace-pre-wrap break-words text-[14px] leading-[1.45] text-navy">{comment.body}</p>
             </div>
 
-            {/* Media */}
             {comment.mediaUrls && comment.mediaUrls.length > 0 && (
               <div className="mt-2 grid w-full grid-cols-2 gap-0.5 overflow-hidden rounded-xl">
                 {comment.mediaUrls.map((url, idx) => (
-                  <div
-                    key={idx}
-                    className={`${comment.mediaUrls?.length === 1 ? "col-span-2" : ""} relative aspect-square`}
-                  >
-                    <Image
-                      src={url}
-                      alt={`Attachment ${idx + 1}`}
-                      fill
-                      sizes="50vw"
-                      className="cursor-zoom-in object-cover transition-all hover:brightness-90"
-                    />
+                  <div key={idx} className={`${comment.mediaUrls?.length === 1 ? "col-span-2" : ""} relative aspect-square`}>
+                    <Image src={url} alt={`Attachment ${idx + 1}`} fill sizes="50vw" className="object-cover" />
                   </div>
                 ))}
               </div>
             )}
 
-            {/* Micro action row */}
-            <div className="mt-1 flex items-center gap-4 pl-1 text-[12px] font-bold text-[#5B6478] ">
-              <button type="button" className="transition-colors hover:text-[#050505] ">
-                Like
-              </button>
-              <span className="font-normal">{formatTimeAgo(comment.createdAt)}</span>
+            <div className="mt-1 flex items-center gap-4 pl-1 text-[12px] text-muted">
+              <span>{formatTimeAgo(comment.createdAt)}</span>
               {isOwner && (
-                <button
-                  type="button"
-                  onClick={() => onDelete(commentId)}
-                  className="transition-colors hover:text-brand-red"
-                >
+                <button type="button" onClick={() => onDelete(commentId)} className="font-bold transition-colors hover:text-brand-red">
                   Delete
                 </button>
               )}
             </div>
           </div>
 
-          {/* Right-edge heart (Instagram style) */}
-          <div className="mt-1 flex flex-shrink-0 flex-col items-center gap-0.5 pr-0.5 text-[#5B6478] ">
-            <span className="material-symbols-outlined text-[17px]">favorite</span>
-            {likesCount > 0 && (
-              <span className="text-[11px] font-semibold leading-none tabular-nums">{likesCount}</span>
-            )}
-          </div>
+          {commentId ? (
+            <CommentLikeButton
+              liked={!!comment.isLiked}
+              count={Number(likesCount) || 0}
+              disabled={!currentUserId}
+              send={(next) => (next ? contentService.likeComment(commentId) : contentService.unlikeComment(commentId))}
+            />
+          ) : null}
         </div>
       </div>
     </div>

@@ -93,9 +93,9 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
         };
       default:
         return {
-          bg: 'bg-slate-50 border-slate-200 text-slate-900',
+          bg: 'bg-background border-line text-navy',
           desc: 'Initial Verification',
-          iconColor: 'text-slate-600',
+          iconColor: 'text-muted',
         };
     }
   };
@@ -104,32 +104,32 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-md animate-fade-in select-none"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[rgba(29,36,51,0.38)] animate-fade-in select-none"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md bg-white text-slate-900 rounded-t-[32px] sm:rounded-3xl border border-black/[0.08] p-5 sm:p-6 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full sm:max-w-md bg-white text-navy rounded-t-[32px] sm:rounded-3xl border border-line p-5 sm:p-6 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── Header ── */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-black/[0.06]">
+        <div className="flex items-center justify-between pb-3.5 border-b border-line">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-[#00B82E] border border-emerald-100 shadow-2xs">
               <Users size={20} strokeWidth={2.4} />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h2 className="text-base font-extrabold text-slate-900">Who is in my Huud?</h2>
+                <h2 className="text-base font-extrabold text-navy">Who is in my Huud?</h2>
                 <button
                   type="button"
                   onClick={() => setShowEli5(!showEli5)}
-                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="text-muted hover:text-slate-600 cursor-pointer"
                   aria-label="Explain Like I'm 5"
                 >
                   <HelpCircle size={14} />
                 </button>
               </div>
-              <p className="text-[11px] font-medium text-slate-500">
+              <p className="text-[11px] font-medium text-muted">
                 {data ? `${data.communityName} · ${data.lga}` : 'Your area'}
               </p>
             </div>
@@ -137,7 +137,7 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-muted hover:bg-slate-200 hover:text-navy transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X size={16} strokeWidth={2.4} />
@@ -185,19 +185,19 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
                   {Math.round((data.verificationRatio ?? 0) * 100)}% Verified
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 mt-0.5">{shield.desc}</p>
+              <p className="text-[11px] text-muted mt-0.5">{shield.desc}</p>
             </div>
           </div>
         </div>
 
         {/* ── Density Metric Tiles (BC.Game Game Card Grid) ── */}
         <div className="grid grid-cols-2 gap-2.5 my-4">
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 shadow-2xs">
+          <div className="p-3.5 rounded-2xl bg-background border border-slate-200/70 shadow-2xs">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[13px] font-bold text-slate-500">Residents</span>
+              <span className="text-[13px] font-bold text-muted">Residents</span>
               <Users size={16} className="text-blue-600" />
             </div>
-            <p className="text-xl font-extrabold text-slate-900">
+            <p className="text-xl font-extrabold text-navy">
               {data.counts.verifiedResidents ?? 0}
             </p>
             <p className="text-[10px] font-semibold text-emerald-700 mt-0.5">
@@ -205,38 +205,38 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 shadow-2xs">
+          <div className="p-3.5 rounded-2xl bg-background border border-slate-200/70 shadow-2xs">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[13px] font-bold text-slate-500">Buildings</span>
+              <span className="text-[13px] font-bold text-muted">Buildings</span>
               <Building2 size={16} className="text-purple-600" />
             </div>
-            <p className="text-xl font-extrabold text-slate-900">
+            <p className="text-xl font-extrabold text-navy">
               {data.counts.verifiedBuildings ?? 0}
             </p>
-            <p className="text-[10px] font-semibold text-slate-500 mt-0.5">
+            <p className="text-[10px] font-semibold text-muted mt-0.5">
               NIPOST NDAPS Anchored
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 shadow-2xs">
+          <div className="p-3.5 rounded-2xl bg-background border border-slate-200/70 shadow-2xs">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[13px] font-bold text-slate-500">Local Businesses</span>
+              <span className="text-[13px] font-bold text-muted">Local Businesses</span>
               <Store size={16} className="text-amber-600" />
             </div>
-            <p className="text-xl font-extrabold text-slate-900">
+            <p className="text-xl font-extrabold text-navy">
               {data.counts.verifiedBusinesses ?? 0}
             </p>
-            <p className="text-[10px] font-semibold text-slate-500 mt-0.5">
+            <p className="text-[10px] font-semibold text-muted mt-0.5">
               Estate Registered
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 shadow-2xs">
+          <div className="p-3.5 rounded-2xl bg-background border border-slate-200/70 shadow-2xs">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[13px] font-bold text-slate-500">Huud Watchers</span>
+              <span className="text-[13px] font-bold text-muted">Huud Watchers</span>
               <Eye size={16} className="text-emerald-600" />
             </div>
-            <p className="text-xl font-extrabold text-slate-900">
+            <p className="text-xl font-extrabold text-navy">
               {data.counts.activeWatchers ?? 0}
             </p>
             <p className="text-[10px] font-semibold text-emerald-700 mt-0.5">
@@ -253,7 +253,7 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
               Security Patrol: {data.counts.securityPersonnel ?? 0} Guards
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-navy">
             <Activity size={14} className="text-rose-500" />
             <span>Medics: {data.counts.medicalResponders ?? 0}</span>
           </div>
@@ -263,9 +263,9 @@ export function WhoIsInMyHuudDrawer({ isOpen, onClose }: WhoIsInMyHuudDrawerProp
         )}
 
         {/* ── Privacy Guarantee Footer ── */}
-        <div className="mt-auto pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] text-slate-500">
+        <div className="mt-auto pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] text-muted">
           <span className="flex items-center gap-1.5 font-medium">
-            <Lock size={12} className="text-slate-400" />
+            <Lock size={12} className="text-muted" />
             Differential Privacy Active
           </span>
           <span className="font-mono text-emerald-700 font-bold">

@@ -66,14 +66,14 @@ export default function HuudPassportPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm border border-slate-200 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-navy shadow-sm border border-line hover:bg-background"
           >
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             Back
           </button>
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-emerald-600">verified</span>
-            <span className="text-[13px] font-bold text-slate-800 ">
+            <span className="material-symbols-outlined text-[18px] text-emerald-600">task_alt</span>
+            <span className="text-[13px] font-bold text-navy ">
               Identity Proof
             </span>
           </div>
@@ -82,19 +82,19 @@ export default function HuudPassportPage() {
         {loading ? (
           <div className="my-auto flex flex-col items-center justify-center py-20 text-center">
             <div className="h-10 w-10 animate-spin rounded-full border-3 border-emerald-500/20 border-t-emerald-600" />
-            <p className="mt-4 text-xs font-bold text-slate-500">
+            <p className="mt-4 text-xs font-bold text-muted">
               Generating your cryptographic Huud Passport…
             </p>
           </div>
         ) : error ? (
-          <div className="my-auto rounded-3xl bg-white p-8 text-center shadow-sm border border-slate-200  ">
+          <div className="my-auto rounded-3xl bg-white p-8 text-center shadow-sm border border-line  ">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600  ">
               <span className="material-symbols-outlined text-[32px]">shield_lock</span>
             </div>
-            <h2 className="mt-4 text-base font-bold text-slate-900 ">
+            <h2 className="mt-4 text-base font-bold text-navy ">
               Address Verification Needed
             </h2>
-            <p className="mt-2 text-xs text-slate-500  leading-relaxed">
+            <p className="mt-2 text-xs text-muted  leading-relaxed">
               Your Huud Passport provides portable, verifiable proof of residency powered by the NIPOST National Digital Postcode system.
             </p>
             <div className="mt-6">
@@ -112,10 +112,10 @@ export default function HuudPassportPage() {
             <HuudPassportCard passport={passport} onShare={handleShare} />
 
             <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-200/80  ">
-              <h4 className="text-[13px] font-bold text-slate-800 ">
+              <h4 className="text-[13px] font-bold text-navy ">
                 About Your Huud Passport
               </h4>
-              <ul className="mt-2 space-y-2 text-[11px] text-slate-600 ">
+              <ul className="mt-2 space-y-2 text-[11px] text-muted ">
                 <li className="flex items-start gap-2">
                   <span className="material-symbols-outlined text-[14px] text-emerald-600 shrink-0 mt-0.5">check_circle</span>
                   <span><strong>11-Character NDAPS:</strong> Verifies your physical building with Nigeria Postal Service standards.</span>

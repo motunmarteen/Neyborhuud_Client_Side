@@ -42,10 +42,10 @@ export function TripsGuardianPanel() {
               <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-sm font-bold text-navy">
                 {item.title}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
                 {item.body}
               </p>
             </div>
@@ -53,7 +53,7 @@ export function TripsGuardianPanel() {
           </Link>
         ))}
       </div>
-      <p className="text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="text-xs leading-relaxed text-muted">
         To watch someone&apos;s live trip, they share their profile link or you open their trip from an alert. Guardian
         watch URLs use{' '}
         <code className="text-[10px]">/safety/trips/watch/[userId]</code>.

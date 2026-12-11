@@ -77,7 +77,7 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
   if (loading && !trip) {
     return (
       <div className="neu-card-sm rounded-2xl p-6 text-center">
-        <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>Loading trip data…</p>
+        <p className="text-sm text-muted">Loading trip data…</p>
       </div>
     );
   }
@@ -94,14 +94,14 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
     return (
       <div className="neu-card-sm rounded-2xl p-6 text-center">
         <p className="text-2xl mb-2">🟢</p>
-        <p className="font-semibold" style={{ color: 'var(--neu-text)' }}>
+        <p className="font-semibold text-navy">
           {displayName ?? 'This user'} has no active trip right now
         </p>
-        <p className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="text-xs mt-1 text-muted">
           You will receive a notification when they start a safe trip.
         </p>
         {lastRefresh && (
-          <p className="text-[10px] mt-3" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-[10px] mt-3 text-muted">
             Updated {minsAgo(lastRefresh.toISOString())}
             {' · '}
             <button onClick={load} className="underline">Refresh</button>
@@ -127,7 +127,7 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
             <span className="material-symbols-outlined text-status-danger" style={{ fontSize: '20px' }}>emergency</span>
             <p className="font-bold text-sm text-status-danger">🆘 SOS Activated — Requires Immediate Response</p>
           </div>
-          <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-xs text-muted">
             <strong>Triggered automatically due to missed trip check-ins.</strong>{' '}
             {displayName ?? 'This user'} has not responded to{' '}
             {trip.missedCheckIns ?? 'multiple'} check-in alert
@@ -156,10 +156,10 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-bold text-sm" style={{ color: 'var(--neu-text)' }}>
+            <p className="font-bold text-sm text-navy">
               {displayName ?? 'Protégé'} is on a trip
             </p>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs mt-0.5 text-muted">
               {trip.originText} → {trip.destinationText}
             </p>
           </div>
@@ -186,8 +186,8 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Progress</p>
-          <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>{trip.progressPercent ?? 0}%</p>
+          <p className="text-[13px] text-muted">Progress</p>
+          <p className="text-sm font-semibold mt-0.5 text-navy">{trip.progressPercent ?? 0}%</p>
           <div className="mt-1 h-1.5 rounded-full bg-brand-surface overflow-hidden">
             <div
               className="h-full rounded-full"
@@ -196,17 +196,17 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
           </div>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>ETA</p>
-          <p className="text-xs font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-[13px] text-muted">ETA</p>
+          <p className="text-xs font-semibold mt-0.5 text-navy">
             {trip.estimatedArrival ? fmt(trip.estimatedArrival) : fmt(trip.expectedArrival)}
           </p>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Last Check-in</p>
-          <p className="text-xs font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>{minsAgo(trip.lastCheckIn)}</p>
+          <p className="text-[13px] text-muted">Last Check-in</p>
+          <p className="text-xs font-semibold mt-0.5 text-navy">{minsAgo(trip.lastCheckIn)}</p>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Deviation</p>
+          <p className="text-[13px] text-muted">Deviation</p>
           <p
             className="text-xs font-semibold mt-0.5"
             style={{ color: (trip.routeDeviationMeters ?? 0) > 300 ? '#00B82E' : 'var(--neu-text)' }}
@@ -215,7 +215,7 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
           </p>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Missed Check-ins</p>
+          <p className="text-[13px] text-muted">Missed Check-ins</p>
           <p
             className="text-xs font-semibold mt-0.5"
             style={{ color: (trip.missedCheckIns ?? 0) > 0 ? '#00B82E' : 'var(--neu-text)' }}
@@ -225,7 +225,7 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
         </div>
         {isPaused && (
           <div className="neu-socket rounded-xl p-2">
-            <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Paused since</p>
+            <p className="text-[13px] text-muted">Paused since</p>
             <p className="text-xs font-semibold mt-0.5 text-status-warning">{minsAgo(trip.pausedAt)}</p>
           </div>
         )}
@@ -234,14 +234,14 @@ function GuardianTripViewInner({ userId, displayName: givenName }: GuardianTripV
       {/* Notes */}
       {trip.notes && (
         <div className="neu-socket rounded-xl p-3">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Trip notes</p>
-          <p className="text-xs mt-1" style={{ color: 'var(--neu-text)' }}>{trip.notes}</p>
+          <p className="text-[13px] text-muted">Trip notes</p>
+          <p className="text-xs mt-1 text-navy">{trip.notes}</p>
         </div>
       )}
 
       {/* Refresh row */}
       <div className="flex items-center justify-between">
-        <p className="text-[10px]" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="text-[10px] text-muted">
           Auto-refreshes every 60 s · last updated {lastRefresh ? minsAgo(lastRefresh.toISOString()) : '—'}
         </p>
         <button

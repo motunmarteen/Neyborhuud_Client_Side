@@ -33,10 +33,10 @@ const STYLE: Record<BookingAction, { icon: string; label: string; bg: string; te
   new: { icon: '📅', label: 'Booking Request', bg: 'bg-blue-50', text: 'text-blue-700' },
   propose: { icon: '↔️', label: 'New Time Proposed', bg: 'bg-amber-50', text: 'text-amber-700' },
   accept: { icon: '✅', label: 'Booking Confirmed', bg: 'bg-emerald-50', text: 'text-emerald-700' },
-  reject: { icon: '❌', label: 'Booking Declined', bg: 'bg-gray-100', text: 'text-gray-600' },
-  withdrawn: { icon: '🚫', label: 'Request Withdrawn', bg: 'bg-gray-100', text: 'text-gray-600' },
-  expired: { icon: '⌛', label: 'Request Expired', bg: 'bg-gray-100', text: 'text-gray-600' },
-  closed: { icon: '📪', label: 'Request Closed', bg: 'bg-gray-100', text: 'text-gray-600' },
+  reject: { icon: '❌', label: 'Booking Declined', bg: 'bg-background', text: 'text-muted' },
+  withdrawn: { icon: '🚫', label: 'Request Withdrawn', bg: 'bg-background', text: 'text-muted' },
+  expired: { icon: '⌛', label: 'Request Expired', bg: 'bg-background', text: 'text-muted' },
+  closed: { icon: '📪', label: 'Request Closed', bg: 'bg-background', text: 'text-muted' },
 };
 
 function formatDateTime(iso: string | null | undefined): string {
@@ -140,14 +140,14 @@ export function ServiceOfferCard({
       </div>
 
       <div className="px-3 pb-3 pt-1">
-        <p className="text-sm text-gray-700 leading-snug">{msg.content}</p>
+        <p className="text-sm text-navy leading-snug">{msg.content}</p>
         {pendingDateTime && (
           <p className={`mt-1 text-base font-extrabold ${style.text}`}>
             {formatDateTime(pendingDateTime)}
           </p>
         )}
         {note && action === 'new' && (
-          <p className="mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-xs italic text-gray-600">
+          <p className="mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-xs italic text-muted">
             &ldquo;{note}&rdquo;
           </p>
         )}
@@ -176,7 +176,7 @@ export function ServiceOfferCard({
                   type="button"
                   onClick={onReject}
                   disabled={disabled}
-                  className="inline-flex items-center rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-600 transition hover:bg-gray-50 disabled:opacity-60"
+                  className="inline-flex items-center rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-muted transition hover:bg-background disabled:opacity-60"
                 >
                   {busy === 'reject' ? '…' : 'Reject'}
                 </button>

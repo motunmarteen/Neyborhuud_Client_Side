@@ -72,7 +72,7 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
             ariaLabel="Repost Chain Trace"
             zIndexClass="z-[350]"
             alignClass="items-end justify-center sm:items-center"
-            backdropClassName="bg-black/60 backdrop-blur-sm"
+            backdropClassName="bg-[rgba(29,36,51,0.38)]"
             panelClassName="w-full max-w-md rounded-t-3xl bg-white pb-safe shadow-2xl  sm:rounded-3xl"
             handleClassName="pt-2 pb-0"
         >
@@ -80,11 +80,11 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
                 {/* Header */}
                 <div className="mb-5 flex items-center justify-between shrink-0">
                     <div>
-                        <p className="text-lg font-black text-[var(--neu-text-muted)]  flex items-center gap-1.5">
+                        <p className="text-lg font-black text-muted  flex items-center gap-1.5">
                             <span className="material-symbols-outlined text-primary text-[22px]">hub</span>
                             Chain of Post
                         </p>
-                        <p className="text-xs text-[var(--neu-text-muted)]  mt-0.5">
+                        <p className="text-xs text-muted  mt-0.5">
                             {!loading && chain.length > 0
                                 ? `Shared ${chain.length - 1} time${chain.length - 1 !== 1 ? 's' : ''} — trace back to originator`
                                 : 'Origin trace diagram back to originator'}
@@ -92,7 +92,7 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
                     </div>
                     <button
                         onClick={onClose}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-surface  text-[var(--neu-text-muted)] hover:bg-brand-surface  transition-colors"
+                        className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-surface  text-muted hover:bg-brand-surface  transition-colors"
                         aria-label="Close"
                     >
                         <span className="material-symbols-outlined text-[18px]">close</span>
@@ -142,7 +142,7 @@ export function PostRepostChainModal({ postId, open, onClose }: PostRepostChainM
                                         <div className={`p-3 rounded-2xl border transition-all ${
                                             isLast 
                                                 ? 'bg-primary/5 border-primary/20 shadow-sm'
-                                                : 'bg-black/[0.015]  border-black/[0.06]  hover:bg-black/[0.025] '
+                                                : 'bg-black/[0.015]  border-line  hover:bg-black/[0.025] '
                                         }`}>
                                             <div className="flex items-center gap-2.5">
                                                 <div className="w-8 h-8 rounded-full overflow-hidden relative border border-black/10  bg-black/5  shrink-0">

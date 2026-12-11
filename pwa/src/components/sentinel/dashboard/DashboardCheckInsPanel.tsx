@@ -85,7 +85,7 @@ export function DashboardCheckInsPanel() {
   if (loading) {
     return (
       <div className="mod-card rounded-2xl p-6 text-center">
-        <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>Loading…</p>
+        <p className="text-sm text-muted">Loading…</p>
       </div>
     );
   }
@@ -96,7 +96,7 @@ export function DashboardCheckInsPanel() {
     <div className="space-y-3">
       <div className="mod-card rounded-2xl p-4">
         <p className="text-[13px] font-bold text-primary">Wellness check-ins</p>
-        <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="mt-1 text-xs leading-relaxed text-muted">
           Scheduled wellness pings to your guardians — separate from Safe Trips. Miss one and your
           guardians are notified. Missing <strong>3 in a row</strong> automatically triggers a silent SOS,
           the same as a missed Safe Trip check-in.
@@ -111,7 +111,7 @@ export function DashboardCheckInsPanel() {
 
       {!schedule || schedule.status === 'stopped' ? (
         <div className="mod-card space-y-3 rounded-2xl p-4">
-          <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>Start a schedule</p>
+          <p className="text-sm font-bold text-navy">Start a schedule</p>
           <div className="flex flex-wrap gap-2">
             {INTERVAL_OPTIONS.map((opt) => (
               <button
@@ -157,7 +157,7 @@ export function DashboardCheckInsPanel() {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-sm font-bold text-navy">
                 {schedule.status === 'paused' ? 'Paused' : 'Active'} — every{' '}
                 {schedule.intervalMinutes >= 60
                   ? `${Math.round(schedule.intervalMinutes / 60)}h`
@@ -186,8 +186,7 @@ export function DashboardCheckInsPanel() {
                   type="button"
                   disabled={busy}
                   onClick={() => run(() => safetyService.pauseWellnessCheckIn())}
-                  className="mod-chip px-4 py-2 text-sm font-semibold"
-                  style={{ color: 'var(--neu-text-muted)' }}
+                  className="mod-chip px-4 py-2 text-sm font-semibold text-muted"
                 >
                   Pause
                 </button>

@@ -62,10 +62,10 @@ export function SentinelHubHero({
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-bold text-primary">Sentinel AI</p>
-          <h2 className="mt-1 text-xl font-extrabold leading-tight tracking-tight" style={{ color: 'var(--neu-text)' }}>
+          <h2 className="mt-1 text-xl font-extrabold leading-tight tracking-tight text-navy">
             {isActive ? 'SOS is live' : isPending ? 'SOS arming…' : 'Your safety command center'}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
             {isActive
               ? 'Guardians are notified. Mark safe when you are out of danger.'
               : isPending
@@ -98,7 +98,7 @@ export function SentinelHubHero({
           <button
             type="button"
             onClick={onCancelSos}
-            className="w-full rounded-full border border-primary/30 bg-[var(--neu-bg)] px-4 py-2 text-sm font-semibold text-primary"
+            className="w-full rounded-full border border-primary/30 bg-white px-4 py-2 text-sm font-semibold text-primary"
           >
             Cancel SOS
           </button>
@@ -117,8 +117,7 @@ export function SentinelHubHero({
             <Link
               href={appendSentinelFromParam('/safety/manage', pathname)}
               onClick={() => rememberSentinelBack(pathname, labelForSentinelPath(pathname))}
-              className="mod-chip flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2.5 text-center no-underline"
-              style={{ color: 'var(--neu-text)' }}
+              className="mod-chip flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2.5 text-center no-underline text-navy"
             >
               <span className="material-symbols-outlined text-[20px]">dashboard</span>
               <span className="text-[11px] font-bold leading-none">Dashboard</span>

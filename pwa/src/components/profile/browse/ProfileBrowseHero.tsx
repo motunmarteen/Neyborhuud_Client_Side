@@ -94,7 +94,7 @@ export function ProfileBrowseHero({
           <button
             type="button"
             onClick={onShare}
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-white/95 backdrop-blur-sm px-3 text-xs font-bold text-slate-800 shadow-sm border border-slate-100 hover:bg-slate-50"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-white/95 backdrop-blur-sm px-3 text-xs font-bold text-navy shadow-sm border border-line hover:bg-background"
           >
             <span className="material-symbols-outlined text-[16px]">share</span>
             Share
@@ -119,14 +119,14 @@ export function ProfileBrowseHero({
           />
         </div>
 
-        <h1 className="text-lg font-bold leading-tight" style={{ color: 'var(--neu-text)' }}>
+        <h1 className="text-lg font-bold leading-tight text-navy">
           {primaryLabel}
         </h1>
         {hasFullName ? (
-          <p className="text-sm text-[var(--neu-text-muted)]">@{handle}</p>
+          <p className="text-sm text-muted">@{handle}</p>
         ) : null}
         {locationLabel ? (
-          <p className="mt-1 inline-flex items-center gap-1 text-xs text-[var(--neu-text-muted)]">
+          <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted">
             <span className="material-symbols-outlined text-[14px]">location_on</span>
             {locationLabel}
           </p>
@@ -135,16 +135,16 @@ export function ProfileBrowseHero({
         <div className="mt-2 flex flex-wrap gap-2">
           {verificationTierLabel ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-600">
-              <span className="material-symbols-outlined text-[12px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+              <span className="material-symbols-outlined text-[12px]" style={{ fontVariationSettings: "'FILL' 1" }}>task_alt</span>
               {verificationTierLabel}
             </span>
           ) : identityVerified ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-600">
-              <span className="material-symbols-outlined text-[12px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+              <span className="material-symbols-outlined text-[12px]" style={{ fontVariationSettings: "'FILL' 1" }}>task_alt</span>
               Verified
             </span>
           ) : verificationInProgress ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 border border-slate-200/50 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-500">
+            <span className="inline-flex items-center gap-1 rounded-full bg-background border border-slate-200/50 px-2.5 py-0.5 text-[10px] font-extrabold text-muted">
               <span className="material-symbols-outlined text-[12px]">pending</span>
               Verifying
             </span>
@@ -165,7 +165,7 @@ export function ProfileBrowseHero({
             </Link>
           ) : null}
           <span
-            className={`inline-flex items-center gap-1 rounded-full bg-slate-50 border border-slate-100 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-600 ${
+            className={`inline-flex items-center gap-1 rounded-full bg-background border border-line px-2.5 py-0.5 text-[10px] font-extrabold text-muted ${
               vouchReceived > 0 ? '' : 'opacity-65'
             }`}
             aria-label={`Vouches received: ${vouchReceived}`}
@@ -174,7 +174,7 @@ export function ProfileBrowseHero({
           </span>
           {isOwnProfile ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full bg-slate-50 border border-slate-100 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-600 ${
+              className={`inline-flex items-center gap-1 rounded-full bg-background border border-line px-2.5 py-0.5 text-[10px] font-extrabold text-muted ${
                 vouchGiven > 0 ? '' : 'opacity-65'
               }`}
               aria-label={`Vouches given: ${vouchGiven}`}
@@ -197,7 +197,7 @@ export function ProfileBrowseHero({
               type="button"
               onClick={onChangePhoto}
               disabled={uploading}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DDE3EC] bg-white text-[#1D2433] hover:bg-[#EEF2F7] px-4 py-2 text-xs font-bold shadow-sm transition active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DDE3EC] bg-white text-navy hover:bg-[#EEF2F7] px-4 py-2 text-xs font-bold shadow-sm transition active:scale-95"
             >
               <span className="material-symbols-outlined text-[14px]">photo_camera</span>
               {uploading ? 'Uploading…' : 'Change Photo'}
@@ -223,7 +223,7 @@ export function ProfileBrowseHero({
                 className={`inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-bold shadow-sm transition ${
                   hasVouched
                     ? 'border border-emerald-300 bg-emerald-50 text-emerald-800'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    : 'border border-line bg-white text-navy hover:bg-background'
                 }`}
               >
                 {hasVouched ? '🤜 Vouched' : '🤜 Vouch for Neybor'}

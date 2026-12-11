@@ -155,8 +155,8 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
   return (
     <div className="chat-room__keys-panel">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
-          <span className="material-symbols-outlined mr-1 align-middle text-[18px] text-[var(--neu-text-muted)]">lock_open</span>
+        <p className="text-sm font-bold text-navy">
+          <span className="material-symbols-outlined mr-1 align-middle text-[18px] text-muted">lock_open</span>
           Encryption keys
         </p>
         <button type="button" onClick={onClose} className="mod-chip rounded-full px-3 py-1 text-xs font-semibold">
@@ -164,7 +164,7 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
         </button>
       </div>
 
-      <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-[var(--neu-text)]">
+      <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-navy">
         <strong>Messages are not end-to-end encrypted yet.</strong> They&apos;re encrypted in transit and at rest on
         our servers, but not with these keys — end-to-end encryption (where only you and the other person can ever
         read a message) isn&apos;t connected yet. Public keys below are registered in preparation for that, but
@@ -172,7 +172,7 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
       </div>
 
       {loading ? (
-        <p className="mt-3 text-xs text-[var(--neu-text-muted)]">Loading key bundle…</p>
+        <p className="mt-3 text-xs text-muted">Loading key bundle…</p>
       ) : !bundle ? (
         <p className="mt-3 text-xs text-brand-red">Failed to load keys.</p>
       ) : (
@@ -184,7 +184,7 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
           )}
           {Object.entries(bundle.bundle).map(([uid, info]) => (
             <div key={uid} className="mod-card rounded-xl p-3">
-              <p className="text-xs text-[var(--neu-text-muted)]">
+              <p className="text-xs text-muted">
                 User <span className="font-mono">{uid.slice(0, 12)}…</span>
               </p>
               <p className="mt-1 break-all font-mono text-[10px] text-primary">
@@ -194,7 +194,7 @@ function KeyBundlePanel({ conversationId, onClose }: KeyBundlePanelProps) {
                 <input
                   type="text"
                   placeholder="Paste fingerprint to verify…"
-                  className="mod-inset flex-1 rounded-lg px-2 py-1.5 text-[10px] text-[var(--neu-text)] placeholder:text-[var(--neu-text-muted)]"
+                  className="mod-inset flex-1 rounded-lg px-2 py-1.5 text-[10px] text-navy placeholder:text-muted"
                   value={fingerprints[uid] ?? ''}
                   onChange={(e) =>
                     setFingerprints((prev) => ({ ...prev, [uid]: e.target.value.trim() }))
@@ -1245,7 +1245,7 @@ export default function ConversationPage() {
           )}
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold text-muted">Marketplace</p>
-            <p className="truncate text-sm font-bold text-gray-900">
+            <p className="truncate text-sm font-bold text-navy">
               {conv.context.productTitle ?? 'Product'}
             </p>
           </div>
@@ -1408,7 +1408,7 @@ export default function ConversationPage() {
             WhatsApp/Telegram's "replying to…" bar shown while composing. */}
         {replyingTo ? (
           <div className="mx-auto flex w-full max-w-[600px] items-center gap-2 border-t border-line bg-white px-3 py-2">
-            <span className="material-symbols-outlined shrink-0 text-[16px] text-gray-400">reply</span>
+            <span className="material-symbols-outlined shrink-0 text-[16px] text-muted">reply</span>
             <div className="min-w-0 flex-1 border-l-2 border-brand-green-dark pl-2">
               <p className="truncate text-[12px] font-bold text-brand-green-dark">
                 {replyingTo.senderId === user?.id
@@ -1417,7 +1417,7 @@ export default function ConversationPage() {
                       ? [replyingTo.sender.firstName, replyingTo.sender.lastName].filter(Boolean).join(' ')
                       : replyingTo.sender?.username) || 'Neybor'}
               </p>
-              <p className="truncate text-[12px] text-gray-500">
+              <p className="truncate text-[12px] text-muted">
                 {replyingTo.isDeleted ? 'Message deleted' : replyingTo.content || `[${replyingTo.type}]`}
               </p>
             </div>

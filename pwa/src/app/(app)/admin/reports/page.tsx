@@ -11,7 +11,7 @@ const STATUS_CHIP: Record<string, string> = {
   pending:      'bg-status-warning/15 text-status-warning',
   under_review: 'bg-sky-500/20   text-sky-300',
   resolved:     'bg-primary/20 text-primary',
-  dismissed:    'bg-slate-500/20  text-[var(--neu-text-muted)]',
+  dismissed:    'bg-slate-500/20  text-muted',
 };
 
 const TARGET_CHIP: Record<string, string> = {

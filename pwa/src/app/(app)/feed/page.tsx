@@ -302,9 +302,9 @@ function XFeedInner() {
     }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     // Handle like/unlike
-    const handleLike = async (post: Post) => {
+    const handleLike = async (post: Post, next?: boolean) => {
         try {
-            if (post.isLiked) {
+            if (next === undefined ? post.isLiked : !next) {
                 await unlikePost(post.id);
             } else {
                 await likePost(post.id);
@@ -549,12 +549,12 @@ function XFeedInner() {
                                                 <Shield className="w-5 h-5 text-brand-red" />
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+                                                <p className="text-sm font-bold text-navy">
                                                     {missedAlerts.count === 1
                                                         ? '1 nearby alert while you were away'
                                                         : `${missedAlerts.count} nearby alerts while you were away`}
                                                 </p>
-                                                <p className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <p className="text-xs mt-1 text-muted">
                                                     Highest severity: {missedAlerts.highestSeverity}. Areas: {missedAlerts.lgas.join(', ')}.
                                                  </p>
                                             </div>
@@ -573,23 +573,22 @@ function XFeedInner() {
                             {/* Error State */}
                             {isError && (
                                 <div className="w-full">
-                                    <div className="flex flex-col items-center justify-center py-12 px-5 bg-white  border-y border-gray-100  w-full">
-                                        <div className="w-16 h-16 rounded-full bg-gray-50  border border-gray-100  flex items-center justify-center mb-4">
+                                    <div className="flex flex-col items-center justify-center py-12 px-5 bg-white  border-y border-line  w-full">
+                                        <div className="w-16 h-16 rounded-full bg-background  border border-line  flex items-center justify-center mb-4">
                                             <AlertTriangle className="w-8 h-8 text-brand-red" />
                                         </div>
-                                        <p className="text-sm text-center mb-2" style={{ color: 'var(--neu-text)' }}>
+                                        <p className="text-sm text-center mb-2 text-navy">
                                             {locationError || t('feed.failedToLoad')}
                                         </p>
                                         {error && (
-                                            <p className="text-xs text-center mb-2" style={{ color: 'var(--neu-text-muted)' }}>
+                                            <p className="text-xs text-center mb-2 text-muted">
                                                 {error instanceof Error ? error.message : 'Unknown error'}
                                             </p>
                                         )}
                                         <button
                                             onClick={() => refetchFeed()}
                                             disabled={isRefetching}
-                                            className="mt-2 px-6 py-2.5 mod-chip rounded-xl text-sm font-bold disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
-                                            style={{ color: 'var(--neu-text)' }}
+                                            className="mt-2 px-6 py-2.5 mod-chip rounded-xl text-sm font-bold disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 transition-all text-navy"
                                         >
                                             {isRefetching ? (
                                                 <>
@@ -607,11 +606,11 @@ function XFeedInner() {
                             {/* Empty State: No Location and No Posts */}
                             {!isLoading && !isError && !location && locationError && timeline.length === 0 && mergedFeed.length === 0 && (
                                 <div className="w-full">
-                                    <div className="flex flex-col items-center justify-center py-12 px-5 bg-white  border-y border-gray-100  w-full">
-                                        <div className="w-16 h-16 rounded-full bg-gray-50  border border-gray-100  flex items-center justify-center mb-4">
+                                    <div className="flex flex-col items-center justify-center py-12 px-5 bg-white  border-y border-line  w-full">
+                                        <div className="w-16 h-16 rounded-full bg-background  border border-line  flex items-center justify-center mb-4">
                                             <MapPinOff className="w-8 h-8 text-brand-red" />
                                         </div>
-                                        <p className="text-sm text-center" style={{ color: 'var(--neu-text)' }}>
+                                        <p className="text-sm text-center text-navy">
                                             {locationError}
                                         </p>
                                     </div>
@@ -620,14 +619,14 @@ function XFeedInner() {
 
                             {!isLoading && !isError && location && mergedFeed.length === 0 && timeline.length === 0 && (
                                 <div className="w-full px-3 sm:px-4 py-3">
-                                    <div className="flex flex-col items-center justify-center py-8 px-6 text-center w-full bg-white rounded-2xl border border-black/[0.08] shadow-xs">
-                                        <div className="relative w-full max-w-[240px] h-[120px] rounded-xl overflow-hidden mb-4 border border-black/[0.06] bg-black/[0.02]">
+                                    <div className="flex flex-col items-center justify-center py-8 px-6 text-center w-full bg-white rounded-2xl border border-line shadow-xs">
+                                        <div className="relative w-full max-w-[240px] h-[120px] rounded-xl overflow-hidden mb-4 border border-line bg-black/[0.02]">
                                             <Image src="/illustration_services.png" alt="Welcome" fill sizes="240px" className="object-cover" />
                                         </div>
-                                        <p className="text-sm font-black text-[#1D2433]">
+                                        <p className="text-sm font-black text-navy">
                                             {t('feed.noPostsTitle')}
                                         </p>
-                                        <p className="text-xs font-semibold mt-1 max-w-xs text-[#5B6478]">
+                                        <p className="text-xs font-semibold mt-1 max-w-xs text-muted">
                                             {t('feed.noPostsSubtitle')}
                                         </p>
                                         <button
@@ -677,7 +676,7 @@ function XFeedInner() {
                                                 post={post}
                                                 currentUserId={currentUserId || undefined}
                                                 userLocation={location}
-                                                onLike={() => handleLike(post)}
+                                                onLike={(next) => handleLike(post, next)}
                                                 onComment={() => {
                                                     const el = document.querySelector(`[data-comment-anchor="post-${post.id}"]`) as HTMLElement | null;
                                                     openCommentsFromElement({ kind: 'post', id: post.id }, el);
@@ -787,15 +786,14 @@ function XFeedInner() {
             {deletingPostId && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => setDeletingPostId(null)}>
                     <div className="mod-modal rounded-2xl p-6 mx-4 max-w-sm w-full" onClick={(e) => e.stopPropagation()}>
-                        <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--neu-text)' }}>Delete Post</h3>
-                        <p className="text-sm mb-6" style={{ color: 'var(--neu-text-muted)' }}>
+                        <h3 className="text-lg font-bold mb-2 text-navy">Delete Post</h3>
+                        <p className="text-sm mb-6 text-muted">
                             Are you sure you want to delete this post? This action cannot be undone.
                         </p>
                         <div className="flex gap-3 justify-end">
                             <button
                                 onClick={() => setDeletingPostId(null)}
-                                className="px-4 py-2 rounded-xl text-sm font-bold mod-chip"
-                                style={{ color: 'var(--neu-text-muted)' }}
+                                className="px-4 py-2 rounded-xl text-sm font-bold mod-chip text-muted"
                             >
                                 Cancel
                             </button>

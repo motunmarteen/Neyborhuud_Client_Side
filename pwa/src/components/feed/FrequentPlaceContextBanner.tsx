@@ -25,10 +25,10 @@ export function FrequentPlaceContextBanner({ context }: Props) {
           <span className="material-symbols-outlined text-xl">{icon}</span>
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+          <p className="text-sm font-bold text-navy">
             {formatPlaceContextLine(context)}
           </p>
-          <p className="text-xs mt-1" style={{ color: "var(--neu-text-muted)" }}>
+          <p className="text-xs mt-1 text-muted">
             {formatPlaceContextSubtitle(context)}
           </p>
         </div>

@@ -474,7 +474,7 @@ export function FeedInfoCards() {
         ) : currentRate ? (
           <>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+              <span className="text-[13px] font-medium text-muted">
                 ₦ Rates
               </span>
               <span className="material-symbols-outlined text-xl text-primary">
@@ -482,7 +482,7 @@ export function FeedInfoCards() {
               </span>
             </div>
             <div>
-              <p className="text-xl font-bold leading-none" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-xl font-bold leading-none text-navy">
                 {currentRate.symbol}1 = ₦{currentRate.rate.toLocaleString()}
               </p>
               <div className="flex items-center gap-1 mt-1">

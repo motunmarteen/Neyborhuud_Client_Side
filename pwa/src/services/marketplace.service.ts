@@ -242,9 +242,11 @@ export const marketplaceService = {
    * Toggle like on a product (idempotent)
    * POST /api/v1/marketplace/{productId}/like
    */
-  async toggleLike(productId: string) {
+  async toggleLike(productId: string, liked?: boolean) {
+    // Say what you want (like/unlike) so a doubled or replayed tap never flips it back (2026-12-11).
     return await apiClient.post<ProductLikeResponse>(
       `/marketplace/${productId}/like`,
+      typeof liked === "boolean" ? { liked } : undefined,
     );
   },
 

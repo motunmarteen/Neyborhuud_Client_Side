@@ -55,14 +55,14 @@ export function RedZoneBanner() {
             </span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+            <p className="text-sm font-bold text-navy">
               {top.title}
             </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs mt-1 text-muted">
               Near {areaLabel} · Sentinel threat score {top.threatScore}/10
               {extraCount > 0 ? ` · ${extraCount} more alert${extraCount === 1 ? '' : 's'}` : ''}
             </p>
-            <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs mt-1 line-clamp-2 text-muted">
               {top.message}
             </p>
           </div>
@@ -72,7 +72,7 @@ export function RedZoneBanner() {
             className="shrink-0 rounded-lg p-1.5 opacity-60 hover:opacity-100"
             aria-label="Dismiss alert"
           >
-            <span className="material-symbols-outlined text-lg" style={{ color: 'var(--neu-text-muted)' }}>
+            <span className="material-symbols-outlined text-lg text-muted">
               close
             </span>
           </button>

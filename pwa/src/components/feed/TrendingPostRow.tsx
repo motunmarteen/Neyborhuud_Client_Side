@@ -78,7 +78,7 @@ export function TrendingPostRow({ post, rank = 0, variant = 'ranked' }: Trending
   return (
     <Link
       href="/feed"
-      className={`flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-black/[0.08] shadow-xs mb-2.5 transition-all hover:border-black/[0.14] hover:shadow-sm ${
+      className={`flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-line shadow-xs mb-2.5 transition-all hover:border-black/[0.14] hover:shadow-sm ${
         topThree ? 'ring-1 ring-emerald-500/20 bg-emerald-50/[0.15]' : ''
       }`}
     >
@@ -102,7 +102,7 @@ export function TrendingPostRow({ post, rank = 0, variant = 'ranked' }: Trending
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <span className="truncate text-xs font-black text-[#1D2433]">
+          <span className="truncate text-xs font-black text-navy">
             {authorName(post)}
           </span>
           <span className="shrink-0 rounded-md px-1.5 py-0.5 text-[13px] font-bold bg-emerald-50 text-[#0E8A3E] border border-emerald-200/50">
@@ -113,12 +113,12 @@ export function TrendingPostRow({ post, rank = 0, variant = 'ranked' }: Trending
           ) : null}
         </div>
         {username ? (
-          <p className="truncate text-[11px] font-semibold text-[#5B6478]">@{username}</p>
+          <p className="truncate text-[11px] font-semibold text-muted">@{username}</p>
         ) : null}
         <p className="mt-1 line-clamp-2 text-xs font-medium leading-relaxed text-[#1F2937]">
           {postPreview(post)}
         </p>
-        <div className="mt-2 flex items-center gap-3 text-[10px] font-semibold text-[#5B6478]">
+        <div className="mt-2 flex items-center gap-3 text-[10px] font-semibold text-muted">
           <span className={`inline-flex items-center gap-1 ${variant === 'ranked' ? 'text-[#0E8A3E] font-bold' : ''}`}>
             {variant === 'ranked' ? <Radio size={12} /> : <Heart size={12} />}
             {formatCount(post.likes ?? 0)}

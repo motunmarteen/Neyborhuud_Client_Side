@@ -10,7 +10,7 @@ import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { BadgeCheck, Loader2, MessageCircle, UserCheck, UserPlus } from 'lucide-react';
+import { Loader2, MessageCircle, UserCheck, UserPlus } from 'lucide-react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { BrowseSearchField } from '@/components/layout/BrowseSearchField';
 import { LIST_CLASS, RowAvatar, RowsSkeleton } from '@/components/friendship/PeopleRows';
@@ -24,6 +24,7 @@ import { chatService } from '@/services/chat.service';
 import { chatThreadPath } from '@/lib/chatPaths';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 type Tab = 'near_me' | 'following' | 'followers';
 const TABS: Tab[] = ['near_me', 'following', 'followers'];
@@ -175,7 +176,7 @@ function People() {
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1">
                       <span className="line-clamp-2 text-[15px] font-bold leading-snug text-navy">{name}</span>
-                      {p.isVerified ? <BadgeCheck size={15} className="shrink-0 text-brand-green-dark" aria-label={t('people.verified')} /> : null}
+                      <VerifiedTick username={p.username} size={15} />
                     </span>
                     <span className="block truncate text-[13px] text-muted">{[p.lga, p.state].filter(Boolean).join(', ') || `@${p.username}`}</span>
                   </span>

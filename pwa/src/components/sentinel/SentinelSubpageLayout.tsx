@@ -23,7 +23,7 @@ const ICON_ACCENTS = {
   primary: 'text-primary bg-primary/12',
   blue: 'text-brand-blue bg-brand-blue/10',
   red: 'text-brand-red bg-brand-red/10',
-  muted: 'text-[var(--neu-text-muted)] bg-[var(--neu-shadow-dark)]/25',
+  muted: 'text-muted bg-[var(--neu-shadow-dark)]/25',
 };
 
 /**

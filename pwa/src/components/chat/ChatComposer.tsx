@@ -59,9 +59,9 @@ export function ChatComposer({
   const placeholderText = recipientName ? `Message ${recipientName.split(' ')[0]}…` : 'Message…';
 
   return (
-    <div className="relative z-40 shrink-0 bg-white/95 backdrop-blur-2xl border-t border-black/[0.06] pb-[env(safe-area-inset-bottom,16px)] pt-2 select-none">
+    <div className="relative z-40 shrink-0 bg-white/95 backdrop-blur-2xl border-t border-line pb-[env(safe-area-inset-bottom,16px)] pt-2 select-none">
       {uploadProgress !== null ? (
-        <div className="mx-auto w-full max-w-[600px] px-2 mb-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+        <div className="mx-auto w-full max-w-[600px] px-2 mb-2 h-1.5 overflow-hidden rounded-full bg-background">
           <div
             className="h-full rounded-full bg-[#00B82E] transition-all"
             style={{ width: `${uploadProgress}%` }}
@@ -81,7 +81,7 @@ export function ChatComposer({
             <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-rose-500" aria-hidden="true" />
             <span className="w-10 shrink-0 text-[14px] font-bold tabular-nums text-rose-600">{fmtDuration(voice.elapsedMs)}</span>
             <span
-              className="flex flex-1 items-center justify-center gap-1 text-[13px] font-semibold text-slate-500"
+              className="flex flex-1 items-center justify-center gap-1 text-[13px] font-semibold text-muted"
               style={{ transform: `translateX(${voice.slideX * 0.5}px)`, opacity: 1 - voice.cancelProgress * 0.7 }}
             >
               <ChevronLeft size={16} /> Slide to cancel
@@ -114,7 +114,7 @@ export function ChatComposer({
 
           {inputText.length > 8000 ? (
             <span
-              className={`absolute bottom-10 right-3 text-[10px] font-bold ${inputText.length >= 10000 ? 'text-rose-500' : 'text-slate-400'}`}
+              className={`absolute bottom-10 right-3 text-[10px] font-bold ${inputText.length >= 10000 ? 'text-rose-500' : 'text-muted'}`}
             >
               {10000 - inputText.length}
             </span>

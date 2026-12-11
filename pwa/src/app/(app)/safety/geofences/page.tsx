@@ -41,7 +41,7 @@ import { extractUserHomeCoords } from '@/lib/mapUserLocation';
 const GeofenceMap = dynamicImport(() => import('@/components/safety/GeofenceMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-72 rounded-xl bg-background animate-pulse flex items-center justify-center text-[var(--neu-text-muted)] text-sm">
+    <div className="w-full h-72 rounded-xl bg-background animate-pulse flex items-center justify-center text-muted text-sm">
       Loading map…
     </div>
   ),
@@ -304,7 +304,7 @@ export default function GeofencesPage() {
         alert zones warn on unfamiliar areas; restricted zones can notify guardians and trigger SOS.
       </SentinelHowItWorks>
 
-      <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="text-xs text-muted">
         {geofences.length} of 20 zones used. Each active zone means one more background location check —
         fewer, well-placed zones are kinder to your battery.
       </p>
@@ -368,7 +368,7 @@ export default function GeofencesPage() {
 
               {/* Label */}
               <div>
-                <label className="block text-xs text-[var(--neu-text-muted)] mb-1">Name</label>
+                <label className="block text-xs text-muted mb-1">Name</label>
                 <input
                   type="text"
                   value={form.label}
@@ -376,8 +376,7 @@ export default function GeofencesPage() {
                   placeholder="e.g. Home, Office, School"
                   maxLength={100}
                   required
-                  className="mod-inset w-full rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  style={{ color: 'var(--neu-text)' }}
+                  className="mod-inset w-full rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 text-navy"
                 />
               </div>
 
@@ -399,7 +398,7 @@ export default function GeofencesPage() {
               </div>
               {/* Radius */}
               <div>
-                <label className="block text-xs text-[var(--neu-text-muted)] mb-1">
+                <label className="block text-xs text-muted mb-1">
                   Radius: {form.radiusMeters}m
                 </label>
                 <input
@@ -412,11 +411,11 @@ export default function GeofencesPage() {
                   onChange={(e) => setForm((p) => ({ ...p, radiusMeters: parseInt(e.target.value) }))}
                   className="w-full accent-primary"
                 />
-                <div className="flex justify-between text-xs text-[var(--neu-text-muted)] mt-0.5">
+                <div className="flex justify-between text-xs text-muted mt-0.5">
                   <span>50m</span>
                   <span>5km</span>
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+                <p className="mt-2 text-[11px] leading-relaxed text-muted">
                   🔋 Geofences work by checking your background location — more zones (up to the 20-zone limit) means
                   more frequent checks and a bigger battery impact. A smaller number of well-placed zones is usually
                   enough.
@@ -425,7 +424,7 @@ export default function GeofencesPage() {
 
               {/* Zone Type */}
               <div>
-                <label className="block text-xs text-[var(--neu-text-muted)] mb-2">Zone Type</label>
+                <label className="block text-xs text-muted mb-2">Zone Type</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['safe_zone', 'alert_zone', 'restricted_zone'] as GeofenceType[]).map((t) => (
                     <button
@@ -435,14 +434,14 @@ export default function GeofencesPage() {
                       className={`rounded-lg border px-3 py-2 text-xs font-medium transition ${
                         form.type === t
                           ? 'border-primary bg-status-success/10 text-primary'
-                          : 'border-black/[0.08] text-[var(--neu-text-muted)] hover:border-black/[0.08]'
+                          : 'border-line text-muted hover:border-black/[0.08]'
                       }`}
                     >
                       {TYPE_LABELS[t]}
                     </button>
                   ))}
                 </div>
-                <p className="text-xs text-[var(--neu-text-muted)] mt-2">{TYPE_DESCRIPTIONS[form.type ?? 'safe_zone']}</p>
+                <p className="text-xs text-muted mt-2">{TYPE_DESCRIPTIONS[form.type ?? 'safe_zone']}</p>
               </div>
 
               {/* Notification toggles */}
@@ -469,7 +468,7 @@ export default function GeofencesPage() {
                       onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
                       className="w-4 h-4 accent-primary"
                     />
-                    <span className="text-sm text-[var(--neu-text-muted)]">{label}</span>
+                    <span className="text-sm text-muted">{label}</span>
                   </label>
                 ))}
               </div>
@@ -507,10 +506,10 @@ export default function GeofencesPage() {
       ) : geofences.length === 0 ? (
         <div className="mod-card rounded-2xl py-12 text-center">
           <p className="text-4xl mb-2">🗺️</p>
-          <p className="font-semibold" style={{ color: 'var(--neu-text)' }}>
+          <p className="font-semibold text-navy">
             No safety zones yet
           </p>
-          <p className="mt-1 text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1 text-sm text-muted">
             Tap &quot;+ New zone&quot; or tap the map where you want one.
           </p>
         </div>
@@ -560,12 +559,12 @@ function GeofenceCard({
 
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-sm truncate">{fence.label}</p>
-        <p className="text-xs text-[var(--neu-text-muted)] truncate">
+        <p className="text-xs text-muted truncate">
           {TYPE_LABELS[fence.type]} · {fence.radiusMeters}m radius
         </p>
         <div className="flex items-center gap-2 mt-0.5">
           <span className={`inline-block w-2 h-2 rounded-full ${statusColor}`} />
-          <span className="text-xs text-[var(--neu-text-muted)]">{statusLabel}</span>
+          <span className="text-xs text-muted">{statusLabel}</span>
           {fence.notifyGuardians && (
             <span className="text-xs text-primary">Guardians alerted</span>
           )}

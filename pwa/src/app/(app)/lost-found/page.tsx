@@ -112,7 +112,7 @@ function LostFoundHub() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search missing items, pets, keys, cards..."
-              className="w-full rounded-2xl border border-[#DDE3EC] bg-white py-2.5 pl-10 pr-4 text-xs font-semibold text-[#1D2433] placeholder:text-[#9AA3B1] focus:border-[#00B82E] focus:outline-none focus:ring-2 focus:ring-[#00B82E]/20"
+              className="w-full rounded-2xl border border-[#DDE3EC] bg-white py-2.5 pl-10 pr-4 text-xs font-semibold text-navy placeholder:text-[#9AA3B1] focus:border-[#00B82E] focus:outline-none focus:ring-2 focus:ring-[#00B82E]/20"
             />
           </div>
 
@@ -126,7 +126,7 @@ function LostFoundHub() {
                 className={`tap-target inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-xs font-bold transition-all ${
                   activeTab === tab.id
                     ? 'bg-[#1D2433] text-white shadow-xs'
-                    : 'border border-[#DDE3EC] bg-white text-[#5B6478] hover:bg-[#EEF2F7]'
+                    : 'border border-[#DDE3EC] bg-white text-muted hover:bg-[#EEF2F7]'
                 }`}
               >
                 {tab.label}
@@ -182,7 +182,7 @@ function LostFoundHub() {
                       {isFound ? 'Found' : 'Lost'}
                     </span>
                     {lf.category && (
-                      <span className="rounded-full bg-[#EEF2F7] px-2.5 py-0.5 text-[11px] font-bold text-[#5B6478]">
+                      <span className="rounded-full bg-[#EEF2F7] px-2.5 py-0.5 text-[11px] font-bold text-muted">
                         {lf.category}
                       </span>
                     )}
@@ -197,16 +197,16 @@ function LostFoundHub() {
                 </div>
 
                 <div className="mt-3">
-                  <h3 className="font-heading text-base font-extrabold text-[#1D2433] group-hover:text-[#0E8A3E] transition-colors">
+                  <h3 className="font-heading text-base font-extrabold text-navy group-hover:text-[#0E8A3E] transition-colors">
                     {lf.itemName || (item as any).title || 'Missing Item'}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs font-medium text-[#5B6478] leading-relaxed">
+                  <p className="mt-1 line-clamp-2 text-xs font-medium text-muted leading-relaxed">
                     {item.content || item.body || 'No description provided.'}
                   </p>
                 </div>
 
                 <div className="mt-3.5 flex items-center justify-between border-t border-[#DDE3EC] pt-3 text-[11px] text-[#9AA3B1]">
-                  <div className="flex items-center gap-1 text-[#5B6478]">
+                  <div className="flex items-center gap-1 text-muted">
                     <MapPin size={13} className="text-[#0E8A3E]" />
                     <span className="font-semibold truncate max-w-[200px]">
                       {lf.place || item.location?.neighborhood || item.location?.lga || 'Your Huud'}

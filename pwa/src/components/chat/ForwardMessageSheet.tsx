@@ -101,8 +101,8 @@ export function ForwardMessageSheet({ msg, currentConversationId, onClose }: Pro
       <button type="button" className="absolute inset-0 cursor-default" aria-label="Close" onClick={onClose} />
       <div className="relative flex max-h-[80vh] w-full max-w-lg flex-col rounded-t-3xl bg-white pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl">
         <div className="flex items-center justify-between px-4 pt-4">
-          <h2 className="text-base font-bold text-gray-900">Forward to…</h2>
-          <span className="text-[11px] text-gray-400">{selected.length}/{max} selected</span>
+          <h2 className="text-base font-bold text-navy">Forward to…</h2>
+          <span className="text-[11px] text-muted">{selected.length}/{max} selected</span>
         </div>
         <div className="px-4 py-3">
           <input
@@ -110,14 +110,14 @@ export function ForwardMessageSheet({ msg, currentConversationId, onClose }: Pro
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chats"
             aria-label="Search chats"
-            className="w-full rounded-full border border-gray-200 px-4 py-2 text-sm outline-none focus:border-emerald-500"
+            className="w-full rounded-full border border-line px-4 py-2 text-sm outline-none focus:border-emerald-500"
           />
         </div>
         <ul className="flex-1 overflow-y-auto px-2">
           {isLoading ? (
-            <li className="px-3 py-6 text-center text-sm text-gray-400">Loading chats…</li>
+            <li className="px-3 py-6 text-center text-sm text-muted">Loading chats…</li>
           ) : conversations.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-gray-400">No other chats yet</li>
+            <li className="px-3 py-6 text-center text-sm text-muted">No other chats yet</li>
           ) : (
             conversations.map((c) => {
               const id = convId(c);
@@ -129,20 +129,20 @@ export function ForwardMessageSheet({ msg, currentConversationId, onClose }: Pro
                     type="button"
                     onClick={() => toggle(id)}
                     aria-pressed={on}
-                    className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left ${on ? 'bg-emerald-50' : 'hover:bg-gray-50'}`}
+                    className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left ${on ? 'bg-emerald-50' : 'hover:bg-background'}`}
                   >
-                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-gray-200">
+                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-line">
                       {avatar ? <Image src={avatar} alt="" fill sizes="40px" className="object-cover" /> : (
-                        <span className="flex h-full w-full items-center justify-center text-sm font-bold text-gray-500">
+                        <span className="flex h-full w-full items-center justify-center text-sm font-bold text-muted">
                           {convName(c).charAt(0).toUpperCase()}
                         </span>
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-gray-900">{convName(c)}</span>
-                      <span className="block text-[11px] text-gray-400">{isCommunityChat(c) ? 'Group' : 'Chat'}</span>
+                      <span className="block truncate text-sm font-semibold text-navy">{convName(c)}</span>
+                      <span className="block text-[11px] text-muted">{isCommunityChat(c) ? 'Group' : 'Chat'}</span>
                     </span>
-                    <span className={`material-symbols-outlined text-[22px] ${on ? 'text-emerald-600' : 'text-gray-300'}`} aria-hidden="true">
+                    <span className={`material-symbols-outlined text-[22px] ${on ? 'text-emerald-600' : 'text-muted'}`} aria-hidden="true">
                       {on ? 'check_circle' : 'radio_button_unchecked'}
                     </span>
                   </button>

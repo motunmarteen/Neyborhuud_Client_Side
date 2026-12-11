@@ -144,7 +144,7 @@ export function LocationPicker({
             {/* Label with accuracy indicator */}
             {!isSignupMap && (
                 <div className="flex items-center justify-between px-1">
-                    <span className="text-[13px] font-bold text-[var(--neu-text-muted)]">
+                    <span className="text-[13px] font-bold text-muted">
                         {label}
                     </span>
                     {accuracy && accuracyQuality && (
@@ -245,7 +245,7 @@ export function LocationPicker({
                     <div className="flex items-center gap-3 overflow-hidden flex-1">
                         <div className={`w-2 h-2 shrink-0 rounded-full ${currentLocation ? 'bg-primary animate-pulse' : 'bg-charcoal/30'}`}></div>
                         <div className="flex flex-col overflow-hidden flex-1">
-                            <span className="text-[13px] font-bold truncate text-[var(--neu-text)]">
+                            <span className="text-[13px] font-bold truncate text-navy">
                                 {isResolvingAddress ? 'Resolving address...' :
                                     address?.formatted ? address.formatted :
                                         address ? `${address.lga}, ${address.state}` :
@@ -253,7 +253,7 @@ export function LocationPicker({
                                                 'Waiting for location...'}
                             </span>
                             {address?.neighborhood && address.neighborhood !== address.lga && (
-                                <span className="text-[9px] truncate text-[var(--neu-text-muted)]">
+                                <span className="text-[9px] truncate text-muted">
                                     {address.neighborhood}
                                 </span>
                             )}
@@ -287,7 +287,7 @@ export function LocationPicker({
 
             {/* Instructions when draggable */}
             {!isSignupMap && !readOnly && currentLocation && (
-                <p className="text-[9px] text-center text-[var(--neu-text-muted)]">
+                <p className="text-[9px] text-center text-muted">
                     Not accurate? Tap on the map or drag the pin to adjust your location.
                 </p>
             )}

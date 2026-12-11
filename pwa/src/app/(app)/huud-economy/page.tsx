@@ -42,10 +42,10 @@ function PreviewStat({
         </span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--neu-text)' }}>
+        <p className="text-lg font-extrabold tabular-nums text-navy">
           {value}
         </p>
-        <p className="text-xs text-[var(--neu-text-muted)]">{label}</p>
+        <p className="text-xs text-muted">{label}</p>
       </div>
       <span className="material-symbols-outlined text-[20px] text-primary">chevron_right</span>
     </Link>
@@ -135,18 +135,18 @@ export default function HuudEconomyOverviewPage() {
 
         <div className="mod-card rounded-2xl p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+            <h2 className="text-sm font-bold text-navy">
               Trust snapshot
             </h2>
             <Link href="/huud-economy/score?tab=trustos" className="text-xs font-semibold text-primary no-underline">
               Open TrustOS →
             </Link>
           </div>
-          <p className="text-sm text-[var(--neu-text-muted)]">
+          <p className="text-sm text-muted">
             {trustEconomy.trustTier.icon} {trustEconomy.trustTier.label} · {trustEconomy.communityTrustPercent}% community trust
           </p>
           {(trustProfile.data?.recentEvents?.length ?? 0) > 0 && (
-            <p className="mt-2 text-xs text-[var(--neu-text-secondary)]">
+            <p className="mt-2 text-xs text-muted">
               Latest: {trustProfile.data!.recentEvents![0].reason ?? 'Trust activity recorded'}
             </p>
           )}
@@ -154,7 +154,7 @@ export default function HuudEconomyOverviewPage() {
 
         <div className="mod-card rounded-2xl p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+            <h2 className="text-sm font-bold text-navy">
               Recent wallet activity
             </h2>
             <Link href="/huud-economy/wallet?tab=transactions" className="text-xs font-semibold text-primary no-underline">
@@ -168,14 +168,14 @@ export default function HuudEconomyOverviewPage() {
               ))}
             </div>
           ) : recentTxs.length === 0 ? (
-            <p className="text-sm text-[var(--neu-text-muted)]">No transactions yet — earn HuudCredit from daily activity.</p>
+            <p className="text-sm text-muted">No transactions yet — earn HuudCredit from daily activity.</p>
           ) : (
             <div className="space-y-2">
               {recentTxs.map((tx, i) => {
                 const amount = Number(tx.amount ?? 0);
                 return (
                   <div key={String(tx.id ?? i)} className="mod-inset flex items-center justify-between rounded-xl px-3 py-2">
-                    <p className="truncate text-sm font-medium" style={{ color: 'var(--neu-text)' }}>
+                    <p className="truncate text-sm font-medium text-navy">
                       {String(tx.description ?? tx.type ?? 'Transaction')}
                     </p>
                     <span
@@ -192,21 +192,21 @@ export default function HuudEconomyOverviewPage() {
         </div>
 
         <div className="mod-card rounded-2xl p-4">
-          <h2 className="mb-3 text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+          <h2 className="mb-3 text-sm font-bold text-navy">
             Quick actions
           </h2>
           <div className="grid grid-cols-2 gap-2">
             <Link href="/huud-economy/wallet" className="mod-chip mod-chip-active rounded-xl py-2.5 text-center text-xs font-bold text-primary no-underline">
               Open wallet
             </Link>
-            <Link href="/huud-economy/score" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
+            <Link href="/huud-economy/score" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline text-muted">
               Huud Score
             </Link>
-            <Link href="/huud" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
+            <Link href="/huud" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline text-muted">
               Tip a neybor
             </Link>
             {ADS_PAUSED ? null : (
-              <Link href="/feed" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
+              <Link href="/feed" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline text-muted">
                 Boost on feed
               </Link>
             )}

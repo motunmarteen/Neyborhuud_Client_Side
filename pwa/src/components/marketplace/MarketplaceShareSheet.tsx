@@ -84,10 +84,10 @@ export function MarketplaceShareSheet({ open, onClose, productId, title }: Marke
       <div className="relative z-[1]">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold" style={{ color: "var(--neu-text)" }}>
+            <h2 className="text-base font-bold text-navy">
               Share listing
             </h2>
-            <p className="mt-1 line-clamp-2 text-xs leading-snug" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted">
               {title}
             </p>
           </div>
@@ -97,7 +97,7 @@ export function MarketplaceShareSheet({ open, onClose, productId, title }: Marke
             className="mod-chip grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-[20px]" style={{ color: "var(--neu-text-secondary)" }}>
+            <span className="material-symbols-outlined text-[20px] text-muted">
               close
             </span>
           </button>
@@ -117,10 +117,9 @@ export function MarketplaceShareSheet({ open, onClose, productId, title }: Marke
           <button
             type="button"
             onClick={() => void copyLink()}
-            className="btn-ghost flex w-full items-center justify-center gap-2 rounded-full py-2 text-sm font-semibold transition-transform active:scale-[0.98]"
-            style={{ color: "var(--neu-text)" }}
+            className="btn-ghost flex w-full items-center justify-center gap-2 rounded-full py-2 text-sm font-semibold transition-transform active:scale-[0.98] text-navy"
           >
-            <span className="material-symbols-outlined text-[20px]" style={{ color: "var(--neu-text-secondary)" }}>
+            <span className="material-symbols-outlined text-[20px] text-muted">
               link
             </span>
             Copy link

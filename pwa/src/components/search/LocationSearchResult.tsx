@@ -39,17 +39,17 @@ export const LocationSearchResult = ({ location, onClose }: Props) => {
 
       {/* Location Info */}
       <div className="flex-1 min-w-0">
-        <p className="font-semibold text-[var(--neu-text-muted)] ">
+        <p className="font-semibold text-muted ">
           {location.city}, {location.state}
         </p>
         {location.lga && (
-          <p className="text-sm text-[var(--neu-text-muted)] ">{location.lga}</p>
+          <p className="text-sm text-muted ">{location.lga}</p>
         )}
       </div>
 
       {/* User Count */}
       {typeof location?.userCount === 'number' && (
-        <div className="flex items-center gap-1 text-sm text-[var(--neu-text-muted)]  shrink-0">
+        <div className="flex items-center gap-1 text-sm text-muted  shrink-0">
           <span className="material-symbols-outlined"  aria-hidden="true">group</span>
           {location.userCount.toLocaleString()}
         </div>

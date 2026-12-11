@@ -29,10 +29,10 @@ function StatCard({
     <div className="flex items-center gap-3 py-2 px-3 bg-[#F4F5F6] hover:bg-[#EAEBED] rounded-xl transition-colors cursor-pointer group">
       <span className="text-lg filter drop-shadow-sm select-none shrink-0">{icon}</span>
       <div className="min-w-0">
-        <p className="text-[13px] font-extrabold tracking-tight text-slate-800 leading-none tabular-nums truncate">
+        <p className="text-[13px] font-extrabold tracking-tight text-navy leading-none tabular-nums truncate">
           {value}
         </p>
-        <p className="text-[13px] font-bold text-slate-400 mt-1">{label}</p>
+        <p className="text-[13px] font-bold text-muted mt-1">{label}</p>
       </div>
     </div>
   );

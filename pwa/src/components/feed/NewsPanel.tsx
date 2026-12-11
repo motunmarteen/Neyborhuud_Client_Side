@@ -84,9 +84,9 @@ export function TrendingPanel() {
   if (topics.length === 0) {
     return (
       <div className="flex flex-col items-center py-16 px-6">
-        <span className="material-symbols-outlined mb-3 text-4xl text-[var(--neu-text-muted)]">trending_up</span>
-        <p className="mb-1 text-sm font-medium" style={{ color: 'var(--neu-text)' }}>Nothing trending yet</p>
-        <p className="text-center text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+        <span className="material-symbols-outlined mb-3 text-4xl text-muted">trending_up</span>
+        <p className="mb-1 text-sm font-medium text-navy">Nothing trending yet</p>
+        <p className="text-center text-xs text-muted">
           Trending topics from your Huud and Nigeria will appear here as community activity grows.
         </p>
       </div>
@@ -144,7 +144,7 @@ export function NewsPanel() {
           className={`px-2.5 py-1 text-xs font-bold rounded-xl transition-all cursor-pointer ${
             region === 'nigeria'
               ? 'bg-emerald-50 text-[#0E8A3E] shadow-xs'
-              : 'text-[#5B6478] hover:bg-black/[0.04] hover:text-[#1D2433]'
+              : 'text-muted hover:bg-background hover:text-[#1D2433]'
           }`}
         >
           Nigeria
@@ -154,7 +154,7 @@ export function NewsPanel() {
           className={`px-2.5 py-1 text-xs font-bold rounded-xl transition-all cursor-pointer ${
             region === 'international'
               ? 'bg-emerald-50 text-[#0E8A3E] shadow-xs'
-              : 'text-[#5B6478] hover:bg-black/[0.04] hover:text-[#1D2433]'
+              : 'text-muted hover:bg-background hover:text-[#1D2433]'
           }`}
         >
           World
@@ -162,9 +162,9 @@ export function NewsPanel() {
       </div>
 
       {error || items.length === 0 ? (
-        <div className="flex flex-col items-center py-6 px-4 text-center rounded-2xl bg-white border border-black/[0.08] shadow-xs">
+        <div className="flex flex-col items-center py-6 px-4 text-center rounded-2xl bg-white border border-line shadow-xs">
           <Newspaper size={24} className="text-[#9AA3B1] mb-2" />
-          <p className="text-xs font-semibold text-[#5B6478]">No headlines right now</p>
+          <p className="text-xs font-semibold text-muted">No headlines right now</p>
           <Link href={`/local-news?tab=${region}`} className="text-xs font-bold text-[#0E8A3E] hover:underline mt-1 inline-block">
             Open Local News →
           </Link>
@@ -177,9 +177,9 @@ export function NewsPanel() {
               href={item.link || '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-2xl bg-white border border-black/[0.08] hover:border-[#0E8A3E]/40 transition-all shadow-xs group block"
+              className="p-3 rounded-2xl bg-white border border-line hover:border-[#0E8A3E]/40 transition-all shadow-xs group block"
             >
-              <h4 className="text-xs font-bold text-[#1D2433] group-hover:text-[#0E8A3E] transition-colors line-clamp-2 leading-snug">
+              <h4 className="text-xs font-bold text-navy group-hover:text-[#0E8A3E] transition-colors line-clamp-2 leading-snug">
                 {item.title}
               </h4>
               <p className="text-[10px] font-semibold text-[#9AA3B1] mt-1.5 flex items-center gap-1.5">

@@ -134,9 +134,9 @@ export default function PayoutDetailsPage() {
             onChange={(e) => setAccountName(e.target.value)}
           />
           {registeredName && (
-            <p className="-mt-2 text-xs leading-relaxed text-gray-500">
+            <p className="-mt-2 text-xs leading-relaxed text-muted">
               For your safety, this must match your registered name on
-              NeyborHuud: <span className="font-semibold text-gray-700">{registeredName}</span>.
+              NeyborHuud: <span className="font-semibold text-navy">{registeredName}</span>.
               Accounts in another name are rejected.
             </p>
           )}
@@ -150,7 +150,7 @@ export default function PayoutDetailsPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <p className="-mt-2 text-xs leading-relaxed text-gray-500">
+          <p className="-mt-2 text-xs leading-relaxed text-muted">
             We ask for your password again here since this is where deal
             payments get sent — a precaution against someone else using your
             session to redirect your payouts.

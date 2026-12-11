@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useFollow } from '@/hooks/useFollow';
 import type { FollowerUser } from '@/types/follow';
 import MapPinAvatar from '@/components/ui/MapPinAvatar';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 interface UserListItemProps {
   user: FollowerUser;
@@ -24,7 +25,7 @@ export function UserListItem({ user }: UserListItemProps) {
   const userInitial = displayName[0]?.toUpperCase() || 'U';
 
   return (
-    <div className="flex items-center justify-between px-6 py-3.5 hover:bg-slate-50/50 border-b border-slate-100 transition-colors">
+    <div className="flex items-center justify-between px-6 py-3.5 hover:bg-slate-50/50 border-b border-line transition-colors">
       {/* User Info */}
       <Link
         href={`/profile/${user.username}`}
@@ -41,18 +42,16 @@ export function UserListItem({ user }: UserListItemProps) {
         {/* Name and Username */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            <p className="font-semibold text-slate-800 text-[15px] truncate">
+            <p className="font-semibold text-navy text-[15px] truncate">
               {displayName}
             </p>
-            {user.isVerified && (
-              <span className="material-symbols-outlined text-primary text-sm shrink-0" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">verified</span>
-            )}
+            <VerifiedTick username={user.username} size={15} />
           </div>
-          <p className="text-slate-500 text-[13px] truncate">
+          <p className="text-muted text-[13px] truncate">
             @{user.username}
           </p>
           {user.bio && (
-            <p className="text-slate-400 text-[12px] line-clamp-1 mt-0.5">
+            <p className="text-muted text-[12px] line-clamp-1 mt-0.5">
               {user.bio}
             </p>
           )}

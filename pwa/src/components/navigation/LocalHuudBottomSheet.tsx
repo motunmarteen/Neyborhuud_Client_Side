@@ -31,10 +31,10 @@ export function LocalHuudBottomSheet({ open, onClose }: LocalHuudBottomSheetProp
         <p className="m-0 text-[13px] font-extrabold text-primary">
           Local Huud
         </p>
-        <h2 className="m-0 mt-1 text-lg font-extrabold tracking-tight text-[var(--neu-text)]">
+        <h2 className="m-0 mt-1 text-lg font-extrabold tracking-tight text-navy">
           Community services
         </h2>
-        <p className="m-0 mt-1 text-xs leading-snug text-[var(--neu-text-muted)]">
+        <p className="m-0 mt-1 text-xs leading-snug text-muted">
           Tap a service in your neyborhuud
         </p>
       </header>
@@ -51,7 +51,7 @@ export function LocalHuudBottomSheet({ open, onClose }: LocalHuudBottomSheetProp
                   className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border border-primary/20 bg-primary/[0.06]  px-2 py-2.5 text-center no-underline transition-colors hover:border-primary/40 hover:bg-primary/10 active:scale-[0.98]"
                 >
                   <ItemIcon className="w-6 h-6 text-primary" aria-hidden="true" />
-                  <span className="text-[11px] font-bold leading-tight tracking-tight text-[#1D2433] ">
+                  <span className="text-[11px] font-bold leading-tight tracking-tight text-navy ">
                     {item.label}
                   </span>
                 </Link>

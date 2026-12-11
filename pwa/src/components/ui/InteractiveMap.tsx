@@ -249,7 +249,7 @@ export function InteractiveMap({
     if (error) {
         return (
             <div className={`neu-socket rounded-2xl flex items-center justify-center ${className}`} style={{ height }}>
-                <span className="text-[10px] text-[var(--neu-text-muted)]">Could not load map</span>
+                <span className="text-[10px] text-muted">Could not load map</span>
             </div>
         );
     }
@@ -258,7 +258,7 @@ export function InteractiveMap({
         <div className={`relative overflow-hidden rounded-2xl ${className}`} style={{ height }}>
             {!ready && showSkeleton && (
                 <div className="absolute inset-0 z-10 neu-socket animate-pulse flex items-center justify-center">
-                    <span className="text-[13px] text-[var(--neu-text-muted)]">Loading map…</span>
+                    <span className="text-[13px] text-muted">Loading map…</span>
                 </div>
             )}
             <div ref={containerRef} className="w-full h-full" />

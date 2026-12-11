@@ -123,7 +123,7 @@ export function FeedCommentsSheet({ isOpen, target, onClose, desktopAnchor = nul
                             The comments did not load. Close this and try again.
                         </div>
                     ) : sortedComments.length ? (
-                        <div className="divide-y divide-black/[0.04] ">
+                        <div className="divide-y divide-line ">
                             {sortedComments.map((comment) => (
                                 <CommentItem key={comment.id} comment={comment} postId={activeTarget.id} />
                             ))}

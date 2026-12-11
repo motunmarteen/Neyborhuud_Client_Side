@@ -86,9 +86,9 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
 
       <div className="flex flex-col items-center gap-8 w-full max-w-[320px]">
         <div className="text-center">
-          <p className="text-base font-semibold text-gray-800 ">{title}</p>
+          <p className="text-base font-semibold text-navy ">{title}</p>
           {message && (
-            <p className="mt-2 text-sm text-gray-400 " role="status">
+            <p className="mt-2 text-sm text-muted " role="status">
               {message}
             </p>
           )}
@@ -98,7 +98,7 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
           {DIGIT_PLACEHOLDERS.map((_, i) => (
             <span
               key={i}
-              className={`h-3 w-3 rounded-full border border-gray-300  ${
+              className={`h-3 w-3 rounded-full border border-line  ${
                 i < digits.length ? 'bg-gray-700  border-transparent' : ''
               }`}
             />
@@ -112,7 +112,7 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
               type="button"
               onClick={() => press(d)}
               disabled={busy}
-              className="aspect-square rounded-full text-xl font-medium text-gray-700  hover:bg-gray-100  active:bg-gray-200  disabled:opacity-40 transition-colors"
+              className="aspect-square rounded-full text-xl font-medium text-navy  hover:bg-background  active:bg-gray-200  disabled:opacity-40 transition-colors"
             >
               {d}
             </button>
@@ -120,7 +120,7 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
           <button
             type="button"
             onClick={onCancel ?? (() => window.history.back())}
-            className="aspect-square rounded-full text-sm font-medium text-gray-400  hover:bg-gray-100  transition-colors"
+            className="aspect-square rounded-full text-sm font-medium text-muted  hover:bg-background  transition-colors"
           >
             Cancel
           </button>
@@ -128,7 +128,7 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
             type="button"
             onClick={() => press('0')}
             disabled={busy}
-            className="aspect-square rounded-full text-xl font-medium text-gray-700  hover:bg-gray-100  active:bg-gray-200  disabled:opacity-40 transition-colors"
+            className="aspect-square rounded-full text-xl font-medium text-navy  hover:bg-background  active:bg-gray-200  disabled:opacity-40 transition-colors"
           >
             0
           </button>
@@ -136,7 +136,7 @@ export function PanicPinKeypad({ onSubmit, title = 'Enter PIN', onCancel }: Pani
             type="button"
             onClick={backspace}
             disabled={busy || digits.length === 0}
-            className="aspect-square rounded-full text-sm font-medium text-gray-400  hover:bg-gray-100  disabled:opacity-30 transition-colors"
+            className="aspect-square rounded-full text-sm font-medium text-muted  hover:bg-background  disabled:opacity-30 transition-colors"
           >
             ⌫
           </button>

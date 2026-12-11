@@ -79,7 +79,7 @@ export function ProductDetails({
       <div className="min-h-screen bg-brand-black text-white flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">Product Not Found</h2>
-          <p className="text-[var(--neu-text-muted)] mb-6">
+          <p className="text-muted mb-6">
             The product you're looking for doesn't exist or has been removed.
           </p>
           <button
@@ -122,7 +122,7 @@ export function ProductDetails({
         <div className="mb-6 flex items-center justify-between">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-[var(--neu-text-muted)] hover:text-white transition-colors"
+            className="flex items-center gap-2 text-muted hover:text-white transition-colors"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -216,7 +216,7 @@ export function ProductDetails({
             <div className="text-4xl font-bold text-primary">
               {formattedPrice}
               {product.negotiable && (
-                <span className="text-base text-[var(--neu-text-muted)] ml-3 font-normal">
+                <span className="text-base text-muted ml-3 font-normal">
                   negotiable
                 </span>
               )}
@@ -264,7 +264,7 @@ export function ProductDetails({
             </div>
 
             {/* Location & Time */}
-            <div className="flex items-center gap-4 text-sm text-[var(--neu-text-muted)] border-t border-black/[0.08] pt-4">
+            <div className="flex items-center gap-4 text-sm text-muted border-t border-line pt-4">
               <div className="flex items-center gap-1">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -277,14 +277,14 @@ export function ProductDetails({
             </div>
 
             {/* Description */}
-            <div className="border-t border-black/[0.08] pt-6">
+            <div className="border-t border-line pt-6">
               <h3 className="text-lg font-semibold mb-3">Description</h3>
-              <p className="text-[var(--neu-text-muted)] whitespace-pre-wrap">{product.description}</p>
+              <p className="text-muted whitespace-pre-wrap">{product.description}</p>
             </div>
 
             {/* Seller Info */}
             {product.seller && (
-              <div className="border-t border-black/[0.08] pt-6">
+              <div className="border-t border-line pt-6">
                 <h3 className="text-lg font-semibold mb-3">Seller</h3>
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-brand-blue flex items-center justify-center text-lg font-bold">
@@ -306,7 +306,7 @@ export function ProductDetails({
                       className="mt-1"
                     />
                     {product.seller.location && (
-                      <p className="mt-1 text-sm text-[var(--neu-text-muted)]">
+                      <p className="mt-1 text-sm text-muted">
                         {(product.seller.location as any).city ||
                           (product.seller.location as any).state ||
                           "Location"}
@@ -326,7 +326,7 @@ export function ProductDetails({
             )}
 
             {/* Engagement */}
-            <div className="border-t border-black/[0.08] pt-6">
+            <div className="border-t border-line pt-6">
               <ProductEngagement
                 product={product}
                 currentUserId={currentUserId}
@@ -338,7 +338,7 @@ export function ProductDetails({
 
         {/* Comments Section */}
         {showComments && (
-          <div className="mt-12 border-t border-black/[0.08] pt-8">
+          <div className="mt-12 border-t border-line pt-8">
             <ProductComments productId={productId} currentUserId={currentUserId} />
           </div>
         )}
@@ -354,37 +354,37 @@ export function ProductDetails({
                 <button
                   type="button"
                   onClick={() => setShowGuidelines(false)}
-                  className="text-slate-400 hover:text-white text-lg font-bold"
+                  className="text-muted hover:text-white text-lg font-bold"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-300">
+              <div className="space-y-3 text-xs text-muted">
                 <div className="rounded-xl bg-slate-900 p-3 border border-slate-800">
                   <p className="font-bold text-white mb-1">1. Zero Platform Escrow (₦0.00)</p>
-                  <p className="text-slate-400">
+                  <p className="text-muted">
                     NeyborHuud is NOT a payment intermediary and never holds your funds. All payments occur directly between participants (cash or direct bank transfer) at your own discretion.
                   </p>
                 </div>
 
                 <div className="rounded-xl bg-slate-900 p-3 border border-slate-800">
                   <p className="font-bold text-white mb-1">2. Meet in Public Spaces</p>
-                  <p className="text-slate-400">
+                  <p className="text-muted">
                     Always arrange pickups at estate gates, security posts, verified building lobbies, or busy commercial centers during daylight hours.
                   </p>
                 </div>
 
                 <div className="rounded-xl bg-slate-900 p-3 border border-slate-800">
                   <p className="font-bold text-white mb-1">3. Inspect Before Payment</p>
-                  <p className="text-slate-400">
+                  <p className="text-muted">
                     Physically test or examine the product before completing direct bank transfers or handing over cash.
                   </p>
                 </div>
 
                 <div className="rounded-xl bg-slate-900 p-3 border border-slate-800">
                   <p className="font-bold text-white mb-1">4. Community Mediation Layer</p>
-                  <p className="text-slate-400">
+                  <p className="text-muted">
                     In case of a contested deal or non-delivery, tap "Dispute" in the deal chat to escalate to the local Huud Watch / Elders roster for community reputation arbitration.
                   </p>
                 </div>
@@ -412,13 +412,13 @@ export function ProductDetails({
                 <button
                   type="button"
                   onClick={() => setShowReportModal(false)}
-                  className="text-slate-400 hover:text-white text-lg font-bold"
+                  className="text-muted hover:text-white text-lg font-bold"
                 >
                   ✕
                 </button>
               </div>
 
-              <p className="text-xs text-slate-300 mb-4">
+              <p className="text-xs text-muted mb-4">
                 Help protect our neyborhuud. Reports are immediately flagged to community safety moderators and the Huud Watch roster.
               </p>
 
@@ -459,7 +459,7 @@ export function ProductDetails({
                     type="button"
                     onClick={() => setShowReportModal(false)}
                     disabled={isReporting}
-                    className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                    className="rounded-xl px-4 py-2 text-xs font-semibold text-muted hover:bg-slate-800"
                   >
                     Cancel
                   </button>

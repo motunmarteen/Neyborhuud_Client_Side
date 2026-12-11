@@ -118,16 +118,16 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
     const userInitial = userDisplayName[0]?.toUpperCase() || 'U';
 
     const userMenuContent = (
-        <div className="absolute bottom-full mb-2 left-0 w-full min-w-[260px] bg-white  rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.1)]  border border-black/[0.08]  p-2 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-3 border-b border-black/[0.08] ">
-                <p className="font-bold text-sm text-[var(--neu-text-muted)]  truncate">{userDisplayName}</p>
-                <p className="text-xs text-[var(--neu-text-muted)] truncate">{userHandle}</p>
+        <div className="absolute bottom-full mb-2 left-0 w-full min-w-[260px] bg-white  rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.1)]  border border-line  p-2 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-3 border-b border-line ">
+                <p className="font-bold text-sm text-muted  truncate">{userDisplayName}</p>
+                <p className="text-xs text-muted truncate">{userHandle}</p>
             </div>
 
             <Link
                 href={user ? `/profile/${user.username}` : '/settings'}
                 onClick={() => setShowUserMenu(false)}
-                className="flex items-center gap-3 w-full p-3 text-left hover:bg-brand-surface  rounded-xl transition-colors text-[var(--neu-text-muted)] "
+                className="flex items-center gap-3 w-full p-3 text-left hover:bg-brand-surface  rounded-xl transition-colors text-muted "
             >
                 <span className="material-symbols-outlined text-xl" aria-hidden="true">person</span>
                 <span className="font-medium">View Profile</span>
@@ -136,7 +136,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
             <Link
                 href="/settings"
                 onClick={() => setShowUserMenu(false)}
-                className="flex items-center gap-3 w-full p-3 text-left hover:bg-brand-surface  rounded-xl transition-colors text-[var(--neu-text-muted)] "
+                className="flex items-center gap-3 w-full p-3 text-left hover:bg-brand-surface  rounded-xl transition-colors text-muted "
             >
                 <span className="material-symbols-outlined text-xl"  aria-hidden="true">settings</span>
                 <span className="font-medium">Settings</span>
@@ -222,7 +222,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
                     </nav>
 
                     {/* User Profile Section */}
-                    <div className="mt-auto pt-4 border-t border-black/[0.08]  relative user-menu-container">
+                    <div className="mt-auto pt-4 border-t border-line  relative user-menu-container">
                         {showUserMenu && userMenuContent}
                         <button
                             onClick={() => setShowUserMenu(!showUserMenu)}
@@ -235,10 +235,10 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
                                 size="md"
                             />
                             <div className="flex-1 min-w-0">
-                                <p className="font-bold text-base truncate text-[var(--neu-text-muted)] ">{userDisplayName}</p>
-                                <p className="text-sm text-[var(--neu-text-muted)] truncate">{userHandle}</p>
+                                <p className="font-bold text-base truncate text-muted ">{userDisplayName}</p>
+                                <p className="text-sm text-muted truncate">{userHandle}</p>
                             </div>
-                            <span className="material-symbols-outlined text-[var(--neu-text-muted)]"  aria-hidden="true">more_horiz</span>
+                            <span className="material-symbols-outlined text-muted"  aria-hidden="true">more_horiz</span>
                         </button>
                     </div>
                 </div>
@@ -256,7 +256,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
             <div className="flex items-center justify-between h-14 px-3 mb-1">
                 <Link href="/huud" className={`flex items-center rounded-full transition-colors hover:bg-brand-surface  ${isCollapsed ? 'h-12 w-12 justify-center' : 'px-1'}`}>
                     {isCollapsed ? (
-                        <span className="font-display font-black text-[16px] tracking-tight text-slate-900  select-none">
+                        <span className="font-display font-black text-[16px] tracking-tight text-navy  select-none">
                             N<span className="text-[#00B82E]">H</span>
                         </span>
                     ) : (
@@ -275,7 +275,7 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
                 {isCollapsed && (
                     <button
                         onClick={toggleCollapsed}
-                        className="absolute top-4 left-[72px] w-6 h-6 rounded-full bg-white  border border-black/[0.08]  hover:bg-brand-surface  flex items-center justify-center transition-colors shadow-md"
+                        className="absolute top-4 left-[72px] w-6 h-6 rounded-full bg-white  border border-line  hover:bg-brand-surface  flex items-center justify-center transition-colors shadow-md"
                         title="Expand sidebar"
                     >
                         <span className="material-symbols-outlined text-sm"  aria-hidden="true">chevron_right</span>
@@ -333,8 +333,8 @@ export function Sidebar({ onCreatePost, isMobileOpen = false, onMobileClose }: S
                     {!isCollapsed && (
                         <>
                             <div className="flex-1 min-w-0 text-left">
-                                <p className="font-bold text-sm truncate text-[var(--neu-text-muted)] ">{userDisplayName}</p>
-                                <p className="text-xs text-[var(--neu-text-muted)] truncate">{userHandle}</p>
+                                <p className="font-bold text-sm truncate text-muted ">{userDisplayName}</p>
+                                <p className="text-xs text-muted truncate">{userHandle}</p>
                             </div>
                             <span className="material-symbols-outlined text-lg"  aria-hidden="true">more_horiz</span>
                         </>

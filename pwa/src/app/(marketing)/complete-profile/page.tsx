@@ -250,7 +250,7 @@ export default function CompleteProfilePage() {
                                     explanation={t('auth.profile.creditWhat')}
                                 />
                             </div>
-                            <p className="text-[11px] font-semibold text-[var(--neu-text-muted)]">
+                            <p className="text-[11px] font-semibold text-muted">
                                 {earnedProfileReward ? t('auth.profile.reward') : t('auth.profile.balance')}
                             </p>
                         </div>
@@ -262,7 +262,7 @@ export default function CompleteProfilePage() {
                         </div>
                     </div>
                     {earnedProfileReward && profileCoinBalance !== null ? (
-                        <p className="text-center text-[10px] font-medium text-[var(--neu-text-muted)]">
+                        <p className="text-center text-[10px] font-medium text-muted">
                             {t('auth.profile.nowHave', { n: profileCoinBalance.toLocaleString('en-NG') })}
                         </p>
                     ) : null}
@@ -365,7 +365,7 @@ export default function CompleteProfilePage() {
                     />
 
                     <div className="flex flex-col gap-1.5">
-                        <label className="ml-1 text-[13px] font-bold text-[var(--neu-text-muted)]">
+                        <label className="ml-1 text-[13px] font-bold text-muted">
                             {t('auth.profile.gender')}
                         </label>
                         <div className="flex gap-2">
@@ -377,7 +377,7 @@ export default function CompleteProfilePage() {
                                     className={`flex-1 rounded-xl border py-3 text-[13px] font-bold transition-all ${
                                         formData.gender === g
                                             ? 'border-primary bg-primary/10 text-primary'
-                                            : 'border-charcoal/10 bg-[var(--neu-bg)] text-[var(--neu-text-muted)]'
+                                            : 'border-charcoal/10 bg-white text-muted'
                                     }`}
                                 >
                                     {t(`auth.profile.g.${g}`)}

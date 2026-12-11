@@ -98,7 +98,7 @@ function SidebarNavItem({
         className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
           active
             ? 'bg-emerald-50 text-[#0E8A3E] font-bold shadow-xs'
-            : 'text-[#374151] hover:bg-black/[0.04] hover:text-[#1D2433]'
+            : 'text-[#374151] hover:bg-background hover:text-[#1D2433]'
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -106,7 +106,7 @@ function SidebarNavItem({
             size={18}
             strokeWidth={active ? 2.5 : 2}
             className={`shrink-0 transition-transform group-hover:scale-105 ${
-              active ? 'text-[#0E8A3E]' : 'text-[#5B6478] group-hover:text-[#1D2433]'
+              active ? 'text-[#0E8A3E]' : 'text-muted group-hover:text-[#1D2433]'
             }`}
           />
           <span className="truncate">{item.label}</span>
@@ -115,7 +115,7 @@ function SidebarNavItem({
         {item.badge && (
           <span
             className={`text-[9px] font-black tracking-wide px-1.5 py-0.5 rounded-md shrink-0 ${
-              item.badgeColor || 'bg-black/5 text-[#1D2433]'
+              item.badgeColor || 'bg-black/5 text-navy'
             }`}
           >
             {item.badge}
@@ -185,7 +185,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-black/5 text-[#5B6478] hover:text-[#1D2433] transition-colors"
+            className="p-1.5 rounded-xl hover:bg-black/5 text-muted hover:text-[#1D2433] transition-colors"
             aria-label="Close menu"
           >
             <X size={18} />
@@ -199,7 +199,7 @@ function SidebarContent({
           suppressHydrationWarning
           href={authUser ? `/profile/${authUser.username}` : '/settings'}
           onClick={onNavigate}
-          className="group block p-3 rounded-2xl bg-white hover:bg-black/[0.02] border border-black/[0.08] shadow-xs transition-all"
+          className="group block p-3 rounded-2xl bg-white hover:bg-black/[0.02] border border-line shadow-xs transition-all"
         >
           <div className="flex items-center gap-3">
             <div suppressHydrationWarning className="relative w-10 h-10 rounded-full overflow-hidden bg-emerald-100 flex items-center justify-center text-sm font-black text-[#0E8A3E] shrink-0 border border-emerald-300/40">
@@ -219,12 +219,12 @@ function SidebarContent({
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <span suppressHydrationWarning className="text-xs font-black text-[#1D2433] truncate">
+                <span suppressHydrationWarning className="text-xs font-black text-navy truncate">
                   {displayName}
                 </span>
                 <ShieldCheck size={13} className="text-[#0E8A3E] shrink-0" />
               </div>
-              <p suppressHydrationWarning className="text-[11px] font-semibold text-[#5B6478] truncate">
+              <p suppressHydrationWarning className="text-[11px] font-semibold text-muted truncate">
                 @{handle}
               </p>
             </div>
@@ -244,7 +244,7 @@ function SidebarContent({
               </span>
             </span>
 
-            <span suppressHydrationWarning className="font-extrabold text-[#1D2433] tabular-nums">
+            <span suppressHydrationWarning className="font-extrabold text-navy tabular-nums">
               {typeof huudCoins === 'number' ? `${huudCoins.toLocaleString('en-NG')} HC` : '…'}
             </span>
           </div>
@@ -306,7 +306,7 @@ function SidebarContent({
       </nav>
 
       {/* 4. FOOTER UTILITIES */}
-      <div className="p-3.5 border-t border-black/[0.08] bg-white">
+      <div className="p-3.5 border-t border-line bg-white">
         <ul className="space-y-0.5">
           {NAV_BOTTOM.map((item) => (
             <SidebarNavItem
@@ -390,7 +390,7 @@ function LeftSidebarInner({
 
       {/* DESKTOP FIXED SIDEBAR */}
       {enableDesktop ? (
-        <aside className="hidden lg:flex flex-col w-[270px] h-screen sticky top-0 shrink-0 border-r border-black/[0.08] z-30 bg-white">
+        <aside className="hidden lg:flex flex-col w-[270px] h-screen sticky top-0 shrink-0 border-r border-line z-30 bg-white">
           <Suspense fallback={null}>
             <SidebarContent />
           </Suspense>

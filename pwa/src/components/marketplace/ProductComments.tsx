@@ -8,6 +8,8 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { formatTimeAgo } from "@/utils/timeAgo";
 import { Comment } from "@/types/api";
+import { contentService } from "@/services/content.service";
+import { CommentLikeButton } from "@/components/feed/CommentLikeButton";
 
 interface ProductCommentsProps {
   productId: string;
@@ -60,7 +62,7 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
   }, [commentBody]);
 
   if (isLoading) {
-    const skelBg = embedded ? "bg-[var(--surface-light)] " : "bg-brand-black";
+    const skelBg = "bg-background";
     return (
       <div className="space-y-4">
         {[1, 2, 3].map((i) => (
@@ -82,8 +84,8 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
     <div className={embedded ? "space-y-4" : "space-y-6"}>
       {!embedded && (
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">
-            Comments {totalComments > 0 && `(${totalComments})`}
+          <h3 className="font-heading text-[17px] font-extrabold text-navy">
+            Comments{totalComments > 0 && <span className="ml-1 text-[15px] font-bold text-muted">({totalComments})</span>}
           </h3>
         </div>
       )}
@@ -92,8 +94,8 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
       {currentUserId ? (
         <form onSubmit={handleSubmitComment} className="space-y-2">
           {replyingTo && (
-            <div className="flex items-center justify-between rounded-xl border border-black/5 bg-black/[0.03] px-3 py-2 text-[12px]  ">
-              <span className="font-semibold text-[#5B6478] ">Replying to comment</span>
+            <div className="flex items-center justify-between rounded-xl bg-background px-3 py-2 text-[12px]">
+              <span className="font-semibold text-muted ">Replying to comment</span>
               <button
                 type="button"
                 onClick={handleCancelReply}
@@ -103,14 +105,14 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
               </button>
             </div>
           )}
-          <div className="flex items-end gap-2 rounded-[24px] border border-black/[0.06] bg-black/[0.03] px-2 py-1 transition-all focus-within:border-black/10   ">
+          <div className="flex items-end gap-2 rounded-[24px] border border-line bg-background px-2 py-1 transition-all focus-within:border-primary/40">
             <textarea
               ref={textareaRef}
               value={commentBody}
               onChange={(e) => setCommentBody(e.target.value)}
               placeholder="Ask about this item…"
               aria-label="Ask about this item"
-              className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-[var(--neu-text)] placeholder:text-[var(--neu-text-muted)] focus:outline-none focus:ring-0"
+              className="max-h-[120px] min-h-[36px] flex-1 resize-none border-none bg-transparent py-2 pl-2 text-[15px] text-navy placeholder:text-muted focus:outline-none focus:ring-0"
               rows={1}
               maxLength={1000}
             />
@@ -127,20 +129,20 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
               )}
             </button>
           </div>
-          <div className="flex items-center justify-between px-1 text-[11px] text-[var(--neu-text-muted)]">
-            <span>Be respectful — sellers and neybors are reading.</span>
+          <div className="flex items-center justify-between px-1 text-[11px] text-muted">
+            <span>Be kind. Sellers and neybors read this.</span>
             <span className="tabular-nums">{commentBody.length}/1000</span>
           </div>
         </form>
       ) : (
-        <div className="rounded-xl border border-black/5 bg-black/[0.03] p-4 text-center text-[13px] text-[var(--neu-text-muted)]  ">
-          Please log in to ask about this item.
+        <div className="rounded-2xl bg-background p-4 text-center text-[13px] text-muted">
+          Sign in to ask about this item.
         </div>
       )}
 
       {/* Comments List */}
       {comments.length > 0 ? (
-        <div className="divide-y divide-black/[0.04] ">
+        <div className="divide-y divide-line ">
           {comments.map((comment) => (
             <CommentItem
               key={comment.id || comment._id}
@@ -152,9 +154,10 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
           ))}
         </div>
       ) : (
-        <div className="py-12 text-center text-[var(--neu-text-muted)]">
-          <span className="material-symbols-outlined text-3xl opacity-40">sell</span>
-          <p className="mt-2 text-sm">No questions yet — be the first to ask about this item.</p>
+        <div className="py-12 text-center text-muted">
+          <span className="material-symbols-outlined text-3xl text-brand-green-dark opacity-60" aria-hidden>sell</span>
+          <p className="mt-2 text-[15px] font-bold text-navy">No questions yet</p>
+          <p className="text-sm text-muted">Be the first to ask about this item.</p>
         </div>
       )}
 
@@ -163,14 +166,9 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
         <button
           onClick={() => fetchNextPage()}
           disabled={isFetchingNextPage}
-          className={
-            embedded
-              ? "mod-chip w-full rounded-xl py-3 text-sm font-bold transition-colors disabled:opacity-50"
-              : "w-full rounded-lg bg-brand-black py-3 text-white transition-colors hover:bg-brand-black disabled:opacity-50"
-          }
-          style={embedded ? { color: "var(--neu-text)" } : undefined}
+          className="w-full rounded-full bg-background py-3 text-sm font-bold text-navy transition-colors hover:bg-line disabled:opacity-50"
         >
-          {isFetchingNextPage ? "Loading..." : "Load More Comments"}
+          {isFetchingNextPage ? "Loading…" : "More comments"}
         </button>
       )}
     </div>
@@ -184,7 +182,7 @@ interface CommentItemProps {
   embedded?: boolean;
 }
 
-function CommentItem({ comment, onReply, currentUserId, embedded }: CommentItemProps) {
+function CommentItem({ comment, onReply, currentUserId }: CommentItemProps) {
   const user = comment.user || (comment as any).author || (typeof comment.userId === 'object' ? comment.userId : null);
   const username = user?.username || "Anonymous";
   const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || username;
@@ -195,79 +193,53 @@ function CommentItem({ comment, onReply, currentUserId, embedded }: CommentItemP
 
   return (
     <div className="flex gap-2.5 py-2">
-      {/* Avatar — feed-aligned */}
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-white/60 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]   ">
-        {avatar ? (
-          <Image src={avatar} alt={username} width={40} height={40} className="h-full w-full object-cover" />
-        ) : (
-          <span className="text-[15px] font-bold text-[#5B6478] ">{username[0]?.toUpperCase()}</span>
-        )}
+      <div className="relative grid h-10 w-10 flex-shrink-0 place-items-center overflow-hidden rounded-full bg-green-soft font-heading text-[15px] font-extrabold text-brand-green-dark">
+        <span aria-hidden>{displayName.charAt(0).toUpperCase()}</span>
+        {avatar ? <Image src={avatar} alt="" fill sizes="40px" className="object-cover" /> : null}
       </div>
 
-      {/* Content */}
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            {/* Bubble (Facebook style) */}
-            <div className="inline-block max-w-full rounded-[18px] bg-black/[0.045] px-3.5 py-2 ">
-              <span className="mr-1.5 text-[14px] font-semibold leading-[1.45] text-[#050505] ">
-                {displayName}
-              </span>
-              {/* Seller badge — marketplace-specific context */}
-              {isSeller && (
-                <span className="mr-1.5 inline-flex items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-px align-middle text-[10px] font-bold text-primary">
-                  <span className="material-symbols-outlined text-[12px]">storefront</span>
-                  Seller
-                </span>
-              )}
-              <span className="text-[12px] font-normal text-[#5B6478] ">@{username}</span>
-              <span className="ml-1.5 whitespace-pre-wrap break-words text-[14px] font-normal leading-[1.45] text-[#050505] ">
-                {comment.body}
-              </span>
+            <div className="inline-block max-w-full rounded-[18px] bg-background px-3.5 py-2">
+              <p className="flex min-w-0 items-center gap-1 text-[14px] leading-5">
+                <span className="min-w-0 truncate font-extrabold text-navy">{displayName}</span>
+                {isSeller && (
+                  <span className="shrink-0 rounded-full bg-green-soft px-2 py-px text-[11px] font-bold text-brand-green-dark">Seller</span>
+                )}
+                <span className="min-w-0 truncate text-[13px] text-muted">@{username}</span>
+              </p>
+              <p className="whitespace-pre-wrap break-words text-[14px] leading-[1.45] text-navy">{comment.body}</p>
             </div>
 
-            {/* Media — fills the comment content width */}
             {comment.mediaUrls && comment.mediaUrls.length > 0 && (
               <div className="mt-2 grid w-full grid-cols-2 gap-0.5 overflow-hidden rounded-xl">
                 {comment.mediaUrls.map((url, idx) => (
                   <div key={idx} className={`${comment.mediaUrls?.length === 1 ? "col-span-2" : ""} relative aspect-square`}>
-                    <Image
-                      src={url}
-                      alt={`Attachment ${idx + 1}`}
-                      fill
-                      sizes="50vw"
-                      className="cursor-zoom-in object-cover transition-all hover:brightness-90"
-                    />
+                    <Image src={url} alt={`Attachment ${idx + 1}`} fill sizes="50vw" className="object-cover" />
                   </div>
                 ))}
               </div>
             )}
 
-            {/* Micro action row (Facebook: Like · Reply · time) */}
-            <div className="mt-1 flex items-center gap-4 pl-1 text-[12px] font-bold text-[#5B6478] ">
-              <button type="button" className="transition-colors hover:text-[#050505] ">
-                Like
-              </button>
+            <div className="mt-1 flex items-center gap-4 pl-1 text-[12px] text-muted">
+              <span>{formatTimeAgo(comment.createdAt)}</span>
               {currentUserId && (
-                <button
-                  type="button"
-                  onClick={() => onReply(commentId, username)}
-                  className="transition-colors hover:text-[#050505] "
-                >
+                <button type="button" onClick={() => onReply(commentId, username)} className="font-bold transition-colors hover:text-navy">
                   Reply
                 </button>
               )}
-              <span className="font-normal">{formatTimeAgo(comment.createdAt)}</span>
             </div>
           </div>
 
-          {/* Right-edge heart (Instagram style) */}
-          <div className="mt-1 flex flex-shrink-0 flex-col items-center gap-0.5 pr-0.5 text-[#5B6478] ">
-            <span className="material-symbols-outlined text-[17px]">favorite</span>
-            {likesCount > 0 && (
-              <span className="text-[11px] font-semibold leading-none tabular-nums">{likesCount}</span>
-            )}
-          </div>
+          {commentId ? (
+            <CommentLikeButton
+              liked={!!comment.isLiked}
+              count={Number(likesCount) || 0}
+              disabled={!currentUserId}
+              send={(next) => (next ? contentService.likeComment(commentId) : contentService.unlikeComment(commentId))}
+            />
+          ) : null}
         </div>
       </div>
     </div>

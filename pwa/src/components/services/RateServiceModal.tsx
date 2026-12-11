@@ -36,13 +36,12 @@ export default function RateServiceModal({ serviceId, serviceTitle, onClose }: P
       >
         <div className="flex items-start justify-between mb-5">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: "var(--neu-text)" }}>Rate &amp; Review</h2>
-            <p className="text-sm mt-0.5" style={{ color: "var(--neu-text-muted)" }}>{serviceTitle}</p>
+            <h2 className="text-lg font-bold text-navy">Rate &amp; Review</h2>
+            <p className="text-sm mt-0.5 text-muted">{serviceTitle}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full mod-chip transition-all"
-            style={{ color: "var(--neu-text-muted)" }}
+            className="p-2 rounded-full mod-chip transition-all text-muted"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -50,27 +49,26 @@ export default function RateServiceModal({ serviceId, serviceTitle, onClose }: P
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex flex-col items-center gap-3 py-4">
-            <p className="text-sm" style={{ color: "var(--neu-text-muted)" }}>How would you rate this service?</p>
+            <p className="text-sm text-muted">How would you rate this service?</p>
             <StarRating value={rating} size="lg" onChange={setRating} />
             {rating > 0 && (
-              <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+              <p className="text-sm font-semibold text-navy">
                 {["", "Poor", "Fair", "Good", "Great", "Excellent"][rating]}
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--neu-text-muted)" }}>Review (optional)</label>
+            <label className="block text-sm font-medium mb-1.5 text-muted">Review (optional)</label>
             <textarea
               value={review}
               onChange={(e) => setReview(e.target.value)}
               placeholder="Share your experience..."
               rows={3}
               maxLength={500}
-              className="w-full mod-inset rounded-xl px-4 py-3 focus:outline-none transition-all resize-none text-sm"
-              style={{ color: "var(--neu-text)" }}
+              className="w-full mod-inset rounded-xl px-4 py-3 focus:outline-none transition-all resize-none text-sm text-navy"
             />
-            <p className="text-right text-xs mt-1" style={{ color: "var(--neu-text-muted)" }}>{review.length}/500</p>
+            <p className="text-right text-xs mt-1 text-muted">{review.length}/500</p>
           </div>
 
           <button

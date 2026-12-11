@@ -56,9 +56,9 @@ export function ProfileConnectionsLayout({
             <div className="divide-y divide-slate-150">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="flex items-center gap-3.5 px-6 py-4">
-                  <div className="h-12 w-12 shrink-0 animate-pulse rounded-full bg-slate-100" />
+                  <div className="h-12 w-12 shrink-0 animate-pulse rounded-full bg-background" />
                   <div className="flex-1 space-y-2.5">
-                    <div className="h-4 w-32 animate-pulse rounded bg-slate-100" />
+                    <div className="h-4 w-32 animate-pulse rounded bg-background" />
                     <div className="h-3 w-24 animate-pulse rounded bg-slate-55" />
                   </div>
                 </div>
@@ -122,26 +122,26 @@ export function ProfileConnectionsPagination({
   if (totalPages <= 1 && total <= 0) return null;
 
   return (
-    <div className="mt-6 space-y-3 pb-6 border-t border-slate-100 pt-4">
+    <div className="mt-6 space-y-3 pb-6 border-t border-line pt-4">
       {totalPages > 1 ? (
         <div className="flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={onPrev}
             disabled={page === 1}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-50 border border-slate-100 disabled:opacity-40"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-background border border-line disabled:opacity-40"
             aria-label="Previous page"
           >
             <span className="material-symbols-outlined text-[20px]">chevron_left</span>
           </button>
-          <span className="text-sm font-semibold text-slate-500">
+          <span className="text-sm font-semibold text-muted">
             Page {page} of {totalPages}
           </span>
           <button
             type="button"
             onClick={onNext}
             disabled={page === totalPages}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-50 border border-slate-100 disabled:opacity-40"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-background border border-line disabled:opacity-40"
             aria-label="Next page"
           >
             <span className="material-symbols-outlined text-[20px]">chevron_right</span>
@@ -149,7 +149,7 @@ export function ProfileConnectionsPagination({
         </div>
       ) : null}
       {total > 0 ? (
-        <p className="text-center text-[13px] font-bold text-slate-400">
+        <p className="text-center text-[13px] font-bold text-muted">
           {total.toLocaleString()} {label}
         </p>
       ) : null}

@@ -4,7 +4,7 @@
  * The post card's actions, the same on every screen (owner review 2026-12-02: likes, saves and
  * reposts did not show, and several screens saved when you meant to unsave).
  *
- *  - Like: the server flips it on each tap, so one call is right whatever the old state was.
+ *  - Like: the card says what you asked for (like or unlike), so a late or doubled tap is never lost.
  *  - Save: the card says what you asked for (save or unsave), never guessed from old data.
  *  - Helpful: one way (it cannot be undone on the server).
  *
@@ -28,8 +28,8 @@ export function useCardActions() {
     void qc.invalidateQueries({ queryKey: ['savedPosts'] });
   };
   return {
-    like: async (post: Post) => {
-      await contentService.likePost(idOf(post));
+    like: async (post: Post, next?: boolean) => {
+      await contentService.setPostLike(idOf(post), next ?? !post.isLiked);
       refresh();
     },
     save: async (post: Post, next: boolean) => {

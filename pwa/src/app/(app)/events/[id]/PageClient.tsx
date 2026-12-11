@@ -36,12 +36,12 @@ const TYPE_COLORS: Record<string, string> = {
   cultural: "bg-brand-blue/20 text-brand-blue",
   educational: "bg-brand-green-dark/20 text-brand-green-dark",
   business: "bg-primary/20 text-primary",
-  other: "bg-brand-surface/20 text-[var(--neu-text-muted)]",
+  other: "bg-brand-surface/20 text-muted",
 };
 
 const STATUS_COLORS: Record<string, string> = {
   active: "bg-primary/20 text-primary",
-  completed: "bg-brand-surface/20 text-[var(--neu-text-muted)]",
+  completed: "bg-brand-surface/20 text-muted",
   cancelled: "bg-brand-red/20 text-brand-red",
 };
 
@@ -108,10 +108,10 @@ function CancelModal({
 }) {
   const [reason, setReason] = useState("");
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 px-4 backdrop-blur-md sm:items-center">
-      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-white/10 p-6 sm:rounded-[28px]">
-        <h3 className="text-lg font-bold text-white">Cancel Event</h3>
-        <p className="text-sm text-white/65">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)] px-4 sm:items-center">
+      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-line p-6 sm:rounded-[28px]">
+        <h3 className="text-lg font-bold text-navy">Cancel Event</h3>
+        <p className="text-sm text-muted">
           Please provide a reason so attendees are informed.
         </p>
         <textarea
@@ -119,12 +119,12 @@ function CancelModal({
           onChange={(e) => setReason(e.target.value)}
           rows={3}
           placeholder="Reason for cancellation (min 5 characters)…"
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-status-warning/50 focus:outline-none"
+          className="w-full resize-none rounded-xl border border-line bg-background px-4 py-3 text-sm text-navy placeholder:text-muted focus:border-status-warning/50 focus:outline-none"
         />
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 rounded-xl border border-white/10 bg-white/10 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/15 hover:text-white"
+            className="flex-1 rounded-xl border border-line bg-background py-2.5 text-sm text-muted transition-colors hover:bg-background hover:text-navy"
           >
             Keep Event
           </button>
@@ -154,14 +154,14 @@ function ReportModal({
   const [reason, setReason] = useState("spam");
   const [description, setDescription] = useState("");
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 px-4 backdrop-blur-md sm:items-center">
-      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-white/10 p-6 sm:rounded-[28px]">
-        <h3 className="text-lg font-bold text-white">Report Event</h3>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)] px-4 sm:items-center">
+      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-line p-6 sm:rounded-[28px]">
+        <h3 className="text-lg font-bold text-navy">Report Event</h3>
         <div className="space-y-1">
           {REPORT_REASONS.map((r) => (
             <label
               key={r.value}
-              className="flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-white/10"
+              className="flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-background"
             >
               <input
                 type="radio"
@@ -171,7 +171,7 @@ function ReportModal({
                 onChange={() => setReason(r.value)}
                 className="accent-brand-red"
               />
-              <span className="text-sm text-white/80">{r.label}</span>
+              <span className="text-sm text-navy">{r.label}</span>
             </label>
           ))}
         </div>
@@ -181,12 +181,12 @@ function ReportModal({
           rows={2}
           maxLength={1000}
           placeholder="Additional details (optional)…"
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-status-danger/50 focus:outline-none"
+          className="w-full resize-none rounded-xl border border-line bg-background px-4 py-3 text-sm text-navy placeholder:text-muted focus:border-status-danger/50 focus:outline-none"
         />
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 rounded-xl border border-white/10 bg-white/10 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/15 hover:text-white"
+            className="flex-1 rounded-xl border border-line bg-background py-2.5 text-sm text-muted transition-colors hover:bg-background hover:text-navy"
           >
             Cancel
           </button>
@@ -240,10 +240,10 @@ function PostUpdateModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 px-4 backdrop-blur-md sm:items-center">
-      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-white/10 p-6 sm:rounded-[28px]">
-        <h3 className="text-lg font-bold text-white">Post an Update</h3>
-        <p className="text-sm text-white/65">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)] px-4 sm:items-center">
+      <div className="mod-modal w-full max-w-md space-y-4 rounded-t-[28px] border border-line p-6 sm:rounded-[28px]">
+        <h3 className="text-lg font-bold text-navy">Post an Update</h3>
+        <p className="text-sm text-muted">
           This goes to the event chat and notifies everyone who said they&apos;re
           going or might be.
         </p>
@@ -253,12 +253,12 @@ function PostUpdateModal({
           rows={3}
           maxLength={1000}
           placeholder="e.g. Doors open 30 minutes earlier than planned…"
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-brand-blue/50 focus:outline-none"
+          className="w-full resize-none rounded-xl border border-line bg-background px-4 py-3 text-sm text-navy placeholder:text-muted focus:border-brand-blue/50 focus:outline-none"
         />
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 rounded-xl border border-white/10 bg-white/10 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/15 hover:text-white"
+            className="flex-1 rounded-xl border border-line bg-background py-2.5 text-sm text-muted transition-colors hover:bg-background hover:text-navy"
           >
             Cancel
           </button>
@@ -287,13 +287,13 @@ function AttendeesModal({
   const attendees: any[] = (data as any)?.data?.attendees ?? [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 px-4 backdrop-blur-md sm:items-center">
-      <div className="mod-modal flex max-h-[70vh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 sm:rounded-[28px]">
-        <div className="flex items-center justify-between border-b border-white/10 p-5">
-          <h3 className="text-lg font-bold text-white">Attendees</h3>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)] px-4 sm:items-center">
+      <div className="mod-modal flex max-h-[70vh] w-full max-w-md flex-col rounded-t-[28px] border border-line sm:rounded-[28px]">
+        <div className="flex items-center justify-between border-b border-line p-5">
+          <h3 className="text-lg font-bold text-navy">Attendees</h3>
           <button
             onClick={onClose}
-            className="rounded-full p-1.5 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-muted transition-colors hover:bg-background hover:text-navy"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -303,14 +303,14 @@ function AttendeesModal({
             <div className="space-y-3">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-3 animate-pulse">
-                  <div className="w-10 h-10 rounded-full bg-brand-black" />
-                  <div className="h-4 bg-brand-black rounded w-32" />
+                  <div className="w-10 h-10 rounded-full bg-background" />
+                  <div className="h-4 bg-background rounded w-32" />
                 </div>
               ))}
             </div>
           )}
           {!isLoading && attendees.length === 0 && (
-            <p className="py-8 text-center text-sm text-white/55">No attendees yet.</p>
+            <p className="py-8 text-center text-sm text-muted">No attendees yet.</p>
           )}
           {!isLoading &&
             attendees.map((a: any) => {
@@ -324,7 +324,7 @@ function AttendeesModal({
                   key={a._id ?? u._id}
                   href={u.username ? `/profile/${u.username}` : "#"}
                   onClick={onClose}
-                  className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
+                  className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-background"
                 >
                   {u.avatar ? (
                     <Image
@@ -335,14 +335,14 @@ function AttendeesModal({
                       className="w-10 h-10 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 font-bold text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background font-bold text-navy">
                       {name[0]?.toUpperCase()}
                     </div>
                   )}
                   <div>
-                    <p className="text-white text-sm font-medium">{name}</p>
+                    <p className="text-navy text-sm font-medium">{name}</p>
                     {u.username && (
-                      <p className="text-xs text-white/50">@{u.username}</p>
+                      <p className="text-xs text-muted">@{u.username}</p>
                     )}
                   </div>
                 </Link>
@@ -381,8 +381,7 @@ export default function EventDetailPage() {
           <button
             type="button"
             onClick={() => router.push("/events")}
-            className="rounded-xl mod-chip px-6 py-2.5 font-semibold"
-            style={{ color: "var(--neu-text)" }}
+            className="rounded-xl mod-chip px-6 py-2.5 font-semibold text-navy"
           >
             Back to Events
           </button>
@@ -497,13 +496,13 @@ export default function EventDetailPage() {
 
                     <div className="flex items-center gap-1.5 flex-wrap justify-end">
                       <span
-                        className={`text-[13px] px-2 py-[3px] rounded-full font-bold ${TYPE_COLORS[eventType] ?? "bg-brand-surface/20 text-[var(--neu-text-muted)]"}`}
+                        className={`text-[13px] px-2 py-[3px] rounded-full font-bold ${TYPE_COLORS[eventType] ?? "bg-brand-surface/20 text-muted"}`}
                       >
                         {eventType}
                       </span>
                       {event.status && (
                         <span
-                          className={`text-[13px] px-2 py-[3px] rounded-full font-bold ${STATUS_COLORS[event.status] ?? "bg-brand-surface/20 text-[var(--neu-text-muted)]"}`}
+                          className={`text-[13px] px-2 py-[3px] rounded-full font-bold ${STATUS_COLORS[event.status] ?? "bg-brand-surface/20 text-muted"}`}
                         >
                           {event.status}
                         </span>
@@ -673,21 +672,21 @@ export default function EventDetailPage() {
 
             {/* Long-form content lives outside the 90vh hero so layout matches the Events feed */}
             <div className="mt-5 space-y-4 pb-2">
-              <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-                <h2 className="text-sm font-black tracking-wide text-slate-900">About</h2>
-                <p className="mt-3 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-700">
+              <div className="rounded-[22px] bg-white p-5 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+                <h2 className="font-heading text-[17px] font-extrabold text-navy">About</h2>
+                <p className="mt-3 whitespace-pre-line text-sm font-medium leading-relaxed text-navy">
                   {event.description || "No description provided."}
                 </p>
               </div>
 
               {Array.isArray(event.tags) && event.tags.length > 0 && (
-                <div className="mod-card rounded-2xl border border-white/10 p-5 backdrop-blur-xl">
-                  <h2 className="text-sm font-black tracking-wide text-slate-900">Tags</h2>
+                <div className="rounded-[22px] bg-white p-5 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
+                  <h2 className="font-heading text-[17px] font-extrabold text-navy">Tags</h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {event.tags.map((tag: string) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/40 bg-white/60 px-3 py-1.5 text-xs font-bold text-slate-800"
+                        className="rounded-full bg-green-soft px-3 py-1.5 text-xs font-bold text-brand-green-dark"
                       >
                         #{tag}
                       </span>

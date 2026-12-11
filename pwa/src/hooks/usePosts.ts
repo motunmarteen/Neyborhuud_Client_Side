@@ -291,6 +291,8 @@ export function usePostMutations() {
       if (context?.previousPost) {
         queryClient.setQueryData(["post", postId], context.previousPost);
       }
+      // Put the feed back too, so a failed like never shows as counted.
+      context?.previousFeed?.forEach(([key, data]) => queryClient.setQueryData(key, data));
       handleApiError(err);
     },
     onSuccess: (_, postId) => {
@@ -350,6 +352,8 @@ export function usePostMutations() {
       if (context?.previousPost) {
         queryClient.setQueryData(["post", postId], context.previousPost);
       }
+      // Put the feed back too, so a failed like never shows as counted.
+      context?.previousFeed?.forEach(([key, data]) => queryClient.setQueryData(key, data));
       handleApiError(err);
     },
     onSuccess: (_, postId) => {
@@ -399,6 +403,8 @@ export function usePostMutations() {
       if (context?.previousPost) {
         queryClient.setQueryData(["post", postId], context.previousPost);
       }
+      // Put the feed back too, so a failed like never shows as counted.
+      context?.previousFeed?.forEach(([key, data]) => queryClient.setQueryData(key, data));
       handleApiError(err);
     },
     onSuccess: () => {
@@ -448,6 +454,8 @@ export function usePostMutations() {
       if (context?.previousPost) {
         queryClient.setQueryData(["post", postId], context.previousPost);
       }
+      // Put the feed back too, so a failed like never shows as counted.
+      context?.previousFeed?.forEach(([key, data]) => queryClient.setQueryData(key, data));
       handleApiError(err);
     },
     onSuccess: () => {

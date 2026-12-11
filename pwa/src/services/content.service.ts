@@ -316,8 +316,8 @@ export const contentService = {
       userId: c.userId,
       parentId: c.parentId,
       replies: (c.replies || []).map((r: any) => this.normalizeComment(r)),
-      likes: c.likes ?? 0,
-      isLiked: c.isLiked,
+      likes: Number(c.likes ?? c.likesCount ?? 0) || 0,
+      isLiked: Boolean(c.isLiked),
       createdAt: c.createdAt || "",
       updatedAt: c.updatedAt,
     };
@@ -348,16 +348,20 @@ export const contentService = {
    * Like a post
    */
   async likePost(postId: string) {
-    return await apiClient.post(`/content/posts/${postId}/like`);
+    return await apiClient.post<{ isLiked: boolean; likesCount: number }>(`/content/posts/${postId}/like`, { liked: true });
   },
 
   /**
-   * Unlike a post.
-   * Backend exposes a single toggle endpoint (POST /posts/:id/like) that
-   * likes when not liked and unlikes when already liked — there is no DELETE route.
+   * Unlike a post. The body says what you want, so a repeated or late tap never flips it back
+   * (likes were being lost when two taps crossed; 2026-12-11).
    */
   async unlikePost(postId: string) {
-    return await apiClient.post(`/content/posts/${postId}/like`);
+    return await apiClient.post<{ isLiked: boolean; likesCount: number }>(`/content/posts/${postId}/like`, { liked: false });
+  },
+
+  /** Like or unlike, saying which. */
+  async setPostLike(postId: string, liked: boolean) {
+    return liked ? this.likePost(postId) : this.unlikePost(postId);
   },
 
   /**
@@ -498,7 +502,7 @@ export const contentService = {
    * Like a comment
    */
   async likeComment(commentId: string) {
-    return await apiClient.post(`/content/comments/${commentId}/like`);
+    return await apiClient.post<{ isLiked: boolean; likesCount: number }>(`/content/comments/${commentId}/like`, { liked: true });
   },
 
   /**

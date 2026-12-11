@@ -101,12 +101,12 @@ export function DiscoveryChrome({
             <span className="material-symbols-outlined text-[16px] font-black">{icon}</span>
           </span>
           <div className="min-w-0">
-            <p className="text-[13px] font-extrabold text-[var(--neu-text)]  leading-tight">{label}</p>
+            <p className="text-[13px] font-extrabold text-navy  leading-tight">{label}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           {href && (
-            <Link href={href} className="text-[12px] font-bold text-[var(--neu-text-muted)]  hover:text-primary transition-colors">
+            <Link href={href} className="text-[12px] font-bold text-muted  hover:text-primary transition-colors">
               View All
             </Link>
           )}
@@ -358,10 +358,10 @@ function NeighborFollowCard({ user, currentUserId }: { user: User; currentUserId
           fallbackInitial={userInitial}
           size="lg"
         />
-        <h4 className="mt-2.5 text-[12px] font-extrabold text-[var(--neu-text)]  leading-tight truncate w-full text-center">
+        <h4 className="mt-2.5 text-[12px] font-extrabold text-navy  leading-tight truncate w-full text-center">
           {displayName}
         </h4>
-        <p className="text-[10px] font-medium text-[var(--neu-text-muted)]  truncate w-full text-center">
+        <p className="text-[10px] font-medium text-muted  truncate w-full text-center">
           @{user.username}
         </p>
       </Link>
@@ -377,7 +377,7 @@ function NeighborFollowCard({ user, currentUserId }: { user: User; currentUserId
           disabled={isPending || !currentUserId}
           className={`mt-3 w-full py-1.5 rounded-none text-[11px] font-black transition-all ${
             isFollowing
-              ? "bg-black/[0.04] text-[var(--neu-text-muted)]   hover:bg-brand-red/10 hover:text-brand-red"
+              ? "bg-background text-muted   hover:bg-brand-red/10 hover:text-brand-red"
               : "bg-primary text-black hover:bg-brand-green-dark"
           } disabled:opacity-50`}
         >

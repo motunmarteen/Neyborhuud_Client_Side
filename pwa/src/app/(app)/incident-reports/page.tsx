@@ -69,10 +69,10 @@ function IncidentCard({ incident, onInteract }: {
             </span>
           </div>
           <div className="min-w-0">
-            <p className="font-semibold text-sm leading-snug line-clamp-1" style={{ color: 'var(--neu-text)' }}>
+            <p className="font-semibold text-sm leading-snug line-clamp-1 text-navy">
               {incident.title}
             </p>
-            <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs text-muted">
               {catMeta.label} · {reporterName} · {formatTimeAgo(incident.createdAt)}
             </p>
           </div>
@@ -84,13 +84,13 @@ function IncidentCard({ incident, onInteract }: {
       </div>
 
       {/* Description */}
-      <p className="text-sm line-clamp-2 leading-relaxed" style={{ color: 'var(--neu-text)' }}>
+      <p className="text-sm line-clamp-2 leading-relaxed text-navy">
         {incident.description}
       </p>
 
       {/* Location */}
       {(incident.location?.address || incident.location?.lga) && (
-        <div className="flex items-center gap-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+        <div className="flex items-center gap-1 text-xs text-muted">
           <span className="material-symbols-outlined text-sm">location_on</span>
           {[incident.location.address, incident.location.landmark, incident.location.lga]
             .filter(Boolean).join(', ')}
@@ -123,7 +123,7 @@ function IncidentCard({ incident, onInteract }: {
             {incident.confirmCount}
           </button>
           {/* Comments */}
-          <div className="flex items-center gap-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <div className="flex items-center gap-1 text-xs text-muted">
             <span className="material-symbols-outlined text-base">chat_bubble_outline</span>
             {incident.commentsCount}
           </div>
@@ -134,7 +134,7 @@ function IncidentCard({ incident, onInteract }: {
       {incident.tags.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {incident.tags.slice(0, 4).map(tag => (
-            <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full neu-socket" style={{ color: 'var(--neu-text-muted)' }}>
+            <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full neu-socket text-muted">
               #{tag}
             </span>
           ))}
@@ -263,8 +263,7 @@ function IncidentReportsInner() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Search incidents..."
-                  className="mod-inset flex-1 rounded-xl px-4 py-2.5 text-sm"
-                  style={{ color: 'var(--neu-text)' }}
+                  className="mod-inset flex-1 rounded-xl px-4 py-2.5 text-sm text-navy"
                 />
                 <button
                   type="submit"
@@ -305,7 +304,7 @@ function IncidentReportsInner() {
       </div>
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
-          <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
+          <h2 className="mb-4 text-base font-bold text-navy">
             Tell neybors
           </h2>
           <TellNeighbours

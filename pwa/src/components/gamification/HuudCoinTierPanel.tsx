@@ -121,7 +121,7 @@ export function HuudCoinTierPanel() {
             <p className="text-[13px] font-bold text-primary">
               Activity tier
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--neu-text-muted)]">
+            <p className="mt-1 text-sm leading-relaxed text-muted">
               Tiers are earned through HuudCredit — not bought. Stay active in your Huud and your
               tier upgrades automatically.
             </p>
@@ -136,7 +136,7 @@ export function HuudCoinTierPanel() {
           <>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[13px] font-bold text-[var(--neu-text-muted)]">
+                <p className="text-[13px] font-bold text-muted">
                   HuudCredit balance
                 </p>
                 <p className="mt-1 text-3xl font-extrabold tabular-nums text-primary">
@@ -145,10 +145,10 @@ export function HuudCoinTierPanel() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[13px] font-bold text-[var(--neu-text-muted)]">
+                <p className="text-[13px] font-bold text-muted">
                   Current tier
                 </p>
-                <p className="mt-1 text-xl font-bold" style={{ color: 'var(--neu-text)' }}>
+                <p className="mt-1 text-xl font-bold text-navy">
                   {activeTierDef.icon} {activeTierDef.name}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export function HuudCoinTierPanel() {
 
             {nextTierDef ? (
               <div className="mt-4">
-                <div className="mb-1.5 flex justify-between text-[11px] text-[var(--neu-text-muted)]">
+                <div className="mb-1.5 flex justify-between text-[11px] text-muted">
                   <span>{activeTierDef.name}</span>
                   <span className="font-semibold text-primary">
                     {(nextTierDef.coinsRequired - balance).toLocaleString()} HC to{' '}
@@ -170,7 +170,7 @@ export function HuudCoinTierPanel() {
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-[var(--neu-text-muted)]">{nextTierDef.howToEarn}</p>
+                <p className="mt-2 text-xs text-muted">{nextTierDef.howToEarn}</p>
               </div>
             ) : (
               <p className="mt-4 text-center text-sm font-semibold text-primary">
@@ -207,11 +207,11 @@ export function HuudCoinTierPanel() {
                 {isCurrent ? (
                   <span className="text-[10px] font-bold text-primary">Active</span>
                 ) : isUnlocked ? (
-                  <span className="text-[10px] font-bold text-[var(--neu-text-muted)]">Earned</span>
+                  <span className="text-[10px] font-bold text-muted">Earned</span>
                 ) : null}
               </div>
 
-              <p className="mb-3 text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="mb-3 text-sm font-bold text-navy">
                 {tier.coinsRequired === 0
                   ? 'Starting tier'
                   : `${tier.coinsRequired.toLocaleString()} HC required`}
@@ -221,7 +221,7 @@ export function HuudCoinTierPanel() {
                 {tier.features.map((f) => (
                   <li
                     key={f}
-                    className="flex items-start gap-2 text-xs text-[var(--neu-text-muted)]"
+                    className="flex items-start gap-2 text-xs text-muted"
                   >
                     <span
                       className="material-symbols-outlined text-[14px] text-primary"
@@ -238,7 +238,7 @@ export function HuudCoinTierPanel() {
                 className={`rounded-xl py-2 text-center text-[11px] font-semibold ${
                   isCurrent
                     ? 'mod-chip mod-chip-active text-primary'
-                    : 'mod-inset text-[var(--neu-text-muted)]'
+                    : 'mod-inset text-muted'
                 }`}
               >
                 {isCurrent
@@ -253,7 +253,7 @@ export function HuudCoinTierPanel() {
       </div>
 
       <div className="mod-card rounded-2xl p-4">
-        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-navy">
           <span className="material-symbols-outlined text-[18px] text-primary">bolt</span>
           Quick ways to earn HuudCredit
         </h3>
@@ -261,7 +261,7 @@ export function HuudCoinTierPanel() {
           {EARN_ACTIONS.map((action) => (
             <div key={action.label} className="mod-inset rounded-xl p-3 text-center">
               <span className="text-xl">{action.icon}</span>
-              <p className="mt-1 text-[11px] leading-tight text-[var(--neu-text-muted)]">
+              <p className="mt-1 text-[11px] leading-tight text-muted">
                 {action.label}
               </p>
               <p className="text-[11px] font-bold text-primary">{action.coins}</p>

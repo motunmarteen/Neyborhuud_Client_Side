@@ -52,7 +52,7 @@ export function PaymentReceiptSheet({ paymentId, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)]"
       onClick={onClose}
     >
       <div

@@ -16,7 +16,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowUp, BadgeCheck, ExternalLink, Loader2, MapPin, RotateCcw, Search, Sparkles, X } from 'lucide-react';
+import { ArrowUp, ExternalLink, Loader2, MapPin, RotateCcw, Search, Sparkles, X } from 'lucide-react';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
@@ -32,6 +32,7 @@ import { WhoIsInMyHuudDrawer } from '@/components/neighborhood/WhoIsInMyHuudDraw
 import { toast } from 'sonner';
 import { askRiders } from '@/lib/wayFinder';
 import { useTranslation } from '@/lib/i18n';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 const EXPLORE_TILES = [
   { href: '/fans-out', icon: '🔥', key: 'fansOut' },
@@ -642,7 +643,7 @@ function PersonRow({ p }: { p: AskPerson }) {
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 text-[15px] font-bold text-navy">
           <span className="truncate">{p.name}</span>
-          {p.isVerified ? <BadgeCheck size={15} className="shrink-0 fill-primary text-white" aria-label={t('ask.verified')} /> : null}
+          <VerifiedTick username={p.username} size={15} />
         </span>
         <span className="block truncate text-[13px] text-muted">@{p.username}{p.area ? ` · ${p.area}` : ''}</span>
       </span>

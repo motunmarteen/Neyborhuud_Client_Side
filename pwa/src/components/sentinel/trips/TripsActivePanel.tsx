@@ -51,7 +51,7 @@ export function TripsActivePanel({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[13px] font-bold text-primary">Live trip</p>
-            <h2 className="mt-1 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
+            <h2 className="mt-1 text-base font-bold text-navy">
               {trip.originText} → {trip.destinationText}
             </h2>
           </div>
@@ -61,7 +61,7 @@ export function TripsActivePanel({
         </div>
 
         <div className="mt-3">
-          <div className="mb-1 flex justify-between text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <div className="mb-1 flex justify-between text-xs text-muted">
             <span>Progress</span>
             <span>{trip.progressPercent ?? 0}%</span>
           </div>
@@ -75,15 +75,15 @@ export function TripsActivePanel({
 
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[13px] font-bold text-muted">
               ETA
             </p>
-            <p className="mt-0.5 text-xs font-semibold" style={{ color: 'var(--neu-text)' }}>
+            <p className="mt-0.5 text-xs font-semibold text-navy">
               {trip.estimatedArrival ? fmtTripDate(trip.estimatedArrival) : fmtTripDate(trip.expectedArrival)}
             </p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[13px] font-bold text-muted">
               Next check-in
             </p>
             <p className={`mt-0.5 text-xs font-semibold ${dueSoon ? 'text-primary' : ''}`} style={{ color: dueSoon ? undefined : 'var(--neu-text)' }}>
@@ -91,15 +91,15 @@ export function TripsActivePanel({
             </p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[13px] font-bold text-muted">
               Deviation
             </p>
-            <p className="mt-0.5 text-xs font-semibold" style={{ color: 'var(--neu-text)' }}>
+            <p className="mt-0.5 text-xs font-semibold text-navy">
               {trip.routeDeviationMeters ? `${trip.routeDeviationMeters.toFixed(0)} m` : '—'}
             </p>
           </div>
           <div className="mod-inset rounded-xl p-2 text-center">
-            <p className="text-[13px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[13px] font-bold text-muted">
               Escalation
             </p>
             <div className="mt-1 flex justify-center gap-0.5">
@@ -118,7 +118,7 @@ export function TripsActivePanel({
         ) : null}
 
         {currentLocation ? (
-          <p className="mt-2 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-2 text-xs text-muted">
             {currentLocation.latitude.toFixed(5)}, {currentLocation.longitude.toFixed(5)}
             {tracking ? <span className="ml-2 font-medium text-primary">· Live</span> : null}
           </p>
@@ -127,10 +127,10 @@ export function TripsActivePanel({
 
       {isPlanned ? (
         <div className="mod-card rounded-2xl border border-primary/25 bg-primary/5 p-4">
-          <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-sm font-bold text-navy">
             Trip planned — not yet monitored
           </p>
-          <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1 text-xs text-muted">
             Guardians have not been notified and check-in monitoring has not started. Activate the trip when you&apos;re
             ready to actually leave.
           </p>
@@ -173,7 +173,7 @@ export function TripsActivePanel({
         </div>
       ) : !isTerminal ? (
         <div className="mod-card rounded-2xl p-4">
-          <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-sm font-bold text-navy">
             Trip controls
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ export function TripsActivePanel({
           <p className="font-semibold" style={{ color: trip.status === 'completed' ? 'var(--primary)' : 'var(--neu-text-muted)' }}>
             {trip.status === 'completed' ? 'Trip completed safely' : 'Trip was cancelled'}
           </p>
-          <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1 text-xs text-muted">
             {trip.status === 'completed' ? fmtTripDate(trip.completedAt) : fmtTripDate(trip.cancelledAt)}
             {trip.cancellationReason ? ` · ${trip.cancellationReason}` : ''}
           </p>

@@ -77,7 +77,7 @@ export function BrowseSelect({
             id={listId}
             role="listbox"
             aria-label={ariaLabel}
-            className="fixed z-[200] max-h-48 overflow-x-hidden overflow-y-auto rounded-xl border border-primary/20 bg-[var(--neu-bg)] py-1 shadow-lg mod-card-elevated"
+            className="fixed z-[200] max-h-48 overflow-x-hidden overflow-y-auto rounded-xl border border-primary/20 bg-white py-1 shadow-lg mod-card-elevated"
             style={{
               top: menuRect.top,
               left: menuRect.left,

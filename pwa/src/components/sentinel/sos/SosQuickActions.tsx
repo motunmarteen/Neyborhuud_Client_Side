@@ -60,17 +60,17 @@ const ACCENT_ICON: Record<SentinelFeature['accent'], string> = {
   primary: 'text-blue-600 bg-blue-50 border-blue-100',
   blue: 'text-blue-600 bg-blue-50 border-blue-100',
   red: 'text-red-600 bg-red-50 border-red-100',
-  muted: 'text-muted bg-gray-50 border-gray-100',
+  muted: 'text-muted bg-background border-line',
 };
 
 export function SosQuickActions() {
   return (
-    <div className="flex flex-col bg-white border-y border-gray-100">
+    <div className="flex flex-col bg-white border-y border-line">
       {SOS_PREP_ACTIONS.map((feature) => (
         <Link
           key={feature.id}
           href={feature.href}
-          className="flex items-start gap-4 py-5 px-6 border-b border-gray-100 last:border-b-0 hover:bg-gray-50/50 transition-colors no-underline rounded-none"
+          className="flex items-start gap-4 py-5 px-6 border-b border-line last:border-b-0 hover:bg-gray-50/50 transition-colors no-underline rounded-none"
         >
           <div
             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${ACCENT_ICON[feature.accent]}`}
@@ -80,18 +80,18 @@ export function SosQuickActions() {
             </span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-gray-800">
+            <p className="text-sm font-bold text-navy">
               {feature.label}
             </p>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {feature.tagline}
             </p>
-            <p className="text-[10px] text-gray-400 mt-1.5 leading-relaxed">
+            <p className="text-[10px] text-muted mt-1.5 leading-relaxed">
               <span className="font-bold text-blue-600 tracking-wide">Setup: </span>
               {feature.howTo}
             </p>
           </div>
-          <span className="material-symbols-outlined text-gray-400 self-center">chevron_right</span>
+          <span className="material-symbols-outlined text-muted self-center">chevron_right</span>
         </Link>
       ))}
     </div>

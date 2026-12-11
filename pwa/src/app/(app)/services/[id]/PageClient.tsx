@@ -117,7 +117,7 @@ export default function ServiceDetailPage() {
                         className="absolute top-3 left-3 flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
                         style={{ background: "rgba(0,0,0,0.6)", color: "var(--primary)" }}
                       >
-                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>task_alt</span>
                         Verified
                       </div>
                     )}
@@ -152,24 +152,24 @@ export default function ServiceDetailPage() {
                     {service.category}
                   </span>
                   {service.subcategory && (
-                    <span className="text-xs px-2.5 py-0.5 rounded-full mod-inset" style={{ color: "var(--neu-text-muted)" }}>
+                    <span className="text-xs px-2.5 py-0.5 rounded-full mod-inset text-muted">
                       {service.subcategory}
                     </span>
                   )}
                   {service.isVerified && !service.images?.length && (
                     <span className="flex items-center gap-1 text-xs" style={{ color: "var(--primary)" }}>
-                      <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                      <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>task_alt</span>
                       Verified
                     </span>
                   )}
                 </div>
 
-                <h1 className="text-2xl font-bold" style={{ color: "var(--neu-text)" }}>{service.title}</h1>
+                <h1 className="text-2xl font-bold text-navy">{service.title}</h1>
 
                 {/* Rating */}
                 <div className="flex items-center gap-3">
                   <StarRating value={service.rating ?? 0} size="md" />
-                  <span className="text-sm" style={{ color: "var(--neu-text-muted)" }}>
+                  <span className="text-sm text-muted">
                     {(service.rating ?? 0).toFixed(1)} · {service.reviews ?? 0} reviews · {service.completedJobs ?? 0} jobs
                   </span>
                 </div>
@@ -179,17 +179,17 @@ export default function ServiceDetailPage() {
                   <div className="flex items-start gap-2">
                     <span className="material-symbols-outlined text-[18px] mt-0.5" style={{ color: "var(--primary)" }}>payments</span>
                     <div>
-                      <p className="text-xs font-medium" style={{ color: "var(--neu-text-muted)" }}>Price</p>
+                      <p className="text-xs font-medium text-muted">Price</p>
                       <p className="text-sm font-bold" style={{ color: "var(--primary)" }}>{formatPrice()}</p>
                     </div>
                   </div>
                   {service.availability && (
                     <div className="flex items-start gap-2">
-                      <span className="material-symbols-outlined text-[18px] mt-0.5" style={{ color: "var(--neu-text-muted)" }}>schedule</span>
+                      <span className="material-symbols-outlined text-[18px] mt-0.5 text-muted">schedule</span>
                       <div>
-                        <p className="text-xs font-medium" style={{ color: "var(--neu-text-muted)" }}>Hours</p>
-                        <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>{service.availability.hours}</p>
-                        <p className="text-xs mt-0.5" style={{ color: "var(--neu-text-muted)" }}>
+                        <p className="text-xs font-medium text-muted">Hours</p>
+                        <p className="text-sm font-semibold text-navy">{service.availability.hours}</p>
+                        <p className="text-xs mt-0.5 text-muted">
                           {service.availability.days?.map((d: string) => DAY_FULL[d] ?? d).join(", ")}
                         </p>
                       </div>
@@ -197,10 +197,10 @@ export default function ServiceDetailPage() {
                   )}
                   {service.location?.lga && (
                     <div className="flex items-start gap-2">
-                      <span className="material-symbols-outlined text-[18px] mt-0.5" style={{ color: "var(--neu-text-muted)" }}>location_on</span>
+                      <span className="material-symbols-outlined text-[18px] mt-0.5 text-muted">location_on</span>
                       <div>
-                        <p className="text-xs font-medium" style={{ color: "var(--neu-text-muted)" }}>Location</p>
-                        <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+                        <p className="text-xs font-medium text-muted">Location</p>
+                        <p className="text-sm font-semibold text-navy">
                           {[service.location.lga, service.location.state].filter(Boolean).join(", ")}
                         </p>
                       </div>
@@ -210,8 +210,8 @@ export default function ServiceDetailPage() {
 
                 {/* About */}
                 <div>
-                  <p className="text-sm font-bold mb-1.5" style={{ color: "var(--neu-text)" }}>About this service</p>
-                  <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: "var(--neu-text-muted)" }}>
+                  <p className="text-sm font-bold mb-1.5 text-navy">About this service</p>
+                  <p className="text-sm leading-relaxed whitespace-pre-line text-muted">
                     {service.description}
                   </p>
                 </div>
@@ -228,8 +228,7 @@ export default function ServiceDetailPage() {
                     </button>
                     <button
                       onClick={() => setShowRate(true)}
-                      className="py-3.5 px-5 mod-chip rounded-2xl font-bold transition-all flex items-center justify-center gap-2"
-                      style={{ color: "var(--neu-text)" }}
+                      className="py-3.5 px-5 mod-chip rounded-2xl font-bold transition-all flex items-center justify-center gap-2 text-navy"
                     >
                       <span className="material-symbols-outlined text-[20px]">star</span>
                       Rate
@@ -257,31 +256,29 @@ export default function ServiceDetailPage() {
 
               {/* Provider card */}
               <div className="mod-card rounded-2xl p-5">
-                <p className="text-sm font-bold mb-3" style={{ color: "var(--neu-text)" }}>Service Provider</p>
+                <p className="text-sm font-bold mb-3 text-navy">Service Provider</p>
                 <div className="flex items-center gap-3">
                   {service.provider?.profilePicture ? (
                     <Image src={service.provider.profilePicture} alt={providerName} width={48} height={48} className="w-12 h-12 rounded-full object-cover shrink-0" />
                   ) : (
                     <div className="w-12 h-12 rounded-full mod-inset flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[24px]" style={{ color: "var(--neu-text-muted)" }}>person</span>
+                      <span className="material-symbols-outlined text-[24px] text-muted">person</span>
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
                     <Link
                       href={`/profile/${service.provider?.username}`}
-                      className="text-base font-bold hover:underline"
-                      style={{ color: "var(--neu-text)" }}
+                      className="text-base font-bold hover:underline text-navy"
                     >
                       {providerName}
                     </Link>
                     {service.provider?.username && (
-                      <p className="text-xs" style={{ color: "var(--neu-text-muted)" }}>@{service.provider.username}</p>
+                      <p className="text-xs text-muted">@{service.provider.username}</p>
                     )}
                   </div>
                   <Link
                     href={`/profile/${service.provider?.username}`}
-                    className="px-3 py-1.5 mod-chip rounded-xl text-xs font-semibold transition-all"
-                    style={{ color: "var(--neu-text-muted)" }}
+                    className="px-3 py-1.5 mod-chip rounded-xl text-xs font-semibold transition-all text-muted"
                   >
                     View Profile
                   </Link>
@@ -291,8 +288,8 @@ export default function ServiceDetailPage() {
               {/* Reviews section */}
               <div className="mod-card rounded-2xl p-5">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-bold" style={{ color: "var(--neu-text)" }}>
-                    Reviews <span className="font-normal text-sm" style={{ color: "var(--neu-text-muted)" }}>({service.reviews ?? 0})</span>
+                  <h2 className="text-base font-bold text-navy">
+                    Reviews <span className="font-normal text-sm text-muted">({service.reviews ?? 0})</span>
                   </h2>
                   {!isOwner && (
                     <button onClick={() => setShowRate(true)} className="text-sm font-semibold" style={{ color: "var(--primary)" }}>
@@ -316,7 +313,7 @@ export default function ServiceDetailPage() {
                 )}
 
                 {!reviews.isLoading && reviewList.length === 0 && (
-                  <p className="text-sm text-center py-4" style={{ color: "var(--neu-text-muted)" }}>
+                  <p className="text-sm text-center py-4 text-muted">
                     No reviews yet. Be the first!
                   </p>
                 )}
@@ -329,8 +326,7 @@ export default function ServiceDetailPage() {
                   <button
                     onClick={() => reviews.fetchNextPage()}
                     disabled={reviews.isFetchingNextPage}
-                    className="mt-3 w-full py-2.5 mod-chip rounded-xl text-sm font-semibold disabled:opacity-50"
-                    style={{ color: "var(--neu-text-muted)" }}
+                    className="mt-3 w-full py-2.5 mod-chip rounded-xl text-sm font-semibold disabled:opacity-50 text-muted"
                   >
                     {reviews.isFetchingNextPage ? "Loading…" : "Load more reviews"}
                   </button>

@@ -132,7 +132,7 @@ export default function IncidentRecapPage() {
       iconAccent="red"
     >
         {loading && (
-          <div className="mod-card py-12 text-center text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <div className="mod-card py-12 text-center text-sm text-muted">
             Loading incident…
           </div>
         )}
@@ -154,33 +154,33 @@ export default function IncidentRecapPage() {
             <div className="rounded-xl neu-card p-4 mb-4">
               <div className="flex items-center justify-between mb-3">
                 <StatusPill status={summary.status} cancelledDuringPending={summary.cancelledDuringPending} />
-                <span className="text-xs text-white/50">
+                <span className="text-xs text-muted">
                   {summary.visibilityMode === 'silent' ? '🤫 Silent SOS' : 'Normal SOS'}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div>
-                  <div className="text-xs text-white/50">Started</div>
+                  <div className="text-xs text-muted">Started</div>
                   <div>{new Date(summary.startedAt).toLocaleString()}</div>
                 </div>
                 <div>
-                  <div className="text-xs text-white/50">Resolved</div>
+                  <div className="text-xs text-muted">Resolved</div>
                   <div>{summary.resolvedAt ? new Date(summary.resolvedAt).toLocaleString() : '—'}</div>
                 </div>
                 <div>
-                  <div className="text-xs text-white/50">Duration</div>
+                  <div className="text-xs text-muted">Duration</div>
                   <div>{formatDuration(summary.durationMs)}</div>
                 </div>
                 <div>
-                  <div className="text-xs text-white/50">Location</div>
+                  <div className="text-xs text-muted">Location</div>
                   <div className="truncate">
                     {summary.location.address || `${summary.location.lat.toFixed(4)}, ${summary.location.lng.toFixed(4)}`}
                   </div>
                 </div>
               </div>
               {summary.cancelReason && (
-                <div className="mt-3 text-xs text-white/60">
-                  <span className="text-white/40">Reason: </span>{summary.cancelReason}
+                <div className="mt-3 text-xs text-muted">
+                  <span className="text-muted">Reason: </span>{summary.cancelReason}
                 </div>
               )}
             </div>
@@ -194,12 +194,12 @@ export default function IncidentRecapPage() {
                 <Stat label="Responded"    value={summary.guardians.acknowledgedCount} />
               </div>
               {summary.guardians.fastestResponseMs !== null && (
-                <div className="text-xs text-white/60">
+                <div className="text-xs text-muted">
                   Fastest response: <span className="text-primary font-medium">{formatDuration(summary.guardians.fastestResponseMs)}</span>
                 </div>
               )}
               {summary.guardians.tiersNotified && summary.guardians.tiersNotified.length > 0 && (
-                <div className="mt-2 text-xs text-white/60">
+                <div className="mt-2 text-xs text-muted">
                   Escalated through priority tier{summary.guardians.tiersNotified.length === 1 ? '' : 's'}:{' '}
                   <span className="text-primary font-medium">{summary.guardians.tiersNotified.join(', ')}</span>
                 </div>
@@ -208,10 +208,10 @@ export default function IncidentRecapPage() {
                 <ul className="mt-3 divide-y divide-white/5">
                   {summary.guardians.details.map((g) => (
                     <li key={g.guardianId} className="py-2 text-xs flex items-center justify-between">
-                      <span className="text-white/70 font-mono truncate">
+                      <span className="text-muted font-mono truncate">
                         {g.guardianId}
                         {g.priorityLevel !== null && (
-                          <span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-[10px] text-white/50">
+                          <span className="ml-1.5 rounded bg-background px-1 py-0.5 text-[10px] text-muted">
                             tier {g.priorityLevel}
                           </span>
                         )}
@@ -238,13 +238,13 @@ export default function IncidentRecapPage() {
               {summary.agencyDispatch ? (
                 <>
                   <div className="text-sm flex items-center justify-between">
-                    <span className="text-white/70">{summary.agencyDispatch.agency || 'No agency'} (assigned for records only)</span>
-                    <span className="text-white/50">
+                    <span className="text-muted">{summary.agencyDispatch.agency || 'No agency'} (assigned for records only)</span>
+                    <span className="text-muted">
                       {summary.agencyDispatch.status === 'sent' ? 'logged' : summary.agencyDispatch.status.replace('_', ' ')}
                     </span>
                   </div>
                   {summary.agencyDispatch.dispatchedAt && (
-                    <div className="text-xs text-white/50 mt-1">
+                    <div className="text-xs text-muted mt-1">
                       Logged {new Date(summary.agencyDispatch.dispatchedAt).toLocaleString()}
                     </div>
                   )}
@@ -253,7 +253,7 @@ export default function IncidentRecapPage() {
                   </div>
                 </>
               ) : (
-                <div className="text-xs text-white/50">No emergency services were contacted for this incident.</div>
+                <div className="text-xs text-muted">No emergency services were contacted for this incident.</div>
               )}
             </div>
 
@@ -269,19 +269,19 @@ export default function IncidentRecapPage() {
             <div className="rounded-xl neu-card p-4">
               <h2 className="text-sm font-semibold mb-3">Timeline</h2>
               {summary.timeline.length === 0 ? (
-                <div className="text-xs text-white/50">No events recorded.</div>
+                <div className="text-xs text-muted">No events recorded.</div>
               ) : (
-                <ol className="relative border-l border-white/10 ml-2 space-y-4">
+                <ol className="relative border-l border-line ml-2 space-y-4">
                   {summary.timeline.map((evt, idx) => (
                     <li key={`${evt.at}-${idx}`} className="ml-4">
-                      <span className="absolute -left-[7px] flex w-3.5 h-3.5 rounded-full bg-white/10 border border-white/20 items-center justify-center" />
+                      <span className="absolute -left-[7px] flex w-3.5 h-3.5 rounded-full bg-background border border-line items-center justify-center" />
                       <div className="flex items-center gap-2 text-sm">
-                        <span className="material-symbols-outlined text-base text-white/70">
+                        <span className="material-symbols-outlined text-base text-muted">
                           {TIMELINE_ICON[evt.event] ?? 'circle'}
                         </span>
                         <span className="font-medium">{TIMELINE_LABEL[evt.event] ?? evt.event}</span>
                       </div>
-                      <div className="text-xs text-white/50 mt-0.5">
+                      <div className="text-xs text-muted mt-0.5">
                         {new Date(evt.at).toLocaleString()}
                       </div>
                     </li>
@@ -293,7 +293,7 @@ export default function IncidentRecapPage() {
             {/* ── Personal note ───────────────────────────────────────── */}
             <div className="rounded-xl neu-card p-4 mt-4">
               <h2 className="text-sm font-semibold mb-2">Your note</h2>
-              <p className="text-xs text-white/50 mb-2">
+              <p className="text-xs text-muted mb-2">
                 Add a short note or correction — e.g. &quot;actually I was fine, this was a training exercise.&quot;
               </p>
               <textarea
@@ -305,10 +305,10 @@ export default function IncidentRecapPage() {
                 maxLength={1000}
                 rows={3}
                 placeholder="Add a note about this incident…"
-                className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white/90 placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                className="w-full rounded-lg bg-background border border-line px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-[11px] text-white/40">
+                <span className="text-[11px] text-muted">
                   {summary.noteUpdatedAt ? `Last saved ${new Date(summary.noteUpdatedAt).toLocaleString()}` : ''}
                 </span>
                 <div className="flex items-center gap-2">
@@ -334,7 +334,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="text-center">
       <div className="text-2xl font-bold">{value}</div>
-      <div className="text-xs text-white/50">{label}</div>
+      <div className="text-xs text-muted">{label}</div>
     </div>
   );
 }

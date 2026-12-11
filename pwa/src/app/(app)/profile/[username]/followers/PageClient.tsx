@@ -102,7 +102,7 @@ export default function FollowersPage() {
           description={`When someone follows @${username}, they'll show up here.`}
         />
       ) : (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-line">
           {followers.map((follower) => (
             <UserListItem key={follower._id} user={follower} />
           ))}

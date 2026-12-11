@@ -59,7 +59,7 @@ export function SosPageHero({
 
   return (
     <div
-      className={`rounded-none border-b border-gray-100 p-6 shadow-none ${
+      className={`rounded-none border-b border-line p-6 shadow-none ${
         isSilent
           ? 'bg-white'
           : isActive
@@ -72,7 +72,7 @@ export function SosPageHero({
       <div className="flex items-start gap-4">
         <div
           className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white border border-gray-150/40 ${
-            isSilent ? 'text-gray-500' : isActive ? 'text-red-600' : isPending ? 'text-blue-600' : 'text-red-600'
+            isSilent ? 'text-muted' : isActive ? 'text-red-600' : isPending ? 'text-blue-600' : 'text-red-600'
           }`}
         >
           <span
@@ -84,10 +84,10 @@ export function SosPageHero({
           </span>
         </div>
         <div className="min-w-0 flex-1">
-          <p className={`text-[13px] font-bold ${isSilent ? 'text-gray-500' : 'text-red-600'}`}>
+          <p className={`text-[13px] font-bold ${isSilent ? 'text-muted' : 'text-red-600'}`}>
             {isSilent ? 'Status' : 'SOS command center'}
           </p>
-          <h1 className="mt-1 text-lg font-extrabold leading-snug text-gray-800">
+          <h1 className="mt-1 text-lg font-extrabold leading-snug text-navy">
             {isSilent
               ? 'Everything is set'
               : notSentYet
@@ -100,7 +100,7 @@ export function SosPageHero({
                   ? `Arming — ${secondsRemaining}s left`
                   : 'Help when you need it most'}
           </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
+          <p className="mt-1.5 text-xs leading-relaxed text-muted">
             {isSilent
               ? 'Tap below whenever you’re ready to close this out.'
               : notSentYet
@@ -148,7 +148,7 @@ export function SosPageHero({
                   href={incidentHref}
                   className={`inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-xs font-bold shadow-sm transition-all duration-200 no-underline ${
                     isSilent
-                      ? 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                      ? 'bg-background hover:bg-line text-navy'
                       : 'bg-slate-900 hover:bg-slate-800 text-white'
                   }`}
                 >

@@ -37,14 +37,14 @@ export function ProfileSnapPlusCard({
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-bold text-blue-600">{eyebrow}</p>
-          <p className="text-sm font-extrabold text-gray-800 mt-0.5">
+          <p className="text-sm font-extrabold text-navy mt-0.5">
             {title}
           </p>
-          <p className="text-xs font-semibold text-gray-400 mt-1">
+          <p className="text-xs font-semibold text-muted mt-1">
             {levelLabel(levelName ?? { level })} · {trustLabel} · Score {trustScore}
           </p>
         </div>
-        <span className="material-symbols-outlined shrink-0 text-gray-400">chevron_right</span>
+        <span className="material-symbols-outlined shrink-0 text-muted">chevron_right</span>
       </Link>
     </div>
   );

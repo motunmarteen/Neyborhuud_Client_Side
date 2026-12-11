@@ -74,8 +74,8 @@ function StatCard({
         </span>
       </div>
       <div>
-        <p className="text-lg font-extrabold tabular-nums" style={{ color: "var(--neu-text)" }}>{value}</p>
-        <p className="text-xs text-[var(--neu-text-muted)]">{label}</p>
+        <p className="text-lg font-extrabold tabular-nums text-navy">{value}</p>
+        <p className="text-xs text-muted">{label}</p>
       </div>
     </div>
   );
@@ -83,7 +83,7 @@ function StatCard({
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-base font-bold" style={{ color: "var(--neu-text)" }}>
+    <h2 className="text-base font-bold text-navy">
       {children}
     </h2>
   );
@@ -280,20 +280,20 @@ export default function HuudScorePage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-[13px] font-bold text-primary">TrustOS Signal</p>
-                      <p className="mt-1 text-2xl font-black tabular-nums" style={{ color: "var(--neu-text)" }}>
+                      <p className="mt-1 text-2xl font-black tabular-nums text-navy">
                         {trustEconomy.score1000.toLocaleString()}
                       </p>
-                      <p className="text-xs text-[var(--neu-text-muted)]">
+                      <p className="text-xs text-muted">
                         {trustEconomy.trustTier.icon} {trustEconomy.trustTier.label} tier · {trustEconomy.communityTrustPercent}% community trust
                       </p>
                     </div>
                     {trustEconomy.nextTier ? (
                       <div className="mod-inset rounded-xl px-3 py-2 text-right">
-                        <p className="text-[13px] font-bold text-[var(--neu-text-muted)]">Next Tier</p>
-                        <p className="text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+                        <p className="text-[13px] font-bold text-muted">Next Tier</p>
+                        <p className="text-sm font-bold text-navy">
                           {trustEconomy.nextTier.icon} {trustEconomy.nextTier.label}
                         </p>
-                        <p className="text-xs text-[var(--neu-text-muted)]">{trustEconomy.nextTierDelta} pts to unlock</p>
+                        <p className="text-xs text-muted">{trustEconomy.nextTierDelta} pts to unlock</p>
                       </div>
                     ) : (
                       <div className="mod-chip mod-chip-active rounded-xl px-3 py-2 text-right">
@@ -395,23 +395,23 @@ export default function HuudScorePage() {
                   <p className="text-[13px] font-bold text-primary">TrustOS Core</p>
                   <div className="mt-3 grid gap-3 sm:grid-cols-3">
                     <div className="mod-inset rounded-xl p-4">
-                      <p className="text-[13px] text-[var(--neu-text-muted)]">Trust Score</p>
-                      <p className="mt-2 text-3xl font-black tabular-nums" style={{ color: "var(--neu-text)" }}>
+                      <p className="text-[13px] text-muted">Trust Score</p>
+                      <p className="mt-2 text-3xl font-black tabular-nums text-navy">
                         {trustEconomy.score1000.toLocaleString()}
                       </p>
-                      <p className="text-xs text-[var(--neu-text-muted)]">Scale: 0 to 1,000</p>
+                      <p className="text-xs text-muted">Scale: 0 to 1,000</p>
                     </div>
                     <div className="mod-inset rounded-xl p-4">
-                      <p className="text-[13px] text-[var(--neu-text-muted)]">Community Trust</p>
+                      <p className="text-[13px] text-muted">Community Trust</p>
                       <p className="mt-2 text-3xl font-black text-primary tabular-nums">{trustEconomy.communityTrustPercent}%</p>
-                      <p className="text-xs text-[var(--neu-text-muted)]">Public trust perception index</p>
+                      <p className="text-xs text-muted">Public trust perception index</p>
                     </div>
                     <div className="mod-inset rounded-xl p-4">
-                      <p className="text-[13px] text-[var(--neu-text-muted)]">Current Tier</p>
-                      <p className="mt-2 text-2xl font-black" style={{ color: "var(--neu-text)" }}>
+                      <p className="text-[13px] text-muted">Current Tier</p>
+                      <p className="mt-2 text-2xl font-black text-navy">
                         {trustEconomy.trustTier.icon} {trustEconomy.trustTier.label}
                       </p>
-                      <p className="text-xs text-[var(--neu-text-muted)]">{trustEconomy.trustTier.description}</p>
+                      <p className="text-xs text-muted">{trustEconomy.trustTier.description}</p>
                     </div>
                   </div>
                   {trustEconomy.nextTier && (
@@ -426,7 +426,7 @@ export default function HuudScorePage() {
                           style={{ width: `${Math.min(100, Math.round((trustEconomy.score1000 / trustEconomy.nextTier.minScore) * 100))}%` }}
                         />
                       </div>
-                      <p className="mt-1.5 text-xs text-[var(--neu-text-muted)]">{trustEconomy.nextTierDelta} more points to unlock {trustEconomy.nextTier.label}</p>
+                      <p className="mt-1.5 text-xs text-muted">{trustEconomy.nextTierDelta} more points to unlock {trustEconomy.nextTier.label}</p>
                     </div>
                   )}
                   {!trustEconomy.nextTier && (
@@ -442,7 +442,7 @@ export default function HuudScorePage() {
                       {trustEconomy.trustTier.icon} {trustEconomy.trustTier.label}
                     </span>
                   </div>
-                  <p className="mb-4 text-xs text-[var(--neu-text-muted)]">{privileges.summary}</p>
+                  <p className="mb-4 text-xs text-muted">{privileges.summary}</p>
                   <div className="space-y-2">
                     {privileges.privilegeList.map((p) => (
                       <div
@@ -453,7 +453,7 @@ export default function HuudScorePage() {
                       >
                         <div className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${p.unlocked ? "bg-primary/20" : "mod-inset"}`}>
                           <span
-                            className={`material-symbols-outlined text-[15px] ${p.unlocked ? "text-primary" : "text-[var(--neu-text-muted)]"}`}
+                            className={`material-symbols-outlined text-[15px] ${p.unlocked ? "text-primary" : "text-muted"}`}
                             style={{ fontVariationSettings: "'FILL' 1" }}
                           >
                             {p.unlocked ? p.icon : "lock"}
@@ -466,7 +466,7 @@ export default function HuudScorePage() {
                           >
                             {p.label}
                           </p>
-                          <p className="text-xs text-[var(--neu-text-muted)]">{p.description}</p>
+                          <p className="text-xs text-muted">{p.description}</p>
                         </div>
                         {p.unlocked && (
                           <span className="ml-auto shrink-0 text-primary">
@@ -484,14 +484,14 @@ export default function HuudScorePage() {
                         <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black ${privileges.marketplaceBadgeColor}`}>
                           {trustEconomy.trustTier.icon} {privileges.marketplaceBadge}
                         </span>
-                        <p className="text-xs text-[var(--neu-text-muted)]">Shown on all your marketplace listings</p>
+                        <p className="text-xs text-muted">Shown on all your marketplace listings</p>
                       </div>
                     </div>
                   )}
                   {!privileges.marketplaceBadge && (
                     <div className="mt-4 rounded-xl mod-inset px-3 py-2.5">
-                      <p className="text-[13px] font-bold text-[var(--neu-text-muted)]">Marketplace Badge</p>
-                      <p className="mt-1 text-xs text-[var(--neu-text-secondary)]">Reach 🌳 Tree tier (300 pts) to earn the Trusted Seller badge on your listings</p>
+                      <p className="text-[13px] font-bold text-muted">Marketplace Badge</p>
+                      <p className="mt-1 text-xs text-muted">Reach 🌳 Tree tier (300 pts) to earn the Trusted Seller badge on your listings</p>
                     </div>
                   )}
                 </section>
@@ -504,7 +504,7 @@ export default function HuudScorePage() {
                       {milestoneStatus.data?.followerCount?.toLocaleString() ?? 0} followers
                     </span>
                   </div>
-                  <p className="mb-4 text-xs text-[var(--neu-text-muted)]">
+                  <p className="mb-4 text-xs text-muted">
                     Hit follower milestones to earn HuudCredit and unlock celebrations.
                   </p>
 
@@ -521,7 +521,7 @@ export default function HuudScorePage() {
                           style={{ width: `${milestoneStatus.data.nextMilestone.progressPercent}%` }}
                         />
                       </div>
-                      <p className="mt-1.5 text-xs text-[var(--neu-text-muted)]">
+                      <p className="mt-1.5 text-xs text-muted">
                         Earn <span className="font-bold text-primary">+{milestoneStatus.data.nextMilestone.hcReward.toLocaleString()} HC</span> when you reach this milestone
                       </p>
                     </div>
@@ -541,7 +541,7 @@ export default function HuudScorePage() {
                         }`}
                       >
                         <div className="text-xl mb-1">{m.emoji}</div>
-                        <p className="text-[11px] font-bold" style={{ color: "var(--neu-text)" }}>
+                        <p className="text-[11px] font-bold text-navy">
                           {m.label}
                         </p>
                         <p className="text-[10px] text-primary font-semibold">+{m.hcReward.toLocaleString()} HC</p>
@@ -568,7 +568,7 @@ export default function HuudScorePage() {
                       {myVouches.data?.length ?? 0} received
                     </span>
                   </div>
-                  <p className="mb-4 text-xs text-[var(--neu-text-muted)]">
+                  <p className="mb-4 text-xs text-muted">
                     Verified neybors who have staked their reputation on you.
                   </p>
 
@@ -609,17 +609,17 @@ export default function HuudScorePage() {
                   {/* Vouch eligibility notice */}
                   <div className={`mt-4 rounded-xl px-3 py-2.5 ${privileges.canVouch ? "mod-inset bg-primary/5 ring-1 ring-primary/15" : "mod-inset"}`}>
                     <div className="flex items-center gap-2">
-                      <span className={`material-symbols-outlined text-[16px] ${privileges.canVouch ? "text-primary" : "text-[var(--neu-text-muted)]"}`} style={{ fontVariationSettings: "'FILL' 1" }}>
+                      <span className={`material-symbols-outlined text-[16px] ${privileges.canVouch ? "text-primary" : "text-muted"}`} style={{ fontVariationSettings: "'FILL' 1" }}>
                         {privileges.canVouch ? "check_circle" : "lock"}
                       </span>
-                      <p className={`text-xs font-semibold ${privileges.canVouch ? "text-primary" : "text-[var(--neu-text-muted)]"}`}>
+                      <p className={`text-xs font-semibold ${privileges.canVouch ? "text-primary" : "text-muted"}`}>
                         {privileges.canVouch
                           ? `You can vouch for up to ${privileges.maxOutgoingVouches} neybors`
                           : "Reach 🌳 Tree tier (300 pts) to vouch for others"}
                       </p>
                     </div>
                     {privileges.canVouch && (
-                      <p className="mt-1 text-xs text-[var(--neu-text-muted)]">Visit a neybor&apos;s profile to vouch for them.</p>
+                      <p className="mt-1 text-xs text-muted">Visit a neybor&apos;s profile to vouch for them.</p>
                     )}
                   </div>
                 </section>
@@ -628,7 +628,7 @@ export default function HuudScorePage() {
                 <section className="mod-card p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between">
                     <SectionTitle>Trust Activity Log</SectionTitle>
-                    <span className="text-xs text-[var(--neu-text-muted)]">Why your score changed</span>
+                    <span className="text-xs text-muted">Why your score changed</span>
                   </div>
 
                   {trustProfile.isLoading ? (
@@ -655,11 +655,11 @@ export default function HuudScorePage() {
                               </span>
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+                              <p className="text-sm font-semibold text-navy">
                                 {meta.label}
                               </p>
-                              {event.reason && <p className="text-xs text-[var(--neu-text-muted)]">{event.reason}</p>}
-                              <p className="text-[11px] text-[var(--neu-text-secondary)]">{formatTimeAgo(event.createdAt)}</p>
+                              {event.reason && <p className="text-xs text-muted">{event.reason}</p>}
+                              <p className="text-[11px] text-muted">{formatTimeAgo(event.createdAt)}</p>
                             </div>
                             <span className={`shrink-0 text-sm font-black tabular-nums ${isPositive ? "text-primary" : "text-brand-red"}`}>
                               {isPositive ? "+" : ""}{event.pointsChange}
@@ -682,7 +682,7 @@ export default function HuudScorePage() {
                 <section className="mod-card p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between">
                     <SectionTitle>Trust Breakdown</SectionTitle>
-                    <span className="text-xs text-[var(--neu-text-muted)]">Pillars that drive TrustOS</span>
+                    <span className="text-xs text-muted">Pillars that drive TrustOS</span>
                   </div>
                   <div className="space-y-3">
                     {trustEconomy.breakdown.map((item) => {
@@ -690,15 +690,15 @@ export default function HuudScorePage() {
                       return (
                         <div key={item.id} className="rounded-xl mod-inset p-3">
                           <div className="flex items-center justify-between gap-3">
-                            <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+                            <p className="text-sm font-semibold text-navy">
                               {item.label}
                             </p>
-                            <p className="text-xs font-bold text-[var(--neu-text-muted)] tabular-nums">{item.current} / {item.max}</p>
+                            <p className="text-xs font-bold text-muted tabular-nums">{item.current} / {item.max}</p>
                           </div>
                           <div className="mod-inset mt-2 h-2 overflow-hidden rounded-full">
                             <div className={`h-full rounded-full ${item.colorClass}`} style={{ width: `${Math.min(100, pct)}%` }} />
                           </div>
-                          <p className="mt-2 text-xs text-[var(--neu-text-muted)]">{item.reason}</p>
+                          <p className="mt-2 text-xs text-muted">{item.reason}</p>
                         </div>
                       );
                     })}
@@ -708,19 +708,19 @@ export default function HuudScorePage() {
                 {/* ── How Trust Is Earned ── */}
                 <section className="mod-card p-5 shadow-sm">
                   <SectionTitle>How Trust Is Earned</SectionTitle>
-                  <p className="mt-1 text-xs text-[var(--neu-text-muted)]">Actions are rewarded with caps to protect the economy from farming.</p>
+                  <p className="mt-1 text-xs text-muted">Actions are rewarded with caps to protect the economy from farming.</p>
                   <div className="mt-4 space-y-2">
                     {trustEconomy.topActions.map((rule) => (
                       <div key={rule.id} className="flex items-center justify-between rounded-xl mod-inset px-3 py-2">
                         <div>
-                          <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+                          <p className="text-sm font-semibold text-navy">
                             {rule.title}
                           </p>
-                          <p className="text-xs text-[var(--neu-text-muted)]">{rule.description}</p>
+                          <p className="text-xs text-muted">{rule.description}</p>
                         </div>
                         <div className="text-right">
                           <p className="text-sm font-black text-primary">+{rule.pointsPerAction}</p>
-                          <p className="text-[11px] text-[var(--neu-text-muted)]">cap {rule.dailyCap}/day</p>
+                          <p className="text-[11px] text-muted">cap {rule.dailyCap}/day</p>
                         </div>
                       </div>
                     ))}
@@ -746,13 +746,13 @@ export default function HuudScorePage() {
               <>
                 {/* Summary row */}
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[var(--neu-text-muted)]">
-                    <span className="font-bold" style={{ color: "var(--neu-text)" }}>
+                  <span className="text-muted">
+                    <span className="font-bold text-navy">
                       {earnedBadgeIds.size}
                     </span>
                     {" / "}{allBadgeList.length} earned
                   </span>
-                  <span className="text-xs text-[var(--neu-text-secondary)]">
+                  <span className="text-xs text-muted">
                     {allBadgeList.length - earnedBadgeIds.size} still locked
                   </span>
                 </div>
@@ -801,13 +801,13 @@ export default function HuudScorePage() {
                 {/* Summary row */}
                 {!achievements.isLoading && achievementList.length > 0 && (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-[var(--neu-text-muted)]">
-                      <span className="font-bold" style={{ color: "var(--neu-text)" }}>
+                    <span className="text-muted">
+                      <span className="font-bold text-navy">
                         {achievementList.filter((a: any) => a.completed).length}
                       </span>
                       {" / "}{achievementList.length} completed
                     </span>
-                    <span className="text-xs text-[var(--neu-text-secondary)]">
+                    <span className="text-xs text-muted">
                       {achievementList.reduce((s: number, a: any) => s + (a.reward?.points ?? 0), 0).toLocaleString()} pts total available
                     </span>
                   </div>
@@ -822,8 +822,8 @@ export default function HuudScorePage() {
                 ) : achievementList.length === 0 ? (
                   <div className="text-center py-12">
                     <span className="text-4xl">🏆</span>
-                    <p className="text-[var(--neu-text-muted)] mt-3">No achievements found</p>
-                    <p className="text-xs text-[var(--neu-text-secondary)] mt-1">Keep using the app to unlock achievements</p>
+                    <p className="text-muted mt-3">No achievements found</p>
+                    <p className="text-xs text-muted mt-1">Keep using the app to unlock achievements</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -856,7 +856,7 @@ export default function HuudScorePage() {
                 ) : leaderboardList.length === 0 ? (
                   <div className="text-center py-12">
                     <span className="text-4xl">📊</span>
-                    <p className="text-[var(--neu-text-muted)] mt-3">No leaderboard data yet</p>
+                    <p className="text-muted mt-3">No leaderboard data yet</p>
                   </div>
                 ) : (
                   <div className="mod-card rounded-xl divide-y overflow-hidden" style={{ borderColor: 'var(--neu-shadow-dark)' }}>

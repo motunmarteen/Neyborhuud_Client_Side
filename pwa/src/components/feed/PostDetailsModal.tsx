@@ -110,7 +110,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 transition-all duration-300 animate-in fade-in"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(29,36,51,0.38)] p-0 sm:p-4 transition-all duration-300 animate-in fade-in"
             onClick={handleBackdropClick}
         >
             <div
@@ -137,20 +137,20 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                     {isLoading ? (
                         <div className="flex flex-col items-center justify-center py-20 px-4">
                             <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
-                            <p className="animate-pulse font-medium" style={{ color: 'var(--neu-text-muted)' }}>Loading conversation...</p>
+                            <p className="animate-pulse font-medium text-muted">Loading conversation...</p>
                         </div>
                     ) : isError || !details ? (
                         <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
                             <div className="w-16 h-16 neu-socket rounded-full flex items-center justify-center mb-4">
                                 <AlertCircle className="w-8 h-8 text-brand-red" />
                             </div>
-                            <h3 className="text-lg font-bold mb-1" style={{ color: 'var(--neu-text)' }}>Failed to load post</h3>
-                            <p className="text-sm max-w-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                            <h3 className="text-lg font-bold mb-1 text-navy">Failed to load post</h3>
+                            <p className="text-sm max-w-xs text-muted">
                                 {error instanceof Error ? error.message : "Something went wrong while fetching the post details."}
                             </p>
                             <button
                                 onClick={onClose}
-                                className="mt-6 px-6 py-2 mod-chip rounded-2xl font-bold text-primary transition-all active:scale-95"
+                                className="mt-6 rounded-full bg-background px-6 py-2 font-bold text-navy hover:bg-line transition-all active:scale-95"
                             >
                                 Back to Feed
                             </button>
@@ -163,7 +163,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <XPostCard
                                         post={details.content}
                                         currentUserId={currentUserId || undefined}
-                                        onLike={() => cardActions.like(details.content)}
+                                        onLike={(next) => cardActions.like(details.content, next)}
                                         onComment={() => {
                                             const commentInput = document.querySelector('textarea[placeholder="Write a comment"]') as HTMLTextAreaElement;
                                             if (commentInput) commentInput.focus();
@@ -203,8 +203,8 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                 {/* Target Audience */}
                                 {details.content.targetAudience && (details.content.targetAudience.ageRange || details.content.targetAudience.gender || (details.content.targetAudience.interests && details.content.targetAudience.interests.length > 0)) && (
                                     <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                                        <Users size={14} style={{ color: 'var(--neu-text-muted)' }} />
-                                        <span className="text-[11px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>Audience:</span>
+                                        <Users size={14} className="text-muted" />
+                                        <span className="text-[11px] font-bold text-muted">Audience:</span>
                                         {details.content.targetAudience.ageRange && (details.content.targetAudience.ageRange.min || details.content.targetAudience.ageRange.max) && (
                                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-brand-green-dark/10 text-brand-green-dark font-medium">
                                                 {details.content.targetAudience.ageRange.min || '?'}-{details.content.targetAudience.ageRange.max || '?'} yrs
@@ -227,7 +227,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                 {details.content.fyiStatus && details.content.fyiStatus !== 'active' && (
                                     <div className="mb-3">
                                         <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
-                                            details.content.fyiStatus === 'found' || details.content.fyiStatus === 'resolved' ? 'bg-primary/15 text-primary' : 'bg-brand-surface/15 text-[var(--neu-text-muted)]'
+                                            details.content.fyiStatus === 'found' || details.content.fyiStatus === 'resolved' ? 'bg-primary/15 text-primary' : 'bg-background text-muted'
                                         }`}>
                                             <Info size={14} />
                                             Status: {details.content.fyiStatus.charAt(0).toUpperCase() + details.content.fyiStatus.slice(1)}
@@ -243,8 +243,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                             <span className="text-xs font-bold text-brand-blue">Update Status</span>
                                         </label>
                                         <select
-                                            className="w-full text-sm rounded-lg px-3 py-2 border border-white/10 bg-black/20 focus:outline-none focus:ring-2 focus:ring-brand-blue/40"
-                                            style={{ color: 'var(--neu-text)' }}
+                                            className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-primary/40"
                                             value={details.content.fyiStatus || 'active'}
                                             disabled={statusUpdating}
                                             onChange={async (e) => {
@@ -290,8 +289,8 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                             <span className="text-xs font-bold text-primary">Authority Endorsed</span>
                                         </div>
                                         {details.content.endorsements.map((e: any, i: number) => (
-                                            <div key={i} className="text-xs mb-1" style={{ color: 'var(--neu-text-muted)' }}>
-                                                <span className="font-medium" style={{ color: 'var(--neu-text)' }}>{e.authorityTitle}</span>
+                                            <div key={i} className="text-xs mb-1 text-muted">
+                                                <span className="font-medium text-navy">{e.authorityTitle}</span>
                                                 {e.note && <span> - {e.note}</span>}
                                             </div>
                                         ))}
@@ -388,7 +387,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                                 className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 ${
                                                     details.content.isPinned
                                                         ? 'bg-primary/10 text-primary border-amber-500/20 hover:bg-primary/20'
-                                                        : 'bg-brand-surface/10 text-[var(--neu-text-muted)] border-black/[0.08]/20 hover:bg-brand-surface/20'
+                                                        : 'bg-brand-surface/10 text-muted border-black/[0.08]/20 hover:bg-brand-surface/20'
                                                 }`}
                                                 onClick={async () => {
                                                     setPinLoading(true);
@@ -415,7 +414,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                         {/* View Status History */}
                                         {details.content.contentType === 'fyi' && (
                                             <button
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface/10 text-[var(--neu-text-muted)] border border-black/[0.08]/20 hover:bg-brand-surface/20 transition-colors"
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface/10 text-muted border border-black/[0.08]/20 hover:bg-brand-surface/20 transition-colors"
                                                 onClick={async () => {
                                                     setShowStatusHistory(true);
                                                     setStatusHistoryLoading(true);
@@ -474,12 +473,12 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
 
             {/* Edit History Modal */}
             {showEditHistory && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowEditHistory(false)}>
-                    <div className="neu-modal rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-between px-4 py-3 neu-base" style={{ boxShadow: '0 2px 8px var(--neu-shadow-dark)' }}>
-                            <h3 className="font-bold text-base" style={{ color: 'var(--neu-text)' }}>Edit History</h3>
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(29,36,51,0.38)] p-4" onClick={() => setShowEditHistory(false)}>
+                    <div className="bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3">
+                            <h3 className="font-bold text-base text-navy">Edit History</h3>
                             <button onClick={() => setShowEditHistory(false)} className="btn-ghost w-8 h-8 flex items-center justify-center rounded-xl">
-                                <X size={18} style={{ color: 'var(--neu-text-muted)' }} />
+                                <X size={18} className="text-muted" />
                             </button>
                         </div>
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -488,7 +487,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
                                 </div>
                             ) : editHistory.length === 0 ? (
-                                <p className="text-center py-8 text-sm" style={{ color: 'var(--neu-text-muted)' }}>No edit history found</p>
+                                <p className="text-center py-8 text-sm text-muted">No edit history found</p>
                             ) : (
                                 editHistory.map((version, idx) => (
                                     <div key={version._id || idx} className="neu-card-sm rounded-xl p-3 space-y-2">
@@ -496,18 +495,18 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                                                 v{version.versionNumber}
                                             </span>
-                                            <span className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>
+                                            <span className="text-[11px] text-muted">
                                                 {new Date(version.createdAt).toLocaleString()}
                                             </span>
                                         </div>
                                         {version.title && (
-                                            <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>{version.title}</p>
+                                            <p className="text-sm font-bold text-navy">{version.title}</p>
                                         )}
-                                        <p className="text-sm whitespace-pre-wrap" style={{ color: 'var(--neu-text-secondary, var(--neu-text))' }}>
+                                        <p className="text-sm whitespace-pre-wrap text-muted">
                                             {version.body}
                                         </p>
                                         {version.editReason && (
-                                            <p className="text-xs italic" style={{ color: 'var(--neu-text-muted)' }}>
+                                            <p className="text-xs italic text-muted">
                                                 Reason: {version.editReason}
                                             </p>
                                         )}
@@ -521,12 +520,12 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
 
             {/* Status History Modal */}
             {showStatusHistory && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowStatusHistory(false)}>
-                    <div className="neu-modal rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-between px-4 py-3 neu-base" style={{ boxShadow: '0 2px 8px var(--neu-shadow-dark)' }}>
-                            <h3 className="font-bold text-base" style={{ color: 'var(--neu-text)' }}>Status History</h3>
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(29,36,51,0.38)] p-4" onClick={() => setShowStatusHistory(false)}>
+                    <div className="bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3">
+                            <h3 className="font-bold text-base text-navy">Status History</h3>
                             <button onClick={() => setShowStatusHistory(false)} className="btn-ghost w-8 h-8 flex items-center justify-center rounded-xl">
-                                <X size={18} style={{ color: 'var(--neu-text-muted)' }} />
+                                <X size={18} className="text-muted" />
                             </button>
                         </div>
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -535,7 +534,7 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
                                 </div>
                             ) : statusHistory.length === 0 ? (
-                                <p className="text-center py-8 text-sm" style={{ color: 'var(--neu-text-muted)' }}>No status changes recorded</p>
+                                <p className="text-center py-8 text-sm text-muted">No status changes recorded</p>
                             ) : (
                                 statusHistory.map((entry, idx) => (
                                     <div key={idx} className="neu-card-sm rounded-xl p-3 flex items-center gap-3">
@@ -544,15 +543,15 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-1.5 text-xs">
-                                                <span className="px-1.5 py-0.5 rounded bg-brand-surface/15 font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+                                                <span className="px-1.5 py-0.5 rounded bg-background font-medium text-muted">
                                                     {entry.previousStatus}
                                                 </span>
-                                                <ArrowRight size={12} style={{ color: 'var(--neu-text-muted)' }} />
+                                                <ArrowRight size={12} className="text-muted" />
                                                 <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary font-medium">
                                                     {entry.newStatus}
                                                 </span>
                                             </div>
-                                            <div className="text-[11px] mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+                                            <div className="text-[11px] mt-1 text-muted">
                                                 by {entry.changedBy?.name || entry.changedBy?.firstName || 'Unknown'} &middot; {new Date(entry.changedAt).toLocaleString()}
                                             </div>
                                         </div>

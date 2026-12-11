@@ -112,7 +112,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
     if (isFocused) {
       return 'border-[#0E8A3E] ring-1 ring-[#0E8A3E]/20';
     }
-    return 'border-black/[0.08] hover:border-black/[0.15]';
+    return 'border-line hover:border-black/[0.15]';
   };
 
   const getStatusIcon = () => {
@@ -149,7 +149,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
       return { text: successText, color: 'text-[#00B82E]' };
     }
     if (helperText) {
-      return { text: helperText, color: 'text-[#5B6478]' };
+      return { text: helperText, color: 'text-muted' };
     }
     return null;
   };
@@ -189,7 +189,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
         {IconComp && (
           <span
             className={`mr-2.5 transition-colors shrink-0 ${
-              isFocused ? 'text-[#0E8A3E]' : 'text-[#5B6478]'
+              isFocused ? 'text-[#0E8A3E]' : 'text-muted'
             }`}
             aria-hidden="true"
           >
@@ -200,7 +200,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
         {prefix && (
           <span
             className={`mr-0.5 shrink-0 text-sm font-bold tracking-tight transition-colors ${
-              isFocused ? 'text-[#0E8A3E]' : 'text-[#5B6478]'
+              isFocused ? 'text-[#0E8A3E]' : 'text-muted'
             }`}
             aria-hidden
           >
@@ -219,7 +219,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
               ${
                 isFloating
                   ? 'top-1.5 text-[10px] font-extrabold tracking-wider text-[#9AA3B1]'
-                  : 'top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5B6478]'
+                  : 'top-1/2 -translate-y-1/2 text-xs font-semibold text-muted'
               }
               ${isFocused && isFloating ? 'text-[#0E8A3E]' : ''}
             `}
@@ -234,7 +234,7 @@ export const PremiumInput: React.FC<PremiumInputProps> = ({
           type={inputType}
           value={value}
           defaultValue={defaultValue}
-          className="bg-transparent w-full py-0.5 border-none outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 text-xs font-semibold text-[#1D2433] placeholder:text-[#9AA3B1]"
+          className="bg-transparent w-full py-0.5 border-none outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 text-xs font-semibold text-navy placeholder:text-[#9AA3B1]"
           placeholder={isFloating ? placeholder : undefined}
           onFocus={handleFocus}
           onBlur={handleBlur}

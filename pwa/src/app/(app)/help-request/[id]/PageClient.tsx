@@ -35,7 +35,7 @@ const STATUS_CONFIG: Record<HelpStatus, { label: string; color: string; icon: st
   open:        { label: 'Open',        color: 'text-primary bg-primary/10', icon: 'radio_button_unchecked' },
   in_progress: { label: 'In Progress', color: 'text-brand-blue bg-brand-blue/10',       icon: 'pending' },
   fulfilled:   { label: 'Fulfilled',   color: 'text-brand-blue bg-brand-blue/10',   icon: 'check_circle' },
-  closed:      { label: 'Closed',      color: 'text-[var(--neu-text-muted)] bg-brand-surface/10',       icon: 'cancel' },
+  closed:      { label: 'Closed',      color: 'text-muted bg-brand-surface/10',       icon: 'cancel' },
 };
 
 // ─── Offer Form ───────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ function OfferForm({ postId, onDone }: { postId: string; onDone: () => void }) {
 
   return (
     <form onSubmit={handleSubmit} className="neu-card-sm rounded-2xl p-4 flex flex-col gap-3">
-      <h3 className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>Offer to Help</h3>
+      <h3 className="text-sm font-bold text-navy">Offer to Help</h3>
       <textarea
         value={message}
         onChange={(e) => setMessage(e.target.value)}
@@ -89,13 +89,12 @@ function OfferForm({ postId, onDone }: { postId: string; onDone: () => void }) {
         <button
           type="button"
           onClick={onDone}
-          className="px-4 py-2.5 rounded-2xl text-sm font-medium mod-chip transition-all"
-          style={{ color: 'var(--neu-text-muted)' }}
+          className="px-4 py-2.5 rounded-2xl text-sm font-medium mod-chip transition-all text-muted"
         >
           Cancel
         </button>
       </div>
-      <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="text-[11px] text-muted">
         If the requestor confirms your help, you earn <span className="font-bold text-primary">+5 HuudCredit</span> (max 3 per week).
       </p>
     </form>
@@ -120,7 +119,7 @@ function OfferRow({
     pending:   'text-primary bg-primary/10',
     confirmed: 'text-primary bg-primary/10',
     rejected:  'text-brand-red bg-brand-red/10',
-    expired:   'text-[var(--neu-text-muted)] bg-brand-surface/10',
+    expired:   'text-muted bg-brand-surface/10',
   };
 
   return (
@@ -130,11 +129,11 @@ function OfferRow({
           <MapPinAvatar src={offer.helper?.avatarUrl} alt={offer.helper?.name} size="sm" />
         </Link>
         <div className="flex-1 min-w-0">
-          <Link href={`/profile/${offer.helper?.username}`} className="text-[13px] font-semibold hover:underline block truncate" style={{ color: 'var(--neu-text)' }}>
+          <Link href={`/profile/${offer.helper?.username}`} className="text-[13px] font-semibold hover:underline block truncate text-navy">
             {offer.helper?.name}
           </Link>
           {offer.helper?.username && (
-            <span className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>@{offer.helper.username}</span>
+            <span className="text-[11px] text-muted">@{offer.helper.username}</span>
           )}
         </div>
         <span className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold capitalize ${statusColors[offer.status] ?? statusColors.pending}`}>
@@ -142,7 +141,7 @@ function OfferRow({
         </span>
       </div>
 
-      <p className="text-[13px] leading-5" style={{ color: 'var(--neu-text)' }}>{offer.message}</p>
+      <p className="text-[13px] leading-5 text-navy">{offer.message}</p>
 
       {offer.offeredAmount && (
         <p className="text-[12px] font-semibold text-primary">
@@ -154,7 +153,7 @@ function OfferRow({
         <p className="text-[11px] text-primary">+5 HuudCredit awarded ✓</p>
       )}
 
-      <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>{formatTimeAgo(offer.createdAt)}</p>
+      <p className="text-[11px] text-muted">{formatTimeAgo(offer.createdAt)}</p>
 
       {isOwner && offer.status === 'pending' && (
         <div className="flex gap-2 pt-1">
@@ -253,7 +252,7 @@ export default function HelpRequestDetailPage() {
                     <span className="material-symbols-outlined text-[13px]">{statusConfig.icon}</span>
                     {statusConfig.label}
                   </span>
-                  <span className="ml-auto text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>{formatTimeAgo(post.createdAt)}</span>
+                  <span className="ml-auto text-[11px] text-muted">{formatTimeAgo(post.createdAt)}</span>
                 </div>
 
                 {/* Author */}
@@ -262,15 +261,15 @@ export default function HelpRequestDetailPage() {
                     <MapPinAvatar src={post.author?.avatarUrl} alt={post.author?.name} size="sm" />
                   </Link>
                   <div>
-                    <Link href={`/profile/${post.author?.username}`} className="text-[13px] font-semibold hover:underline" style={{ color: 'var(--neu-text)' }}>
+                    <Link href={`/profile/${post.author?.username}`} className="text-[13px] font-semibold hover:underline text-navy">
                       {post.author?.name}
                     </Link>
                     {post.author?.username && (
-                      <p className="text-[11px]" style={{ color: 'var(--neu-text-muted)' }}>@{post.author.username}</p>
+                      <p className="text-[11px] text-muted">@{post.author.username}</p>
                     )}
                   </div>
                   {location && (location.lga || location.state) && (
-                    <span className="ml-auto text-[11px] flex items-center gap-0.5" style={{ color: 'var(--neu-text-muted)' }}>
+                    <span className="ml-auto text-[11px] flex items-center gap-0.5 text-muted">
                       <span className="material-symbols-outlined text-[13px]">location_on</span>
                       {location.lga || location.state}
                     </span>
@@ -278,7 +277,7 @@ export default function HelpRequestDetailPage() {
                 </div>
 
                 {/* Body */}
-                <p className="text-[14px] leading-6 whitespace-pre-wrap break-words" style={{ color: 'var(--neu-text)' }}>
+                <p className="text-[14px] leading-6 whitespace-pre-wrap break-words text-navy">
                   <span className="font-semibold mr-1" style={{ color: 'var(--primary)' }}>
                     #helprequest{helpCategory ? ` #${helpCategory}` : ''}
                   </span>
@@ -299,11 +298,11 @@ export default function HelpRequestDetailPage() {
                 {/* Target Amount + Progress — always shown for help_request */}
                 <div className="rounded-xl p-3 flex flex-col gap-2" style={{ background: 'var(--neu-socket)' }}>
                   <div className="flex justify-between items-center text-[12px]">
-                    <span className="font-semibold tracking-wide" style={{ color: 'var(--neu-text-muted)' }}>Funding Goal</span>
+                    <span className="font-semibold tracking-wide text-muted">Funding Goal</span>
                     {targetAmount && targetAmount > 0 ? (
-                      <span className="font-bold text-[14px]" style={{ color: 'var(--neu-text)' }}>{formatNaira(targetAmount)}</span>
+                      <span className="font-bold text-[14px] text-navy">{formatNaira(targetAmount)}</span>
                     ) : (
-                      <span className="italic" style={{ color: 'var(--neu-text-muted)' }}>No target set — any amount welcome</span>
+                      <span className="italic text-muted">No target set — any amount welcome</span>
                     )}
                   </div>
                   {targetAmount && targetAmount > 0 && (
@@ -315,7 +314,7 @@ export default function HelpRequestDetailPage() {
                         />
                       </div>
                       <div className="flex justify-between text-[11px]">
-                        <span style={{ color: 'var(--neu-text-muted)' }}>Received: <span className="font-semibold text-primary">{formatNaira(amountReceived)}</span></span>
+                        <span className="text-muted">Received: <span className="font-semibold text-primary">{formatNaira(amountReceived)}</span></span>
                         <span className="font-semibold" style={{ color: (progressPct ?? 0) >= 100 ? '#0E8A3E' : 'var(--primary)' }}>{progressPct ?? 0}%</span>
                       </div>
                     </>
@@ -324,15 +323,15 @@ export default function HelpRequestDetailPage() {
 
                 {/* Account Details — always shown */}
                 <div className="rounded-xl p-3 flex flex-col gap-1.5" style={{ background: 'var(--neu-socket)' }}>
-                  <p className="text-[13px] font-semibold" style={{ color: 'var(--neu-text-muted)' }}>How to Send Money</p>
+                  <p className="text-[13px] font-semibold text-muted">How to Send Money</p>
                   {accountDetails ? (
                     <>
                       {accountDetails.bankName && (
-                        <p className="text-[13px] font-semibold" style={{ color: 'var(--neu-text)' }}>{accountDetails.bankName}</p>
+                        <p className="text-[13px] font-semibold text-navy">{accountDetails.bankName}</p>
                       )}
                       {accountDetails.accountNumber && (
                         <div className="flex items-center gap-2">
-                          <p className="text-[13px] font-mono font-bold tracking-wider" style={{ color: 'var(--neu-text)' }}>
+                          <p className="text-[13px] font-mono font-bold tracking-wider text-navy">
                             {accountDetails.accountNumber}
                           </p>
                           <button onClick={handleCopyAccount} className="mod-chip rounded-lg px-2 py-0.5 text-[11px] font-medium transition-all">
@@ -341,11 +340,11 @@ export default function HelpRequestDetailPage() {
                         </div>
                       )}
                       {accountDetails.accountName && (
-                        <p className="text-[12px]" style={{ color: 'var(--neu-text-muted)' }}>{accountDetails.accountName}</p>
+                        <p className="text-[12px] text-muted">{accountDetails.accountName}</p>
                       )}
                     </>
                   ) : (
-                    <p className="text-[12px] italic" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="text-[12px] italic text-muted">
                       No bank details provided — contact the requestor directly.
                     </p>
                   )}
@@ -355,7 +354,7 @@ export default function HelpRequestDetailPage() {
                 {/* Owner Status Controls */}
                 {isOwner && (
                   <div className="flex flex-col gap-2 pt-1">
-                    <p className="text-[13px] font-semibold" style={{ color: 'var(--neu-text-muted)' }}>Update Status</p>
+                    <p className="text-[13px] font-semibold text-muted">Update Status</p>
                     <div className="flex flex-wrap gap-2">
                       {(['open', 'in_progress', 'fulfilled', 'closed'] as HelpStatus[]).map((s) => (
                         <button
@@ -379,10 +378,10 @@ export default function HelpRequestDetailPage() {
             {/* Offers Section */}
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-bold" style={{ color: 'var(--neu-text)' }}>
+                <h2 className="text-[15px] font-bold text-navy">
                   Help Offers
                   {offersData?.count ? (
-                    <span className="ml-2 text-[12px] font-normal" style={{ color: 'var(--neu-text-muted)' }}>({offersData.count})</span>
+                    <span className="ml-2 text-[12px] font-normal text-muted">({offersData.count})</span>
                   ) : null}
                 </h2>
 
@@ -404,8 +403,8 @@ export default function HelpRequestDetailPage() {
                 <div className="neu-card-sm rounded-xl p-3 flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-[18px]">check_circle</span>
                   <div>
-                    <p className="text-[13px] font-semibold" style={{ color: 'var(--neu-text)' }}>You offered to help</p>
-                    <p className="text-[11px] capitalize" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="text-[13px] font-semibold text-navy">You offered to help</p>
+                    <p className="text-[11px] capitalize text-muted">
                       Status: {offersData.myOffer.status}
                     </p>
                   </div>
@@ -425,8 +424,8 @@ export default function HelpRequestDetailPage() {
               {!offersLoading && isOwner && offersData?.offers && (
                 offersData.offers.length === 0 ? (
                   <div className="neu-card-sm rounded-2xl py-8 flex flex-col items-center gap-2">
-                    <span className="material-symbols-outlined text-3xl opacity-30" style={{ color: 'var(--neu-text-muted)' }}>volunteer_activism</span>
-                    <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>No offers yet</p>
+                    <span className="material-symbols-outlined text-3xl opacity-30 text-muted">volunteer_activism</span>
+                    <p className="text-sm text-muted">No offers yet</p>
                   </div>
                 ) : (
                   offersData.offers.map((offer: any) => (
@@ -436,7 +435,7 @@ export default function HelpRequestDetailPage() {
               )}
 
               {!offersLoading && !isOwner && !offersData?.myOffer && !showOfferForm && !isActive && (
-                <p className="text-sm text-center py-4" style={{ color: 'var(--neu-text-muted)' }}>
+                <p className="text-sm text-center py-4 text-muted">
                   This request is {helpStatus}.
                 </p>
               )}

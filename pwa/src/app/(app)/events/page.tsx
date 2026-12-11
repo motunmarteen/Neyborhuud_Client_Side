@@ -68,8 +68,7 @@ export default function EventsPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="mod-chip rounded-xl px-5 py-2.5 text-sm font-bold"
-              style={{ color: "var(--neu-text)" }}
+              className="mod-chip rounded-xl px-5 py-2.5 text-sm font-bold text-navy"
             >
               Try again
             </button>
@@ -98,7 +97,7 @@ export default function EventsPage() {
       {hasNextPage ? (
         <div ref={loadMoreRef} className="flex justify-center py-4">
           {isFetchingNextPage ? (
-            <span className="text-sm text-[var(--neu-text-muted)]">Loading more…</span>
+            <span className="text-sm text-muted">Loading more…</span>
           ) : null}
         </div>
       ) : null}

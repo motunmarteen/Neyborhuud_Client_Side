@@ -40,10 +40,10 @@ function ReplyQuote({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   return (
     <div
       className={`mb-1 rounded-lg border-l-[3px] px-2 py-1 text-[12px] leading-snug ${
-        mine ? 'border-white/40 bg-white/10 text-white/80' : 'border-gray-300 bg-black/[0.03] text-gray-600'
+        mine ? 'border-white/40 bg-white/10 text-white/80' : 'border-line bg-background text-muted'
       }`}
     >
-      <p className={`truncate font-semibold ${mine ? 'text-white/90' : 'text-gray-700'}`}>
+      <p className={`truncate font-semibold ${mine ? 'text-white/90' : 'text-navy'}`}>
         {preview.senderName || 'Neybor'}
       </p>
       <p className="truncate italic opacity-90">
@@ -182,14 +182,14 @@ function LocationCard({ msg, mine, currentUserId }: { msg: ChatMessage; mine: bo
         </span>
       )}
       {isLive && (isStopped || isExpired) && (
-        <span className="mb-1 inline-block rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-gray-500">
+        <span className="mb-1 inline-block rounded-full bg-line px-2 py-0.5 text-[10px] font-bold text-muted">
           {isStopped ? 'Sharing stopped' : 'Sharing ended'}
         </span>
       )}
       {lat && lng && (
         <p className={`font-mono text-[10px] ${isIncident ? 'text-red-600' : 'text-emerald-600'}`}>{Number(lat).toFixed(5)}, {Number(lng).toFixed(5)}</p>
       )}
-      <p className="text-sm text-gray-700">{address}</p>
+      <p className="text-sm text-navy">{address}</p>
       {mapsUrl && (
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`mt-1 block text-xs font-semibold hover:underline ${isIncident ? 'text-red-600' : 'text-emerald-600'}`}>
           Open in Maps →
@@ -213,9 +213,9 @@ function EventCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const { title, time, eventId } = msg.meta ?? {};
   return (
     <CardShell icon="📅" label="Event" bg="bg-purple-50" text="text-purple-700" mine={mine} msg={msg}>
-      <p className="font-semibold text-sm text-gray-900">{title ?? msg.content}</p>
+      <p className="font-semibold text-sm text-navy">{title ?? msg.content}</p>
       {time && <p className="text-xs text-purple-600">{new Date(time).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' })}</p>}
-      {eventId && <p className="text-[10px] text-gray-400 mt-0.5">ID: {eventId}</p>}
+      {eventId && <p className="text-[10px] text-muted mt-0.5">ID: {eventId}</p>}
     </CardShell>
   );
 }
@@ -224,9 +224,9 @@ function MarketplaceCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const { title, price, itemId } = msg.meta ?? {};
   return (
     <CardShell icon="🛒" label="Marketplace" bg="bg-blue-50" text="text-blue-700" mine={mine} msg={msg}>
-      <p className="font-semibold text-sm text-gray-900">{title ?? msg.content}</p>
+      <p className="font-semibold text-sm text-navy">{title ?? msg.content}</p>
       {price !== undefined && <p className="text-xs text-blue-600 font-bold">{formatNaira(price)}</p>}
-      {itemId && <p className="text-[10px] text-gray-400 mt-0.5">Item: {itemId}</p>}
+      {itemId && <p className="text-[10px] text-muted mt-0.5">Item: {itemId}</p>}
     </CardShell>
   );
 }
@@ -292,7 +292,7 @@ function PollCard({ msg, mine, currentUserId }: { msg: ChatMessage; mine: boolea
 
   return (
     <CardShell icon="📊" label={allowMultiple ? 'Poll · Multiple choice' : 'Poll'} bg="bg-indigo-50" text="text-indigo-700" mine={mine} msg={msg}>
-      <p className="font-semibold text-sm text-gray-900 mb-2">{question ?? msg.content}</p>
+      <p className="font-semibold text-sm text-navy mb-2">{question ?? msg.content}</p>
       {options?.map((opt: string, i: number) => {
         const count = votes?.[String(i)]?.count ?? 0;
         const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
@@ -310,7 +310,7 @@ function PollCard({ msg, mine, currentUserId }: { msg: ChatMessage; mine: boolea
                 className={`absolute inset-y-0 left-0 ${isSelected ? 'bg-indigo-300/70' : 'bg-indigo-200/50'}`}
                 style={{ width: `${pct}%` }}
               />
-              <div className="relative flex h-8 items-center gap-1.5 px-3 text-xs text-gray-800">
+              <div className="relative flex h-8 items-center gap-1.5 px-3 text-xs text-navy">
                 {isSelected && <span aria-hidden>✓</span>}
                 <span className="flex-1 truncate">{opt}</span>
                 <span className="text-indigo-700 text-[10px] font-semibold">{pct}%</span>
@@ -319,7 +319,7 @@ function PollCard({ msg, mine, currentUserId }: { msg: ChatMessage; mine: boolea
           </button>
         );
       })}
-      <p className="mt-1 text-[10px] text-gray-500">{totalVotes} vote{totalVotes !== 1 ? 's' : ''}</p>
+      <p className="mt-1 text-[10px] text-muted">{totalVotes} vote{totalVotes !== 1 ? 's' : ''}</p>
     </CardShell>
   );
 }
@@ -331,7 +331,7 @@ function TrackingCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
     <CardShell icon="📡" label="Tracking Session" bg="bg-cyan-50" text="text-cyan-700" mine={mine} msg={msg}>
       {live && <span className="mb-1 inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold text-green-700">● LIVE</span>}
       {sessionRef && <p className="text-xs text-cyan-600 font-mono">{sessionRef}</p>}
-      <p className="text-sm text-gray-700 mt-0.5">{msg.content}</p>
+      <p className="text-sm text-navy mt-0.5">{msg.content}</p>
     </CardShell>
   );
 }
@@ -343,8 +343,8 @@ function KidnappingCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   return (
     <CardShell icon="🚨" label="Kidnapping Alert" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
       {status && <p className={`text-xs font-bold ${statusColor}`}>{status}</p>}
-      {sessionRef && <p className="text-[10px] text-gray-400 font-mono mt-0.5">Session: {sessionRef}</p>}
-      <p className="text-sm text-gray-700 mt-0.5">{msg.content}</p>
+      {sessionRef && <p className="text-[10px] text-muted font-mono mt-0.5">Session: {sessionRef}</p>}
+      <p className="text-sm text-navy mt-0.5">{msg.content}</p>
     </CardShell>
   );
 }
@@ -356,8 +356,8 @@ function SOSCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   return (
     <CardShell icon="🆘" label="SOS" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
       <p className={`text-xs font-bold ${sevColor}`}>Severity: {sev}</p>
-      {msg.emergencyRef && <p className="text-[10px] text-gray-400 font-mono mt-0.5">Ref: {msg.emergencyRef}</p>}
-      <p className="text-sm text-gray-700 mt-0.5">{msg.content}</p>
+      {msg.emergencyRef && <p className="text-[10px] text-muted font-mono mt-0.5">Ref: {msg.emergencyRef}</p>}
+      <p className="text-sm text-navy mt-0.5">{msg.content}</p>
     </CardShell>
   );
 }
@@ -379,7 +379,7 @@ function ContactShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-200 text-lg">👤</span>
       )}
       <div className="min-w-0">
-        <p className="truncate font-semibold text-sm text-gray-900">{name ?? msg.content}</p>
+        <p className="truncate font-semibold text-sm text-navy">{name ?? msg.content}</p>
         {username && <p className="truncate text-xs text-sky-600">@{username}</p>}
       </div>
     </div>
@@ -406,7 +406,7 @@ function ProductShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xl">🛍️</span>
       )}
       <div className="min-w-0">
-        <p className="truncate font-semibold text-sm text-gray-900">{title ?? msg.content}</p>
+        <p className="truncate font-semibold text-sm text-navy">{title ?? msg.content}</p>
         {typeof price === 'number' && <p className="text-xs font-bold text-primary">{formatNaira(price)}</p>}
       </div>
     </div>
@@ -433,7 +433,7 @@ function EventShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-purple-200 text-xl">📅</span>
       )}
       <div className="min-w-0">
-        <p className="truncate font-semibold text-sm text-gray-900">{title ?? msg.content}</p>
+        <p className="truncate font-semibold text-sm text-navy">{title ?? msg.content}</p>
         {startDate && <p className="text-xs text-purple-600">{new Date(startDate).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' })}</p>}
       </div>
     </div>
@@ -454,9 +454,9 @@ function JobShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
     <div>
       <div className="flex items-center gap-2">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-lg">💼</span>
-        <p className="truncate font-semibold text-sm text-gray-900">{title ?? msg.content}</p>
+        <p className="truncate font-semibold text-sm text-navy">{title ?? msg.content}</p>
       </div>
-      <div className="mt-1 flex flex-wrap gap-2 text-[11px] text-gray-500">
+      <div className="mt-1 flex flex-wrap gap-2 text-[11px] text-muted">
         {workMode && <span className="capitalize">{String(workMode).replace('-', ' ')}</span>}
         {salary?.min && <span>{formatNaira(salary.min)}{salary.max ? `–${formatNaira(salary.max)}` : ''}{salary.period ? `/${salary.period}` : ''}</span>}
       </div>
@@ -481,16 +481,16 @@ function PostShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
           <Image src={thumbnail} alt="Post" fill sizes="56px" className="object-cover" />
         </span>
       ) : (
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-xl">📝</span>
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-line text-xl">📝</span>
       )}
       <div className="min-w-0">
-        {authorName && <p className="truncate text-xs font-semibold text-gray-500">{authorName}</p>}
-        <p className="truncate text-sm text-gray-900">{snippet ?? msg.content}</p>
+        {authorName && <p className="truncate text-xs font-semibold text-muted">{authorName}</p>}
+        <p className="truncate text-sm text-navy">{snippet ?? msg.content}</p>
       </div>
     </div>
   );
   return (
-    <CardShell icon="📝" label="Post" bg="bg-slate-100" text="text-slate-700" mine={mine} msg={msg}>
+    <CardShell icon="📝" label="Post" bg="bg-background" text="text-navy" mine={mine} msg={msg}>
       {postId ? (
         <Link href={`/feed?highlight=${postId}`} className="block hover:opacity-80">{body}</Link>
       ) : body}
@@ -503,13 +503,13 @@ function TripShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const { status, origin, destination, expectedArrival } = msg.meta ?? {};
   return (
     <CardShell icon="🧭" label="Trip Status" bg="bg-emerald-50" text="text-emerald-700" mine={mine} msg={msg}>
-      <p className="text-sm font-semibold text-gray-900">{origin ?? '?'} → {destination ?? '?'}</p>
+      <p className="text-sm font-semibold text-navy">{origin ?? '?'} → {destination ?? '?'}</p>
       <div className="mt-1 flex items-center gap-2">
         {status && (
           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">{status}</span>
         )}
         {expectedArrival && (
-          <span className="text-[10px] text-gray-500">
+          <span className="text-[10px] text-muted">
             ETA {new Date(expectedArrival).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}
           </span>
         )}
@@ -524,13 +524,13 @@ function EmergencyShareCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) 
   const sevColor = severity === 'critical' || severity === 'high' ? 'text-red-700' : 'text-amber-600';
   return (
     <CardShell icon="🚨" label="Emergency Report" bg="bg-red-50" text="text-red-700" mine={mine} msg={msg}>
-      <p className="text-sm font-semibold capitalize text-gray-900">{type ?? 'Emergency'}</p>
+      <p className="text-sm font-semibold capitalize text-navy">{type ?? 'Emergency'}</p>
       <div className="mt-1 flex flex-wrap items-center gap-2">
         {severity && <span className={`text-[10px] font-bold ${sevColor}`}>{severity}</span>}
-        {status && <span className="text-[10px] text-gray-500 capitalize">{status}</span>}
+        {status && <span className="text-[10px] text-muted capitalize">{status}</span>}
       </div>
       {reportedAt && (
-        <p className="mt-0.5 text-[10px] text-gray-400">
+        <p className="mt-0.5 text-[10px] text-muted">
           {new Date(reportedAt).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' })}
         </p>
       )}
@@ -543,7 +543,7 @@ function ContactCard({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   const { name, phone } = msg.meta ?? {};
   return (
     <CardShell icon="👤" label="Contact" bg="bg-sky-50" text="text-sky-700" mine={mine} msg={msg}>
-      <p className="font-semibold text-sm text-gray-900">{name ?? msg.content}</p>
+      <p className="font-semibold text-sm text-navy">{name ?? msg.content}</p>
       {phone && (
         <a href={`tel:${phone}`} className="text-xs text-sky-600 hover:underline">{phone}</a>
       )}
@@ -814,10 +814,10 @@ function MessageStack({
   return (
     <div className={`flex flex-col ${mine ? 'items-end' : 'items-start'} my-0.5 px-1`}>
       {!mine && senderLabel ? (
-        <span className="mb-0.5 ml-1 text-[11px] font-semibold text-gray-500">{senderLabel}</span>
+        <span className="mb-0.5 ml-1 text-[11px] font-semibold text-muted">{senderLabel}</span>
       ) : null}
       {forwarded ? (
-        <span className="mb-0.5 mx-1 flex items-center gap-0.5 text-[11px] italic text-gray-500">
+        <span className="mb-0.5 mx-1 flex items-center gap-0.5 text-[11px] italic text-muted">
           <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
             {forwarded === 'Forwarded' ? 'forward' : 'fast_forward'}
           </span>
@@ -837,7 +837,7 @@ function MessageStack({
       >
         {dragX > 0 ? (
           <span
-            className="material-symbols-outlined pointer-events-none absolute left-[-30px] top-1/2 -translate-y-1/2 text-[20px] text-gray-400"
+            className="material-symbols-outlined pointer-events-none absolute left-[-30px] top-1/2 -translate-y-1/2 text-[20px] text-muted"
             style={{ opacity: Math.min(1, dragX / SWIPE_TRIGGER_PX) }}
             aria-hidden="true"
           >

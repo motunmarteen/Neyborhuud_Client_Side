@@ -66,17 +66,17 @@ export default function ReviewCard({ review }: Props) {
           />
         ) : (
           <div className="w-9 h-9 rounded-full mod-inset flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--neu-text-muted)" }}>person</span>
+            <span className="material-symbols-outlined text-[18px] text-muted">person</span>
           </div>
         )}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold" style={{ color: "var(--neu-text)" }}>{name}</p>
-            <p className="text-xs shrink-0" style={{ color: "var(--neu-text-muted)" }}>{formatDate(review.createdAt)}</p>
+            <p className="text-sm font-semibold text-navy">{name}</p>
+            <p className="text-xs shrink-0 text-muted">{formatDate(review.createdAt)}</p>
           </div>
           <StarDisplay rating={review.rating} />
           {review.review && (
-            <p className="text-sm mt-2 leading-relaxed" style={{ color: "var(--neu-text-muted)" }}>{review.review}</p>
+            <p className="text-sm mt-2 leading-relaxed text-muted">{review.review}</p>
           )}
         </div>
       </div>

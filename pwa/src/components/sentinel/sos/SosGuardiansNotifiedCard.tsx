@@ -29,7 +29,7 @@ export function SosGuardiansNotifiedCard({ notifyMeta, phase }: SosGuardiansNoti
           location when SOS fires.
         </p>
       ) : (
-        <p className="mt-2 text-xs leading-relaxed text-gray-800">
+        <p className="mt-2 text-xs leading-relaxed text-navy">
           Your location and SOS status are being shared with{' '}
           <strong>{guardiansTotal}</strong> guardian{guardiansTotal === 1 ? '' : 's'}.
           {phase === 'pending'
@@ -55,7 +55,7 @@ export function SosGuardiansNotifiedCard({ notifyMeta, phase }: SosGuardiansNoti
         {emergencyId ? (
           <Link
             href="/safety/emergency"
-            className="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-500 hover:bg-gray-50 transition-colors no-underline shadow-sm"
+            className="rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-muted hover:bg-background transition-colors no-underline shadow-sm"
           >
             Emergency record
           </Link>

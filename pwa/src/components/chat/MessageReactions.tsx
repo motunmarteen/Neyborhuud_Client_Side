@@ -142,7 +142,7 @@ export function MessageReactions({ msg, currentUserId, mine, onUpdated, openPick
             className={`flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-bold transition-transform active:scale-95 ${
               reacted
                 ? 'bg-green-100 text-green-700 ring-1 ring-inset ring-green-500/20'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-background text-muted hover:bg-line'
             }`}
           >
             <span aria-hidden>{emoji}</span>

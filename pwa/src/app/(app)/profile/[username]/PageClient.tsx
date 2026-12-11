@@ -72,6 +72,7 @@ import { AppBottomSheet } from '@/components/ui/AppBottomSheet';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 type ProfileTab = 'posts' | 'listings' | 'trust' | 'about';
 
@@ -452,13 +453,13 @@ export default function ProfilePage() {
         <TopNav />
         <div className="app-chrome-below-topnav mx-auto w-full max-w-[600px] !bg-white flex flex-col flex-1 overflow-hidden">
           <div className="flex-1 overflow-y-auto no-scrollbar pb-24 !mt-0 !pt-0 px-6 py-4 space-y-6">
-            <div className="animate-pulse bg-slate-100 h-32 rounded-2xl" />
+            <div className="animate-pulse bg-background h-32 rounded-2xl" />
             <div className="grid grid-cols-2 gap-4">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="animate-pulse bg-slate-50 h-16 rounded-xl" />
+                <div key={i} className="animate-pulse bg-background h-16 rounded-xl" />
               ))}
             </div>
-            <div className="animate-pulse bg-slate-100 h-28 rounded-2xl" />
+            <div className="animate-pulse bg-background h-28 rounded-2xl" />
           </div>
         </div>
         <BottomNav />
@@ -661,7 +662,7 @@ export default function ProfilePage() {
         verificationProgress.tier === 'none'
           ? 'Not started'
           : `${verificationTierMeta.emoji} ${verificationTierMeta.label}`,
-      icon: profileCommunityVerified ? 'verified' : 'shield',
+      icon: profileCommunityVerified ? 'task_alt' : 'shield',
     },
     { label: 'Role', value: profile.role?.replace('_', ' ') || 'user', icon: 'badge' },
   ];
@@ -731,9 +732,7 @@ export default function ProfilePage() {
               <div className="min-w-0 flex-1">
                 <h1 className="flex items-center gap-1 font-heading text-xl font-extrabold leading-tight text-navy">
                   <span className="truncate">{displayName}</span>
-                  {profileCommunityVerified ? (
-                    <span className="material-symbols-outlined shrink-0 text-[19px] text-brand-green-dark" style={{ fontVariationSettings: "'FILL' 1" }} aria-label="Verified neybor">verified</span>
-                  ) : null}
+                  <VerifiedTick username={profile.username} size={19} />
                 </h1>
                 <p className="truncate text-[13px] text-muted">@{profile.username}</p>
                 <p className="mt-0.5 truncate text-[13px] text-muted">
@@ -879,7 +878,7 @@ export default function ProfilePage() {
                     locationLabel ? { icon: 'location_on', label: 'Area', value: locationLabel } : null,
                     { icon: 'calendar_month', label: 'Joined', value: joinedLabel },
                     birthdayLabel ? { icon: 'calendar_month', label: 'Birthday', value: birthdayLabel } : null,
-                    { icon: profileCommunityVerified ? 'verified' : 'shield', label: 'Verification', value: verificationProgress.tier === 'none' ? 'Not started' : `${verificationTierMeta.emoji} ${verificationTierMeta.label}` },
+                    { icon: profileCommunityVerified ? 'task_alt' : 'shield', label: 'Verification', value: verificationProgress.tier === 'none' ? 'Not started' : `${verificationTierMeta.emoji} ${verificationTierMeta.label}` },
                   ].filter(Boolean).map((f) => (
                     <div key={f!.label} className="flex items-center gap-2 text-[14px]">
                       <span className="material-symbols-outlined text-[18px] text-brand-green-dark" aria-hidden>{f!.icon}</span>
@@ -924,7 +923,7 @@ export default function ProfilePage() {
                   <ProfileBrowseEyebrow>Community Trust</ProfileBrowseEyebrow>
                   {!vouchStatus?.hasVouched && (
                     vouchStatus?.locationRequired ? (
-                      <span className="inline-flex items-center gap-0.5 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[9px] font-bold text-gray-400">
+                      <span className="inline-flex items-center gap-0.5 rounded-full border border-line bg-background px-2 py-0.5 text-[9px] font-bold text-muted">
                         <span className="material-symbols-outlined text-[11px]">location_off</span>
                         Verified address needed
                       </span>
@@ -941,12 +940,12 @@ export default function ProfilePage() {
                     ) : null
                   )}
                 </div>
-                <p className="text-base font-extrabold text-gray-800 leading-tight">
+                <p className="text-base font-extrabold text-navy leading-tight">
                   {(vouchStatus?.vouchCount ?? 0) > 0
                     ? `${vouchStatus!.vouchCount} NeyborH${vouchStatus!.vouchCount === 1 ? '' : 's'} vouch for @${profile.username}`
                     : `@${profile.username} has no vouches yet`}
                 </p>
-                <p className="text-[13px] font-medium text-gray-500 mt-1 leading-relaxed">
+                <p className="text-[13px] font-medium text-muted mt-1 leading-relaxed">
                   {vouchStatus?.hasVouched
                     ? 'You have vouched for this NeyborH. Their actions reflect on your trust.'
                     : vouchStatus?.canVouch === false
@@ -963,7 +962,7 @@ export default function ProfilePage() {
                   <button
                     onClick={() => revokeMutation.mutate()}
                     disabled={isVouchPending}
-                    className="inline-flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 transition shadow-sm"
+                    className="inline-flex items-center justify-center rounded-full bg-background hover:bg-slate-200 border border-line px-4 py-2 text-xs font-semibold text-navy transition shadow-sm"
                     type="button"
                   >
                     {isVouchPending ? '…' : '🤜 Vouched'}
@@ -1002,7 +1001,7 @@ export default function ProfilePage() {
                   <button
                     onClick={() => toggleBlock()}
                     disabled={isBlockPending}
-                    className="inline-flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-50 px-3 py-1.5 text-[11px] font-semibold text-gray-500 shadow-sm"
+                    className="inline-flex items-center justify-center rounded-full border border-line hover:bg-background px-3 py-1.5 text-[11px] font-semibold text-muted shadow-sm"
                     type="button"
                   >
                     {isBlocked ? 'Unblock' : 'Block'}
@@ -1012,12 +1011,12 @@ export default function ProfilePage() {
             </div>
             {(vouchStatus?.vouchesNeeded ?? 0) > 0 && !vouchStatus?.hasVouched && (
               <div className="mt-3">
-                <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-gray-400">
+                <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-muted">
                   <span>Progress to Tree 🌳 tier</span>
                   <span>{vouchStatus?.vouchCount ?? 0} / 3 vouches</span>
                 </div>
                 <progress
-                  className="h-1.5 w-full overflow-hidden rounded-full accent-[#0E8A3E] bg-gray-100"
+                  className="h-1.5 w-full overflow-hidden rounded-full accent-[#0E8A3E] bg-background"
                   value={Math.min(100, ((vouchStatus?.vouchCount ?? 0) / 3) * 100)}
                   max={100}
                   aria-label="Vouch progress to Tree tier"
@@ -1035,10 +1034,10 @@ export default function ProfilePage() {
                   <span className="material-symbols-outlined text-[20px] text-brand-green-dark">verified_user</span>
                 </div>
                 <div className="flex items-baseline gap-2.5">
-                  <p className="text-5xl font-black tracking-tight text-gray-900 leading-none tabular-nums">{trustScore}</p>
+                  <p className="text-5xl font-black tracking-tight text-navy leading-none tabular-nums">{trustScore}</p>
                   <div>
-                    <p className="text-[13px] font-bold text-gray-400">NeyburH Score</p>
-                    <p className="text-[13px] font-semibold text-gray-600 mt-0.5">
+                    <p className="text-[13px] font-bold text-muted">NeyburH Score</p>
+                    <p className="text-[13px] font-semibold text-muted mt-0.5">
                       {profileTrustTier.icon} {profileTrustTier.label}
                       {nextTrustTier ? ` · ${Math.max(0, nextTrustTier.minScore - trustScore)} pts to ${nextTrustTier.label}` : ' · Top tier reached'}
                     </p>
@@ -1052,12 +1051,12 @@ export default function ProfilePage() {
                   </div>
                 )}
                 <div className="mt-5">
-                  <div className="mb-2 flex items-center justify-between text-xs font-bold text-gray-400">
+                  <div className="mb-2 flex items-center justify-between text-xs font-bold text-muted">
                     <span>Community trust</span>
                     <span>{scorePercent}%</span>
                   </div>
                   <progress
-                    className="h-2 w-full overflow-hidden rounded-full accent-[#0E8A3E] bg-gray-100"
+                    className="h-2 w-full overflow-hidden rounded-full accent-[#0E8A3E] bg-background"
                     value={scorePercent}
                     max={100}
                     aria-label="Community trust progress"
@@ -1066,8 +1065,8 @@ export default function ProfilePage() {
 
                 {/* Voucher list */}
                 {voucherList.length > 0 && (
-                  <div className="mt-6 border-t border-gray-100 pt-5">
-                    <p className="text-[13px] font-bold text-gray-400 mb-3">
+                  <div className="mt-6 border-t border-line pt-5">
+                    <p className="text-[13px] font-bold text-muted mb-3">
                       Vouched by
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -1090,7 +1089,7 @@ export default function ProfilePage() {
                         </button>
                       ))}
                       {voucherList.length > 5 && (
-                        <span className="flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-bold text-gray-500">
+                        <span className="flex items-center rounded-full border border-line bg-background px-3 py-1 text-xs font-bold text-muted">
                           +{voucherList.length - 5} more
                         </span>
                       )}
@@ -1099,12 +1098,12 @@ export default function ProfilePage() {
                 )}
 
                 {/* Tier Privileges mini-list */}
-                <div className="mt-5 border-t border-gray-100 pt-5">
+                <div className="mt-5 border-t border-line pt-5">
                   <ProfileBrowseEyebrow>Tier Abilities</ProfileBrowseEyebrow>
                   <div className="space-y-2 mt-3">
                     {profilePrivileges.privilegeList.slice(0, 4).map((p) => (
-                      <div key={p.label} className={`flex items-center gap-2 text-xs font-semibold ${p.unlocked ? 'text-gray-700' : 'text-gray-400'}`}>
-                        <span className={`material-symbols-outlined text-[15px] ${p.unlocked ? 'text-brand-green-dark' : 'text-gray-300'}`}
+                      <div key={p.label} className={`flex items-center gap-2 text-xs font-semibold ${p.unlocked ? 'text-navy' : 'text-muted'}`}>
+                        <span className={`material-symbols-outlined text-[15px] ${p.unlocked ? 'text-brand-green-dark' : 'text-muted'}`}
                           style={{ fontVariationSettings: "'FILL' 1" }}>
                           {p.unlocked ? 'check_circle' : 'cancel'}
                         </span>
@@ -1112,12 +1111,12 @@ export default function ProfilePage() {
                       </div>
                     ))}
                   </div>
-                  <p className="mt-3 text-[11px] font-medium text-gray-400 leading-normal">{profilePrivileges.summary}</p>
+                  <p className="mt-3 text-[11px] font-medium text-muted leading-normal">{profilePrivileges.summary}</p>
                 </div>
 
                 {/* Trust Activity preview (latest 3) */}
                 {trustRecentEvents.length > 0 && (
-                  <div className="mt-5 border-t border-gray-100 pt-5">
+                  <div className="mt-5 border-t border-line pt-5">
                     <ProfileBrowseEyebrow>Recent Trust Events</ProfileBrowseEyebrow>
                     <div className="space-y-2.5 mt-3">
                       {trustRecentEvents.slice(0, 3).map((event) => {
@@ -1131,7 +1130,7 @@ export default function ProfilePage() {
                           <div key={event.id} className="flex items-center gap-2 text-xs font-semibold">
                             <span className={`material-symbols-outlined text-[15px] ${isPos ? 'text-emerald-500' : 'text-red-500'}`}
                               style={{ fontVariationSettings: "'FILL' 1" }}>{meta.icon}</span>
-                            <span className="min-w-0 flex-1 truncate text-gray-700">{meta.label}</span>
+                            <span className="min-w-0 flex-1 truncate text-navy">{meta.label}</span>
                             <span className={`shrink-0 font-extrabold tabular-nums ${isPos ? 'text-emerald-600' : 'text-red-500'}`}>
                               {isPos ? '+' : ''}{event.pointsChange}
                             </span>
@@ -1144,18 +1143,18 @@ export default function ProfilePage() {
               </div>
 
               {/* Profile Snapshot */}
-              <div className="border-t border-slate-100 mt-4 pt-4">
+              <div className="border-t border-line mt-4 pt-4">
                 <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                   <div className="pb-3">
                     <ProfileBrowseEyebrow>Profile Snapshot</ProfileBrowseEyebrow>
                   </div>
                   <div className="space-y-2.5">
                     {profileFacts.map((fact) => (
-                      <div key={`side-${fact.label}`} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-gray-50 transition-colors">
+                      <div key={`side-${fact.label}`} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-background transition-colors">
                         <span className="material-symbols-outlined text-[18px] text-brand-green-dark">{fact.icon}</span>
                         <div className="min-w-0">
-                          <p className="text-[13px] font-bold text-gray-400">{fact.label}</p>
-                          <p className="text-sm font-extrabold text-gray-800 capitalize mt-0.5">{fact.value}</p>
+                          <p className="text-[13px] font-bold text-muted">{fact.label}</p>
+                          <p className="text-sm font-extrabold text-navy capitalize mt-0.5">{fact.value}</p>
                         </div>
                       </div>
                     ))}
@@ -1164,33 +1163,33 @@ export default function ProfilePage() {
               </div>
 
               {/* Verification Journey */}
-              <div className="border-t border-slate-100 mt-4 pt-4">
+              <div className="border-t border-line mt-4 pt-4">
                 <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                   <div className="pb-2">
                     <ProfileBrowseEyebrow>Verification Journey</ProfileBrowseEyebrow>
                   </div>
-                  <p className="text-[14px] font-extrabold text-gray-800 leading-tight">
+                  <p className="text-[14px] font-extrabold text-navy leading-tight">
                     {verificationProgress.tier === 'none'
                       ? 'Start earning your neybor verification tiers'
                       : `${verificationTierMeta.emoji} ${verificationTierMeta.label} · ${verificationTierMeta.description}`}
                   </p>
                   {verificationProgress.nextTier ? (
-                    <p className="text-xs font-semibold text-gray-400 mt-1">
+                    <p className="text-xs font-semibold text-muted mt-1">
                       Next: {getVerificationTierMeta(verificationProgress.nextTier).label} ·{' '}
                       {verificationProgress.percentToNext}% overall progress
                     </p>
                   ) : null}
                   <div className="mt-4 space-y-2.5">
                     {verificationProgress.axes.map((axis) => (
-                      <div key={axis.id} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-gray-50 transition-colors">
+                      <div key={axis.id} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-background transition-colors">
                         <span className="material-symbols-outlined text-[18px] text-brand-green-dark">
                           {axis.done ? 'check_circle' : 'pending'}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[13px] font-bold text-gray-400">
+                          <p className="text-[13px] font-bold text-muted">
                             {axis.label}
                           </p>
-                          <p className="text-sm font-extrabold text-gray-800 mt-0.5">
+                          <p className="text-sm font-extrabold text-navy mt-0.5">
                             {axis.detail}
                           </p>
                         </div>
@@ -1201,7 +1200,7 @@ export default function ProfilePage() {
                   {verificationProgress.blockers.length > 0 ? (
                     <div className="mt-4 rounded-2xl border border-blue-100/50 bg-blue-50/30 px-4 py-3">
                       <p className="text-[13px] font-bold text-brand-green-dark">Next steps</p>
-                      <ul className="mt-1.5 space-y-1.5 text-xs font-semibold text-gray-500">
+                      <ul className="mt-1.5 space-y-1.5 text-xs font-semibold text-muted">
                         {verificationProgress.blockers.slice(0, 4).map((item) => (
                           <li key={item}>• {item}</li>
                         ))}
@@ -1212,7 +1211,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Verification Checklist */}
-              <div className="border-t border-slate-100 mt-4 pt-4">
+              <div className="border-t border-line mt-4 pt-4">
                 <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                   <div className="pb-3">
                     <ProfileBrowseEyebrow>Verification checklist</ProfileBrowseEyebrow>
@@ -1225,11 +1224,11 @@ export default function ProfilePage() {
                       { label: 'Location pinned', done: !!profile.location?.latitude },
                       { label: 'Gold trust earned', done: profileCommunityVerified },
                     ].map((item) => (
-                      <div key={item.label} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-gray-50 transition-colors">
+                      <div key={item.label} className="flex items-center gap-3 bg-gray-50/60 border border-gray-100/50 rounded-2xl px-4 py-3 hover:bg-background transition-colors">
                         <span className="material-symbols-outlined text-[18px] text-brand-green-dark">{item.done ? 'check_circle' : 'pending'}</span>
                         <div>
-                          <p className="text-[13px] font-bold text-gray-400">Status</p>
-                          <p className="text-sm font-extrabold text-gray-800 mt-0.5">{item.label}</p>
+                          <p className="text-[13px] font-bold text-muted">Status</p>
+                          <p className="text-sm font-extrabold text-navy mt-0.5">{item.label}</p>
                         </div>
                       </div>
                     ))}
@@ -1238,7 +1237,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Badges Credibility */}
-              <div className="border-t border-slate-100 mt-4 pt-4">
+              <div className="border-t border-line mt-4 pt-4">
                 <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <div>
@@ -1247,7 +1246,7 @@ export default function ProfilePage() {
                     </div>
                     <Link
                       href={isOwnProfile ? '/huud-economy/score?tab=badges' : '/huud-economy/score'}
-                      className="inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200/50 px-4 py-2 text-xs font-bold text-gray-700 transition"
+                      className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-gray-200/50 px-4 py-2 text-xs font-bold text-navy transition"
                     >
                       View all
                     </Link>
@@ -1262,8 +1261,8 @@ export default function ProfilePage() {
                               <span className="material-symbols-outlined text-[21px]">{badge.icon ?? 'military_tech'}</span>
                             </div>
                             <div className="mt-3">
-                              <p className="text-sm font-extrabold text-gray-800 leading-tight">{badge.name ?? badge.title ?? 'Badge'}</p>
-                              <p className="mt-1 text-[13px] font-bold text-gray-400">{badge.tier ?? badge.category ?? 'Earned'}</p>
+                              <p className="text-sm font-extrabold text-navy leading-tight">{badge.name ?? badge.title ?? 'Badge'}</p>
+                              <p className="mt-1 text-[13px] font-bold text-muted">{badge.tier ?? badge.category ?? 'Earned'}</p>
                             </div>
                           </div>
                         ))}
@@ -1285,7 +1284,7 @@ export default function ProfilePage() {
                       return Array.isArray(b) ? b : [];
                     })();
                     const rarityTone: Record<string, string> = {
-                      common:    'bg-slate-50    text-slate-600  ring-slate-100',
+                      common:    'bg-background    text-muted  ring-slate-100',
                       uncommon:  'bg-emerald-50  text-emerald-700 ring-emerald-100',
                       rare:      'bg-sky-50      text-sky-700    ring-sky-100',
                       epic:      'bg-indigo-50   text-indigo-700 ring-indigo-100',
@@ -1310,8 +1309,8 @@ export default function ProfilePage() {
                                 <span className="material-symbols-outlined text-[21px]">{badge.icon ?? 'military_tech'}</span>
                               </div>
                               <div className="mt-3">
-                                <p className="text-sm font-extrabold text-gray-800 leading-tight">{badge.name ?? badge.title ?? 'Badge'}</p>
-                                <p className="mt-1 text-[13px] font-bold text-gray-400">
+                                <p className="text-sm font-extrabold text-navy leading-tight">{badge.name ?? badge.title ?? 'Badge'}</p>
+                                <p className="mt-1 text-[13px] font-bold text-muted">
                                   {badge.rarity ?? badge.tier ?? badge.category ?? 'Earned'}
                                 </p>
                               </div>
@@ -1331,7 +1330,7 @@ export default function ProfilePage() {
               {listingsLoading ? (
                 <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3 py-5 space-y-3">
                   {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-20 animate-pulse bg-gray-50 border border-gray-100/80 rounded-2xl" />
+                    <div key={i} className="h-20 animate-pulse bg-background border border-gray-100/80 rounded-2xl" />
                   ))}
                 </div>
               ) : null}
@@ -1344,26 +1343,26 @@ export default function ProfilePage() {
                   <div className="grid grid-cols-2 gap-3">
                     <Link
                       href="/huud-economy/score"
-                      className="flex items-center gap-3.5 border border-gray-100 bg-gray-50/30 rounded-2xl p-4 no-underline transition-all hover:bg-gray-50 hover:shadow-[0_4px_12px_rgba(0,0,0,0.02)]"
+                      className="flex items-center gap-3.5 border border-line bg-gray-50/30 rounded-2xl p-4 no-underline transition-all hover:bg-background hover:shadow-[0_4px_12px_rgba(0,0,0,0.02)]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm border border-gray-100 text-brand-green-dark">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm border border-line text-brand-green-dark">
                         <span className="material-symbols-outlined text-[20px]">emoji_events</span>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-extrabold text-gray-800">Gamification Hub</p>
-                        <p className="text-[11px] font-semibold text-gray-400 mt-0.5">Badges · Leaderboard</p>
+                        <p className="text-sm font-extrabold text-navy">Gamification Hub</p>
+                        <p className="text-[11px] font-semibold text-muted mt-0.5">Badges · Leaderboard</p>
                       </div>
                     </Link>
                     <Link
                       href="/huud-economy/wallet"
-                      className="flex items-center gap-3.5 border border-gray-100 bg-gray-50/30 rounded-2xl p-4 no-underline transition-all hover:bg-gray-50 hover:shadow-[0_4px_12px_rgba(0,0,0,0.02)]"
+                      className="flex items-center gap-3.5 border border-line bg-gray-50/30 rounded-2xl p-4 no-underline transition-all hover:bg-background hover:shadow-[0_4px_12px_rgba(0,0,0,0.02)]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm border border-gray-100 text-brand-green-dark">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm border border-line text-brand-green-dark">
                         <span className="material-symbols-outlined text-[20px]">account_balance_wallet</span>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-extrabold text-gray-800">HuudCredit Wallet</p>
-                        <p className="text-[11px] font-semibold text-gray-400 mt-0.5">Balance · History</p>
+                        <p className="text-sm font-extrabold text-navy">HuudCredit Wallet</p>
+                        <p className="text-[11px] font-semibold text-muted mt-0.5">Balance · History</p>
                       </div>
                     </Link>
                   </div>
@@ -1386,15 +1385,15 @@ export default function ProfilePage() {
                   action={
                     <div className="flex flex-wrap justify-center gap-2">
                       <Link href="/jobs" className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-4.5 py-2 text-xs font-bold hover:bg-slate-800 transition no-underline">Post a job</Link>
-                      <Link href="/events" className="inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 px-4.5 py-2 text-xs font-bold transition no-underline">Create event</Link>
-                      <Link href="/marketplace/sell" className="inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 px-4.5 py-2 text-xs font-bold transition no-underline">Sell item</Link>
+                      <Link href="/events" className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-line text-navy px-4.5 py-2 text-xs font-bold transition no-underline">Create event</Link>
+                      <Link href="/marketplace/sell" className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-line text-navy px-4.5 py-2 text-xs font-bold transition no-underline">Sell item</Link>
                     </div>
                   }
                 />
               )}
 
               {userJobs.length > 0 && (
-                <div className="border-t border-slate-100 mt-4 pt-4">
+                <div className="border-t border-line mt-4 pt-4">
                   <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -1408,18 +1407,18 @@ export default function ProfilePage() {
                         <Link
                           key={job.id ?? job._id ?? i}
                           href={`/jobs/${job.id ?? job._id}`}
-                          className="flex items-start gap-3.5 border-b border-slate-100 py-3.5 no-underline transition-all hover:opacity-85"
+                          className="flex items-start gap-3.5 border-b border-line py-3.5 no-underline transition-all hover:opacity-85"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-brand-green-dark">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background border border-line text-brand-green-dark">
                             <span className="material-symbols-outlined text-[19px]">work</span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-extrabold text-gray-800">{job.title ?? 'Job listing'}</p>
-                            <p className="text-xs font-semibold text-gray-400 mt-1">
+                            <p className="truncate text-sm font-extrabold text-navy">{job.title ?? 'Job listing'}</p>
+                            <p className="text-xs font-semibold text-muted mt-1">
                               {job.type?.replace('-', ' ')} · {job.workMode ?? '—'} · {job.location?.lga ?? job.location?.state ?? ''}
                             </p>
                           </div>
-                          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${job.status === 'open' ? 'bg-emerald-50 border border-emerald-100 text-emerald-600' : 'bg-gray-50 border border-gray-100 text-gray-400'}`}>
+                          <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${job.status === 'open' ? 'bg-emerald-50 border border-emerald-100 text-emerald-600' : 'bg-background border border-line text-muted'}`}>
                             {job.status ?? 'open'}
                           </span>
                         </Link>
@@ -1430,7 +1429,7 @@ export default function ProfilePage() {
               )}
 
               {userEvents.length > 0 && (
-                <div className="border-t border-slate-100 mt-4 pt-4">
+                <div className="border-t border-line mt-4 pt-4">
                   <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -1444,19 +1443,19 @@ export default function ProfilePage() {
                         <Link
                           key={event.id ?? event._id ?? i}
                           href={`/events/${event.id ?? event._id}`}
-                          className="flex items-start gap-3.5 border-b border-slate-100 py-3.5 no-underline transition-all hover:opacity-85"
+                          className="flex items-start gap-3.5 border-b border-line py-3.5 no-underline transition-all hover:opacity-85"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-purple-600">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background border border-line text-purple-600">
                             <span className="material-symbols-outlined text-[19px]">event</span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-extrabold text-gray-800">{event.title ?? 'Event'}</p>
-                            <p className="text-xs font-semibold text-gray-400 mt-1">
+                            <p className="truncate text-sm font-extrabold text-navy">{event.title ?? 'Event'}</p>
+                            <p className="text-xs font-semibold text-muted mt-1">
                               {event.date ? new Date(event.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Date TBC'}
                               {event.location?.lga ? ` · ${event.location.lga}` : ''}
                             </p>
                           </div>
-                          <span className="shrink-0 text-xs font-bold text-gray-400 mt-1">{event.attendees ?? 0} going</span>
+                          <span className="shrink-0 text-xs font-bold text-muted mt-1">{event.attendees ?? 0} going</span>
                         </Link>
                       ))}
                     </div>
@@ -1465,7 +1464,7 @@ export default function ProfilePage() {
               )}
 
               {userServices.length > 0 && (
-                <div className="border-t border-slate-100 mt-4 pt-4">
+                <div className="border-t border-line mt-4 pt-4">
                   <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -1479,14 +1478,14 @@ export default function ProfilePage() {
                         <Link
                           key={service.id ?? service._id ?? i}
                           href={`/services/${service.id ?? service._id}`}
-                          className="flex items-start gap-3.5 border-b border-slate-100 py-3.5 no-underline transition-all hover:opacity-85"
+                          className="flex items-start gap-3.5 border-b border-line py-3.5 no-underline transition-all hover:opacity-85"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-teal-600">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background border border-line text-teal-600">
                             <span className="material-symbols-outlined text-[19px]">home_repair_service</span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-extrabold text-gray-800">{service.title ?? 'Service'}</p>
-                            <p className="text-xs font-semibold text-gray-400 mt-1 capitalize">
+                            <p className="truncate text-sm font-extrabold text-navy">{service.title ?? 'Service'}</p>
+                            <p className="text-xs font-semibold text-muted mt-1 capitalize">
                               {service.category ?? '—'}
                               {service.pricing?.amount ? ` · ₦${fromKobo(Number(service.pricing.amount)).toLocaleString()}` : service.pricing?.type === 'custom' ? ' · Custom price' : ''}
                             </p>
@@ -1503,7 +1502,7 @@ export default function ProfilePage() {
               )}
 
               {userMarketplace.length > 0 && (
-                <div className="border-t border-slate-100 mt-4 pt-4">
+                <div className="border-t border-line mt-4 pt-4">
                   <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] px-3">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
@@ -1517,14 +1516,14 @@ export default function ProfilePage() {
                         <Link
                           key={item.id ?? item._id ?? i}
                           href={`/marketplace/${item.id ?? item._id}`}
-                          className="flex items-start gap-3.5 border-b border-slate-100 py-3.5 no-underline transition-all hover:opacity-85"
+                          className="flex items-start gap-3.5 border-b border-line py-3.5 no-underline transition-all hover:opacity-85"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-emerald-600">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background border border-line text-emerald-600">
                             <span className="material-symbols-outlined text-[19px]">storefront</span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-extrabold text-gray-800">{item.title ?? 'Listing'}</p>
-                            <p className="text-xs font-semibold text-gray-400 mt-1">
+                            <p className="truncate text-sm font-extrabold text-navy">{item.title ?? 'Listing'}</p>
+                            <p className="text-xs font-semibold text-muted mt-1">
                               {item.category ?? 'Item'}
                               {item.price != null ? ` · ₦${fromKobo(Number(item.price)).toLocaleString()}` : ''}
                             </p>
@@ -1588,7 +1587,7 @@ export default function ProfilePage() {
                         key={post.id}
                         post={post}
                         currentUserId={currentUser?.id}
-                        onLike={() => cardActions.like(post)}
+                        onLike={(next) => cardActions.like(post, next)}
                         onComment={() => openPostDetails(post.id)}
                         onShare={() => {}}
                         onSave={(next) => cardActions.save(post, next)}
@@ -1600,7 +1599,7 @@ export default function ProfilePage() {
                     {hasNextPage && (
                       <div ref={loadMoreRef} className="flex items-center justify-center py-8">
                         {isFetchingNextPage ? (
-                          <div className="flex items-center gap-2 text-xs font-bold text-gray-400">
+                          <div className="flex items-center gap-2 text-xs font-bold text-muted">
                             <span className="material-symbols-outlined animate-spin text-[16px]">progress_activity</span>
                             <span>Loading more posts…</span>
                           </div>

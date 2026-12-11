@@ -45,7 +45,7 @@ const CHOICES: {
     label: "Can't Go",
     icon: '🙅',
     active: 'bg-slate-700 text-white',
-    idle: 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+    idle: 'border border-line bg-white text-muted hover:bg-background',
   },
 ];
 
@@ -161,19 +161,19 @@ export function EventRsvpCard({
           eventId ? (
             <Link
               href={`/events/${eventId}`}
-              className="block text-sm font-bold text-gray-900 hover:underline"
+              className="block text-sm font-bold text-navy hover:underline"
             >
               {title}
             </Link>
           ) : (
-            <p className="text-sm font-bold text-gray-900">{title}</p>
+            <p className="text-sm font-bold text-navy">{title}</p>
           )
         ) : null}
 
         {when && <p className="mt-0.5 text-xs text-purple-700">{when}</p>}
-        {venue && <p className="text-xs text-gray-600">{venue}</p>}
+        {venue && <p className="text-xs text-muted">{venue}</p>}
 
-        <p className="mt-1 text-sm leading-snug text-gray-700">{msg.content}</p>
+        <p className="mt-1 text-sm leading-snug text-navy">{msg.content}</p>
 
         <p className="mt-2 text-xs font-semibold text-purple-700">
           {going} going

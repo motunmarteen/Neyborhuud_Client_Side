@@ -81,7 +81,7 @@ export function JobsBrowse({ filters: controlledFilters }: JobsBrowseProps) {
           ))}
           <div ref={loadMoreRef} className="col-span-2 flex justify-center py-2">
             {isFetchingNextPage ? (
-              <span className="text-sm text-[var(--neu-text-muted)]">Loading more…</span>
+              <span className="text-sm text-muted">Loading more…</span>
             ) : null}
           </div>
         </div>

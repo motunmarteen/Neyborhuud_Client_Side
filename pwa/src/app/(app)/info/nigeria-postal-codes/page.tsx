@@ -39,25 +39,25 @@ export default function NigeriaPostalInfoPage() {
         <div className="flex-1 overflow-y-auto">
       <div className="max-w-2xl mx-auto px-5 py-10 pb-16">
 
-        <h1 className="text-2xl font-semibold tracking-tight mb-3" style={{ color: 'var(--neu-text)' }}>
+        <h1 className="text-2xl font-semibold tracking-tight mb-3 text-navy">
           Nigeria: states & postal code heads
         </h1>
-        <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--neu-text-secondary)' }}>
+        <p className="text-sm leading-relaxed mb-6 text-muted">
           NeyborHuud uses structured location data to help you pick the right ward or area inside your
           LGA. Below are typical <strong>state postal head</strong> codes (the start of each state&apos;s
           postcode range). Your exact postcode depends on your city and LGA — use NIPOST or a local post
           office for precision.
         </p>
 
-        <div className="neu-socket rounded-2xl p-4 mb-8 text-sm space-y-3" style={{ color: 'var(--neu-text)' }}>
+        <div className="neu-socket rounded-2xl p-4 mb-8 text-sm space-y-3 text-navy">
           <p className="font-semibold">Important</p>
-          <ul className="list-disc pl-5 space-y-2" style={{ color: 'var(--neu-text-secondary)' }}>
+          <ul className="list-disc pl-5 space-y-2 text-muted">
             <li>
-              <strong style={{ color: 'var(--neu-text)' }}>+234</strong> is Nigeria&apos;s{' '}
+              <strong className="text-navy">+234</strong> is Nigeria&apos;s{' '}
               <strong>international dialling code</strong>, not a ZIP or postal code.
             </li>
             <li>
-              <strong style={{ color: 'var(--neu-text)' }}>23401</strong> is a{' '}
+              <strong className="text-navy">23401</strong> is a{' '}
               <strong>United States ZIP code</strong> (e.g. Keller, Virginia). Do not use it as a Nigerian
               postcode.
             </li>
@@ -70,7 +70,7 @@ export default function NigeriaPostalInfoPage() {
         </div>
 
         {data?.disclaimer && (
-          <p className="text-xs mb-4 leading-relaxed p-3 rounded-xl bg-black/[0.03]" style={{ color: 'var(--neu-text-secondary)' }}>
+          <p className="text-xs mb-4 leading-relaxed p-3 rounded-xl bg-background text-muted">
             {data.disclaimer}
           </p>
         )}
@@ -84,19 +84,19 @@ export default function NigeriaPostalInfoPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-black/10">
-                  <th className="text-left py-3 px-3 font-semibold" style={{ color: 'var(--neu-text)' }}>#</th>
-                  <th className="text-left py-3 px-3 font-semibold" style={{ color: 'var(--neu-text)' }}>State</th>
-                  <th className="text-left py-3 px-3 font-semibold" style={{ color: 'var(--neu-text)' }}>Postal head</th>
-                  <th className="text-left py-3 px-3 font-semibold" style={{ color: 'var(--neu-text)' }}>Notes</th>
+                  <th className="text-left py-3 px-3 font-semibold text-navy">#</th>
+                  <th className="text-left py-3 px-3 font-semibold text-navy">State</th>
+                  <th className="text-left py-3 px-3 font-semibold text-navy">Postal head</th>
+                  <th className="text-left py-3 px-3 font-semibold text-navy">Notes</th>
                 </tr>
               </thead>
               <tbody>
                 {data.states.map((row, i) => (
                   <tr key={row.state} className="border-b border-black/5">
-                    <td className="py-2 px-3" style={{ color: 'var(--neu-text-muted)' }}>{i + 1}</td>
-                    <td className="py-2 px-3 font-medium" style={{ color: 'var(--neu-text)' }}>{row.state}</td>
-                    <td className="py-2 px-3 font-mono text-xs" style={{ color: 'var(--neu-text)' }}>{row.postalHead}</td>
-                    <td className="py-2 px-3 text-xs" style={{ color: 'var(--neu-text-secondary)' }}>{row.notes || '—'}</td>
+                    <td className="py-2 px-3 text-muted">{i + 1}</td>
+                    <td className="py-2 px-3 font-medium text-navy">{row.state}</td>
+                    <td className="py-2 px-3 font-mono text-xs text-navy">{row.postalHead}</td>
+                    <td className="py-2 px-3 text-xs text-muted">{row.notes || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -105,7 +105,7 @@ export default function NigeriaPostalInfoPage() {
         )}
 
         {data?.dataSourceWards && (
-          <p className="text-xs mt-6 leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-xs mt-6 leading-relaxed text-muted">
             {data.dataSourceWards}
           </p>
         )}

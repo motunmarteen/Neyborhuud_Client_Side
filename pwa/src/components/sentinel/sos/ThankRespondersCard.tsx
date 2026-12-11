@@ -52,13 +52,13 @@ export function ThankRespondersCard({ sosId }: { sosId: string }) {
   return (
     <div className="rounded-xl neu-card mb-4 p-4">
       <h2 className="mb-1 text-sm font-semibold">Who helped you?</h2>
-      <p className="mb-3 text-xs text-white/60">
+      <p className="mb-3 text-xs text-muted">
         Tick the people who really came or helped. Each gets 30 HuudCredit and the 🚨 SOS Responder badge. Only you can do this.
       </p>
       <ul className="mb-3 flex flex-col gap-2">
         {data.responders.map((r) => (
           <li key={r.userId}>
-            <label className="flex min-h-11 items-center gap-3 rounded-lg bg-white/5 px-3 text-sm">
+            <label className="flex min-h-11 items-center gap-3 rounded-lg bg-background px-3 text-sm">
               <input
                 type="checkbox"
                 disabled={r.thanked || !data.canThank}
@@ -87,7 +87,7 @@ export function ThankRespondersCard({ sosId }: { sosId: string }) {
           {busy ? 'Sending…' : 'Thank them'}
         </button>
       ) : !data.canThank && open.length ? (
-        <p className="text-xs text-white/50">Thank-yous are open for 7 days after a real SOS ends (not for drills).</p>
+        <p className="text-xs text-muted">Thank-yous are open for 7 days after a real SOS ends (not for drills).</p>
       ) : null}
     </div>
   );

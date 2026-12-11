@@ -57,25 +57,25 @@ export function ReportModal({ postId, onClose, onSubmit }: ReportModalProps) {
       ariaLabel="Report post"
       zIndexClass="z-50"
       alignClass="items-end justify-center sm:items-center"
-      backdropClassName="bg-black/60 backdrop-blur-sm"
-      panelClassName="relative mx-auto w-full max-w-md overflow-hidden rounded-t-2xl neu-modal sm:rounded-2xl"
+      backdropClassName="bg-[rgba(29,36,51,0.38)]"
+      panelClassName="relative mx-auto w-full max-w-md overflow-hidden rounded-t-2xl bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] sm:rounded-2xl"
       handleClassName="pt-2 pb-0"
     >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-black/10 ">
-          <h3 className="text-base font-semibold" style={{ color: 'var(--neu-text)' }}>
+          <h3 className="text-base font-semibold text-navy">
             Report Post
           </h3>
           <button onClick={onClose} className="p-1 rounded-full hover:bg-black/10  transition-colors">
-            <X size={18} style={{ color: 'var(--neu-text-muted)' }} />
+            <X size={18} className="text-muted" />
           </button>
         </div>
 
         {submitted ? (
           <div className="flex flex-col items-center gap-3 py-10 px-4">
             <CheckCircle2 size={36} className="text-primary" />
-            <p className="text-sm font-medium" style={{ color: 'var(--neu-text)' }}>Thanks for reporting</p>
-            <p className="text-xs text-center" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-sm font-medium text-navy">Thanks for reporting</p>
+            <p className="text-xs text-center text-muted">
               We&apos;ll review this post and take action if it violates our community guidelines.
             </p>
           </div>
@@ -83,7 +83,7 @@ export function ReportModal({ postId, onClose, onSubmit }: ReportModalProps) {
           <>
             {/* Reason selection */}
             <div className="px-4 py-3">
-              <p className="text-xs mb-3" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-xs mb-3 text-muted">
                 Why are you reporting this post?
               </p>
               <div className="space-y-1.5">

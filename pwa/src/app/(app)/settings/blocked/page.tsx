@@ -38,9 +38,9 @@ export default function BlockedUsersPage() {
                     </div>
                 ) : blockedUsers.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 text-center">
-                        <span className="material-symbols-outlined text-[48px] mb-3" style={{ color: 'var(--neu-text-muted)' }}>shield_person</span>
-                        <h3 className="font-semibold text-[15px] mb-1" style={{ color: 'var(--neu-text)' }}>No blocked NeyburHs</h3>
-                        <p className="text-sm max-w-[260px]" style={{ color: 'var(--neu-text-muted)' }}>
+                        <span className="material-symbols-outlined text-[48px] mb-3 text-muted">shield_person</span>
+                        <h3 className="font-semibold text-[15px] mb-1 text-navy">No blocked NeyburHs</h3>
+                        <p className="text-sm max-w-[260px] text-muted">
                             When you block someone, they won&apos;t be able to see your posts or interact with you.
                         </p>
                     </div>
@@ -63,7 +63,7 @@ export default function BlockedUsersPage() {
                         >
                             Previous
                         </button>
-                        <span className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+                        <span className="text-sm text-muted">
                             {page} of {pagination.totalPages}
                         </span>
                         <button
@@ -97,8 +97,8 @@ function BlockedUserItem({ user }: { user: any }) {
                     size="sm"
                 />
                 <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[14px] truncate" style={{ color: 'var(--neu-text)' }}>{displayName}</p>
-                    <p className="text-xs truncate" style={{ color: 'var(--neu-text-muted)' }}>@{user.username}</p>
+                    <p className="font-semibold text-[14px] truncate text-navy">{displayName}</p>
+                    <p className="text-xs truncate text-muted">@{user.username}</p>
                 </div>
             </Link>
             <button

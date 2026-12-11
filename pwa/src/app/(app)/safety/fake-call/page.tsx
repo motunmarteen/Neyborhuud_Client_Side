@@ -300,7 +300,7 @@ export default function FakeCallPage() {
         <div className="mod-card flex items-center justify-between gap-3 rounded-2xl border border-status-warning/30 bg-status-warning/10 p-4">
           <div>
             <p className="text-sm font-semibold text-primary">Call in {secondsLeft}s…</p>
-            <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs text-muted">
               From {callerName}
             </p>
           </div>
@@ -326,10 +326,10 @@ export default function FakeCallPage() {
                 callerName === c.name && !customName ? 'ring-2 ring-primary' : ''
               }`}
             >
-              <div className="text-sm font-semibold" style={{ color: 'var(--neu-text)' }}>
+              <div className="text-sm font-semibold text-navy">
                 {c.name}
               </div>
-              <div className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+              <div className="text-xs text-muted">
                 {c.subtitle}
               </div>
             </button>
@@ -340,8 +340,7 @@ export default function FakeCallPage() {
           value={customName}
           onChange={(e) => setCustomName(e.target.value)}
           placeholder="Or type a custom name…"
-          className="mod-inset mt-3 w-full rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-          style={{ color: 'var(--neu-text)' }}
+          className="mod-inset mt-3 w-full rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 text-navy"
         />
       </section>
 
@@ -365,7 +364,7 @@ export default function FakeCallPage() {
         {delayMs === 0 ? 'Ring now' : 'Schedule call'}
       </button>
 
-      <p className="text-center text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+      <p className="text-center text-xs leading-relaxed text-muted">
         Runs only on this device. On silent mode you still get the full-screen call UI.
         {delayMs > 0 && !canScheduleLocalNotifications() && (
           <>

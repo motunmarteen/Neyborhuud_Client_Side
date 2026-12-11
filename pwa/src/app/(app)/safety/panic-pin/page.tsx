@@ -135,7 +135,7 @@ export default function PanicPinPage() {
       </SentinelHowItWorks>
 
       {loading ? (
-        <div className="mod-card animate-pulse rounded-2xl py-12 text-center text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+        <div className="mod-card animate-pulse rounded-2xl py-12 text-center text-sm text-muted">
           Loading…
         </div>
       ) : (
@@ -146,11 +146,11 @@ export default function PanicPinPage() {
               aria-hidden
             />
             <div className="flex-1">
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-sm font-bold text-navy">
                 {pinSet ? 'Panic PIN is active' : 'No Panic PIN set'}
               </p>
               {pinSet && pinUpdatedAt ? (
-                <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                <p className="text-xs text-muted">
                   Last updated {new Date(pinUpdatedAt).toLocaleString()}
                 </p>
               ) : null}
@@ -163,14 +163,14 @@ export default function PanicPinPage() {
               className="mod-card flex items-center justify-between rounded-2xl p-4 no-underline"
             >
               <div>
-                <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+                <p className="text-sm font-bold text-navy">
                   Practice entering your PIN (safe)
                 </p>
-                <p className="mt-0.5 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                <p className="mt-0.5 text-xs text-muted">
                   Rehearse the same disguised keypad without any risk — this practice screen never contacts the server and never fires an SOS, no matter what you type.
                 </p>
               </div>
-              <span className="material-symbols-outlined text-lg" style={{ color: 'var(--neu-text-muted)' }}>
+              <span className="material-symbols-outlined text-lg text-muted">
                 chevron_right
               </span>
             </Link>
@@ -188,7 +188,7 @@ export default function PanicPinPage() {
                   setSuccess(null);
                 }}
                 className={`flex-1 rounded-lg py-2 text-sm font-semibold ${
-                  mode === 'rotate' ? 'mod-chip mod-chip-active text-primary' : 'text-[var(--neu-text-muted)]'
+                  mode === 'rotate' ? 'mod-chip mod-chip-active text-primary' : 'text-muted'
                 }`}
               >
                 Change PIN
@@ -201,7 +201,7 @@ export default function PanicPinPage() {
                   setSuccess(null);
                 }}
                 className={`flex-1 rounded-lg py-2 text-sm font-semibold ${
-                  mode === 'remove' ? 'bg-brand-red text-white' : 'text-[var(--neu-text-muted)]'
+                  mode === 'remove' ? 'bg-brand-red text-white' : 'text-muted'
                 }`}
               >
                 Remove PIN
@@ -212,7 +212,7 @@ export default function PanicPinPage() {
           <form onSubmit={onSubmit} className="mod-card space-y-3 rounded-2xl p-4">
               {(mode === 'rotate' || mode === 'remove') && (
                 <label className="block">
-                  <span className="text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>Current PIN</span>
+                  <span className="text-xs font-medium text-muted">Current PIN</span>
                   <input
                     type="password"
                     inputMode="numeric"
@@ -229,7 +229,7 @@ export default function PanicPinPage() {
               {mode !== 'remove' && (
                 <>
                   <label className="block">
-                    <span className="text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>New PIN (4–6 digits)</span>
+                    <span className="text-xs font-medium text-muted">New PIN (4–6 digits)</span>
                     <input
                       type="password"
                       inputMode="numeric"
@@ -242,7 +242,7 @@ export default function PanicPinPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>Confirm new PIN</span>
+                    <span className="text-xs font-medium text-muted">Confirm new PIN</span>
                     <input
                       type="password"
                       inputMode="numeric"

@@ -31,7 +31,7 @@ function SuccessInner() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-navy px-4">
         <div className="text-center">
-          <p className="text-[var(--neu-text-muted)] mb-6">No transaction reference found.</p>
+          <p className="text-muted mb-6">No transaction reference found.</p>
           <Link
             href="/huud-economy/wallet"
             className="px-4 py-2 rounded-full bg-white font-bold text-navy ring-1 ring-inset ring-line hover:bg-[#F6F8FB] text-sm transition-colors"
@@ -50,9 +50,9 @@ function SuccessInner() {
         {/* Loading */}
         {isLoading && (
           <>
-            <div className="w-16 h-16 border-4 border-black/[0.08] border-t-primary rounded-full animate-spin mx-auto mb-6" />
+            <div className="w-16 h-16 border-4 border-line border-t-primary rounded-full animate-spin mx-auto mb-6" />
             <h1 className="text-xl font-bold mb-2">Confirming Transaction</h1>
-            <p className="text-[var(--neu-text-muted)] text-sm">Just a moment…</p>
+            <p className="text-muted text-sm">Just a moment…</p>
           </>
         )}
 
@@ -66,14 +66,14 @@ function SuccessInner() {
               HuudCredit Spent!
             </h1>
             {payment?.coinsSpent && (
-              <p className="text-[var(--neu-text-muted)] text-base font-semibold mb-1">
+              <p className="text-muted text-base font-semibold mb-1">
                 {payment.coinsSpent} HuudCredit deducted
               </p>
             )}
             {payment?.description && (
-              <p className="text-[var(--neu-text-muted)] text-sm mb-6">{payment.description}</p>
+              <p className="text-muted text-sm mb-6">{payment.description}</p>
             )}
-            <p className="text-[var(--neu-text-muted)] text-xs mb-8 font-mono">{reference}</p>
+            <p className="text-muted text-xs mb-8 font-mono">{reference}</p>
             <div className="flex gap-3 justify-center">
               <Link
                 href="/huud-economy/wallet"
@@ -102,7 +102,7 @@ function SuccessInner() {
             <h1 className="text-2xl font-bold mb-2 text-brand-red">
               {isError ? "Transaction Not Found" : "Transaction Failed"}
             </h1>
-            <p className="text-[var(--neu-text-muted)] text-sm mb-8">
+            <p className="text-muted text-sm mb-8">
               {isError
                 ? "We could not find this transaction. If coins were deducted, contact support."
                 : "The transaction did not complete. Your coins have not been deducted."}
@@ -133,7 +133,7 @@ export default function PaymentSuccessPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-brand-black">
-          <div className="w-16 h-16 border-4 border-black/[0.08] border-t-primary rounded-full animate-spin" />
+          <div className="w-16 h-16 border-4 border-line border-t-primary rounded-full animate-spin" />
         </div>
       }
     >

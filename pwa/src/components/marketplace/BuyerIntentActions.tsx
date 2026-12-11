@@ -86,7 +86,7 @@ function MakeOfferDialog({
 
         <div className="overflow-y-auto overscroll-contain px-4 pb-4 pt-2 sm:px-6 sm:pb-6 sm:pt-5">
           <div className="mb-4 flex items-start justify-between gap-3">
-            <h3 id="make-offer-title" className="text-lg font-bold tracking-tight" style={{ color: "var(--neu-text)" }}>
+            <h3 id="make-offer-title" className="text-lg font-bold tracking-tight text-navy">
               Price am
             </h3>
             <button
@@ -95,7 +95,7 @@ function MakeOfferDialog({
               className="mod-chip grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors"
               aria-label="Close"
             >
-              <span className="material-symbols-outlined text-[20px]" style={{ color: "var(--neu-text-secondary)" }}>
+              <span className="material-symbols-outlined text-[20px] text-muted">
                 close
               </span>
             </button>
@@ -108,7 +108,7 @@ function MakeOfferDialog({
             {listedPriceLabel}
           </p>
 
-          <label htmlFor="offer-amount-input" className="mb-2 block text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+          <label htmlFor="offer-amount-input" className="mb-2 block text-sm font-semibold text-navy">
             Your offer amount
           </label>
           <div className="relative">
@@ -133,7 +133,7 @@ function MakeOfferDialog({
             The seller will be notified and can accept, reject, or counter your offer.
           </p>
 
-          <label htmlFor="offer-message-input" className="mb-2 mt-4 block text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+          <label htmlFor="offer-message-input" className="mb-2 mt-4 block text-sm font-semibold text-navy">
             Add a message <span className="font-normal text-brand-green-dark/60 ">(optional)</span>
           </label>
           <textarea

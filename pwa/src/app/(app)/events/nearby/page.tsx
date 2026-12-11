@@ -34,13 +34,13 @@ export default function NearbyEventsPage() {
     <LocalHuudSubpageShell hubId="events">
       <div className="mod-card rounded-2xl p-4 space-y-4">
         {location && (
-          <p className="text-xs" style={{ color: "var(--neu-text-muted)" }}>
+          <p className="text-xs text-muted">
             {location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}
           </p>
         )}
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold shrink-0" style={{ color: "var(--neu-text-muted)" }}>
+          <span className="text-xs font-semibold shrink-0 text-muted">
             Radius:
           </span>
           <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -62,7 +62,7 @@ export default function NearbyEventsPage() {
       {geoLoading && (
         <div className="mod-card rounded-2xl flex flex-col items-center justify-center py-16 gap-4">
           <span className="material-symbols-outlined text-primary text-5xl animate-pulse">my_location</span>
-          <p className="font-semibold" style={{ color: "var(--neu-text-muted)" }}>Acquiring your location…</p>
+          <p className="font-semibold text-muted">Acquiring your location…</p>
         </div>
       )}
 
@@ -70,7 +70,7 @@ export default function NearbyEventsPage() {
         <div className="mod-card rounded-2xl text-center py-16 px-5">
           <span className="material-symbols-outlined text-brand-red text-5xl">location_off</span>
           <p className="text-brand-red mt-4 mb-2 font-semibold">Location access denied</p>
-          <p className="text-sm" style={{ color: "var(--neu-text-muted)" }}>
+          <p className="text-sm text-muted">
             Please enable location permissions to see nearby events.
           </p>
         </div>
@@ -117,13 +117,13 @@ export default function NearbyEventsPage() {
 
       {!isLoading && !geoLoading && !geoError && location && events.length === 0 && (
         <div className="mod-card rounded-2xl px-5 py-14 text-center">
-          <span className="material-symbols-outlined text-6xl" style={{ color: "var(--neu-text-muted)" }}>
+          <span className="material-symbols-outlined text-6xl text-muted">
             event_busy
           </span>
-          <h3 className="text-xl font-bold mt-4 mb-2" style={{ color: "var(--neu-text)" }}>
+          <h3 className="text-xl font-bold mt-4 mb-2 text-navy">
             No events within {radius} km
           </h3>
-          <p className="mb-4" style={{ color: "var(--neu-text-muted)" }}>Try increasing the radius</p>
+          <p className="mb-4 text-muted">Try increasing the radius</p>
           {radius < 50 && (
             <button
               onClick={() => setRadius((r) => Math.min(r * 2, 50))}

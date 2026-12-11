@@ -149,7 +149,7 @@ export default function CreateJobForm() {
                   className={`${inputCls()} cursor-pointer`}
                 >
                   {JOB_TYPES.map((t) => (
-                    <option key={t} value={t} className="bg-[var(--neu-bg)]">
+                    <option key={t} value={t} className="bg-white">
                       {t.replace("-", " ")}
                     </option>
                   ))}
@@ -166,7 +166,7 @@ export default function CreateJobForm() {
                   className={`${inputCls()} cursor-pointer`}
                 >
                   {WORK_MODES.map((m) => (
-                    <option key={m} value={m} className="bg-[var(--neu-bg)]">
+                    <option key={m} value={m} className="bg-white">
                       {m.replace("-", " ")}
                     </option>
                   ))}
@@ -186,7 +186,7 @@ export default function CreateJobForm() {
                 className={`${inputCls()} cursor-pointer`}
               >
                 {CATEGORIES.map((c) => (
-                  <option key={c} value={c} className="bg-[var(--neu-bg)]">{c}</option>
+                  <option key={c} value={c} className="bg-white">{c}</option>
                 ))}
               </select>
             </div>
@@ -239,7 +239,7 @@ export default function CreateJobForm() {
                   className={`${inputCls()} cursor-pointer`}
                 >
                   {CURRENCIES.map((c) => (
-                    <option key={c} value={c} className="bg-[var(--neu-bg)]">{c}</option>
+                    <option key={c} value={c} className="bg-white">{c}</option>
                   ))}
                 </select>
               </div>
@@ -254,7 +254,7 @@ export default function CreateJobForm() {
                   className={`${inputCls()} cursor-pointer`}
                 >
                   {PERIODS.map((p) => (
-                    <option key={p} value={p} className="bg-[var(--neu-bg)]">{p}</option>
+                    <option key={p} value={p} className="bg-white">{p}</option>
                   ))}
                 </select>
               </div>

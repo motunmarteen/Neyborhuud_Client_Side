@@ -122,8 +122,7 @@ export default function ChangePasswordPage() {
             className={`mod-chip py-5 rounded-2xl mt-2 ${!canSubmit ? 'opacity-40 cursor-not-allowed' : ''}`}
           >
             <span
-              className="text-[15px] font-bold"
-              style={{ color: 'var(--neu-text)' }}
+              className="text-[15px] font-bold text-navy"
             >
               {loading ? 'Saving…' : 'Update password'}
             </span>

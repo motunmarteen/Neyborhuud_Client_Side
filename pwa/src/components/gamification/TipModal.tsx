@@ -34,7 +34,7 @@ interface Props {
 
 const TIER_COLORS: Record<string, string> = {
   bronze:   "text-amber-700 bg-amber-100 border-amber-300",
-  silver:   "text-slate-600 bg-slate-100 border-slate-300",
+  silver:   "text-muted bg-background border-line",
   gold:     "text-brand-green-dark bg-green-soft border-yellow-300",
   platinum: "text-purple-700 bg-purple-100 border-purple-300",
 };
@@ -48,7 +48,7 @@ function TierBadge({ tier }: { tier?: string }) {
   const t = tier.toLowerCase();
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold capitalize ${TIER_COLORS[t] ?? "text-[var(--neu-text-secondary)] bg-brand-surface border-black/[0.08]"}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold capitalize ${TIER_COLORS[t] ?? "text-muted bg-brand-surface border-line"}`}
     >
       {TIER_ICONS[t] ?? "⭐"} {tier}
     </span>
@@ -84,7 +84,7 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
       ariaLabel="Send tip"
       zIndexClass="z-50"
       alignClass="items-end justify-center sm:items-center"
-      backdropClassName="bg-black/60 backdrop-blur-sm"
+      backdropClassName="bg-[rgba(29,36,51,0.38)]"
       panelClassName="w-full max-w-sm overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
       handleClassName="pt-2 pb-0"
     >
@@ -118,12 +118,12 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
               </div>
 
               <div>
-                <p className="text-[13px] font-medium text-[var(--neu-text-muted)]">Sending a tip to</p>
-                <h2 className="text-base font-black text-[var(--neu-text-muted)] leading-tight">
+                <p className="text-[13px] font-medium text-muted">Sending a tip to</p>
+                <h2 className="text-base font-black text-muted leading-tight">
                   {recipient.displayName}
                 </h2>
                 {recipient.username && (
-                  <p className="text-xs text-[var(--neu-text-muted)]">@{recipient.username}</p>
+                  <p className="text-xs text-muted">@{recipient.username}</p>
                 )}
                 <div className="mt-1">
                   <TierBadge tier={recipient.tier} />
@@ -133,7 +133,7 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
 
             <button
               onClick={onClose}
-              className="ml-2 rounded-full p-2 text-[var(--neu-text-muted)] transition hover:bg-brand-surface hover:text-[var(--neu-text-secondary)]"
+              className="ml-2 rounded-full p-2 text-muted transition hover:bg-brand-surface hover:text-[var(--neu-text-secondary)]"
               aria-label="Close"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -146,15 +146,15 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
             /* ─── Success state ─── */
             <div className="py-4 text-center">
               <div className="mb-3 text-5xl animate-bounce">🎉</div>
-              <h3 className="text-lg font-black text-[var(--neu-text-muted)]">Tip Sent!</h3>
-              <p className="mt-1 text-sm text-[var(--neu-text-muted)]">
+              <h3 className="text-lg font-black text-muted">Tip Sent!</h3>
+              <p className="mt-1 text-sm text-muted">
                 You sent{" "}
                 <span className="font-bold text-amber-600">
                   🪙 {selected.toLocaleString()} HuudCredit
                 </span>{" "}
                 to {recipient.displayName}.
               </p>
-              <p className="mt-2 text-xs text-[var(--neu-text-muted)]">
+              <p className="mt-2 text-xs text-muted">
                 This goes directly into their wallet and strengthens community trust.
               </p>
               <button
@@ -178,7 +178,7 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
               </div>
 
               {/* ─── Amount selector ─── */}
-              <p className="mb-3 text-[13px] font-semibold text-[var(--neu-text-muted)]">
+              <p className="mb-3 text-[13px] font-semibold text-muted">
                 Choose an amount
               </p>
               <div className="grid grid-cols-2 gap-3 mb-5">
@@ -194,8 +194,8 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
                         ${isSelected
                           ? "border-amber-500 bg-amber-50 text-amber-800 shadow-md shadow-amber-100"
                           : affordable
-                            ? "border-black/[0.08] bg-white text-[var(--neu-text-muted)] hover:border-primary hover:bg-primary/10"
-                            : "border-black/[0.08] bg-brand-surface text-[var(--neu-text-muted)] cursor-not-allowed"
+                            ? "border-line bg-white text-muted hover:border-primary hover:bg-primary/10"
+                            : "border-line bg-brand-surface text-muted cursor-not-allowed"
                         }`}
                     >
                       {'popular' in opt && opt.popular && (
@@ -204,7 +204,7 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
                         </span>
                       )}
                       <span className="text-lg">🪙 {opt.label}</span>
-                      <span className={`mt-0.5 text-xs font-normal ${isSelected ? "text-amber-600" : "text-[var(--neu-text-muted)]"}`}>
+                      <span className={`mt-0.5 text-xs font-normal ${isSelected ? "text-amber-600" : "text-muted"}`}>
                         {opt.description}
                       </span>
                     </button>
@@ -221,7 +221,7 @@ export function TipModal({ recipient, onConfirm, isPending, onClose }: Props) {
               )}
 
               {/* Trust economy note */}
-              <p className="mb-4 text-center text-xs text-[var(--neu-text-muted)] leading-relaxed">
+              <p className="mb-4 text-center text-xs text-muted leading-relaxed">
                 Tips go directly into {recipient.displayName.split(" ")[0]}&apos;s wallet. No platform fee — it&apos;s community-to-community.
               </p>
 

@@ -61,33 +61,33 @@ function Phase3TestViews() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 select-none">
+    <div className="min-h-screen bg-background text-navy pb-20 select-none">
       {/* ── Top Header ── */}
-      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => router.push('/chat')}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-all cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-navy hover:bg-background hover:text-navy active:scale-95 transition-all cursor-pointer"
               aria-label="Back to chats"
             >
               <ArrowLeft size={20} strokeWidth={2.4} />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold text-slate-900">Phase 3 Live Test Lab</h1>
+                <h1 className="text-base font-extrabold text-navy">Phase 3 Live Test Lab</h1>
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800">
                   Daylight
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium">WhatsApp Chat · WebRTC Calling · P2P Deals</p>
+              <p className="text-[11px] text-muted font-medium">WhatsApp Chat · WebRTC Calling · P2P Deals</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => router.push('/chat')}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 active:scale-95 transition-all"
+            className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-navy shadow-2xs hover:bg-background active:scale-95 transition-all"
           >
             Chats Stream
           </button>
@@ -96,15 +96,15 @@ function Phase3TestViews() {
 
       <main className="mx-auto max-w-2xl px-4 py-6 space-y-6">
         {/* ── Section 1: WebRTC Calling Simulation ── */}
-        <section className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-line bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100">
                 <Phone size={18} strokeWidth={2.4} />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">1. WebRTC Calling Studio</h2>
-                <p className="text-xs text-slate-500">Free, no-airtime calling between verified estate neybors</p>
+                <h2 className="text-sm font-extrabold text-navy">1. WebRTC Calling Studio</h2>
+                <p className="text-xs text-muted">Free, no-airtime calling between verified estate neybors</p>
               </div>
             </div>
             <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200">
@@ -112,7 +112,7 @@ function Phase3TestViews() {
             </span>
           </div>
 
-          <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+          <p className="text-xs text-muted mb-4 leading-relaxed">
             Test the native WebRTC call state machine. Trigger the full-screen ringing screen or test the picture-in-picture active call view.
           </p>
 
@@ -181,13 +181,13 @@ function Phase3TestViews() {
                   'audio',
                 );
               }}
-              className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-left hover:border-slate-300 active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
+              className="flex items-center justify-between rounded-2xl border border-line bg-background p-3.5 text-left hover:border-slate-300 active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
             >
               <div>
-                <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                  <Phone size={14} className="text-slate-700" /> Active Call (PiP Bubble)
+                <p className="text-xs font-bold text-navy flex items-center gap-1.5">
+                  <Phone size={14} className="text-navy" /> Active Call (PiP Bubble)
                 </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">Live timer & minifiable floating card</p>
+                <p className="text-[11px] text-muted mt-0.5">Live timer & minifiable floating card</p>
               </div>
               <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-white shadow-xs">
                 Test PiP
@@ -206,13 +206,13 @@ function Phase3TestViews() {
                   'video',
                 );
               }}
-              className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-left hover:border-slate-300 active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
+              className="flex items-center justify-between rounded-2xl border border-line bg-background p-3.5 text-left hover:border-slate-300 active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
             >
               <div>
-                <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                  <Video size={14} className="text-slate-700" /> Active Video Screen
+                <p className="text-xs font-bold text-navy flex items-center gap-1.5">
+                  <Video size={14} className="text-navy" /> Active Video Screen
                 </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">Fullscreen grid with mute & camera flips</p>
+                <p className="text-[11px] text-muted mt-0.5">Fullscreen grid with mute & camera flips</p>
               </div>
               <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-white shadow-xs">
                 Test Video
@@ -222,15 +222,15 @@ function Phase3TestViews() {
         </section>
 
         {/* ── Section 2: Interactive Chat Rooms ── */}
-        <section className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-line bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-100">
                 <MessageSquare size={18} strokeWidth={2.4} />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">2. Interactive Chat Room Streams</h2>
-                <p className="text-xs text-slate-500">Live active rooms with composer, audio notes, and responsive headers</p>
+                <h2 className="text-sm font-extrabold text-navy">2. Interactive Chat Room Streams</h2>
+                <p className="text-xs text-muted">Live active rooms with composer, audio notes, and responsive headers</p>
               </div>
             </div>
             <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 border border-blue-200">
@@ -238,7 +238,7 @@ function Phase3TestViews() {
             </span>
           </div>
 
-          <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+          <p className="text-xs text-muted mb-4 leading-relaxed">
             Click into any chat room. Type messages to see optimistic delivery and auto-responses. Press the mic to record voice notes or tap the header to test calling directly.
           </p>
 
@@ -246,7 +246,7 @@ function Phase3TestViews() {
             {/* Room 1 */}
             <div
               onClick={() => router.push('/chat/demo-neighbor')}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#00B82E] ring-2 ring-[#00B82E]/20">
@@ -260,13 +260,13 @@ function Phase3TestViews() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-extrabold text-slate-900">Fatima Abdullahi</p>
+                    <p className="text-xs font-extrabold text-navy">Fatima Abdullahi</p>
                     <ShieldCheck size={14} className="text-[#00B82E]" />
                     <span className="rounded-full bg-emerald-100 px-1.5 py-0.2 text-[9px] font-black text-emerald-800">
                       Resident
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                  <p className="text-[11px] text-muted truncate mt-0.5">
                     "The estate gate pass for visitors is active today..."
                   </p>
                 </div>
@@ -275,14 +275,14 @@ function Phase3TestViews() {
                 <span className="rounded-full bg-[#00B82E] px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                   1 Unread
                 </span>
-                <ExternalLink size={14} className="text-slate-400" />
+                <ExternalLink size={14} className="text-muted" />
               </div>
             </div>
 
             {/* Room 2 */}
             <div
               onClick={() => router.push('/chat/demo-marketplace')}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-amber-500 ring-2 ring-amber-500/20">
@@ -296,10 +296,10 @@ function Phase3TestViews() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-extrabold text-slate-900">Kunle Balogun · P2P Deal</p>
+                    <p className="text-xs font-extrabold text-navy">Kunle Balogun · P2P Deal</p>
                     <ShoppingBag size={13} className="text-amber-600" />
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                  <p className="text-[11px] text-muted truncate mt-0.5">
                     "🤝 Offer accepted: Yamaha Generator 2.8kVA for ₦185,000"
                   </p>
                 </div>
@@ -308,14 +308,14 @@ function Phase3TestViews() {
                 <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                   Handshake
                 </span>
-                <ExternalLink size={14} className="text-slate-400" />
+                <ExternalLink size={14} className="text-muted" />
               </div>
             </div>
 
             {/* Room 3 */}
             <div
               onClick={() => router.push('/chat/demo-estate')}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-slate-50/70 p-3.5 hover:bg-slate-100/70 active:scale-[0.99] transition-all cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
@@ -323,18 +323,18 @@ function Phase3TestViews() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-extrabold text-slate-900">Victoria Garden City (VGC) Hub</p>
+                    <p className="text-xs font-extrabold text-navy">Victoria Garden City (VGC) Hub</p>
                     <span className="rounded-full bg-blue-100 px-1.5 py-0.2 text-[9px] font-black text-blue-800">
                       Community
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                  <p className="text-[11px] text-muted truncate mt-0.5">
                     "Notice: Estate transformer inspection scheduled today."
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <ExternalLink size={14} className="text-slate-400" />
+                <ExternalLink size={14} className="text-muted" />
               </div>
             </div>
 
@@ -367,15 +367,15 @@ function Phase3TestViews() {
         </section>
 
         {/* ── Section 3: In-Chat P2P Deal Handshake Card ── */}
-        <section className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-line bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-100">
                 <ShoppingBag size={18} strokeWidth={2.4} />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">3. In-Chat Deal Handshake Card</h2>
-                <p className="text-xs text-slate-500">Live agreement card showing peer-to-peer progression stages</p>
+                <h2 className="text-sm font-extrabold text-navy">3. In-Chat Deal Handshake Card</h2>
+                <p className="text-xs text-muted">Live agreement card showing peer-to-peer progression stages</p>
               </div>
             </div>
             <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800 border border-amber-200">
@@ -383,7 +383,7 @@ function Phase3TestViews() {
             </span>
           </div>
 
-          <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+          <p className="text-xs text-muted mb-3 leading-relaxed">
             Switch stages to see how the card adapts to buyer and seller turns along the handshake process:
           </p>
 
@@ -397,7 +397,7 @@ function Phase3TestViews() {
                 className={`rounded-full px-2.5 py-1 text-xs font-bold transition-all ${
                   dealStage === stage
                     ? 'bg-amber-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    : 'bg-background text-muted hover:bg-slate-200'
                 }`}
               >
                 {stage === 'accepted' && '1. Offer Agreed'}
@@ -416,15 +416,15 @@ function Phase3TestViews() {
         </section>
 
         {/* ── Section 4: Daylight Toast System Verification ── */}
-        <section className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-line bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100">
                 <Sparkles size={18} strokeWidth={2.4} />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">4. Unified Daylight Toast Feedback</h2>
-                <p className="text-xs text-slate-500">Pure daylight light theme, high contrast, zero dark mode inversion</p>
+                <h2 className="text-sm font-extrabold text-navy">4. Unified Daylight Toast Feedback</h2>
+                <p className="text-xs text-muted">Pure daylight light theme, high contrast, zero dark mode inversion</p>
               </div>
             </div>
             <span className="rounded-full bg-purple-50 px-2.5 py-1 text-[11px] font-bold text-purple-700 border border-purple-200">

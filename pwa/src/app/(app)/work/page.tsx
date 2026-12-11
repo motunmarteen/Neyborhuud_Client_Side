@@ -118,7 +118,7 @@ function WorkHubContent() {
 
 export default function WorkHubPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--neu-text-muted)]">Loading…</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-sm text-muted">Loading…</div>}>
       <WorkHubContent />
     </Suspense>
   );

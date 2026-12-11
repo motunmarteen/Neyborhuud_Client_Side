@@ -56,7 +56,7 @@ export function LongPressMenu({ open, onClose, items, anchor }: LongPressMenuPro
                                     item.onSelect();
                                     onClose();
                                 }}
-                                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors hover:bg-black/[0.04] active:scale-[0.98] ${
+                                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors hover:bg-background active:scale-[0.98] ${
                                     item.danger ? 'text-brand-red' : 'text-brand-black '
                                 }`}
                             >

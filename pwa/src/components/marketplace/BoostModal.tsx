@@ -55,18 +55,18 @@ export function BoostModal({
   /* ── Success Screen ─────────────────────────────────────────── */
   if (boosted) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(29,36,51,0.38)]">
         <div className="w-full max-w-sm bg-brand-black rounded-2xl border border-amber-500/40 shadow-2xl p-8 flex flex-col items-center gap-4 text-center">
           <div className="text-5xl">🚀</div>
           <h2 className="text-xl font-bold text-white">
             {alreadyBoosted ? "Boost Extended!" : "Listing Boosted!"}
           </h2>
-          <p className="text-[var(--neu-text-muted)] text-sm">
+          <p className="text-muted text-sm">
             <span className="text-primary font-semibold">{productTitle}</span>{" "}
             will appear at the top of search results for{" "}
             <span className="text-white font-semibold">{selectedDays} days</span>.
           </p>
-          <p className="text-xs text-[var(--neu-text-muted)]">
+          <p className="text-xs text-muted">
             {selected.coins} HuudCredit deducted
           </p>
           <button
@@ -82,22 +82,22 @@ export function BoostModal({
 
   /* ── Main Modal ─────────────────────────────────────────────── */
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-md bg-brand-black rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(29,36,51,0.38)]">
+      <div className="w-full max-w-md bg-brand-black rounded-2xl border border-line shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
           <div>
             <h2 className="text-lg font-bold text-white">
               {alreadyBoosted ? "Extend Boost" : "Boost Listing"} 🚀
             </h2>
-            <p className="text-sm text-[var(--neu-text-muted)] truncate max-w-[260px]">
+            <p className="text-sm text-muted truncate max-w-[260px]">
               {productTitle}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-[var(--neu-text-muted)] hover:text-white hover:bg-brand-black transition-colors"
+            className="p-2 rounded-lg text-muted hover:text-white hover:bg-brand-black transition-colors"
             aria-label="Close"
           >
             <span className="material-symbols-outlined text-xl">close</span>
@@ -125,8 +125,8 @@ export function BoostModal({
           )}
 
           {/* HuudCredit wallet balance */}
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-black border border-black/[0.08]">
-            <span className="text-[var(--neu-text-muted)] text-sm">Your HuudCredit</span>
+          <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-black border border-line">
+            <span className="text-muted text-sm">Your HuudCredit</span>
             <span className={`font-bold text-base ${hasEnough ? "text-primary" : "text-brand-red"}`}>
               🪙 {walletCoins.toLocaleString()}
             </span>
@@ -134,7 +134,7 @@ export function BoostModal({
 
           {/* Duration selector */}
           <div>
-            <p className="text-sm font-semibold text-[var(--neu-text-muted)] mb-3">Select Duration</p>
+            <p className="text-sm font-semibold text-muted mb-3">Select Duration</p>
             <div className="grid grid-cols-2 gap-2">
               {BOOST_OPTIONS.map((opt) => {
                 const affordable = walletCoins >= opt.coins;
@@ -147,8 +147,8 @@ export function BoostModal({
                       isSelected
                         ? "border-primary bg-primary/10 text-white"
                         : affordable
-                        ? "border-black/[0.08] bg-brand-black text-[var(--neu-text-muted)] hover:border-black/[0.08]"
-                        : "border-black/[0.08] bg-brand-black text-[var(--neu-text-secondary)] cursor-default"
+                        ? "border-line bg-brand-black text-muted hover:border-black/[0.08]"
+                        : "border-line bg-brand-black text-muted cursor-default"
                     }`}
                   >
                     {opt.popular && (
@@ -157,7 +157,7 @@ export function BoostModal({
                       </span>
                     )}
                     <div className="font-semibold">{opt.label}</div>
-                    <div className={`text-sm flex items-center gap-1 ${isSelected ? "text-primary" : affordable ? "text-[var(--neu-text-muted)]" : "text-[var(--neu-text-muted)]"}`}>
+                    <div className={`text-sm flex items-center gap-1 ${isSelected ? "text-primary" : affordable ? "text-muted" : "text-muted"}`}>
                       🪙 {opt.coins.toLocaleString()} coins
                     </div>
                   </button>
@@ -177,8 +177,8 @@ export function BoostModal({
           )}
 
           {/* Summary row */}
-          <div className="rounded-xl bg-brand-black border border-black/[0.08] px-4 py-3 flex items-center justify-between">
-            <span className="text-[var(--neu-text-muted)] text-sm">Cost</span>
+          <div className="rounded-xl bg-brand-black border border-line px-4 py-3 flex items-center justify-between">
+            <span className="text-muted text-sm">Cost</span>
             <span className="font-bold text-white text-lg flex items-center gap-1">
               🪙 {selected.coins.toLocaleString()} HuudCredit
             </span>
@@ -203,7 +203,7 @@ export function BoostModal({
             )}
           </button>
 
-          <p className="text-center text-xs text-[var(--neu-text-secondary)]">
+          <p className="text-center text-xs text-muted">
             Boosted listings appear at the top of the marketplace. No real money is charged.
           </p>
         </div>

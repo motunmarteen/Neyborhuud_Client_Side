@@ -54,13 +54,12 @@ export default function MyApplicationsPage() {
                   <div className="flex-1 min-w-0">
                     <Link
                       href={`/jobs/${job._id ?? job.id}`}
-                      className="font-bold text-base leading-snug hover:underline line-clamp-1"
-                      style={{ color: "var(--neu-text)" }}
+                      className="font-bold text-base leading-snug hover:underline line-clamp-1 text-navy"
                     >
                       {job.title ?? "Job Listing"}
                     </Link>
                     {(job.location?.lga || job.location?.state) && (
-                      <p className="text-xs mt-0.5" style={{ color: "var(--neu-text-muted)" }}>
+                      <p className="text-xs mt-0.5 text-muted">
                         {[job.location?.lga, job.location?.state].filter(Boolean).join(", ")}
                       </p>
                     )}
@@ -73,15 +72,14 @@ export default function MyApplicationsPage() {
                   </span>
                 </div>
 
-                <p className="text-xs mb-3" style={{ color: "var(--neu-text-muted)" }}>
+                <p className="text-xs mb-3 text-muted">
                   Applied {new Date(app.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}
                 </p>
 
                 {app.coverLetter && (
                   <div className="mod-inset rounded-xl px-3 py-2 mb-3">
                     <p
-                      className="text-xs line-clamp-2"
-                      style={{ color: "var(--neu-text-muted)" }}
+                      className="text-xs line-clamp-2 text-muted"
                     >
                       &ldquo;{app.coverLetter}&rdquo;
                     </p>
@@ -116,7 +114,7 @@ export default function MyApplicationsPage() {
 
           <div ref={ref} className="py-2 flex justify-center">
             {isFetchingNextPage && (
-              <div className="flex items-center gap-2 text-sm" style={{ color: "var(--neu-text-muted)" }}>
+              <div className="flex items-center gap-2 text-sm text-muted">
                 <span className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
                 Loading more…
               </div>
@@ -128,14 +126,14 @@ export default function MyApplicationsPage() {
       {!isLoading && apps.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 mod-card rounded-2xl">
           <div className="w-16 h-16 rounded-full mod-inset flex items-center justify-center mb-4">
-            <span className="material-symbols-outlined text-4xl" style={{ color: "var(--neu-text-muted)" }}>
+            <span className="material-symbols-outlined text-4xl text-muted">
               description
             </span>
           </div>
-          <p className="text-base font-bold mb-2" style={{ color: "var(--neu-text)" }}>
+          <p className="text-base font-bold mb-2 text-navy">
             No applications yet
           </p>
-          <p className="text-sm mb-6" style={{ color: "var(--neu-text-muted)" }}>Browse jobs and apply!</p>
+          <p className="text-sm mb-6 text-muted">Browse jobs and apply!</p>
           <Link
             href="/jobs"
             className="px-6 py-2.5 rounded-xl font-bold text-sm mod-chip mod-chip-active text-primary transition-all"

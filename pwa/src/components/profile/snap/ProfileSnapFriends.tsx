@@ -30,7 +30,7 @@ export function ProfileSnapFriends({
   pendingFollowRequests = 0,
 }: ProfileSnapFriendsProps) {
   return (
-    <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] border-t border-slate-100 mt-4 pt-4">
+    <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[600px] border-t border-line mt-4 pt-4">
       <div className="px-3">
         <div className="mb-4 flex items-center justify-between gap-2">
           <ProfileBrowseEyebrow>Followers</ProfileBrowseEyebrow>
@@ -42,7 +42,7 @@ export function ProfileSnapFriends({
         {isOwnProfile ? (
           <Link
             href="/explore"
-            className="flex items-center gap-3.5 border border-dashed border-slate-200 rounded-2xl px-4 py-3.5 mb-4 no-underline bg-slate-50/50 hover:bg-slate-50 transition-all"
+            className="flex items-center gap-3.5 border border-dashed border-line rounded-2xl px-4 py-3.5 mb-4 no-underline bg-slate-50/50 hover:bg-background transition-all"
           >
             <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600 border border-blue-100">
               <span className="material-symbols-outlined text-[19px]">person_add</span>
@@ -53,10 +53,10 @@ export function ProfileSnapFriends({
               ) : null}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-extrabold text-gray-800">
+              <p className="text-sm font-extrabold text-navy">
                 Find neybors to follow
               </p>
-              <p className="text-xs font-semibold text-gray-400 mt-0.5">Discover active locals around you</p>
+              <p className="text-xs font-semibold text-muted mt-0.5">Discover active locals around you</p>
             </div>
           </Link>
         ) : null}
@@ -71,20 +71,20 @@ export function ProfileSnapFriends({
                 <Link
                   key={user.id}
                   href={`/profile/${user.username}`}
-                  className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full text-sm font-bold bg-gray-100 hover:bg-gray-200 border border-white hover:border-gray-200/50 shadow-sm transition-all duration-200"
+                  className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full text-sm font-bold bg-background hover:bg-line border border-white hover:border-gray-200/50 shadow-sm transition-all duration-200"
                   title={`@${user.username}`}
                 >
                   {avatar ? (
                     <Image src={avatar} alt="" fill sizes="44px" className="object-cover" />
                   ) : (
-                    <span className="text-gray-600">{initial}</span>
+                    <span className="text-muted">{initial}</span>
                   )}
                 </Link>
               );
             })}
           </div>
         ) : (
-          <p className="text-sm font-medium text-gray-400 mt-2">
+          <p className="text-sm font-medium text-muted mt-2">
             {isOwnProfile
               ? 'Follow neybors to see them here.'
               : `@${username} has no followers yet.`}

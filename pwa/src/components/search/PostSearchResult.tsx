@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { formatTimeAgo } from '@/utils/timeAgo';
 import MapPinAvatar from '@/components/ui/MapPinAvatar';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 interface Props {
   post: SearchPost;
@@ -49,24 +50,22 @@ export const PostSearchResult = ({ post, onClose }: Props) => {
         <div className="flex-1 min-w-0">
           {/* Author Info */}
           <div className="flex items-center gap-1 mb-1">
-            <span className="font-semibold text-[var(--neu-text-muted)]  text-sm">
+            <span className="font-semibold text-muted  text-sm">
               {post.author?.name || 'Unknown'}
             </span>
-            {post.author?.isVerified && (
-              <span className="material-symbols-outlined text-primary text-xs shrink-0"  aria-hidden="true">verified</span>
-            )}
-            <span className="text-[var(--neu-text-muted)]  text-sm">
+            <VerifiedTick username={post.author?.username} size={14} />
+            <span className="text-muted  text-sm">
               · {formatTimeAgo(post.createdAt)}
             </span>
           </div>
 
           {/* Post Title */}
           {post.title && (
-            <h4 className="font-medium text-[var(--neu-text-muted)]  mb-1 line-clamp-1">{post.title}</h4>
+            <h4 className="font-medium text-muted  mb-1 line-clamp-1">{post.title}</h4>
           )}
 
           {/* Post Content */}
-          <p className="text-[var(--neu-text-muted)]  text-sm line-clamp-2">{post.content}</p>
+          <p className="text-muted  text-sm line-clamp-2">{post.content}</p>
 
           {/* Tags */}
           {post.tags && post.tags.length > 0 && (
@@ -77,7 +76,7 @@ export const PostSearchResult = ({ post, onClose }: Props) => {
                 </span>
               ))}
               {post.tags.length > 3 && (
-                <span className="text-[var(--neu-text-muted)]  text-sm">
+                <span className="text-muted  text-sm">
                   +{post.tags.length - 3} more
                 </span>
               )}
@@ -85,7 +84,7 @@ export const PostSearchResult = ({ post, onClose }: Props) => {
           )}
 
           {/* Engagement Stats */}
-          <div className="flex items-center gap-4 mt-2 text-sm text-[var(--neu-text-muted)] ">
+          <div className="flex items-center gap-4 mt-2 text-sm text-muted ">
             <span className="flex items-center gap-1">
               <span
                 className={`material-symbols-outlined text-[1rem] ${post.isLiked ? 'text-brand-red' : ''}`}

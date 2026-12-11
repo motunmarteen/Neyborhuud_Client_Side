@@ -55,7 +55,7 @@ export default function SosCountdownOverlay({
       >
         SOS arming…
       </h2>
-      <p className="mt-2 max-w-sm text-center text-sm text-[var(--neu-text-muted)]">
+      <p className="mt-2 max-w-sm text-center text-sm text-muted">
         Guardians and emergency services will be alerted when the countdown ends.
         Tap Cancel if this was a mistake.
       </p>
@@ -69,7 +69,7 @@ export default function SosCountdownOverlay({
         {cancelling ? "Cancelling…" : "Cancel SOS"}
       </button>
 
-      <p className="mt-4 text-xs text-[var(--neu-text-muted)]">
+      <p className="mt-4 text-xs text-muted">
         No alerts have been sent yet.
       </p>
     </div>

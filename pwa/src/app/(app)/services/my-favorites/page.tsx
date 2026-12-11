@@ -69,8 +69,7 @@ export default function MyFavoritesPage() {
                 <button
                   onClick={() => fetchNextPage()}
                   disabled={isFetchingNextPage}
-                  className="px-8 py-3 mod-chip disabled:opacity-50 rounded-xl font-semibold transition-all text-sm"
-                  style={{ color: "var(--neu-text)" }}
+                  className="px-8 py-3 mod-chip disabled:opacity-50 rounded-xl font-semibold transition-all text-sm text-navy"
                 >
                   {isFetchingNextPage ? "Loading…" : "Load More"}
                 </button>
@@ -80,9 +79,9 @@ export default function MyFavoritesPage() {
             {/* Empty */}
             {!isLoading && services.length === 0 && (
               <div className="text-center py-16">
-                <span className="material-symbols-outlined text-6xl mb-4" style={{ color: "var(--neu-text-muted)" }}>favorite</span>
-                <h3 className="text-xl font-semibold mb-2" style={{ color: "var(--neu-text)" }}>No saved services yet</h3>
-                <p className="mb-6" style={{ color: "var(--neu-text-muted)" }}>
+                <span className="material-symbols-outlined text-6xl mb-4 text-muted">favorite</span>
+                <h3 className="text-xl font-semibold mb-2 text-navy">No saved services yet</h3>
+                <p className="mb-6 text-muted">
                   Tap the heart icon on a service to save it here
                 </p>
                 <Link

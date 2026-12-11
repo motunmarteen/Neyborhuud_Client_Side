@@ -26,9 +26,9 @@ const STYLE: Record<OfferAction, { icon: string; label: string; bg: string; text
   new: { icon: '💰', label: 'New Offer', bg: 'bg-blue-50', text: 'text-blue-700' },
   counter: { icon: '↔️', label: 'Counter Offer', bg: 'bg-amber-50', text: 'text-amber-700' },
   accept: { icon: '✅', label: 'Offer Accepted', bg: 'bg-emerald-50', text: 'text-emerald-700' },
-  reject: { icon: '❌', label: 'Offer Declined', bg: 'bg-gray-100', text: 'text-gray-600' },
-  withdrawn: { icon: '🚫', label: 'Offer Withdrawn', bg: 'bg-gray-100', text: 'text-gray-600' },
-  expired: { icon: '⌛', label: 'Offer Expired', bg: 'bg-gray-100', text: 'text-gray-600' },
+  reject: { icon: '❌', label: 'Offer Declined', bg: 'bg-background', text: 'text-muted' },
+  withdrawn: { icon: '🚫', label: 'Offer Withdrawn', bg: 'bg-background', text: 'text-muted' },
+  expired: { icon: '⌛', label: 'Offer Expired', bg: 'bg-background', text: 'text-muted' },
 };
 
 /** n is integer kobo (as returned by the API) — see lib/currency.ts. */
@@ -111,12 +111,12 @@ export function OfferCard({
       </div>
 
       <div className="px-3 pb-3 pt-1">
-        <p className="text-sm text-gray-700 leading-snug">{msg.content}</p>
+        <p className="text-sm text-navy leading-snug">{msg.content}</p>
         {amount !== undefined && (
           <p className={`mt-1 text-base font-extrabold ${style.text}`}>{naira(amount)}</p>
         )}
         {offerMessage && action === 'new' && (
-          <p className="mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-xs italic text-gray-600">
+          <p className="mt-2 rounded-lg bg-white/60 px-2.5 py-2 text-xs italic text-muted">
             &ldquo;{offerMessage}&rdquo;
           </p>
         )}
@@ -145,7 +145,7 @@ export function OfferCard({
                   type="button"
                   onClick={onReject}
                   disabled={disabled}
-                  className="inline-flex items-center rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-600 transition hover:bg-gray-50 disabled:opacity-60"
+                  className="inline-flex items-center rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-muted transition hover:bg-background disabled:opacity-60"
                 >
                   {busy === 'reject' ? '…' : 'Reject'}
                 </button>

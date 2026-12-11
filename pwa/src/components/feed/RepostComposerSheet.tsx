@@ -59,9 +59,9 @@ export function RepostComposerSheet({
       open={open} 
       onClose={onClose} 
       ariaLabel="Repost composer"
-      panelClassName="flex w-full flex-col overflow-hidden rounded-t-[32px] bg-white  border border-black/[0.08]  md:max-w-[560px] shadow-2xl pb-4"
+      panelClassName="flex w-full flex-col overflow-hidden rounded-t-[32px] bg-white  border border-line  md:max-w-[560px] shadow-2xl pb-4"
     >
-      <div className="px-4 pt-4 pb-3 border-b border-black/[0.06] ">
+      <div className="px-4 pt-4 pb-3 border-b border-line ">
         <h2 className="text-base font-black text-neu-text ">Repost</h2>
       </div>
       <div className="flex flex-col gap-4 px-4 pb-6 pt-3">
@@ -71,7 +71,7 @@ export function RepostComposerSheet({
           placeholder="Add a comment…"
           rows={3}
           maxLength={500}
-          className="w-full resize-none rounded-2xl border border-black/[0.08]  bg-black/[0.02]  px-4 py-3 text-sm text-neu-text  placeholder:text-neu-text-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="w-full resize-none rounded-2xl border border-line  bg-black/[0.02]  px-4 py-3 text-sm text-neu-text  placeholder:text-neu-text-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/30"
         />
 
         {sourcePost.mood === 'repost' && sourcePost.content?.trim() && sourcePost.quotedPost && (

@@ -142,11 +142,10 @@ export default function EditEventPage() {
       <LocalHuudSubpageShell hubId="events">
         <div className="mod-card rounded-2xl p-6 text-center">
           <span className="material-symbols-outlined text-brand-red text-5xl">lock</span>
-          <p className="mt-4" style={{ color: "var(--neu-text-muted)" }}>You can only edit events you organized.</p>
+          <p className="mt-4 text-muted">You can only edit events you organized.</p>
           <button
             onClick={() => router.back()}
-            className="mt-4 px-6 py-2 mod-chip rounded-xl font-semibold transition-colors"
-            style={{ color: "var(--neu-text)" }}
+            className="mt-4 px-6 py-2 mod-chip rounded-xl font-semibold transition-colors text-navy"
           >
             Go Back
           </button>
@@ -161,17 +160,17 @@ export default function EditEventPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Cover image */}
             <div>
-              <label className="block text-sm text-[var(--neu-text-muted)] mb-2">Cover Image</label>
+              <label className="block text-sm text-muted mb-2">Cover Image</label>
               <div
                 onClick={() => fileRef.current?.click()}
                 className={`relative h-48 rounded-xl border-2 border-dashed cursor-pointer overflow-hidden transition-colors ${
-                  coverPreview ? "border-transparent" : "border-black/[0.08] hover:border-black/[0.08]"
+                  coverPreview ? "border-transparent" : "border-line hover:border-black/[0.08]"
                 }`}
               >
                 {coverPreview ? (
                   <Image src={coverPreview} fill unoptimized sizes="100vw" className="object-cover" alt="cover" />
                 ) : (
-                  <div className="flex flex-col items-center justify-center h-full text-[var(--neu-text-muted)] gap-2">
+                  <div className="flex flex-col items-center justify-center h-full text-muted gap-2">
                     <span className="material-symbols-outlined text-3xl">add_photo_alternate</span>
                     <span className="text-sm">Upload cover image (max 10MB)</span>
                   </div>
@@ -276,7 +275,7 @@ export default function EditEventPage() {
             {/* Free toggle + price */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-[var(--neu-text-muted)]">Free Event</span>
+                <span className="text-sm text-muted">Free Event</span>
                 <button
                   type="button"
                   onClick={() => setIsFree((v) => !v)}
@@ -353,7 +352,7 @@ export default function EditEventPage() {
                       <button
                         type="button"
                         onClick={() => removeTag(t)}
-                        className="text-[var(--neu-text-muted)] hover:text-brand-red transition-colors ml-0.5"
+                        className="text-muted hover:text-brand-red transition-colors ml-0.5"
                       >
                         ×
                       </button>

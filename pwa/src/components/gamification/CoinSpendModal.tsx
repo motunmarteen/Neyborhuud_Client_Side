@@ -59,21 +59,21 @@ export function CoinSpendModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(29,36,51,0.38)] sm:items-center"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="w-full max-w-md rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl">
         {/* Header */}
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <h2 className="text-lg font-bold text-[var(--neu-text-muted)]">{title}</h2>
+            <h2 className="text-lg font-bold text-muted">{title}</h2>
             {description && (
-              <p className="mt-1 text-sm text-[var(--neu-text-muted)]">{description}</p>
+              <p className="mt-1 text-sm text-muted">{description}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="ml-4 rounded-full p-1 text-[var(--neu-text-muted)] hover:bg-brand-surface hover:text-[var(--neu-text-secondary)]"
+            className="ml-4 rounded-full p-1 text-muted hover:bg-brand-surface hover:text-[var(--neu-text-secondary)]"
             aria-label="Close"
           >
             ✕
@@ -98,8 +98,8 @@ export function CoinSpendModal({
         {done ? (
           <div className="py-6 text-center">
             <div className="mb-2 text-4xl">🎉</div>
-            <p className="font-semibold text-[var(--neu-text-muted)]">Done!</p>
-            <p className="mt-1 text-sm text-[var(--neu-text-muted)]">
+            <p className="font-semibold text-muted">Done!</p>
+            <p className="mt-1 text-sm text-muted">
               {selectedOption?.coins.toLocaleString()} HuudCredit deducted.
             </p>
             <button
@@ -125,8 +125,8 @@ export function CoinSpendModal({
                       active
                         ? "border-amber-500 bg-amber-50"
                         : affordable
-                        ? "border-black/[0.08] bg-white hover:border-primary"
-                        : "cursor-not-allowed border-black/[0.08] bg-brand-surface opacity-50"
+                        ? "border-line bg-white hover:border-primary"
+                        : "cursor-not-allowed border-line bg-brand-surface opacity-50"
                     }`}
                   >
                     {opt.popular && (
@@ -134,7 +134,7 @@ export function CoinSpendModal({
                         Popular
                       </span>
                     )}
-                    <p className="font-semibold text-[var(--neu-text-muted)]">{opt.label}</p>
+                    <p className="font-semibold text-muted">{opt.label}</p>
                     <p className="mt-0.5 text-sm text-amber-700">
                       🪙 {opt.coins.toLocaleString()} coins
                     </p>

@@ -170,7 +170,7 @@ function FYIPageInner() {
                 <XPostCard
                   post={post}
                   currentUserId={user?.id}
-                  onLike={() => cardActions.like(post)}
+                  onLike={(next) => cardActions.like(post, next)}
                   onHelpful={() => cardActions.helpful(post)}
                   onSave={(next) => cardActions.save(post, next)}
                   onShare={() => undefined}

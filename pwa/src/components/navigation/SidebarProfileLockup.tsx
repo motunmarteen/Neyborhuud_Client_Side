@@ -89,7 +89,7 @@ export function SidebarProfileLockup({
               className={
                 isSky
                   ? 'left-sidebar__sky-profile__handle !text-[11px] !font-semibold !opacity-75'
-                  : 'text-[11px] font-semibold text-[var(--neu-text-muted)] truncate'
+                  : 'text-[11px] font-semibold text-muted truncate'
               }
               suppressHydrationWarning
             >

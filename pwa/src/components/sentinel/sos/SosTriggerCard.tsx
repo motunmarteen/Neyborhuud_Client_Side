@@ -27,7 +27,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
   };
 
   return (
-    <div className="rounded-none border-b border-gray-100 p-6 bg-white space-y-6 shadow-none">
+    <div className="rounded-none border-b border-line p-6 bg-white space-y-6 shadow-none">
       <p className="text-[13px] font-bold text-red-600">Trigger SOS</p>
 
       <button
@@ -55,7 +55,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
         <button
           type="button"
           onClick={() => setShowSettings(!showSettings)}
-          className="flex items-center gap-1 text-[13px] font-bold text-gray-500 hover:text-gray-800 transition-colors"
+          className="flex items-center gap-1 text-[13px] font-bold text-muted hover:text-navy transition-colors"
         >
           <span className="material-symbols-outlined text-[16px] transition-transform duration-200" style={{ transform: showSettings ? 'rotate(180deg)' : 'rotate(0deg)' }}>
             expand_more
@@ -74,11 +74,11 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
               className="mt-0.5 h-4 w-4 accent-red-600"
             />
             <span className="min-w-0">
-              <span className="flex items-center gap-1.5 text-sm font-bold text-gray-800">
+              <span className="flex items-center gap-1.5 text-sm font-bold text-navy">
                 <span className="material-symbols-outlined text-[18px] text-red-600">visibility_off</span>
                 Silent mode
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-gray-400">
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted">
                 No on-screen feedback. Fires immediately — use under duress or hold the Sentinel tab at the bottom.
               </span>
             </span>
@@ -87,7 +87,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
           {!silent && (
             <div className="py-4 bg-white">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-bold text-gray-800">
+                <span className="text-sm font-bold text-navy">
                   Countdown
                 </span>
                 <span className="text-sm font-bold tabular-nums text-red-600">{countdown}s</span>
@@ -101,7 +101,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
                 aria-label="Countdown seconds"
                 className="w-full accent-red-600"
               />
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-muted">
                 Time to cancel before guardians are alerted (0 = instant).
               </p>
             </div>
@@ -115,11 +115,11 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
               className="mt-0.5 h-4 w-4 accent-red-600"
             />
             <span className="min-w-0">
-              <span className="flex items-center gap-1.5 text-sm font-bold text-gray-800">
+              <span className="flex items-center gap-1.5 text-sm font-bold text-navy">
                 <span className="material-symbols-outlined text-[18px] text-blue-600">local_police</span>
                 Log for emergency services
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-gray-400">
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted">
                 Records which agency this would be for. <strong>Does not actually contact police or medical</strong> —
                 automatic dispatch isn&apos;t connected yet. Call the shown number yourself for real help.
               </span>
@@ -130,7 +130,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
             <span className="material-symbols-outlined text-blue-600">fitness_center</span>
             <span>
               <span className="text-sm font-bold text-blue-600">Practice (nothing real is sent)</span>
-              <span className="mt-0.5 block text-xs text-gray-400">Countdown drill, guardian drill, Panic PIN and CPR, all in one place.</span>
+              <span className="mt-0.5 block text-xs text-muted">Countdown drill, guardian drill, Panic PIN and CPR, all in one place.</span>
             </span>
           </a>
 

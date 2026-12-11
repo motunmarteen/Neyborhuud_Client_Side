@@ -75,7 +75,7 @@ export function Eli5Tooltip({
           role="tooltip"
           className={`absolute top-full mt-2 z-50 w-64 max-w-[85vw] p-3 rounded-2xl bg-white border border-black/10 shadow-2xl text-left animate-in fade-in zoom-in-95 duration-150 ${alignmentClasses[align]}`}
         >
-          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-black/[0.06] mb-1.5">
+          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-line mb-1.5">
             <div className="flex items-center gap-1.5">
               <span className="p-0.5 rounded-md bg-[#00B82E]/10 text-[#0E8A3E]">
                 <Sparkles size={11} strokeWidth={2.2} />
@@ -93,7 +93,7 @@ export function Eli5Tooltip({
               <X size={12} strokeWidth={2} />
             </button>
           </div>
-          <p className="text-[12px] leading-relaxed text-[#1D2433] font-normal selection:bg-[#00B82E]/20">
+          <p className="text-[12px] leading-relaxed text-navy font-normal selection:bg-[#00B82E]/20">
             {explanation}
           </p>
         </div>

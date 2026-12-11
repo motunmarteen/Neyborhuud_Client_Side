@@ -57,7 +57,7 @@ export function AuthFlowHero({ icon, eyebrow, title, meta, error, pulse }: AuthF
   const IconComponent = typeof icon === 'string' ? (ICON_MAP[icon] || HelpCircle) : icon;
 
   return (
-    <div className="auth-flow-hero-card flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-black/[0.08] shadow-xs">
+    <div className="auth-flow-hero-card flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-line shadow-xs">
       <span
         className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-colors ${
           error
@@ -76,8 +76,8 @@ export function AuthFlowHero({ icon, eyebrow, title, meta, error, pulse }: AuthF
         <p className={`text-[13px] font-extrabold ${error ? 'text-rose-600' : 'text-[#9AA3B1]'}`}>
           {eyebrow}
         </p>
-        <p className="text-sm sm:text-base font-black text-[#1D2433] truncate leading-snug">{title}</p>
-        {meta ? <p className="text-[11px] font-semibold text-[#5B6478] truncate mt-0.5">{meta}</p> : null}
+        <p className="text-sm sm:text-base font-black text-navy truncate leading-snug">{title}</p>
+        {meta ? <p className="text-[11px] font-semibold text-muted truncate mt-0.5">{meta}</p> : null}
       </div>
     </div>
   );

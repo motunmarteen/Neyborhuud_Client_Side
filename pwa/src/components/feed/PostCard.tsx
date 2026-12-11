@@ -79,7 +79,8 @@ export type PostPoll = {
 export type PostCardProps = {
   post: Post;
   /** May return a promise: if it rejects, the card goes back and says so. */
-  onLike: () => void | Promise<unknown>;
+  /** `next` is what the tap asked for: true = like, false = unlike. */
+  onLike: (next: boolean) => void | Promise<unknown>;
   onComment: () => void;
   onShare: () => void;
   /** `next` is true to save, false to unsave (the card's own state, never stale). */
@@ -955,7 +956,7 @@ export function PostCard({
                 on={like.on}
                 tone="red"
                 busy={like.busy}
-                onClick={() => void like.flip(() => onLike(), "Couldn't like that. Try again.")}
+                onClick={() => void like.flip((next) => onLike(next), "Couldn't like that. Try again.")}
                 icon={(on) => <Heart size={18} className={on ? 'fill-current' : ''} aria-hidden />}
               />
             )}

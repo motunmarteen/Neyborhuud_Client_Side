@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useFollow } from '@/hooks/useFollow';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { VerifiedTick } from '@/components/ui/VerifiedTick';
 
 interface Props {
   user: SearchUser;
@@ -76,20 +77,16 @@ export const UserSearchResult = ({ user, onClose }: Props) => {
         {/* User Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1">
-            <span className="font-semibold text-[var(--neu-text-muted)]  truncate">
+            <span className="font-semibold text-muted  truncate">
               {displayName}
             </span>
-            {user.isVerified && (
-              <span className="material-symbols-outlined text-primary text-sm shrink-0" aria-hidden="true">
-                verified
-              </span>
-            )}
+            <VerifiedTick username={user.username} size={15} />
           </div>
-          <p className="text-sm text-[var(--neu-text-muted)]  truncate">
+          <p className="text-sm text-muted  truncate">
             @{user.username}
           </p>
           {user.bio && (
-            <p className="text-sm text-[var(--neu-text-secondary)]  truncate mt-1">
+            <p className="text-sm text-muted  truncate mt-1">
               {user.bio}
             </p>
           )}
@@ -97,7 +94,7 @@ export const UserSearchResult = ({ user, onClose }: Props) => {
 
         {/* Follower Count */}
         {typeof user?.followerCount === 'number' && (
-          <div className="text-sm text-[var(--neu-text-muted)]  shrink-0 mr-2">
+          <div className="text-sm text-muted  shrink-0 mr-2">
             {user.followerCount.toLocaleString()} follower{user.followerCount !== 1 ? 's' : ''}
           </div>
         )}
@@ -107,7 +104,7 @@ export const UserSearchResult = ({ user, onClose }: Props) => {
       {!isOwnProfile && currentUser && (
         <div className="ml-3 shrink-0">
           {isLoadingStatus ? (
-            <div className="px-4 py-1.5 rounded-full border border-black/[0.08]  animate-pulse">
+            <div className="px-4 py-1.5 rounded-full border border-line  animate-pulse">
               <div className="w-16 h-4 bg-brand-surface  rounded" />
             </div>
           ) : (
@@ -120,7 +117,7 @@ export const UserSearchResult = ({ user, onClose }: Props) => {
               disabled={isPending}
               className={`px-4 py-1.5 rounded-full font-semibold text-sm transition-all ${
                 isFollowing
-                  ? 'border border-black/[0.08]  hover:border-brand-red  hover:bg-brand-red/10  hover:text-brand-red  group'
+                  ? 'border border-line  hover:border-brand-red  hover:bg-brand-red/10  hover:text-brand-red  group'
                   : 'bg-brand-black  text-white  hover:bg-brand-black '
               } disabled:opacity-50 disabled:cursor-not-allowed`}
               type="button"

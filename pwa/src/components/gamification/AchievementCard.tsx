@@ -22,17 +22,17 @@ export default function AchievementCard({ achievement }: Props) {
           <div className="flex items-center gap-2">
             <span
               className={`material-symbols-outlined text-[18px] ${
-                achievement.completed ? "text-primary" : "text-[var(--neu-text-secondary)]"
+                achievement.completed ? "text-primary" : "text-muted"
               }`}
               style={{ fontVariationSettings: achievement.completed ? "'FILL' 1" : "'FILL' 0" }}
             >
               {achievement.completed ? "emoji_events" : "radio_button_unchecked"}
             </span>
-            <p className="truncate text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+            <p className="truncate text-sm font-semibold text-navy">
               {achievement.name}
             </p>
           </div>
-          <p className="ml-6 mt-1 text-xs text-[var(--neu-text-muted)]">{achievement.description}</p>
+          <p className="ml-6 mt-1 text-xs text-muted">{achievement.description}</p>
         </div>
 
         <span className="mod-chip mod-chip-active shrink-0 rounded-full px-2 py-0.5 text-xs font-bold text-primary">
@@ -41,7 +41,7 @@ export default function AchievementCard({ achievement }: Props) {
       </div>
 
       <div className="mt-3">
-        <div className="mb-1 flex justify-between text-[10px] text-[var(--neu-text-muted)]">
+        <div className="mb-1 flex justify-between text-[10px] text-muted">
           <span>
             {achievement.progress} / {achievement.goal}
           </span>

@@ -5,6 +5,7 @@ import { CardsAndChipsDemo } from './CardsAndChipsDemo';
 import { SheetDemo } from './SheetDemo';
 import { TopBarDemo } from './TopBarDemo';
 import { PostCardDemo } from './PostCardDemo';
+import { CommentsDemo } from './CommentsDemo';
 import { BrowseTilesDemo } from './BrowseTilesDemo';
 import { ToastDemo } from './ToastDemo';
 import { StatesDemo } from './StatesDemo';
@@ -136,6 +137,10 @@ export default function DesignKitPage() {
 
         <Section id="postcard" title="Post card (proposal)" note="One card for every post type. The icon on the avatar shows what each post is (only safety alerts pulse). Try like, follow, vote, the safety buttons and I'm going.">
           <PostCardDemo />
+        </Section>
+
+        <Section id="comments" title="Comments" note="Every comment list (posts, products, events) uses this row: a pale bubble, time and Reply under it, and one heart with its count on the right. The heart changes on tap and goes back with a message if it fails. Only verified accounts get the blue tick.">
+          <CommentsDemo />
         </Section>
 
         <Section id="tiles" title="Browse tiles (F-13)" note="Marketplace, jobs, services and events stay two per row, in the post card's look. Tap the heart or bookmark, Apply, or I'm going.">

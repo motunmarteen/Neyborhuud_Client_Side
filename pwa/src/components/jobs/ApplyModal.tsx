@@ -38,22 +38,21 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="w-full sm:max-w-lg neu-modal rounded-t-3xl sm:rounded-3xl p-6">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[rgba(29,36,51,0.38)]">
+      <div className="w-full sm:max-w-lg bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] rounded-t-3xl sm:rounded-3xl p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: "var(--neu-text)" }}>
+            <h2 className="text-lg font-bold text-navy">
               Apply for Job
             </h2>
-            <p className="text-sm mt-0.5 line-clamp-1" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="text-sm mt-0.5 line-clamp-1 text-muted">
               {jobTitle}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full mod-chip transition-all"
-            style={{ color: "var(--neu-text-muted)" }}
+            className="p-2 rounded-full mod-chip transition-all text-muted"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -63,11 +62,10 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
           {/* Cover Letter */}
           <div>
             <label
-              className="block text-sm font-semibold mb-1.5"
-              style={{ color: "var(--neu-text-secondary)" }}
+              className="block text-sm font-semibold mb-1.5 text-muted"
             >
               Cover Letter{" "}
-              <span style={{ color: "var(--neu-text-muted)" }} className="font-normal">
+              <span className="font-normal text-muted">
                 (optional)
               </span>
             </label>
@@ -78,11 +76,10 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
                 maxLength={2000}
                 rows={5}
                 placeholder="Introduce yourself and explain why you are a great fit…"
-                className="w-full bg-transparent px-4 py-3 text-sm resize-none focus:outline-none"
-                style={{ color: "var(--neu-text)" }}
+                className="w-full bg-transparent px-4 py-3 text-sm resize-none focus:outline-none text-navy"
               />
             </div>
-            <p className="text-right text-xs mt-1" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="text-right text-xs mt-1 text-muted">
               {coverLetter.length}/2000
             </p>
           </div>
@@ -90,11 +87,10 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
           {/* Resume Upload */}
           <div>
             <label
-              className="block text-sm font-semibold mb-1.5"
-              style={{ color: "var(--neu-text-secondary)" }}
+              className="block text-sm font-semibold mb-1.5 text-muted"
             >
               Resume{" "}
-              <span style={{ color: "var(--neu-text-muted)" }} className="font-normal">
+              <span className="font-normal text-muted">
                 (any file, max 5 MB, optional)
               </span>
             </label>
@@ -144,8 +140,7 @@ export default function ApplyModal({ jobId, jobTitle, onClose }: ApplyModalProps
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-xl font-bold transition-all mod-chip"
-              style={{ color: "var(--neu-text)" }}
+              className="flex-1 py-3 rounded-xl font-bold transition-all mod-chip text-navy"
             >
               Cancel
             </button>

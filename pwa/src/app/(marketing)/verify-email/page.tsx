@@ -304,7 +304,7 @@ function VerifyEmailContent() {
                             <span>{errorMessage}</span>
                         </div>
                     ) : (
-                        <p className="text-center text-[10px] font-medium leading-relaxed text-[var(--neu-text-muted)]">
+                        <p className="text-center text-[10px] font-medium leading-relaxed text-muted">
                             {t('auth.verify.allDigits')}
                         </p>
                     )}
@@ -328,7 +328,7 @@ function VerifyEmailContent() {
                         <div>
                             <p className="text-[13px] font-bold text-primary">HuudCredit</p>
                             {/* The whole balance, labelled honestly (it used to be called the "reward"). */}
-                            <p className="text-[11px] font-semibold text-[var(--neu-text-muted)]">{t('auth.verify.balance')}</p>
+                            <p className="text-[11px] font-semibold text-muted">{t('auth.verify.balance')}</p>
                         </div>
                         <div className="flex items-center gap-2 text-primary">
                             <span className="text-3xl font-black leading-none">
@@ -338,7 +338,7 @@ function VerifyEmailContent() {
                         </div>
                     </div>
                     {verifyCoinBalance === null ? (
-                        <p className="text-center text-[10px] font-medium text-[var(--neu-text-muted)]">
+                        <p className="text-center text-[10px] font-medium text-muted">
                             {t('auth.verify.balanceSoon')}
                         </p>
                     ) : null}

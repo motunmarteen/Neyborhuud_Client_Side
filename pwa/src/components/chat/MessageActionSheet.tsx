@@ -178,26 +178,26 @@ export function MessageActionSheet({
               type="button"
               role="menuitem"
               onClick={handleReply}
-              className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50"
+              className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-background"
             >
               <span className="material-symbols-outlined text-[18px]">reply</span>
               Reply
             </button>
           )}
           {showForward && (
-            <button type="button" role="menuitem" onClick={handle(onForward)} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50">
+            <button type="button" role="menuitem" onClick={handle(onForward)} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-background">
               <span className="material-symbols-outlined text-[18px]">forward</span>
               Forward
             </button>
           )}
           {showCopy && (
-            <button type="button" role="menuitem" onClick={() => void copyText()} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50">
+            <button type="button" role="menuitem" onClick={() => void copyText()} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-background">
               <span className="material-symbols-outlined text-[18px]">content_copy</span>
               Copy
             </button>
           )}
           {showEdit && (
-            <button type="button" role="menuitem" onClick={handle(onEdit)} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50">
+            <button type="button" role="menuitem" onClick={handle(onEdit)} className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-background">
               <span className="material-symbols-outlined text-[18px]">edit</span>
               Edit
             </button>
@@ -206,7 +206,7 @@ export function MessageActionSheet({
             type="button"
             role="menuitem"
             onClick={handleDeleteForMe}
-            className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50"
+            className="flex items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-background"
           >
             <span className="material-symbols-outlined text-[18px]">visibility_off</span>
             Delete for me
@@ -236,7 +236,7 @@ export function MessageActionSheet({
         </>
       ) : (
         <div className="w-56 py-1">
-          <p className="px-4 pb-1.5 pt-2 text-[13px] font-bold text-gray-400">Report message</p>
+          <p className="px-4 pb-1.5 pt-2 text-[13px] font-bold text-muted">Report message</p>
           {REPORT_REASONS.map((r) => (
             <button
               key={r.value}
@@ -244,7 +244,7 @@ export function MessageActionSheet({
               role="menuitem"
               disabled={reporting}
               onClick={() => void submitReport(r.value)}
-              className="flex w-full items-center px-4 py-2 text-left text-sm text-gray-800 hover:bg-gray-50 disabled:opacity-50"
+              className="flex w-full items-center px-4 py-2 text-left text-sm text-navy hover:bg-background disabled:opacity-50"
             >
               {r.label}
             </button>

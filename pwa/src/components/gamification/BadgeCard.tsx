@@ -12,7 +12,7 @@ const RARITY_LABEL: Record<Badge["rarity"], string> = {
 };
 
 const RARITY_CHIP: Record<Badge["rarity"], string> = {
-  common: "mod-chip text-[var(--neu-text-muted)]",
+  common: "mod-chip text-muted",
   uncommon: "mod-chip mod-chip-active text-primary",
   rare: "mod-chip text-brand-blue",
   epic: "mod-chip text-purple-700",
@@ -37,14 +37,14 @@ export default function BadgeCard({ badge, earned = false }: Props) {
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <p className="truncate text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+          <p className="truncate text-sm font-semibold text-navy">
             {badge.name}
           </p>
           <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${RARITY_CHIP[rarity]}`}>
             {RARITY_LABEL[rarity]}
           </span>
         </div>
-        <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[var(--neu-text-muted)]">
+        <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted">
           {badge.description}
         </p>
         {earned && badge.earnedAt ? (
@@ -60,7 +60,7 @@ export default function BadgeCard({ badge, earned = false }: Props) {
       </div>
 
       {!earned ? (
-        <span className="material-symbols-outlined shrink-0 text-[20px] text-[var(--neu-text-muted)]" aria-hidden>
+        <span className="material-symbols-outlined shrink-0 text-[20px] text-muted" aria-hidden>
           lock
         </span>
       ) : (

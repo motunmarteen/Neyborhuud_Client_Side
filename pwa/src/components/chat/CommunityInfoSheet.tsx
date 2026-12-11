@@ -95,10 +95,10 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
         <BottomSheetDragHandle handleProps={handleProps} className="pt-2.5 pb-1" />
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 pb-3">
-          <h2 className="text-[16px] font-bold text-slate-900">Community Info</h2>
-          <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100">
-            <span className="material-symbols-outlined text-[20px] text-slate-500">close</span>
+        <div className="flex items-center justify-between border-b border-line px-5 pb-3">
+          <h2 className="text-[16px] font-bold text-navy">Community Info</h2>
+          <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-background">
+            <span className="material-symbols-outlined text-[20px] text-muted">close</span>
           </button>
         </div>
 
@@ -106,11 +106,11 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
           {/* Community identity */}
           {hub && (
             <div className="mb-5 flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-100">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-background">
                 {hub.imageUrl ? (
                   <Image src={hub.imageUrl} alt={hub.name} width={64} height={64} className="h-full w-full object-cover" />
                 ) : (
-                  <span className="material-symbols-outlined text-[28px] text-slate-400">groups</span>
+                  <span className="material-symbols-outlined text-[28px] text-muted">groups</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -120,30 +120,30 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
                       autoFocus
                       value={nameValue}
                       onChange={(e) => setNameValue(e.target.value)}
-                      className="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-[15px] font-semibold focus:border-[#00B82E] focus:outline-none"
+                      className="flex-1 rounded-xl border border-line px-3 py-1.5 text-[15px] font-semibold focus:border-[#00B82E] focus:outline-none"
                     />
                     <button type="button" onClick={handleSaveName} disabled={updateHub.isPending} className="rounded-full bg-[#00B82E] px-3 py-1.5 text-xs font-bold text-white active:scale-95 disabled:opacity-50">Save</button>
-                    <button type="button" onClick={() => setEditName(false)} className="text-xs text-slate-400">Cancel</button>
+                    <button type="button" onClick={() => setEditName(false)} className="text-xs text-muted">Cancel</button>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <p className="truncate text-[16px] font-bold text-slate-900">{hub.name}</p>
+                    <p className="truncate text-[16px] font-bold text-navy">{hub.name}</p>
                     {canManage && (
-                      <button type="button" onClick={() => { setNameValue(hub.name); setEditName(true); }} className="text-slate-400 hover:text-[#0E8A3E]">
+                      <button type="button" onClick={() => { setNameValue(hub.name); setEditName(true); }} className="text-muted hover:text-[#0E8A3E]">
                         <span className="material-symbols-outlined text-[18px]">edit</span>
                       </button>
                     )}
                   </div>
                 )}
-                <p className="mt-0.5 text-[13px] text-slate-500">{hub.membersCount ?? members.length} members</p>
-                {hub.description && <p className="mt-1 text-[13px] text-slate-500 line-clamp-2">{hub.description}</p>}
+                <p className="mt-0.5 text-[13px] text-muted">{hub.membersCount ?? members.length} members</p>
+                {hub.description && <p className="mt-1 text-[13px] text-muted line-clamp-2">{hub.description}</p>}
               </div>
             </div>
           )}
 
           {/* Members */}
-          <p className="mb-2 text-[13px] font-bold text-slate-400">Members</p>
-          <div className="divide-y divide-slate-100 rounded-2xl border border-slate-100">
+          <p className="mb-2 text-[13px] font-bold text-muted">Members</p>
+          <div className="divide-y divide-line rounded-2xl border border-line">
             {members.map((m) => {
               const mid = m.id ?? m._id ?? m.userId;
               const mname = [m.firstName, m.lastName].filter(Boolean).join(' ') || m.username || 'Member';
@@ -151,13 +151,13 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
               const isSelf = mid === user?.id;
               return (
                 <div key={mid} className="flex items-center gap-3 px-4 py-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background">
                     {m.avatarUrl ? <Image src={m.avatarUrl} alt={mname} width={36} height={36} className="h-full w-full object-cover" /> : (
-                      <span className="text-[13px] font-bold text-slate-400">{mname[0]?.toUpperCase()}</span>
+                      <span className="text-[13px] font-bold text-muted">{mname[0]?.toUpperCase()}</span>
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-semibold text-slate-800">{mname}{isSelf ? ' (you)' : ''}</p>
+                    <p className="truncate text-[14px] font-semibold text-navy">{mname}{isSelf ? ' (you)' : ''}</p>
                     {ROLE_LABEL[role] && (
                       <span className="rounded-full bg-[#0E8A3E]/10 px-2 py-0.5 text-[11px] font-bold text-[#0E8A3E]">{ROLE_LABEL[role]}</span>
                     )}
@@ -166,7 +166,7 @@ export function CommunityInfoSheet({ open, onClose, conversationId }: CommunityI
                     <select
                       value={role}
                       onChange={(e) => handleRoleChange(mid, e.target.value as Role)}
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[12px] text-slate-700 focus:outline-none"
+                      className="rounded-lg border border-line bg-white px-2 py-1 text-[12px] text-navy focus:outline-none"
                     >
                       <option value="admin">Admin</option>
                       <option value="moderator">Mod</option>

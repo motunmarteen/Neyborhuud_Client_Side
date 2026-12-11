@@ -116,7 +116,7 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
   if (loading && !session) {
     return (
       <div className="neu-card-sm rounded-2xl p-6 text-center">
-        <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>Loading tracking session…</p>
+        <p className="text-sm text-muted">Loading tracking session…</p>
       </div>
     );
   }
@@ -132,7 +132,7 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
   if (!session) {
     return (
       <div className="neu-card-sm rounded-2xl p-6 text-center">
-        <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>Session not found.</p>
+        <p className="text-sm text-muted">Session not found.</p>
       </div>
     );
   }
@@ -151,10 +151,10 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-bold text-sm capitalize" style={{ color: 'var(--neu-text)' }}>
+            <p className="font-bold text-sm capitalize text-navy">
               {emergencyTypeLabel(session.emergencyType)}
             </p>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-xs mt-0.5 text-muted">
               Session …{session._id.slice(-8)}
             </p>
           </div>
@@ -177,13 +177,13 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
 
       {latest && (
         <div className="neu-socket rounded-xl p-3">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-[13px] text-muted">
             Last known location
           </p>
-          <p className="text-xs mt-1 font-mono" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-xs mt-1 font-mono text-navy">
             {latest.location.address || `${latest.location.lat.toFixed(5)}, ${latest.location.lng.toFixed(5)}`}
           </p>
-          <p className="text-[10px] mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-[10px] mt-1 text-muted">
             Updated {minsAgo(latest.timestamp)}
           </p>
         </div>
@@ -191,19 +191,19 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Distance covered</p>
-          <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-[13px] text-muted">Distance covered</p>
+          <p className="text-sm font-semibold mt-0.5 text-navy">
             {formatTrackingDistance(session.summary.totalDistanceMeters)}
           </p>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Points logged</p>
-          <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>
+          <p className="text-[13px] text-muted">Points logged</p>
+          <p className="text-sm font-semibold mt-0.5 text-navy">
             {session.summary.totalPoints}
           </p>
         </div>
         <div className="neu-socket rounded-xl p-2">
-          <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Missed pings</p>
+          <p className="text-[13px] text-muted">Missed pings</p>
           <p
             className="text-sm font-semibold mt-0.5"
             style={{ color: session.missedPings > 0 ? '#f97316' : 'var(--neu-text)' }}
@@ -213,8 +213,8 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
         </div>
         {session.summary.stationarySeconds > 0 && (
           <div className="neu-socket rounded-xl p-2">
-            <p className="text-[13px]" style={{ color: 'var(--neu-text-muted)' }}>Stationary for</p>
-            <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--neu-text)' }}>
+            <p className="text-[13px] text-muted">Stationary for</p>
+            <p className="text-sm font-semibold mt-0.5 text-navy">
               {formatTrackingDuration(session.summary.stationarySeconds)}
             </p>
           </div>
@@ -222,7 +222,7 @@ function GuardianTrackingViewInner({ sessionId }: { sessionId: string }) {
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-[10px]" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="text-[10px] text-muted">
           {live ? 'Live — updates as they arrive' : 'Session ended'} · last checked {lastRefresh ? minsAgo(lastRefresh.toISOString()) : '—'}
         </p>
         <button

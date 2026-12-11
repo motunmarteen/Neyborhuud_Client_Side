@@ -40,7 +40,7 @@ const QUICK_NAV: {
     label: 'History',
     hint: 'Trips · incidents',
     bg: 'bg-black/5 ',
-    iconClass: 'text-[var(--neu-text-muted)]',
+    iconClass: 'text-muted',
   },
 ];
 
@@ -71,10 +71,10 @@ export function SentinelHubQuickNav({ activeTab, onSelect }: SentinelHubQuickNav
               <span className={`material-symbols-outlined text-[22px] ${item.iconClass}`}>
                 {item.icon}
               </span>
-              <span className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <span className="text-sm font-bold text-navy">
                 {item.label}
               </span>
-              <span className="text-[10px] leading-tight" style={{ color: 'var(--neu-text-muted)' }}>
+              <span className="text-[10px] leading-tight text-muted">
                 {item.hint}
               </span>
             </div>

@@ -103,7 +103,7 @@ function EarnRow({ icon, label, amount }: { icon: string; label: string; amount:
       >
         {icon}
       </span>
-      <p className="flex-1 truncate text-xs text-[var(--neu-text-muted)]">{label}</p>
+      <p className="flex-1 truncate text-xs text-muted">{label}</p>
       <span className="shrink-0 text-xs font-bold text-primary">{amount}</span>
     </div>
   );
@@ -127,7 +127,7 @@ function BalanceCard({
       {isLoading ? (
         <div className="h-20 animate-pulse mod-inset rounded-xl" />
       ) : isError ? (
-        <p className="py-4 text-center text-sm text-[var(--neu-text-muted)]">
+        <p className="py-4 text-center text-sm text-muted">
           Balance unavailable — try again shortly
         </p>
       ) : (
@@ -141,13 +141,13 @@ function BalanceCard({
           </p>
           <div className="mt-4 flex gap-6 border-t pt-4" style={{ borderColor: "var(--neu-shadow-dark)" }}>
             <div>
-              <p className="text-xs text-[var(--neu-text-muted)]">Total earned</p>
+              <p className="text-xs text-muted">Total earned</p>
               <p className="text-base font-bold tabular-nums text-primary">
                 +{totalEarned.toLocaleString()}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[var(--neu-text-muted)]">Total spent</p>
+              <p className="text-xs text-muted">Total spent</p>
               <p className="text-base font-bold tabular-nums text-brand-red">
                 -{totalSpent.toLocaleString()}
               </p>
@@ -239,7 +239,7 @@ export default function WalletPage() {
         {tab === "overview" && (
           <>
             <div className="mod-card rounded-2xl p-4">
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-navy">
                 <span className="material-symbols-outlined text-[18px] text-primary">bolt</span>
                 Quick actions
               </h2>
@@ -260,8 +260,8 @@ export default function WalletPage() {
                   <span className="material-symbols-outlined text-[22px] text-brand-blue" style={{ fontVariationSettings: "'FILL' 1" }}>
                     volunteer_activism
                   </span>
-                  <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Tip a neybor</span>
-                  <span className="text-[10px] text-[var(--neu-text-muted)]">Open their profile</span>
+                  <span className="text-xs font-bold text-navy">Tip a neybor</span>
+                  <span className="text-[10px] text-muted">Open their profile</span>
                 </Link>
                 {ADS_PAUSED ? null : (<>
                 <Link
@@ -271,7 +271,7 @@ export default function WalletPage() {
                   <span className="material-symbols-outlined text-[22px] text-brand-blue" style={{ fontVariationSettings: "'FILL' 1" }}>
                     rocket_launch
                   </span>
-                  <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Boost on feed</span>
+                  <span className="text-xs font-bold text-navy">Boost on feed</span>
                 </Link>
                 <Link
                   href="/jobs"
@@ -280,14 +280,14 @@ export default function WalletPage() {
                   <span className="material-symbols-outlined text-[22px] text-brand-blue" style={{ fontVariationSettings: "'FILL' 1" }}>
                     work
                   </span>
-                  <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Boost a job</span>
+                  <span className="text-xs font-bold text-navy">Boost a job</span>
                 </Link>
                 </>)}
               </div>
             </div>
 
             <div className="mod-card rounded-2xl p-4">
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-navy">
                 <span className="material-symbols-outlined text-[18px] text-brand-blue">tips_and_updates</span>
                 Ways to earn HuudCredit
               </h2>
@@ -308,17 +308,17 @@ export default function WalletPage() {
 
             {CREDIT_SPEND_PAUSED ? (
               <div className="mod-card rounded-2xl p-4">
-                <h2 className="mb-1 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+                <h2 className="mb-1 flex items-center gap-2 text-sm font-bold text-navy">
                   <span aria-hidden>🪙</span>
                   Keep earning
                 </h2>
-                <p className="text-sm" style={{ color: "var(--neu-text-muted)" }}>
+                <p className="text-sm text-muted">
                   HuudCredit is for earning for now. Your balance is safe, and ways to use it will come later.
                 </p>
               </div>
             ) : (
             <div className="mod-card rounded-2xl p-4">
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-navy">
                 <span aria-hidden>🪙</span>
                 Ways to spend HuudCredit
               </h2>
@@ -354,7 +354,7 @@ export default function WalletPage() {
         {tab === "transactions" && (
           <div className="mod-card rounded-2xl p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+              <h2 className="text-sm font-bold text-navy">
                 Transaction history
               </h2>
               <div className="flex gap-1">
@@ -384,10 +384,10 @@ export default function WalletPage() {
               </div>
             ) : txQuery.isError || displayedTxs.length === 0 ? (
               <div className="mod-inset rounded-xl p-8 text-center">
-                <span className="material-symbols-outlined mb-2 block text-[36px] text-[var(--neu-text-muted)]">
+                <span className="material-symbols-outlined mb-2 block text-[36px] text-muted">
                   receipt_long
                 </span>
-                <p className="text-sm text-[var(--neu-text-muted)]">
+                <p className="text-sm text-muted">
                   {txQuery.isError
                     ? "Transaction history unavailable"
                     : "No transactions yet. Start earning HuudCredit!"}
@@ -413,11 +413,11 @@ export default function WalletPage() {
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium" style={{ color: "var(--neu-text)" }}>
+                        <p className="truncate text-sm font-medium text-navy">
                           {String(tx.description ?? tx.type ?? "Transaction")}
                         </p>
                         {tx.createdAt ? (
-                          <p className="text-xs text-[var(--neu-text-muted)]">
+                          <p className="text-xs text-muted">
                             {formatDate(String(tx.createdAt))}
                           </p>
                         ) : null}
@@ -442,7 +442,7 @@ export default function WalletPage() {
                 >
                   Previous
                 </button>
-                <span className="text-xs text-[var(--neu-text-muted)]">
+                <span className="text-xs text-muted">
                   {page} / {totalPages}
                 </span>
                 <button
@@ -462,37 +462,37 @@ export default function WalletPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="mod-card rounded-xl p-4">
-                <p className="text-xs text-[var(--neu-text-muted)]">Total coins spent</p>
+                <p className="text-xs text-muted">Total coins spent</p>
                 <p className="mt-1 text-2xl font-extrabold tabular-nums text-brand-red">
                   {totalSpent.toLocaleString()} HC
                 </p>
-                <p className="mt-1 text-[10px] text-[var(--neu-text-muted)]">From your wallet ledger</p>
+                <p className="mt-1 text-[10px] text-muted">From your wallet ledger</p>
               </div>
               <div className="mod-card rounded-xl p-4">
-                <p className="text-xs text-[var(--neu-text-muted)]">{ADS_PAUSED ? "Payment records" : <>Boost &amp; payment records</>}</p>
-                <p className="mt-1 text-2xl font-extrabold tabular-nums" style={{ color: "var(--neu-text)" }}>
+                <p className="text-xs text-muted">{ADS_PAUSED ? "Payment records" : <>Boost &amp; payment records</>}</p>
+                <p className="mt-1 text-2xl font-extrabold tabular-nums text-navy">
                   {stats?.totalTransactions ?? allPayments.length}
                 </p>
-                <p className="mt-1 text-[10px] text-[var(--neu-text-muted)]">Payment API only</p>
+                <p className="mt-1 text-[10px] text-muted">Payment API only</p>
               </div>
             </div>
 
             {stats?.byType && Object.keys(stats.byType).length > 0 && (
               <div className="mod-card rounded-2xl p-4">
-                <h2 className="mb-3 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+                <h2 className="mb-3 text-sm font-bold text-navy">
                   Spend breakdown
                 </h2>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {Object.entries(stats.byType).map(([type, data]) => (
                     <div key={type} className="mod-inset rounded-xl p-3 text-center">
                       <span className="text-xl">{PAYMENT_TYPE_ICONS[type] ?? "🪙"}</span>
-                      <p className="mt-1 text-[11px] text-[var(--neu-text-muted)]">
+                      <p className="mt-1 text-[11px] text-muted">
                         {PAYMENT_TYPE_LABELS[type] ?? type}
                       </p>
                       <p className="text-sm font-bold text-brand-red">
                         -{data.coins.toLocaleString()} HC
                       </p>
-                      <p className="text-[10px] text-[var(--neu-text-muted)]">{data.count}×</p>
+                      <p className="text-[10px] text-muted">{data.count}×</p>
                     </div>
                   ))}
                 </div>
@@ -500,7 +500,7 @@ export default function WalletPage() {
             )}
 
             <div className="mod-card rounded-2xl p-4">
-              <h2 className="mb-3 text-sm font-bold" style={{ color: "var(--neu-text)" }}>
+              <h2 className="mb-3 text-sm font-bold text-navy">
                 {ADS_PAUSED ? "Payment history" : <>Boost &amp; payment history</>}
               </h2>
 
@@ -517,9 +517,9 @@ export default function WalletPage() {
                   <span className="mb-2 block text-3xl" aria-hidden>
                     🚀
                   </span>
-                  <p className="text-sm text-[var(--neu-text-muted)]">{ADS_PAUSED ? "No payments yet." : "No boosts or payments yet."}</p>
+                  <p className="text-sm text-muted">{ADS_PAUSED ? "No payments yet." : "No boosts or payments yet."}</p>
                   {ADS_PAUSED ? null : (
-                    <p className="mt-1 text-xs text-[var(--neu-text-muted)]">
+                    <p className="mt-1 text-xs text-muted">
                       Spend HuudCredit to boost jobs, services, or events.
                     </p>
                   )}
@@ -539,13 +539,13 @@ export default function WalletPage() {
                         {PAYMENT_TYPE_ICONS[p.type] ?? "🪙"}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+                        <p className="truncate text-sm font-semibold text-navy">
                           {PAYMENT_TYPE_LABELS[p.type] ?? p.type}
                         </p>
                         {p.description ? (
-                          <p className="truncate text-xs text-[var(--neu-text-muted)]">{p.description}</p>
+                          <p className="truncate text-xs text-muted">{p.description}</p>
                         ) : null}
-                        <p className="text-xs text-[var(--neu-text-muted)]">
+                        <p className="text-xs text-muted">
                           {new Date(p.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </p>
                       </div>
@@ -555,7 +555,7 @@ export default function WalletPage() {
                         </span>
                         {p.status === "completed" ? (
                           <span className="flex items-center gap-0.5 text-[10px] font-bold text-primary">
-                            <span className="material-symbols-outlined text-[12px]">verified</span>
+                            <span className="material-symbols-outlined text-[12px]">task_alt</span>
                             Confirmed
                           </span>
                         ) : (

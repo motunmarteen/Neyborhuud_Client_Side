@@ -14,15 +14,14 @@ export function TripsEscalationBanner({ alert, onDismiss, onCheckIn }: TripsEsca
           <p className="text-sm font-bold text-amber-700 ">
             Missed check-in — level {alert.level}
           </p>
-          <p className="mt-0.5 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-0.5 text-xs text-muted">
             {alert.message}
           </p>
         </div>
         <button
           type="button"
           onClick={onDismiss}
-          className="text-lg leading-none"
-          style={{ color: 'var(--neu-text-muted)' }}
+          className="text-lg leading-none text-muted"
           aria-label="Dismiss"
         >
           ×

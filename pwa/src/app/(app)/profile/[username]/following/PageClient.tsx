@@ -116,7 +116,7 @@ export default function FollowingPage() {
           />
         )
       ) : (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-line">
           {following.map((user) => (
             <UserListItem key={user._id} user={user} />
           ))}

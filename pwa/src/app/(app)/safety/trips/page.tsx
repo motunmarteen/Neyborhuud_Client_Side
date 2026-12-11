@@ -125,7 +125,7 @@ function SafeTripsInner() {
           {tab === 'trip' && (
             <>
               {state.loading && !state.trip ? (
-                <div className="mod-card rounded-2xl p-6 text-center text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+                <div className="mod-card rounded-2xl p-6 text-center text-sm text-muted">
                   Loading trip…
                 </div>
               ) : null}
@@ -158,10 +158,10 @@ function SafeTripsInner() {
                 </>
               ) : !state.loading ? (
                 <div className="mod-card rounded-2xl p-4 text-center">
-                  <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+                  <p className="text-sm font-bold text-navy">
                     No active trip
                   </p>
-                  <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                  <p className="mt-1 text-xs text-muted">
                     Start a safe trip to share live progress with your guardians.
                   </p>
                   <button
@@ -179,7 +179,7 @@ function SafeTripsInner() {
           {tab === 'start' && (
             <>
               {hasActiveTrip ? (
-                <div className="mod-card rounded-2xl p-4 text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+                <div className="mod-card rounded-2xl p-4 text-sm text-muted">
                   You already have a trip in progress. Use the <strong>Trip</strong> tab to check in or mark arrived.
                 </div>
               ) : (

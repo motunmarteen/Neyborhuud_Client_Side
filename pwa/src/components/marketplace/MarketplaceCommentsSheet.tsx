@@ -38,7 +38,7 @@ export function MarketplaceCommentsSheet({
     <div className="fixed inset-0 z-[75] flex items-end justify-center">
       <button
         type="button"
-        className={`doodle-modal-backdrop absolute inset-0 transition-opacity duration-200 ${
+        className={`absolute inset-0 bg-[rgba(29,36,51,0.38)] transition-opacity duration-200 ${
           visible ? "opacity-100" : "opacity-0"
         }`}
         onClick={onClose}
@@ -46,35 +46,28 @@ export function MarketplaceCommentsSheet({
       />
 
       <section
-        className="doodle-modal-panel relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-t-[32px] border border-[var(--neu-shadow-dark)] shadow-[0_-12px_40px_var(--neu-shadow-dark)] md:max-w-[560px] md:shadow-[0_20px_50px_var(--neu-shadow-dark)]"
+        className="relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white text-navy shadow-[0_-12px_40px_rgba(29,36,51,0.18)] md:max-w-[560px]"
         style={getPanelStyle(visible, 520)}
         role="dialog"
         aria-modal="true"
         aria-label="Product comments"
       >
-        <div className="doodle-modal-panel-wash z-0" aria-hidden />
-        <div className="doodle-modal-ambient z-0 motion-safe:animate-soft-float" aria-hidden>
-          <div className="doodle-modal-ambient-float" />
-        </div>
 
         <div className="relative z-[1] flex min-h-0 flex-1 flex-col">
           <BottomSheetDragHandle handleProps={handleProps} className="pt-2.5 pb-1" />
 
-          <div className="flex items-center justify-between border-b border-black/5 px-3 py-2.5 ">
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#050505] ">Comments</h2>
-            <div className="flex items-center gap-3">
-              <span className="text-[12px] font-bold tabular-nums text-[#5B6478] ">{commentsCount}</span>
-              <button
-                type="button"
-                onClick={onClose}
-                className="btn-ghost grid h-8 w-8 place-items-center rounded-full transition-colors"
-                aria-label="Close"
-              >
-                <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--neu-text-secondary)" }}>
-                  close
-                </span>
-              </button>
-            </div>
+          <div className="flex items-center justify-between border-b border-line px-4 pb-2.5 pt-1">
+            <h2 className="font-heading text-[17px] font-extrabold text-navy">
+              Comments{commentsCount ? <span className="ml-1 text-[15px] font-bold text-muted">({commentsCount})</span> : null}
+            </h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid h-9 w-9 place-items-center rounded-full bg-background text-navy transition-colors hover:bg-line"
+              aria-label="Close comments"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden>close</span>
+            </button>
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2">

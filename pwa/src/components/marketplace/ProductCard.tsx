@@ -112,7 +112,7 @@ export function ProductCard({
       router.push("/login");
       return;
     }
-    toggleLike.mutate();
+    toggleLike.mutate(!isLiked);
   };
 
   const meta = [conditionBadge || categoryLabel || null, distanceLabel ? `${distanceLabel} away` : null, product.createdAt ? formatTimeAgo(product.createdAt) : null]

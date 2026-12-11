@@ -50,10 +50,10 @@ export default function SentinelAiPage() {
         <p className="text-[13px] font-bold text-brand-blue">
           Sentinel
         </p>
-        <h2 className="mt-2 text-lg font-extrabold" style={{ color: 'var(--neu-text)' }}>
+        <h2 className="mt-2 text-lg font-extrabold text-navy">
           Warnings before trouble reaches you
         </h2>
-        <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           Sentinel does not replace your guardians or the police. It helps you see danger early and
           points you to the right tool: SOS, a safe trip or an emergency report.
         </p>
@@ -105,10 +105,10 @@ export default function SentinelAiPage() {
                 <span className="material-symbols-outlined text-[20px]">{row.icon}</span>
               </div>
               <div>
-                <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+                <p className="text-sm font-bold text-navy">
                   {row.title}
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
                   {row.body}
                 </p>
               </div>

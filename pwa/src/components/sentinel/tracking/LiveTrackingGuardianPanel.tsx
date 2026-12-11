@@ -53,7 +53,7 @@ function ActiveSessionsList() {
   if (sessions === null) {
     return (
       <div className="mod-card rounded-2xl p-4 text-center">
-        <p className="text-xs" style={{ color: 'var(--neu-text-muted)' }}>Checking for active sessions…</p>
+        <p className="text-xs text-muted">Checking for active sessions…</p>
       </div>
     );
   }
@@ -76,7 +76,7 @@ function ActiveSessionsList() {
               <span className="material-symbols-outlined text-[22px]">my_location</span>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-sm font-bold text-navy">
                 {name} — {emergencyTypeLabel(s.emergencyType)}
               </p>
               <p className="mt-0.5 text-xs capitalize" style={{ color: live ? '#E5484D' : 'var(--neu-text-muted)' }}>
@@ -110,10 +110,10 @@ export function LiveTrackingGuardianPanel() {
               <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+              <p className="text-sm font-bold text-navy">
                 {item.title}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
                 {item.body}
               </p>
             </div>

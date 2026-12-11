@@ -50,7 +50,7 @@ export function CommunityChatBanner({ conversationId }: CommunityChatBannerProps
           <div className="truncate">
             <p className="truncate text-xs font-bold text-navy  flex items-center gap-1.5">
               <span>{hub.name}</span>
-              <span className="font-normal text-slate-500  text-[11px]">
+              <span className="font-normal text-muted  text-[11px]">
                 · {hub.membersCount.toLocaleString()} members
               </span>
             </p>

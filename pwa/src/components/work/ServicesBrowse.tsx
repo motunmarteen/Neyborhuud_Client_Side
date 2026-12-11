@@ -140,7 +140,7 @@ export function ServicesBrowse({ category = "All", minRating }: ServicesBrowsePr
       {hasNextPage ? (
         <div ref={loadMoreRef} className="flex justify-center py-4">
           {isFetchingNextPage ? (
-            <span className="text-sm text-[var(--neu-text-muted)]">Loading…</span>
+            <span className="text-sm text-muted">Loading…</span>
           ) : null}
         </div>
       ) : null}

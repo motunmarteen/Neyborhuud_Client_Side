@@ -90,7 +90,7 @@ export function FeedBcActionRibbon() {
         {/* Left Card: Sentinel Safety Radar */}
         <Link
           href="/safety"
-          className="group relative overflow-hidden rounded-2xl bg-white border border-black/[0.08] p-3.5 sm:p-4 transition-all hover:border-[#0E8A3E]/40 hover:shadow-md active:scale-[0.98] flex flex-col justify-between min-h-[140px] shadow-xs"
+          className="group relative overflow-hidden rounded-2xl bg-white border border-line p-3.5 sm:p-4 transition-all hover:border-[#0E8A3E]/40 hover:shadow-md active:scale-[0.98] flex flex-col justify-between min-h-[140px] shadow-xs"
         >
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-black tracking-wide">
@@ -104,7 +104,7 @@ export function FeedBcActionRibbon() {
           </div>
 
           <div className="mt-2">
-            <h4 className="text-sm sm:text-base font-black text-[#1D2433] group-hover:text-[#0E8A3E] transition-colors flex items-center gap-1.5">
+            <h4 className="text-sm sm:text-base font-black text-navy group-hover:text-[#0E8A3E] transition-colors flex items-center gap-1.5">
               <span>Sentinel Radar</span>
               <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
             </h4>
@@ -125,7 +125,7 @@ export function FeedBcActionRibbon() {
         {/* Right Card: Zero-Escrow Marketplace */}
         <Link
           href="/marketplace"
-          className="group relative overflow-hidden rounded-2xl bg-white border border-black/[0.08] p-3.5 sm:p-4 transition-all hover:border-amber-500/50 hover:shadow-md active:scale-[0.98] flex flex-col justify-between min-h-[140px] shadow-xs"
+          className="group relative overflow-hidden rounded-2xl bg-white border border-line p-3.5 sm:p-4 transition-all hover:border-amber-500/50 hover:shadow-md active:scale-[0.98] flex flex-col justify-between min-h-[140px] shadow-xs"
         >
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-black tracking-wide">
@@ -139,7 +139,7 @@ export function FeedBcActionRibbon() {
           </div>
 
           <div className="mt-2">
-            <h4 className="text-sm sm:text-base font-black text-[#1D2433] group-hover:text-amber-700 transition-colors flex items-center gap-1.5">
+            <h4 className="text-sm sm:text-base font-black text-navy group-hover:text-amber-700 transition-colors flex items-center gap-1.5">
               <span>Huud Market</span>
               <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
             </h4>
@@ -163,12 +163,12 @@ export function FeedBcActionRibbon() {
             <Link
               key={cat.label}
               href={cat.href}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-black/[0.08] hover:border-[#0E8A3E] transition-all shrink-0 active:scale-95 group shadow-xs"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-line hover:border-[#0E8A3E] transition-all shrink-0 active:scale-95 group shadow-xs"
             >
               <div className={`p-1.5 rounded-lg ${cat.bg} ${cat.color} group-hover:scale-110 transition-transform`}>
                 <Icon size={14} strokeWidth={2.5} />
               </div>
-              <span className="text-xs font-bold text-[#1D2433] group-hover:text-[#0E8A3E] transition-colors whitespace-nowrap">
+              <span className="text-xs font-bold text-navy group-hover:text-[#0E8A3E] transition-colors whitespace-nowrap">
                 {cat.label}
               </span>
             </Link>
@@ -179,7 +179,7 @@ export function FeedBcActionRibbon() {
       {/* 3. LIVE NEIGHBORHOOD ACTIVITY — the rows below are written into the app (not real people
           or real activity), so they only show in demo mode. Real activity: tracker Phase 3. */}
       {DEMO_MODE ? (
-      <div className="rounded-2xl bg-white border border-black/[0.08] p-3.5 shadow-xs">
+      <div className="rounded-2xl bg-white border border-line p-3.5 shadow-xs">
         <div className="flex items-center justify-between pb-2 border-b border-black/[0.05]">
           <div className="flex items-center gap-1.5 text-[13px] font-extrabold text-[#9AA3B1]">
             <span className="w-2 h-2 rounded-full bg-[#00B82E] animate-pulse" />
@@ -187,7 +187,7 @@ export function FeedBcActionRibbon() {
           </div>
 
           {/* Segmented Filter Pills */}
-          <div className="flex items-center rounded-xl bg-black/[0.04] p-0.5 text-[10px] font-bold">
+          <div className="flex items-center rounded-xl bg-background p-0.5 text-[10px] font-bold">
             {(['all', 'safety', 'trade'] as const).map((filter) => (
               <button
                 key={filter}
@@ -196,7 +196,7 @@ export function FeedBcActionRibbon() {
                 className={`px-2.5 py-1 rounded-lg capitalize transition-all ${
                   pulseFilter === filter
                     ? 'bg-emerald-50 text-[#0E8A3E] font-bold shadow-xs'
-                    : 'text-[#5B6478] hover:text-[#1D2433]'
+                    : 'text-muted hover:text-[#1D2433]'
                 }`}
               >
                 {filter}
@@ -211,8 +211,8 @@ export function FeedBcActionRibbon() {
             <div key={pulse.id} className="flex items-center justify-between py-2 text-xs">
               <div className="flex items-center gap-2 min-w-0">
                 <CheckCircle2 size={13} className="text-[#0E8A3E] shrink-0" />
-                <span className="font-black text-[#1D2433] truncate">{pulse.user}</span>
-                <span className="text-[#5B6478] truncate text-[11px] font-medium">{pulse.action}</span>
+                <span className="font-black text-navy truncate">{pulse.user}</span>
+                <span className="text-muted truncate text-[11px] font-medium">{pulse.action}</span>
                 <span className="font-bold text-[#0E8A3E] truncate text-[11px] hidden sm:inline">{pulse.target}</span>
               </div>
               <span className="text-[10px] font-medium text-[#9AA3B1] shrink-0 ml-2">

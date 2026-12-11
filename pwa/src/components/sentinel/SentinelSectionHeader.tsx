@@ -10,11 +10,11 @@ export function SentinelSectionHeader({ title, subtitle, action }: SentinelSecti
   return (
     <div className="flex items-end justify-between gap-3">
       <div className="min-w-0">
-        <h2 className="text-base font-bold" style={{ color: 'var(--neu-text)' }}>
+        <h2 className="text-base font-bold text-navy">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-0.5 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-0.5 text-xs text-muted">
             {subtitle}
           </p>
         ) : null}

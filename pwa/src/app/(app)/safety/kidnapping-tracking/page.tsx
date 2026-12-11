@@ -146,7 +146,7 @@ function LiveTrackingInner() {
         ) : null}
 
         {pageLoading ? (
-          <div className="mod-card rounded-2xl py-12 text-center text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <div className="mod-card rounded-2xl py-12 text-center text-sm text-muted">
             Loading session…
           </div>
         ) : (
@@ -165,10 +165,10 @@ function LiveTrackingInner() {
                   </>
                 ) : (
                   <div className="mod-card rounded-2xl p-4 text-center">
-                    <p className="text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+                    <p className="text-sm font-bold text-navy">
                       No active tracking session
                     </p>
-                    <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="mt-1 text-xs text-muted">
                       Start live tracking when you need guardians to follow your path in real time.
                     </p>
                     <Link href="/sos" className="mt-3 inline-flex rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white no-underline">
@@ -184,7 +184,7 @@ function LiveTrackingInner() {
                 {live ? (
                   <div className="mod-card rounded-2xl border border-primary/25 bg-primary/5 p-4 text-sm">
                     <p className="font-bold text-primary">Session already running</p>
-                    <p className="mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+                    <p className="mt-1 text-muted">
                       You cannot start a second session. Open the <strong>Live</strong> tab to see pings, use{' '}
                       <strong>Trail</strong> for your path, or tap <strong>Stop tracking</strong> when you are safe.
                     </p>

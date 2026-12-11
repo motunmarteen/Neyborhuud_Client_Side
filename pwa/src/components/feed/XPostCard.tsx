@@ -31,7 +31,7 @@ import { StickerReplySheet } from '@/components/feed/StickerReplySheet';
 
 interface XPostCardProps {
   post: Post;
-  onLike: () => void | Promise<unknown>;
+  onLike: (next: boolean) => void | Promise<unknown>;
   onComment: () => void;
   onShare: () => void;
   onSave: (next: boolean) => void | Promise<unknown>;

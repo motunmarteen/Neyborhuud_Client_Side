@@ -36,7 +36,7 @@ export function TripsPageHero({ trip, tracking, checkInCountdown, autoSosTrigger
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-bold text-primary">Safe trips</p>
-          <h1 className="mt-1 text-lg font-extrabold leading-snug" style={{ color: 'var(--neu-text)' }}>
+          <h1 className="mt-1 text-lg font-extrabold leading-snug text-navy">
             {autoSosTriggered
               ? 'SOS linked to this trip'
               : live
@@ -45,7 +45,7 @@ export function TripsPageHero({ trip, tracking, checkInCountdown, autoSosTrigger
                   : 'Trip in progress'
                 : 'Plan a journey with guardians'}
           </h1>
-          <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
             {autoSosTriggered
               ? 'Silent SOS may have fired from missed check-ins. Check in if you are safe or open SOS status.'
               : live && trip
@@ -61,7 +61,7 @@ export function TripsPageHero({ trip, tracking, checkInCountdown, autoSosTrigger
             {trip.status}
           </span>
           {trip.expectedArrival ? (
-            <span className="mod-chip rounded-full px-3 py-1.5 text-xs font-medium" style={{ color: 'var(--neu-text-muted)' }}>
+            <span className="mod-chip rounded-full px-3 py-1.5 text-xs font-medium text-muted">
               ETA {fmtTripDate(trip.expectedArrival)}
             </span>
           ) : null}

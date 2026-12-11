@@ -51,27 +51,27 @@ export function ProfileRecognition({
             </span>
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <p className="text-[13px] font-bold text-gray-500">Avatar</p>
+            <p className="text-[13px] font-bold text-muted">Avatar</p>
             {isOwnProfile ? (
               <>
-                <p className="text-sm font-bold text-gray-800">{avatarPortrait ? 'Your 3D avatar' : 'Make your 3D avatar'}</p>
-                <Link href="/avatar" className="inline-flex min-h-9 w-fit items-center rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm">
+                <p className="text-sm font-bold text-navy">{avatarPortrait ? 'Your 3D avatar' : 'Make your 3D avatar'}</p>
+                <Link href="/avatar" className="inline-flex min-h-9 w-fit items-center rounded-full bg-white px-4 text-xs font-bold text-navy shadow-sm">
                   {avatarPortrait ? 'Change my look' : 'Start, from a selfie'}
                 </Link>
               </>
             ) : (
-              <p className="text-sm font-bold text-gray-800">{firstName}&apos;s avatar</p>
+              <p className="text-sm font-bold text-navy">{firstName}&apos;s avatar</p>
             )}
           </div>
         </div>
       ) : null}
       {earned.length || legacy.length ? (
         <div className="flex flex-col gap-2 rounded-2xl bg-[#F4F5F6] p-4">
-          <p className="text-[13px] font-bold text-gray-500">Badges</p>
+          <p className="text-[13px] font-bold text-muted">Badges</p>
           {earned.length ? (
             <ul className="flex flex-wrap gap-2">
               {earned.map((b) => (
-                <li key={b.id} title={b.description} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-gray-800 shadow-sm">
+                <li key={b.id} title={b.description} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-navy shadow-sm">
                   <span aria-hidden>{b.emoji}</span>
                   {b.name}
                 </li>
@@ -80,10 +80,10 @@ export function ProfileRecognition({
           ) : null}
           {legacy.length ? (
             <details>
-              <summary className="cursor-pointer text-xs font-bold text-gray-500">Legacy badges ({legacy.length})</summary>
+              <summary className="cursor-pointer text-xs font-bold text-muted">Legacy badges ({legacy.length})</summary>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {legacy.map((b) => (
-                  <li key={b.id} title={b.description} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white/60 px-3 py-1.5 text-xs font-semibold text-gray-600">
+                  <li key={b.id} title={b.description} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/60 px-3 py-1.5 text-xs font-semibold text-muted">
                     <span aria-hidden>{b.emoji}</span>
                     {b.name}
                   </li>
@@ -96,12 +96,12 @@ export function ProfileRecognition({
 
       <div className="flex flex-col gap-2 rounded-2xl bg-[#F4F5F6] p-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[13px] font-bold text-gray-500">Shout-outs</p>
+          <p className="text-[13px] font-bold text-muted">Shout-outs</p>
           {!isOwnProfile && canAct && !CREDIT_SPEND_PAUSED ? (
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-gray-800 shadow-sm hover:bg-gray-50"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-navy shadow-sm hover:bg-background"
             >
               <span aria-hidden>📣</span> Give {firstName} a shout-out
             </button>
@@ -111,13 +111,13 @@ export function ProfileRecognition({
           <ul className="flex flex-col gap-2">
             {shoutouts.map((s) => (
               <li key={s.id} className="flex flex-col gap-1 rounded-xl bg-white p-3 shadow-sm">
-                <p className="text-sm text-gray-800">“{s.message}”</p>
+                <p className="text-sm text-navy">“{s.message}”</p>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-gray-500">
+                  <p className="text-xs font-semibold text-muted">
                     {s.from?.name ?? 'A neybor'} · {new Date(s.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}
                   </p>
                   {isOwnProfile ? (
-                    <button type="button" onClick={() => hide.mutate(s.id)} className="text-xs font-bold text-gray-500 underline">
+                    <button type="button" onClick={() => hide.mutate(s.id)} className="text-xs font-bold text-muted underline">
                       Hide
                     </button>
                   ) : null}
@@ -126,7 +126,7 @@ export function ProfileRecognition({
             ))}
           </ul>
         ) : (
-          <p className="text-xs font-semibold text-gray-500">
+          <p className="text-xs font-semibold text-muted">
             {isOwnProfile ? 'When a neybor thanks you publicly, it shows here.' : `No shout-outs for ${firstName} yet.`}
           </p>
         )}

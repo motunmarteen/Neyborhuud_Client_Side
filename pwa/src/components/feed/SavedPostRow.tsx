@@ -75,7 +75,7 @@ export function SavedPostRow({ post, onUnsave, isRemoving }: SavedPostRowProps) 
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="truncate text-xs font-black text-[#1D2433]">
+            <span className="truncate text-xs font-black text-navy">
               {authorName(post)}
             </span>
             <span className="shrink-0 rounded-md px-1.5 py-0.5 text-[13px] font-bold bg-emerald-50 text-[#0E8A3E] border border-emerald-200/50">
@@ -86,7 +86,7 @@ export function SavedPostRow({ post, onUnsave, isRemoving }: SavedPostRowProps) 
             ) : null}
           </div>
           {username ? (
-            <p className="truncate text-[11px] font-semibold text-[#5B6478]">@{username}</p>
+            <p className="truncate text-[11px] font-semibold text-muted">@{username}</p>
           ) : null}
           <p className="mt-1 line-clamp-2 text-xs font-medium leading-relaxed text-[#1F2937]">
             {postPreview(post)}

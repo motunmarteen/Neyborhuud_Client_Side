@@ -52,7 +52,7 @@ export function PostCardActionsSheet({
     >
       <div className="post-card-actions-sheet__header">
         <div className="post-card-actions-sheet__author">
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-glass-border bg-black/[0.04] ">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-glass-border bg-background ">
             {authorAvatar ? (
               <Image src={authorAvatar} alt="" fill sizes="36px" className="object-cover" unoptimized />
             ) : (

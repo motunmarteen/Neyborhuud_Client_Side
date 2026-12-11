@@ -57,15 +57,15 @@ export function SharePickerSheet({
       handleClassName="pt-2 pb-0"
     >
       <div className="mb-3 flex shrink-0 items-center justify-between">
-        <p className="font-semibold text-[var(--neu-text-muted)]">{title}</p>
-        <button type="button" onClick={onClose} className="text-[var(--neu-text-muted)] text-xl leading-none">×</button>
+        <p className="font-semibold text-muted">{title}</p>
+        <button type="button" onClick={onClose} className="text-muted text-xl leading-none">×</button>
       </div>
       {children}
       <div className="min-h-0 flex-1 overflow-y-auto">
         {loading ? (
-          <p className="py-8 text-center text-sm text-[var(--neu-text-muted)]">Loading…</p>
+          <p className="py-8 text-center text-sm text-muted">Loading…</p>
         ) : items.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--neu-text-muted)]">{emptyLabel}</p>
+          <p className="py-8 text-center text-sm text-muted">{emptyLabel}</p>
         ) : (
           <div className="flex flex-col gap-1.5">
             {/* Index-suffixed key: a caller passing records without an id would
@@ -92,9 +92,9 @@ export function SharePickerSheet({
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-[var(--neu-text-muted)]">{item.title}</p>
+                  <p className="truncate text-sm font-medium text-muted">{item.title}</p>
                   {item.subtitle ? (
-                    <p className="truncate text-xs text-[var(--neu-text-muted)] opacity-70">{item.subtitle}</p>
+                    <p className="truncate text-xs text-muted opacity-70">{item.subtitle}</p>
                   ) : null}
                 </div>
               </button>
@@ -119,7 +119,7 @@ export function SharePickerSearchInput({
   const [local, setLocal] = useState(value);
   return (
     <input
-      className="mb-3 w-full shrink-0 rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-[var(--neu-text-muted)] focus:outline-none mod-inset"
+      className="mb-3 w-full shrink-0 rounded-xl bg-background px-3 py-2 text-sm text-navy placeholder:text-muted focus:outline-none mod-inset"
       placeholder={placeholder}
       value={local}
       onChange={(e) => {

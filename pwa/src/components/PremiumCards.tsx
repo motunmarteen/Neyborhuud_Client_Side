@@ -28,7 +28,7 @@ const TIERS = [
     name: "Silver",
     coinsRequired: 500,
     borderColor: "border-slate-400",
-    badgeClass: "bg-slate-700/40 text-slate-300",
+    badgeClass: "bg-slate-700/40 text-muted",
     progressColor: "bg-slate-400",
     popular: true,
     icon: "🥈",
@@ -115,7 +115,7 @@ export function PremiumCards({ currentTier }: Props) {
         <span className="text-3xl mt-0.5">🪙</span>
         <div>
           <h3 className="font-bold text-status-warning text-base">Tiers are earned, not bought</h3>
-          <p className="text-[var(--neu-text-muted)] text-sm mt-1 leading-relaxed">
+          <p className="text-muted text-sm mt-1 leading-relaxed">
             NeyborHuud is free for everyone. Your tier badge is automatically upgraded as you
             accumulate HuudCredit through platform activity — no payment, no subscription.
             Stay active, help your neybors, and watch your tier grow.
@@ -124,14 +124,14 @@ export function PremiumCards({ currentTier }: Props) {
       </div>
 
       {/* ── Current balance + progress bar ────────────────────────────── */}
-      <div className="rounded-2xl border border-black/[0.08] bg-brand-black px-6 py-5 space-y-4">
+      <div className="rounded-2xl border border-line bg-brand-black px-6 py-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-[var(--neu-text-muted)]">Your HuudCredit balance</p>
+            <p className="text-sm text-muted">Your HuudCredit balance</p>
             <p className="text-3xl font-bold text-primary">🪙 {balance.toLocaleString()}</p>
           </div>
           <div className="text-right">
-            <p className="text-sm text-[var(--neu-text-muted)]">Current tier</p>
+            <p className="text-sm text-muted">Current tier</p>
             <p className="text-xl font-bold text-white">
               {activeTierDef.icon} {activeTierDef.name}
             </p>
@@ -141,7 +141,7 @@ export function PremiumCards({ currentTier }: Props) {
         {/* Progress to next tier */}
         {nextTierDef && (
           <div>
-            <div className="flex justify-between text-xs text-[var(--neu-text-muted)] mb-1.5">
+            <div className="flex justify-between text-xs text-muted mb-1.5">
               <span>{activeTierDef.name}</span>
               <span>
                 {nextTierDef.coinsRequired - balance} coins to {nextTierDef.name}
@@ -161,7 +161,7 @@ export function PremiumCards({ currentTier }: Props) {
                 }}
               />
             </div>
-            <p className="text-xs text-[var(--neu-text-muted)] mt-1.5">
+            <p className="text-xs text-muted mt-1.5">
               {nextTierDef.howToEarn}
             </p>
           </div>
@@ -188,7 +188,7 @@ export function PremiumCards({ currentTier }: Props) {
                   ? `${tier.borderColor} ring-2 ring-offset-2 ring-offset-[#0f0f1e] ring-${tier.borderColor.replace("border-", "")}`
                   : isUnlocked
                     ? tier.borderColor
-                    : "border-black/[0.08] opacity-60"
+                    : "border-line opacity-60"
               }`}
             >
               {tier.popular && isNext && (
@@ -208,7 +208,7 @@ export function PremiumCards({ currentTier }: Props) {
                   </span>
                 )}
                 {isUnlocked && !isCurrent && (
-                  <span className="text-xs font-bold text-[var(--neu-text-muted)] bg-brand-black/40 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-bold text-muted bg-brand-black/40 px-2 py-0.5 rounded-full">
                     Earned
                   </span>
                 )}
@@ -221,7 +221,7 @@ export function PremiumCards({ currentTier }: Props) {
                 ) : (
                   <span className="text-lg font-bold text-white">
                     🪙 {tier.coinsRequired.toLocaleString()}
-                    <span className="text-sm font-normal text-[var(--neu-text-muted)]"> coins</span>
+                    <span className="text-sm font-normal text-muted"> coins</span>
                   </span>
                 )}
               </div>
@@ -229,7 +229,7 @@ export function PremiumCards({ currentTier }: Props) {
               {/* Features list */}
               <ul className="space-y-1.5 flex-1 mb-4">
                 {tier.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[var(--neu-text-muted)]">
+                  <li key={f} className="flex items-start gap-2 text-sm text-muted">
                     <span className="material-symbols-outlined text-primary text-base mt-0.5">
                       check_circle
                     </span>
@@ -243,8 +243,8 @@ export function PremiumCards({ currentTier }: Props) {
                 isCurrent
                   ? "bg-primary/10 text-primary"
                   : isUnlocked
-                    ? "bg-brand-black/40 text-[var(--neu-text-muted)]"
-                    : "bg-brand-black text-[var(--neu-text-muted)]"
+                    ? "bg-brand-black/40 text-muted"
+                    : "bg-brand-black text-muted"
               }`}>
                 {isCurrent
                   ? "✓ Your current tier"
@@ -258,7 +258,7 @@ export function PremiumCards({ currentTier }: Props) {
       </div>
 
       {/* ── How to earn more HuudCredit ────────────────────────────────── */}
-      <div className="rounded-2xl border border-black/[0.08] bg-brand-black px-6 py-5">
+      <div className="rounded-2xl border border-line bg-brand-black px-6 py-5">
         <h3 className="font-bold text-white mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-primary">bolt</span>
           How to earn more HuudCredit
@@ -267,15 +267,15 @@ export function PremiumCards({ currentTier }: Props) {
           {EARN_ACTIONS.map((action) => (
             <div
               key={action.label}
-              className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-brand-black border border-black/[0.08] text-center"
+              className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-brand-black border border-line text-center"
             >
               <span className="text-2xl">{action.icon}</span>
-              <span className="text-xs text-[var(--neu-text-muted)] leading-tight">{action.label}</span>
+              <span className="text-xs text-muted leading-tight">{action.label}</span>
               <span className="text-xs font-bold text-primary">{action.coins}</span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-[var(--neu-text-secondary)] mt-4 text-center">
+        <p className="text-xs text-muted mt-4 text-center">
           Coins are awarded daily with caps to keep the economy fair.
           Check in every day for streak bonuses!
         </p>

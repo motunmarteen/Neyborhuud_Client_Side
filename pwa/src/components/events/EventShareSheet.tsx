@@ -36,12 +36,10 @@ function ShareActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="mod-chip flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all disabled:opacity-50 active:shadow-[inset_3px_3px_6px_var(--neu-shadow-dark),inset_-3px_-3px_6px_var(--neu-shadow-light)]"
-      style={{ color: "var(--neu-text)" }}
+      className="mod-chip flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all disabled:opacity-50 active:shadow-[inset_3px_3px_6px_var(--neu-shadow-dark),inset_-3px_-3px_6px_var(--neu-shadow-light)] text-navy"
     >
       <span
-        className="neu-socket flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-        style={{ color: "var(--neu-text-muted)" }}
+        className="neu-socket flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted"
       >
         {icon}
       </span>
@@ -80,8 +78,7 @@ function PlatformChips({
             const url = platforms[key];
             if (url) onOpen(url, payload);
           }}
-          className="mod-chip rounded-full px-3 py-1.5 text-xs font-bold transition-all disabled:opacity-50"
-          style={{ color: "var(--neu-text)" }}
+          className="mod-chip rounded-full px-3 py-1.5 text-xs font-bold transition-all disabled:opacity-50 text-navy"
         >
           {label}
         </button>
@@ -176,16 +173,16 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
       ariaLabel="Share event"
       zIndexClass="z-[60]"
       alignClass="items-end justify-center p-4 sm:items-center"
-      backdropClassName="bg-black/60 backdrop-blur-sm"
-      panelClassName="neu-modal relative mx-auto mb-0 max-h-[85vh] w-full max-w-md overflow-hidden rounded-t-2xl sm:rounded-2xl"
+      backdropClassName="bg-[rgba(29,36,51,0.38)]"
+      panelClassName="bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] relative mx-auto mb-0 max-h-[85vh] w-full max-w-md overflow-hidden rounded-t-2xl sm:rounded-2xl"
       handleClassName="pt-3 pb-0"
     >
-        <div className="flex items-start justify-between gap-3 border-b border-black/[0.08] px-4 pb-3 pt-2 ">
+        <div className="flex items-start justify-between gap-3 border-b border-line px-4 pb-3 pt-2 ">
           <div className="min-w-0 pr-2">
-            <h3 className="text-lg font-bold" style={{ color: "var(--neu-text)" }}>
+            <h3 className="text-lg font-bold text-navy">
               Share event
             </h3>
-            <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="mt-1 text-xs leading-relaxed text-muted">
               Invite neybors via link or apps. Shared links open your public event page in the browser.
             </p>
           </div>
@@ -195,7 +192,7 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl mod-chip transition-all active:shadow-[inset_3px_3px_6px_var(--neu-shadow-dark),inset_-3px_-3px_6px_var(--neu-shadow-light)]"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-xl" style={{ color: "var(--neu-text-muted)" }}>
+            <span className="material-symbols-outlined text-xl text-muted">
               close
             </span>
           </button>
@@ -205,7 +202,7 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
           {loading ? (
           <div className="flex flex-col items-center justify-center gap-3 py-12">
             <span className="material-symbols-outlined animate-spin text-3xl text-primary">progress_activity</span>
-            <p className="text-sm" style={{ color: "var(--neu-text-muted)" }}>
+            <p className="text-sm text-muted">
               Loading share options…
             </p>
           </div>
@@ -225,8 +222,7 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl px-4 py-2 text-sm transition-colors"
-                style={{ color: "var(--neu-text-muted)" }}
+                className="rounded-xl px-4 py-2 text-sm transition-colors text-muted"
               >
                 Close
               </button>
@@ -239,7 +235,7 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
                 Share service is unavailable (404/503). Showing links built from this page until the API is ready.
               </p>
             ) : null}
-            <p className="mb-3 line-clamp-2 text-sm font-semibold" style={{ color: "var(--neu-text)" }}>
+            <p className="mb-3 line-clamp-2 text-sm font-semibold text-navy">
               {share.title}
             </p>
             <div className="space-y-2">

@@ -56,7 +56,7 @@ export function PaymentCountdown({
     <div
       className={`mt-2 flex items-center gap-2 rounded-xl border p-2.5 ${
         expired
-          ? 'border-gray-200 bg-gray-50'
+          ? 'border-line bg-background'
           : urgent
             ? 'border-red-200 bg-red-50'
             : 'border-amber-100 bg-amber-50'
@@ -70,14 +70,14 @@ export function PaymentCountdown({
       <div className="min-w-0">
         <p
           className={`text-[13px] font-bold ${
-            expired ? 'text-gray-500' : urgent ? 'text-red-700' : 'text-amber-700'
+            expired ? 'text-muted' : urgent ? 'text-red-700' : 'text-amber-700'
           }`}
         >
           {expired ? 'Payment window closed' : 'Pay within'}
         </p>
         <p
           className={`text-sm font-extrabold tabular-nums ${
-            expired ? 'text-gray-600' : urgent ? 'text-red-700' : 'text-amber-800'
+            expired ? 'text-muted' : urgent ? 'text-red-700' : 'text-amber-800'
           }`}
         >
           {expired ? 'Expired' : format(left)}

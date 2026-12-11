@@ -11,7 +11,7 @@ function statusChip(status: Trip['status']) {
     planned: 'text-amber-700 bg-status-warning/15',
     active: 'text-primary bg-primary/15',
     completed: 'text-brand-blue bg-brand-blue/15',
-    cancelled: 'text-[var(--neu-text-muted)] bg-brand-surface',
+    cancelled: 'text-muted bg-brand-surface',
     escalated: 'text-amber-700 bg-status-warning/15',
     panic: 'text-brand-red bg-brand-red/15',
   };
@@ -43,17 +43,17 @@ function TripHistoryCard({ trip }: { trip: Trip }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {statusChip(trip.status)}
-            <p className="truncate text-sm font-bold" style={{ color: 'var(--neu-text)' }}>
+            <p className="truncate text-sm font-bold text-navy">
               {trip.originText} → {trip.destinationText}
             </p>
           </div>
-          <p className="mt-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="mt-1 text-xs text-muted">
             {fmtTripDate(trip.createdAt)}
             {(trip.status === 'completed' || trip.status === 'cancelled') &&
               ` · ${tripDuration(trip.createdAt, trip.completedAt ?? trip.cancelledAt)}`}
           </p>
         </div>
-        <span className="material-symbols-outlined text-[18px]" style={{ color: 'var(--neu-text-muted)' }}>
+        <span className="material-symbols-outlined text-[18px] text-muted">
           {expanded ? 'expand_less' : 'expand_more'}
         </span>
       </button>
@@ -61,20 +61,20 @@ function TripHistoryCard({ trip }: { trip: Trip }) {
       {expanded ? (
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="mod-inset rounded-xl p-2">
-            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold text-muted">
               Progress
             </p>
             <p className="mt-0.5 text-sm font-semibold">{trip.progressPercent ?? 0}%</p>
           </div>
           <div className="mod-inset rounded-xl p-2">
-            <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+            <p className="text-[10px] font-bold text-muted">
               Alerts to guardians
             </p>
             <p className="mt-0.5 text-sm font-semibold">{trip.escalationLevel ? `Yes (step ${trip.escalationLevel} of 3)` : 'None'}</p>
           </div>
           {trip.status === 'cancelled' && trip.cancellationReason ? (
             <div className="col-span-2 mod-inset rounded-xl p-2">
-              <p className="text-[10px] font-bold" style={{ color: 'var(--neu-text-muted)' }}>
+              <p className="text-[10px] font-bold text-muted">
                 Cancellation reason
               </p>
               <p className="mt-0.5 text-sm">{trip.cancellationReason}</p>
@@ -163,7 +163,7 @@ export function TripsHistoryPanel({ compact }: { compact?: boolean }) {
           >
             Prev
           </button>
-          <span className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <span className="text-sm text-muted">
             {page} / {totalPages}
           </span>
           <button

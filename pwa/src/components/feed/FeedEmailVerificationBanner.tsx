@@ -61,7 +61,7 @@ export function FeedEmailVerificationBanner() {
               </span>
               <Sparkles size={11} className="text-[#0E8A3E]" />
             </div>
-            <p className="text-xs font-bold text-[#1D2433] truncate">
+            <p className="text-xs font-bold text-navy truncate">
               Confirm your email to unlock posting & perks
             </p>
           </div>
@@ -87,14 +87,14 @@ export function FeedEmailVerificationBanner() {
       </div>
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[rgba(29,36,51,0.38)] animate-in fade-in duration-200">
           <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-black/10 animate-in slide-in-from-bottom duration-250">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-black/5">
               <div className="flex items-center gap-2">
                 <span className="p-1 rounded-lg bg-[#00B82E]/15 text-[#0E8A3E]">
                   <CheckCircle2 size={16} strokeWidth={2.2} />
                 </span>
-                <span className="text-sm font-bold text-[#1D2433]">Verify Your Email</span>
+                <span className="text-sm font-bold text-navy">Verify Your Email</span>
               </div>
               <button
                 type="button"

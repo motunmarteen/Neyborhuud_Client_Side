@@ -7,10 +7,10 @@ const QUEUE_KEY = 'neyborhuud_marketplace_offline_queue';
 const MAX_QUEUE_AGE_MS = 30 * 60 * 1000; // discard queued items older than 30 min
 
 export type MarketplaceOfflineEntry =
-  | { type: 'like'; productId: string; queuedAt: number };
+  | { type: 'like'; productId: string; liked?: boolean; queuedAt: number };
 
 type MarketplaceOfflineInput =
-  | { type: 'like'; productId: string };
+  | { type: 'like'; productId: string; liked?: boolean };
 
 function readQueue(): MarketplaceOfflineEntry[] {
   if (typeof window === 'undefined') return [];
@@ -53,7 +53,7 @@ async function flushQueue(): Promise<void> {
   for (const entry of queue) {
     try {
       if (entry.type === 'like') {
-        await marketplaceService.toggleLike(entry.productId);
+        await marketplaceService.toggleLike(entry.productId, entry.liked);
       }
     } catch (err: any) {
       const status = err?.response?.status ?? 0;
@@ -109,7 +109,8 @@ export function useMarketplaceOfflineQueue() {
   }, []);
 
   const enqueue = useCallback((entry: MarketplaceOfflineInput) => {
-    const queue = readQueue();
+    // Only the last like/unlike for a product matters.
+    const queue = readQueue().filter((e) => !(e.type === entry.type && e.productId === entry.productId));
     queue.push({ ...entry, queuedAt: Date.now() } as MarketplaceOfflineEntry);
     writeQueue(queue);
   }, []);

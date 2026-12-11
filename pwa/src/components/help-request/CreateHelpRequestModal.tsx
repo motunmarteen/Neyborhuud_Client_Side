@@ -115,33 +115,33 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-[rgba(29,36,51,0.38)]"
         onClick={handleClose}
       />
 
       {/* Modal */}
-      <div className="relative w-full sm:max-w-lg mx-auto bg-brand-black rounded-t-2xl sm:rounded-2xl border border-white/10 overflow-hidden max-h-[92dvh] flex flex-col">
+      <div className="relative w-full sm:max-w-lg mx-auto bg-white rounded-t-[28px] sm:rounded-[28px] shadow-[0_-12px_40px_rgba(29,36,51,0.18)] overflow-hidden max-h-[92dvh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 flex-shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line flex-shrink-0">
           <div className="flex items-center gap-2">
             {step === 2 && (
               <button
                 onClick={() => setStep(1)}
-                className="text-white/60 hover:text-white p-1 rounded-lg"
+                className="text-muted hover:text-navy p-1 rounded-lg"
               >
                 ‹
               </button>
             )}
-            <span className="text-white font-semibold text-[15px]">
+            <span className="text-navy font-semibold text-[15px]">
               {step === 1 ? "Request Help" : "Bank Details"}
             </span>
-            <span className="text-white/30 text-xs">
+            <span className="text-muted text-xs">
               Step {step} of 2
             </span>
           </div>
           <button
             onClick={handleClose}
-            className="text-white/60 hover:text-white p-1 rounded-lg"
+            className="text-muted hover:text-navy p-1 rounded-lg"
           >
             <X size={18} />
           </button>
@@ -152,7 +152,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
             <div className="p-4 space-y-4">
               {/* Category */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-2 block">
+                <label className="text-muted text-xs font-medium mb-2 block">
                   Category <span className="text-brand-red">*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -163,16 +163,16 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                       className={`flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl border text-center transition-all ${
                         category === cat.value
                           ? "border-primary/60 bg-primary/10"
-                          : "border-white/10 bg-white/5 hover:border-white/20"
+                          : "border-line bg-background hover:border-primary/40"
                       }`}
                     >
                       <span className="text-xl leading-none">
                         {cat.label.split(" ")[0]}
                       </span>
-                      <span className="text-[11px] text-white/80 font-medium">
+                      <span className="text-[11px] text-navy font-medium">
                         {cat.label.split(" ").slice(1).join(" ")}
                       </span>
-                      <span className="text-[10px] text-white/40">
+                      <span className="text-[10px] text-muted">
                         {cat.desc}
                       </span>
                     </button>
@@ -182,7 +182,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
 
               {/* Description */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
+                <label className="text-muted text-xs font-medium mb-1.5 block">
                   Describe your situation <span className="text-brand-red">*</span>
                 </label>
                 <textarea
@@ -191,7 +191,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                   placeholder="Explain what help you need, why, and how it will be used…"
                   rows={4}
                   maxLength={1000}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm placeholder-white/30 resize-none focus:outline-none focus:border-primary/40"
+                  className="w-full bg-background border border-line rounded-xl px-3 py-2.5 text-navy text-sm placeholder:text-muted resize-none focus:outline-none focus:border-primary/40"
                 />
                 <div className="flex justify-between mt-1">
                   {body.trim().length > 0 && body.trim().length < 20 && (
@@ -199,7 +199,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                       <AlertCircle size={10} /> Minimum 20 characters
                     </span>
                   )}
-                  <span className="text-white/30 text-[11px] ml-auto">
+                  <span className="text-muted text-[11px] ml-auto">
                     {body.length}/1000
                   </span>
                 </div>
@@ -207,11 +207,11 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
 
               {/* Target Amount */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
-                  Amount needed (₦) <span className="text-white/30">optional</span>
+                <label className="text-muted text-xs font-medium mb-1.5 block">
+                  Amount needed (₦) <span className="text-muted">optional</span>
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 text-sm">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm">
                     ₦
                   </span>
                   <input
@@ -220,20 +220,20 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                     onChange={(e) => setTargetAmount(e.target.value)}
                     placeholder="0"
                     min={0}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-7 pr-3 py-2.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/40"
+                    className="w-full bg-background border border-line rounded-xl pl-7 pr-3 py-2.5 text-navy text-sm placeholder:text-muted focus:outline-none focus:border-primary/40"
                   />
                 </div>
               </div>
 
               {/* Priority */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
+                <label className="text-muted text-xs font-medium mb-1.5 block">
                   Urgency
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {(
                     [
-                      { value: "normal", label: "Normal", color: "text-white/70" },
+                      { value: "normal", label: "Normal", color: "text-muted" },
                       { value: "high", label: "⚠️ High", color: "text-primary" },
                       { value: "critical", label: "🚨 Critical", color: "text-brand-red" },
                     ] as const
@@ -243,8 +243,8 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                       onClick={() => setPriority(p.value)}
                       className={`py-2 rounded-xl border text-[12px] font-medium transition-all ${
                         priority === p.value
-                          ? "border-primary/60 bg-primary/10 text-white"
-                          : "border-white/10 bg-white/5 hover:border-white/20"
+                          ? "border-primary/60 bg-primary/10 text-navy"
+                          : "border-line bg-background hover:border-primary/40"
                       } ${p.color}`}
                     >
                       {p.label}
@@ -255,8 +255,8 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
 
               {/* Images */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
-                  Photos <span className="text-white/30">optional, up to 4</span>
+                <label className="text-muted text-xs font-medium mb-1.5 block">
+                  Photos <span className="text-muted">optional, up to 4</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {imagePreviews.map((src, i) => (
@@ -267,7 +267,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                         fill
                         unoptimized
                         sizes="64px"
-                        className="object-cover rounded-lg border border-white/10"
+                        className="object-cover rounded-lg border border-line"
                       />
                       <button
                         onClick={() => removeImage(i)}
@@ -278,7 +278,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                     </div>
                   ))}
                   {images.length < 4 && (
-                    <label className="w-16 h-16 border border-dashed border-white/20 rounded-lg flex items-center justify-center cursor-pointer hover:border-white/40 text-white/30 text-xl">
+                    <label className="w-16 h-16 border border-dashed border-line rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/40 text-muted text-xl">
                       +
                       <input
                         type="file"
@@ -296,27 +296,27 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
 
           {step === 2 && (
             <div className="p-4 space-y-4">
-              <p className="text-white/50 text-[12px]">
+              <p className="text-muted text-[12px]">
                 Add your bank details so neybors can send money directly. You
                 can skip this if you don&apos;t want direct transfers.
               </p>
 
               {/* Bank Name */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
+                <label className="text-muted text-xs font-medium mb-1.5 block">
                   Bank name
                 </label>
                 <input
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                   placeholder="e.g. First Bank, GTBank, UBA…"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/40"
+                  className="w-full bg-background border border-line rounded-xl px-3 py-2.5 text-navy text-sm placeholder:text-muted focus:outline-none focus:border-primary/40"
                 />
               </div>
 
               {/* Account Number */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
+                <label className="text-muted text-xs font-medium mb-1.5 block">
                   Account number
                 </label>
                 <input
@@ -326,20 +326,20 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
                   }
                   placeholder="10-digit NUBAN"
                   inputMode="numeric"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/40"
+                  className="w-full bg-background border border-line rounded-xl px-3 py-2.5 text-navy text-sm placeholder:text-muted focus:outline-none focus:border-primary/40"
                 />
               </div>
 
               {/* Account Name */}
               <div>
-                <label className="text-white/70 text-xs font-medium mb-1.5 block">
+                <label className="text-muted text-xs font-medium mb-1.5 block">
                   Account name
                 </label>
                 <input
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
                   placeholder="Name as it appears on the account"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/40"
+                  className="w-full bg-background border border-line rounded-xl px-3 py-2.5 text-navy text-sm placeholder:text-muted focus:outline-none focus:border-primary/40"
                 />
               </div>
 
@@ -349,13 +349,13 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="px-4 py-3 border-t border-white/10 flex-shrink-0">
+        <div className="px-4 py-3 border-t border-line flex-shrink-0">
           {step === 1 ? (
             <div className="flex gap-2">
               <button
                 onClick={() => setStep(2)}
                 disabled={!canProceedStep1}
-                className="flex-1 py-2.5 rounded-xl border border-white/10 text-white/60 text-sm font-medium hover:border-white/20 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex-1 py-2.5 rounded-xl border border-line text-muted text-sm font-medium hover:border-line disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 Add bank details →
               </button>

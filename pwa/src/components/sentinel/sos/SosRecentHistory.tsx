@@ -8,7 +8,7 @@ import { safetyService, type SosEvent } from '@/services/safety.service';
 
 function statusIcon(status: SosEvent['status']) {
   if (status === 'resolved') return { icon: 'task_alt', className: 'text-emerald-600 border-emerald-100 bg-emerald-50/40' };
-  if (status === 'cancelled') return { icon: 'cancel', className: 'text-gray-400 border-gray-100 bg-gray-50/40' };
+  if (status === 'cancelled') return { icon: 'cancel', className: 'text-muted border-line bg-gray-50/40' };
   return { icon: 'emergency', className: 'text-red-600 border-red-100 bg-red-50/40' };
 }
 
@@ -54,11 +54,11 @@ export function SosRecentHistory() {
       )}
 
       {!events && !error && (
-        <div className="animate-pulse bg-gray-50/30 h-24 border-y border-gray-100" />
+        <div className="animate-pulse bg-gray-50/30 h-24 border-y border-line" />
       )}
 
       {events && events.length === 0 && !error && (
-        <div className="bg-white py-8 border-y border-gray-100">
+        <div className="bg-white py-8 border-y border-line">
           <BrowseEmptyState
             icon="health_and_safety"
             filledIcon
@@ -69,20 +69,20 @@ export function SosRecentHistory() {
       )}
 
       {events && events.length > 0 && (
-        <ul className="flex flex-col bg-white border-y border-gray-100">
+        <ul className="flex flex-col bg-white border-y border-line">
           {events.map((e) => {
             const { icon, className } = statusIcon(e.status);
             return (
               <li key={e._id}>
                 <Link
                   href={`/safety/incident/${e._id}`}
-                  className="flex items-center gap-4 py-4.5 px-6 border-b border-gray-100 last:border-b-0 hover:bg-gray-50/50 transition-colors no-underline rounded-none"
+                  className="flex items-center gap-4 py-4.5 px-6 border-b border-line last:border-b-0 hover:bg-gray-50/50 transition-colors no-underline rounded-none"
                 >
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border ${className}`}>
                     <span className="material-symbols-outlined text-[22px]">{icon}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold capitalize text-gray-800">
+                    <p className="text-sm font-bold capitalize text-navy">
                       {e.isDrill && (
                         <span className="mr-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[13px] font-bold text-amber-700 align-middle">
                           Drill
@@ -90,11 +90,11 @@ export function SosRecentHistory() {
                       )}
                       {e.status.replace(/_/g, ' ')} · {e.visibilityMode}
                     </p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">
+                    <p className="text-[11px] text-muted mt-0.5">
                       {new Date(e.createdAt).toLocaleString()}
                     </p>
                   </div>
-                  <span className="material-symbols-outlined text-[20px] text-gray-400">
+                  <span className="material-symbols-outlined text-[20px] text-muted">
                     chevron_right
                   </span>
                 </Link>

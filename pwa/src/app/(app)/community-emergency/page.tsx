@@ -111,13 +111,13 @@ function EmergencyCard({ post, onReact }: {
         </div>
         <div className="flex-1 min-w-0">
           {post.title && (
-            <p className="font-bold text-sm leading-snug" style={{ color: 'var(--neu-text)' }}>
+            <p className="font-bold text-sm leading-snug text-navy">
               {post.title}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
             {typeMeta && (
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full neu-socket" style={{ color: 'var(--neu-text-muted)' }}>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full neu-socket text-muted">
                 {typeMeta.label}
               </span>
             )}
@@ -126,7 +126,7 @@ function EmergencyCard({ post, onReact }: {
                 {sevMeta.label}
               </span>
             )}
-            <span className="text-[10px]" style={{ color: 'var(--neu-text-muted)' }}>
+            <span className="text-[10px] text-muted">
               {formatTimeAgo(post.createdAt)}
             </span>
           </div>
@@ -134,13 +134,13 @@ function EmergencyCard({ post, onReact }: {
       </div>
 
       {/* Body */}
-      <p className="text-sm leading-relaxed" style={{ color: 'var(--neu-text)' }}>
+      <p className="text-sm leading-relaxed text-navy">
         {post.body}
       </p>
 
       {/* Location */}
       {post.location && (post.location.address || post.location.lga) && (
-        <div className="flex items-center gap-1 text-xs" style={{ color: 'var(--neu-text-muted)' }}>
+        <div className="flex items-center gap-1 text-xs text-muted">
           <span className="material-symbols-outlined text-sm">location_on</span>
           {[post.location.address, post.location.lga].filter(Boolean).join(', ')}
         </div>
@@ -148,7 +148,7 @@ function EmergencyCard({ post, onReact }: {
 
       {/* Expiry countdown */}
       {countdown && (
-        <div className={`flex items-center gap-1 text-xs font-semibold ${expired ? 'text-[var(--neu-text-muted)]' : 'text-brand-red'}`}>
+        <div className={`flex items-center gap-1 text-xs font-semibold ${expired ? 'text-muted' : 'text-brand-red'}`}>
           <span className="material-symbols-outlined text-sm">schedule</span>
           {countdown}
         </div>
@@ -275,7 +275,7 @@ function CommunityEmergencyInner({
     <>
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
-          <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
+          <h2 className="mb-4 text-base font-bold text-navy">
             Tell neybors
           </h2>
           <TellNeighbours
@@ -295,7 +295,7 @@ function CommunityEmergencyInner({
       {!user ? (
         <div className="mod-card mb-4 flex items-center gap-3 rounded-2xl p-4">
           <span className="material-symbols-outlined text-xl text-primary">login</span>
-          <p className="text-sm" style={{ color: 'var(--neu-text-muted)' }}>
+          <p className="text-sm text-muted">
             <a href="/login" className="font-semibold text-primary">
               Sign in
             </a>{' '}
