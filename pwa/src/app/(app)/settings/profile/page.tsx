@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { Camera } from 'lucide-react';
@@ -152,6 +153,19 @@ export default function EditProfilePage() {
             <input id="pf-last" className={glassField} value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={40} />
             {lastError ? <p role="alert" className="mt-1 text-[13px] font-bold text-brand-red">{lastError}</p> : null}
           </div>
+        </div>
+
+        {/* Username lives on its own screen (rules: once every 90 days after the first change). Linked here
+            because this is where people look for it (owner 2026-12-11). */}
+        <div>
+          <p className={glassLabel}>Username</p>
+          <Link
+            href="/settings/account"
+            className="flex min-h-12 items-center justify-between rounded-2xl bg-background px-4 text-[15px] text-navy hover:bg-line"
+          >
+            <span className="truncate font-bold">@{user?.username ?? ''}</span>
+            <span className="shrink-0 text-[14px] font-bold text-brand-green-dark">Change</span>
+          </Link>
         </div>
 
         <div>
