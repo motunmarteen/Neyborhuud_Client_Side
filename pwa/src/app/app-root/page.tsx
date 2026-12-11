@@ -14,17 +14,11 @@ import { resolvePostAuthRoute, validateStoredSession } from '@/lib/authSession';
 export default function AppRoot() {
   const router = useRouter();
   useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      if (apiClient.isAuthenticated() && (await validateStoredSession()) !== 'invalid') {
-        if (!cancelled) router.replace(resolvePostAuthRoute());
-        return;
-      }
-      if (!cancelled) router.replace('/huud');
-    })();
-    return () => {
-      cancelled = true;
-    };
+    // Straight to the map (owner 2026-12-11: opening the app took long with nothing shown).
+    // Both answers of the old login check led to the map anyway, so nobody waits for the server:
+    // the check still runs, in the background, and clears a dead session for next time.
+    router.replace(resolvePostAuthRoute());
+    if (apiClient.isAuthenticated()) void validateStoredSession();
   }, [router]);
-  return <div className="min-h-screen bg-[#9ED3F5]" aria-busy="true" />;
+  return <div className="min-h-screen bg-background" aria-busy="true" />;
 }

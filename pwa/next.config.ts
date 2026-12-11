@@ -50,7 +50,8 @@ const withPWA = withPWAInit({
       handler: "NetworkFirst",
       options: {
         cacheName: "html-pages",
-        networkTimeoutSeconds: 5,
+        // 2 s, not 5 (owner 2026-12-11: slow launch): on a weak network the saved page opens instead.
+        networkTimeoutSeconds: 2,
         expiration: { maxEntries: 32, maxAgeSeconds: 24 * 60 * 60 },
       },
     },

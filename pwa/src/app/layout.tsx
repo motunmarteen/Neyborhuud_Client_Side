@@ -20,9 +20,9 @@ import { SYSTEM_THEME_BOOT_SCRIPT, SIMULATOR_BOOT_SCRIPT } from "@/lib/systemThe
 import { BRAND_NAME } from "@/lib/brand";
 import AutoTopNav from "@/components/navigation/AutoTopNav";
 import AutoLeftSidebar from "@/components/navigation/AutoLeftSidebar";
-import { FloatingSosButton } from "@/components/sentinel/FloatingSosButton";
 import { CALM_BOOT_SCRIPT } from '@/lib/calmMode';
 import { CalmMotion } from '@/components/CalmMotion';
+import { BootSplashDone, BOOT_SPLASH_HTML, BOOT_SPLASH_SCRIPT } from '@/components/BootSplash';
 
 const BRAND_TITLE = `${BRAND_NAME} — Your Huud Operating System`;
 
@@ -121,6 +121,7 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} ${notoSans.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SPLASH_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{
             __html: SYSTEM_THEME_BOOT_SCRIPT,
@@ -146,6 +147,9 @@ export default function RootLayout({
         className={`app-body font-display text-foreground transition-colors duration-200`}
         suppressHydrationWarning
       >
+        {/* Launch screen: shows with the first bytes, only in the home-screen app. */}
+        <div id="nh-boot" aria-hidden="true" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: BOOT_SPLASH_HTML }} />
+        <BootSplashDone />
         <AppViewport />
         <ThemeSync />
         <CapacitorInit />
@@ -177,7 +181,6 @@ export default function RootLayout({
             <div id="main-content" className="app-shell">
               <AutoTopNav />
               <AutoLeftSidebar />
-              <FloatingSosButton />
               {/*
                 Global overlays MUST live inside DesktopPhoneFrame. In simulator
                 mode the frame renders the app in an iframe, so anything mounted

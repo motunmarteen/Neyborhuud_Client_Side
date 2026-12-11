@@ -7,6 +7,7 @@ import { GalleryVerticalEnd, Home, MessagesSquare, Shield } from 'lucide-react';
 import { useScrollHideBottomNav } from '@/hooks/useScrollHideBottomNav';
 import { useChatUnreadCount } from '@/hooks/useChatUnreadCount';
 import { useSos } from '@/hooks/useSos';
+import { useNeighborhoodEmergency } from '@/hooks/useNeighborhoodEmergency';
 import { CreateSheet } from '@/components/navigation/CreateSheet';
 
 /**
@@ -65,6 +66,8 @@ export function BottomNav({ hidden = false }: BottomNavProps) {
   const router = useRouter();
   const { phase: sosPhase, triggerSos, activeSos } = useSos();
   const { data: messageUnreadCount = 0 } = useChatUnreadCount();
+  // An emergency near you: the SOS glow beats faster (was on the old floating SOS, removed 2026-12-11).
+  const nearbyEmergency = useNeighborhoodEmergency();
   const [createOpen, setCreateOpen] = useState(false);
   const [createSub, setCreateSub] = useState<'poll' | 'lost_found' | null>(null);
 
@@ -175,8 +178,9 @@ export function BottomNav({ hidden = false }: BottomNavProps) {
               onContextMenu={(e) => e.preventDefault()}
               aria-label={sosActive ? 'SOS is on. Open SOS' : 'SOS. Tap to open, press and hold for a silent SOS'}
               aria-current={isSos ? 'page' : undefined}
+              data-tour="sos"
               className={`nh-sos-btn relative -mt-8 grid h-[66px] w-[66px] place-items-center rounded-full border-[5px] border-white text-white shadow-[0_8px_22px_rgba(214,40,57,0.45)] transition-transform [touch-action:manipulation] [-webkit-touch-callout:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 motion-safe:active:scale-95 ${
-                sosActive ? 'nh-sos-btn--on' : ''
+                sosActive || nearbyEmergency ? 'nh-sos-btn--on' : ''
               }`}
             >
               {/* Soft halo so it reads as the emergency button without shouting. */}

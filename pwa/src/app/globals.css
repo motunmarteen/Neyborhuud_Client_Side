@@ -9981,3 +9981,32 @@ textarea.neu-input:focus { border-bottom: 1px solid transparent !important; }
 @media (prefers-reduced-motion: reduce) {
   .nh-sos-halo { animation: none; box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.18); }
 }
+
+/* Launch screen for the home-screen app (2026-12-11). Plain HTML in the root layout, so it shows
+   before any code runs; BootSplashDone fades it out once the app is ready. */
+#nh-boot { display: none; }
+html.nh-standalone #nh-boot {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  background: #EEF2F7; transition: opacity 280ms ease, visibility 0s linear 300ms;
+  animation: nh-boot-fallback 300ms ease 8s forwards;
+}
+html.nh-standalone.nh-booted #nh-boot { opacity: 0; visibility: hidden; pointer-events: none; }
+html.nh-boot-gone #nh-boot { display: none !important; }
+.nh-boot-in { display: flex; flex-direction: column; align-items: center; }
+.nh-boot-pin { animation: nh-boot-drop 620ms cubic-bezier(.2,1.25,.35,1) both; transform-origin: 50% 100%; }
+.nh-boot-pin svg { display: block; filter: drop-shadow(0 6px 10px rgba(29,36,51,0.18)); }
+.nh-boot-shadow { width: 34px; height: 7px; margin-top: -4px; border-radius: 50%; background: rgba(29,36,51,0.18); animation: nh-boot-shadow 620ms cubic-bezier(.2,1.25,.35,1) both; }
+.nh-boot-word { margin-top: 14px; font-family: var(--font-head), system-ui, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; animation: nh-boot-rise 420ms ease-out 260ms both; }
+.nh-boot-ney { color: #1D2433; }
+.nh-boot-huud { color: #00B82E; font-weight: 900; margin-left: 0.5px; }
+.nh-boot-bar { position: relative; overflow: hidden; width: 64px; height: 3px; margin-top: 18px; border-radius: 3px; background: rgba(0,184,46,0.15); animation: nh-boot-rise 300ms ease-out 500ms both; }
+.nh-boot-bar > span { position: absolute; inset: 0; width: 40%; border-radius: 3px; background: #00B82E; animation: nh-boot-slide 1s ease-in-out infinite; }
+@keyframes nh-boot-drop { 0% { opacity: 0; transform: translateY(-48px) scale(.9); } 60% { opacity: 1; transform: translateY(0) scale(1.04, .94); } 80% { transform: translateY(-5px) scale(1); } 100% { transform: translateY(0); } }
+@keyframes nh-boot-shadow { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes nh-boot-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nh-boot-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes nh-boot-fallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nh-boot-pin, .nh-boot-shadow, .nh-boot-word, .nh-boot-bar { animation: none; }
+  .nh-boot-bar > span { animation: none; width: 100%; opacity: .5; }
+}
