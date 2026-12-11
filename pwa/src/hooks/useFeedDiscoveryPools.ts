@@ -224,10 +224,10 @@ export function useFeedDiscoveryPools(enabled: boolean, geo: { lat: number | nul
   const [now] = useState(() => Date.now());
 
   const MOCK_EVENTS = useMemo(() => [
-    { id: 'evt-1', title: 'Community Cleanup Drive', description: 'Join us to clean the neighborhood park!', startDate: new Date(now + 86400000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1618477461853-cf6ed80fbfc9?w=500&q=80', type: 'Community', attendeesCount: 45, venue: 'Central Park' },
+    { id: 'evt-1', title: 'Community Cleanup Drive', description: 'Join us to clean the neyborhuud park!', startDate: new Date(now + 86400000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1618477461853-cf6ed80fbfc9?w=500&q=80', type: 'Community', attendeesCount: 45, venue: 'Central Park' },
     { id: 'evt-2', title: 'Weekend Farmers Market', description: 'Fresh organic produce', startDate: new Date(now + 172800000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=500&q=80', type: 'Market', attendeesCount: 120, venue: 'Town Square' },
     { id: 'evt-3', title: 'Local Tech Meetup', description: 'Networking for devs', startDate: new Date(now + 345600000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80', type: 'Tech', attendeesCount: 60, venue: 'Co-working Hub' },
-    { id: 'evt-4', title: 'Neighborhood Barbecue', description: 'Free food and drinks', startDate: new Date(now + 604800000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80', type: 'Social', attendeesCount: 85, venue: 'Community Center' },
+    { id: 'evt-4', title: 'Neyborhuud Barbecue', description: 'Free food and drinks', startDate: new Date(now + 604800000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80', type: 'Social', attendeesCount: 85, venue: 'Community Center' },
     { id: 'evt-5', title: 'Yoga in the Park', description: 'Morning yoga session', startDate: new Date(now + 43200000).toISOString(), coverImage: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&q=80', type: 'Health', attendeesCount: 25, venue: 'Greenwood Park' }
   ] as unknown as Event[], [now]);
 
@@ -267,7 +267,7 @@ export function useFeedDiscoveryPools(enabled: boolean, geo: { lat: number | nul
     () => ({
       marketplace: marketplace.data ?? [],
       // Mock padding only in DEMO_MODE: real residents must never be shown
-      // invented events, jobs, help requests, businesses or neighbours.
+      // invented events, jobs, help requests, businesses or neybors.
       events: events.data?.length ? events.data : DEMO_MODE ? MOCK_EVENTS : [],
       jobs: jobs.data?.length ? jobs.data : DEMO_MODE ? MOCK_JOBS : [],
       helpRequests: helpRequests.data?.length ? helpRequests.data : DEMO_MODE ? MOCK_HELP : [],

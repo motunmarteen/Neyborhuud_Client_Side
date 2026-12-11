@@ -1,6 +1,6 @@
 /**
  * Right Sidebar Component — Clean Daylight White Foundation
- * Shows upcoming events, marketplace picks, and neighborhood news.
+ * Shows upcoming events, marketplace picks, and neyborhuud news.
  */
 
 'use client';
@@ -40,7 +40,7 @@ export default function RightSidebar() {
         <div className="flex items-center gap-2.5 truncate">
           <Search size={15} className="text-[#9AA3B1] group-hover:text-[#0E8A3E] transition-colors shrink-0" />
           <span suppressHydrationWarning className="truncate font-medium">
-            Search in {huudName !== 'your neighborhood' && huudName ? huudName : 'your neighborhood'}...
+            Search in {huudName !== 'your neyborhuud' && huudName ? huudName : 'your neyborhuud'}...
           </span>
         </div>
         <kbd className="px-1.5 py-0.5 rounded-lg bg-white border border-black/10 text-[10px] font-bold text-[#9AA3B1] shrink-0">
@@ -109,7 +109,7 @@ export default function RightSidebar() {
                     </p>
                     {attendees > 0 && (
                       <p className="text-[10px] mt-1 text-[#0E8A3E] font-bold">
-                        {attendees} neighbors attending
+                        {attendees} neybors attending
                       </p>
                     )}
                   </div>

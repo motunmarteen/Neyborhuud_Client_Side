@@ -136,7 +136,7 @@ export default function EditProfilePage() {
             <Button type="button" variant="soft" size="sm" loading={uploading} leftIcon={<Camera size={16} aria-hidden />} onClick={() => fileRef.current?.click()}>
               Change photo
             </Button>
-            <p className="mt-1 text-[13px] text-muted">A clear face helps neighbours trust you.</p>
+            <p className="mt-1 text-[13px] text-muted">A clear face helps neybors trust you.</p>
           </div>
           <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={pickPhoto} />
         </div>

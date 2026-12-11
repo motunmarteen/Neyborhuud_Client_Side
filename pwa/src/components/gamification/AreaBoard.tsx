@@ -2,7 +2,7 @@
 
 /**
  * This week's ⭐ Impact leaderboards (Phase 7, G-09): my area, areas against each other, and
- * the people I follow. Impact only comes from outcomes neighbours confirm, so it can't be
+ * the people I follow. Impact only comes from outcomes neybors confirm, so it can't be
  * bought or farmed with likes. Resets every Monday (Nigeria time). Also shows last week's
  * 👑 Area Champion of my area.
  */
@@ -129,7 +129,7 @@ export function AreaBoard() {
               ))}
             </ol>
           ) : (
-            <p className="p-4 text-sm text-navy">No area has Impact yet this week. Help a neighbour and put your area on the board.</p>
+            <p className="p-4 text-sm text-navy">No area has Impact yet this week. Help a neybor and put your area on the board.</p>
           )
         ) : tab === 'area' && !data.area ? (
           <p className="p-4 text-sm text-navy">
@@ -169,7 +169,7 @@ export function AreaBoard() {
           <p className="p-4 text-sm text-navy">
             {tab === 'friends'
               ? 'Nobody you follow has Impact yet this week.'
-              : `Nobody in ${data.area?.lga ?? 'your area'} has Impact yet this week. Be the first: confirm a report or help a neighbour.`}
+              : `Nobody in ${data.area?.lga ?? 'your area'} has Impact yet this week. Be the first: confirm a report or help a neybor.`}
           </p>
         )}
       </div>

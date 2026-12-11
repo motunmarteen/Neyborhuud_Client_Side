@@ -92,7 +92,7 @@ export function CreateLostFoundSheet({ open, onClose }: { open: boolean; onClose
       });
       nhToast.thanks(
         kind === 'lost'
-          ? { emoji: '🔎', title: 'Posted. Neighbours go help you look', sub: 'We will tell you when someone says they have it.' }
+          ? { emoji: '🔎', title: 'Posted. Neybors go help you look', sub: 'We will tell you when someone says they have it.' }
           : { emoji: '🙏🏾', title: 'Thank you for posting it', sub: 'The owner can now claim it with the private detail.' },
       );
       queryClient.invalidateQueries({ queryKey: ['feed'] });
@@ -172,7 +172,7 @@ export function CreateLostFoundSheet({ open, onClose }: { open: boolean; onClose
 
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-bold text-navy">More details (optional)</span>
-          <textarea value={body} onChange={(e) => setBody(e.target.value.slice(0, 2000))} rows={2} placeholder={kind === 'lost' ? 'Anything that can help neighbours spot it' : 'Where you are keeping it, when you are around'} className={`${field} py-3`} />
+          <textarea value={body} onChange={(e) => setBody(e.target.value.slice(0, 2000))} rows={2} placeholder={kind === 'lost' ? 'Anything that can help neybors spot it' : 'Where you are keeping it, when you are around'} className={`${field} py-3`} />
         </label>
 
         <div className="flex flex-col gap-2">

@@ -276,7 +276,7 @@ function CommunityEmergencyInner({
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
           <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
-            Tell neighbours
+            Tell neybors
           </h2>
           <TellNeighbours
             initialMode="now"
@@ -320,7 +320,7 @@ function CommunityEmergencyInner({
         <BrowseEmptyState
           icon="campaign"
           title="No active alerts"
-          description="All clear in your neighbourhood. Post an alert if there is an active emergency."
+          description="All clear in your neyborhuud. Post an alert if there is an active emergency."
           action={
             user ? (
               <LocalHuudHubPrimaryAction label="Post alert" onClick={() => setShowCreate(true)} />
@@ -368,10 +368,10 @@ function CommunityEmergencyPageContent() {
     >
       <div className="mb-4">
         <SentinelHowItWorks guide="community-emergency">
-          Warn your neighbours fast about a danger in the area. Your alert goes to the Feed and the
-          map nearby; neighbours tap &ldquo;I&apos;m nearby&rdquo; or confirm it. It disappears by itself
+          Warn your neybors fast about a danger in the area. Your alert goes to the Feed and the
+          map nearby; neybors tap &ldquo;I&apos;m nearby&rdquo; or confirm it. It disappears by itself
           after 6, 12 or 24 hours depending on how serious it is. You earn HuudCredit only after
-          neighbours confirm it. This does not call the police: use SOS or Report an emergency for that.
+          neybors confirm it. This does not call the police: use SOS or Report an emergency for that.
         </SentinelHowItWorks>
       </div>
       <CommunityEmergencyInner showCreate={showCreate} setShowCreate={setShowCreate} />

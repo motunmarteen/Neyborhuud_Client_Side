@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * "Tell neighbours" (Sentinel merge 4, owner 2026-11-30): one composer instead of the separate community
+ * "Tell neybors" (Sentinel merge 4, owner 2026-11-30): one composer instead of the separate community
  * alert and incident report forms.
  * - Happening now: a short-lived alert (expires in 6-24 h) that rings nearby phones and every on-duty
  *   Huud Watch member in your community.
- * - Report it: a lasting record neighbours can confirm and update (a pothole, last night's break-in).
+ * - Report it: a lasting record neybors can confirm and update (a pothole, last night's break-in).
  * Every field of the two old forms is kept. An alert always gets a title (the old form could send none,
  * which the server refuses).
  */
@@ -125,7 +125,7 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
             lga: lga.trim() || undefined,
           },
         });
-        nhToast.thanks({ emoji: '🚨', title: 'Neighbours told', sub: 'Nearby phones and the Huud Watch got it. They can confirm it or say they are nearby.' });
+        nhToast.thanks({ emoji: '🚨', title: 'Neybors told', sub: 'Nearby phones and the Huud Watch got it. They can confirm it or say they are nearby.' });
       } else {
         await incidentService.create({
           title: t,
@@ -142,7 +142,7 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
           },
           tags: tags.split(',').map((x) => x.trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 10),
         });
-        nhToast.thanks({ emoji: '📝', title: 'Report saved', sub: 'Neighbours can confirm it and add updates.' });
+        nhToast.thanks({ emoji: '📝', title: 'Report saved', sub: 'Neybors can confirm it and add updates.' });
       }
       setTitle('');
       setBody('');
@@ -180,8 +180,8 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
 
       <p className="text-[13px] text-muted">
         {now
-          ? 'For danger right now. It reaches neighbours nearby and the Huud Watch, then expires in a few hours. Up to 3 an hour. If anyone is hurt, call 112 first.'
-          : 'For something neighbours should know about and can confirm: a break-in last night, a broken road, no light on the street.'}
+          ? 'For danger right now. It reaches neybors nearby and the Huud Watch, then expires in a few hours. Up to 3 an hour. If anyone is hurt, call 112 first.'
+          : 'For something neybors should know about and can confirm: a break-in last night, a broken road, no light on the street.'}
       </p>
 
       {needsVerify ? (
@@ -257,7 +257,7 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
           </label>
           <label className="flex items-center gap-3 text-[14px] text-navy">
             <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} className="h-5 w-5" />
-            Hide my name from neighbours
+            Hide my name from neybors
           </label>
           <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Tags, separated by commas (optional)" aria-label="Tags" className={FIELD} />
         </>
@@ -269,7 +269,7 @@ export function TellNeighbours({ initialMode = 'now', onSuccess }: { initialMode
         onClick={() => void send()}
         className={`min-h-14 rounded-full text-[17px] font-extrabold text-white disabled:opacity-60 ${now ? 'bg-[#B3261E]' : 'bg-primary'}`}
       >
-        {sending ? 'Sending…' : now ? 'Tell neighbours now' : 'Save report'}
+        {sending ? 'Sending…' : now ? 'Tell neybors now' : 'Save report'}
       </button>
     </div>
   );

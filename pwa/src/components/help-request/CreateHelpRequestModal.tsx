@@ -84,7 +84,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
       return contentService.createPost(payload);
     },
     onSuccess: () => {
-      nhToast.thanks({ emoji: "🙏🏾", title: "Your request is up", sub: "Neighbours nearby can offer help now." });
+      nhToast.thanks({ emoji: "🙏🏾", title: "Your request is up", sub: "Neybors nearby can offer help now." });
       queryClient.invalidateQueries({ queryKey: ["helpRequest"] });
       queryClient.invalidateQueries({ queryKey: ["locationFeed"] });
       handleClose();
@@ -297,7 +297,7 @@ export default function CreateHelpRequestModal({ isOpen, onClose }: Props) {
           {step === 2 && (
             <div className="p-4 space-y-4">
               <p className="text-white/50 text-[12px]">
-                Add your bank details so neighbors can send money directly. You
+                Add your bank details so neybors can send money directly. You
                 can skip this if you don&apos;t want direct transfers.
               </p>
 

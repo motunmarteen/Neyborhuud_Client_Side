@@ -199,7 +199,7 @@ export function getNeedsCommunitySelection(): boolean {
   return localStorage.getItem(NEEDS_COMMUNITY_KEY) === "1";
 }
 
-/** After picking a community: server requires GPS check within neighborhood radius. */
+/** After picking a community: server requires GPS check within neyborhuud radius. */
 export function getNeedsGpsLocationVerification(): boolean {
   if (typeof window === "undefined") return false;
   return localStorage.getItem(NEEDS_GPS_VERIFY_KEY) === "1";

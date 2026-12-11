@@ -47,7 +47,7 @@ const PAYMENT_TYPE_LABELS: Record<string, string> = {
   job_boost: "Job Boost",
   service_boost: "Service Boost",
   event_boost: "Event Boost",
-  tip_user: "Tip to Neighbour",
+  tip_user: "Tip to Neybor",
   event_ticket: "Event Ticket",
   marketplace_pledge: "Marketplace Pledge",
   service_payment: "Service Payment",
@@ -260,7 +260,7 @@ export default function WalletPage() {
                   <span className="material-symbols-outlined text-[22px] text-brand-blue" style={{ fontVariationSettings: "'FILL' 1" }}>
                     volunteer_activism
                   </span>
-                  <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Tip a neighbour</span>
+                  <span className="text-xs font-bold" style={{ color: "var(--neu-text)" }}>Tip a neybor</span>
                   <span className="text-[10px] text-[var(--neu-text-muted)]">Open their profile</span>
                 </Link>
                 {ADS_PAUSED ? null : (<>
@@ -293,10 +293,10 @@ export default function WalletPage() {
               </h2>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  // Phase 7 (2026-10-18): outcomes neighbours confirm, not posts or comments.
+                  // Phase 7 (2026-10-18): outcomes neybors confirm, not posts or comments.
                   { icon: "today", label: "Daily check-in", amount: "+10 HC" },
-                  { icon: "verified", label: "Report neighbours confirm", amount: "+15 HC" },
-                  { icon: "volunteer_activism", label: "Help a neighbour", amount: "+5 HC" },
+                  { icon: "verified", label: "Report neybors confirm", amount: "+15 HC" },
+                  { icon: "volunteer_activism", label: "Help a neybor", amount: "+5 HC" },
                   { icon: "handshake", label: "Finish a deal", amount: "+10 HC" },
                   { icon: "search", label: "Return a lost item", amount: "+50 HC" },
                   { icon: "group_add", label: "Invite who becomes active", amount: "+50 HC" },
@@ -328,7 +328,7 @@ export default function WalletPage() {
                       // Boosts and pins are paused with adverts (lib/adsPaused).
                       { icon: "palette", label: "Map skins and frames", amount: "Shop" },
                       { icon: "construction", label: "Back a project", amount: "Any" },
-                      { icon: "volunteer_activism", label: "Tip a neighbour", amount: "Any" },
+                      { icon: "volunteer_activism", label: "Tip a neybor", amount: "Any" },
                     ]
                   : [
                   { icon: "storefront", label: "Boost listing", amount: "300+ HC" },

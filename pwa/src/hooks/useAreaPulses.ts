@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * Area pulses on the map home (tracker M-11, mockup: "live neighbour activity, approximate,
- * never exact homes"). Soft green circles that grow and fade where neighbours have posted
+ * Area pulses on the map home (tracker M-11, mockup: "live neybor activity, approximate,
+ * never exact homes"). Soft green circles that grow and fade where neybors have posted
  * or reported in the last two hours. The server only sends ~440 m cells with at least two
  * different people, at the cell's centre, so a pulse never points at a person or a home.
  * Brighter and wider where more people were active. Calm view: a still, faint dot.

@@ -49,7 +49,7 @@ export function CardsAndChipsDemo() {
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-amber-soft text-xl" aria-hidden>💡</span>
               <div className="min-w-0">
                 <p className="font-bold">Power is back on Adeola Odeku</p>
-                <p className="mt-0.5 text-sm text-muted">Two neighbours confirmed it.</p>
+                <p className="mt-0.5 text-sm text-muted">Two neybors confirmed it.</p>
                 <div className="mt-2 flex gap-2">
                   <Chip tone="green" icon="✓">Confirmed</Chip>
                   <Chip>5 mins ago</Chip>

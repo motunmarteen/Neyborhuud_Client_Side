@@ -3,7 +3,7 @@
 /**
  * "Someone else needs help" (Sentinel merge 3, owner 2026-11-30). One emergency door: SOS is for you,
  * this is for someone else. Pick what is happening, call 112 at once, open the right first-aid lesson,
- * and (if chosen) tell neighbours with a "Happening now" alert. It records the emergency the same way the
+ * and (if chosen) tell neybors with a "Happening now" alert. It records the emergency the same way the
  * old "Report emergency" form did.
  */
 
@@ -96,7 +96,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
           });
           told = true;
         } catch (err) {
-          toast.error(extractApiError(err, "Recorded, but neighbours weren't told. Try Tell neighbours again."));
+          toast.error(extractApiError(err, "Recorded, but neybors weren't told. Try Tell neybors again."));
         }
       }
       setDone({ told, fromHome: where.fromHome });
@@ -167,7 +167,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
             <section className={`${CARD} border-2 border-primary/30`} role="status">
               <p className="text-[16px] font-extrabold text-navy">Recorded.</p>
               <p className="mt-1 text-[14px] text-navy">
-                {done.told ? 'Neighbours nearby and the Huud Watch have been told.' : 'Neighbours were not told.'}
+                {done.told ? 'Neybors nearby and the Huud Watch have been told.' : 'Neybors were not told.'}
                 {done.fromHome ? ' We used your home area because your location was off.' : ''}
               </p>
               <p className="mt-1 text-[13px] text-muted">We can&apos;t reach the police or fire service for you yet. Call 112.</p>
@@ -191,7 +191,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
               </label>
               <label className="flex items-center gap-3 text-[14px] text-navy">
                 <input type="checkbox" checked={tell} onChange={(e) => setTell(e.target.checked)} className="h-5 w-5" />
-                Tell neighbours now (they get a Happening now alert)
+                Tell neybors now (they get a Happening now alert)
               </label>
               <button
                 type="button"
@@ -199,7 +199,7 @@ export function WitnessReport({ onReported }: { onReported?: () => void }) {
                 onClick={() => void send()}
                 className="min-h-11 rounded-full bg-[#B3261E] text-[15px] font-extrabold text-white disabled:opacity-60"
               >
-                {sending ? 'Sending…' : tell ? 'Send and tell neighbours' : 'Send'}
+                {sending ? 'Sending…' : tell ? 'Send and tell neybors' : 'Send'}
               </button>
             </section>
           )}

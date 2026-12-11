@@ -132,7 +132,7 @@ export function useMapAds(mapIn: maplibregl.Map | null, { dark = 0, sample, onOp
       const marker = new maplibregl.Marker({ element: wrap, anchor: ad.kind === 'billboard' ? 'bottom' : 'center' })
         .setLngLat([ad.location.lng, ad.location.lat])
         .addTo(map);
-      // Under every pin: an ad never covers a safety alert or a neighbour's post.
+      // Under every pin: an ad never covers a safety alert or a neybor's post.
       marker.getElement().style.zIndex = '1';
       markers.current.set(ad._id, { marker, html, ad });
       if (!sample && !seenThisVisit.has(ad._id)) {

@@ -60,7 +60,7 @@ function getRouteTitle(pathname: string) {
       'panic-pin': 'Panic PIN',
       'fake-call': 'Fake call',
       emergency: 'Get them help',
-      'tell-neighbours': 'Tell neighbours',
+      'tell-neighbours': 'Tell neybors',
       practice: 'Practice',
       'before-you-go': 'Before you go',
       'road-watch': 'Road Watch',

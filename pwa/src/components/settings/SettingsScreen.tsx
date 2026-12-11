@@ -671,7 +671,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                     debouncedSaveNotifications(u);
                   }}
                   label="Chat messages"
-                  description="New messages from neighbours"
+                  description="New messages from neybors"
                 />
                 <ToggleSwitch
                   enabled={chatSound}
@@ -875,7 +875,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                 <Section title="Invite NeyburHs">
                   <p className="mb-3 text-xs leading-relaxed text-muted">
                     Your username is the referral code on this app. Friends who sign up from your link
-                    attach you as inviter. You both get 50 HuudCredit once they help a neighbour or finish a deal.
+                    attach you as inviter. You both get 50 HuudCredit once they help a neybor or finish a deal.
                   </p>
                   <div className="mb-3 break-all rounded-2xl border border-transparent bg-background px-3 py-2 text-[11px] font-mono text-gray-700">
                     {typeof window !== 'undefined'
@@ -1217,7 +1217,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
                 </div>
               </Section>
 
-              <Section title="Auto-Hashtagging" description="Enrich your posts with neighborhood details automatically.">
+              <Section title="Auto-Hashtagging" description="Enrich your posts with neyborhuud details automatically.">
                 <ToggleSwitch
                   enabled={postSettings.autoHashtagLocation}
                   onChange={(val) => updatePostSettings({ autoHashtagLocation: val })}

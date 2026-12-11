@@ -2,9 +2,9 @@
 
 /**
  * "What is happening?" in one slim row (owner 2026-11-25, home rework): light, fuel, water and
- * waste, roads, gate, cash. Tap one, pick what you see, and your neighbours get it.
+ * waste, roads, gate, cash. Tap one, pick what you see, and your neybors get it.
  * Replaces the tall Street Pulse box, which covered the map and showed a made-up light report.
- * Shows nothing that a neighbour has not really sent, and promises no reward it does not pay.
+ * Shows nothing that a neybor has not really sent, and promises no reward it does not pay.
  */
 
 import { useState } from 'react';

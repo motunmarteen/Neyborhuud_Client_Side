@@ -32,7 +32,7 @@ function DealRow({ deal, onOpen }: { deal: MyDeal; onOpen: () => void }) {
   const meta = STATUS_META[deal.dealStatus];
   const who =
     [deal.counterparty?.firstName, deal.counterparty?.lastName].filter(Boolean).join(" ") ||
-    (deal.counterparty?.username ? `@${deal.counterparty.username}` : "a neighbour");
+    (deal.counterparty?.username ? `@${deal.counterparty.username}` : "a neybor");
   const photo = deal.product?.images?.[0];
 
   return (

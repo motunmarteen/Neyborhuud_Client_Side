@@ -18,18 +18,18 @@
 ## 1. What this product is
 
 NeyborHuud is a **hyperlocal safety-driven social platform** — not a traditional social app. It
-layers realtime community events, incidents, conversations, alerts, and neighbourhood intelligence
+layers realtime community events, incidents, conversations, alerts, and neyborhuud intelligence
 over the physical world. It combines hyperlocal social networking, realtime event mapping, safety
-awareness systems, community intelligence, neighbourhood communication, AI-assisted local awareness
+awareness systems, community intelligence, neyborhuud communication, AI-assisted local awareness
 (Sentinel AI), marketplace/community commerce, and immersive map interactions.
 
-**Emotional target:** *"A living digital neighbourhood layered over the real world."*
+**Emotional target:** *"A living digital neyborhuud layered over the real world."*
 
 ## 2. The experience must feel
 
 | Quality | Meaning |
 |---|---|
-| Immersive | Users feel inside the neighbourhood, not looking at a dashboard |
+| Immersive | Users feel inside the neyborhuud, not looking at a dashboard |
 | Spatial | UI elements exist in layers and depth, not on a flat page |
 | Calm | Never visually overwhelming — clarity before decoration |
 | Intelligent | The interface anticipates actions and surfaces relevant context |
@@ -165,7 +165,7 @@ for card→detail flows (post card → post detail); layered motion (background 
 
 ## 14. Feed system
 
-Feels structured, intelligent, neighbourhood-aware — never chaotic. Three feed types, each a subtle
+Feels structured, intelligent, neyborhuud-aware — never chaotic. Three feed types, each a subtle
 accent-only personality shift (never a background-color change):
 
 | Feed | Purpose | Tone | Accent |
@@ -203,7 +203,7 @@ placement reasoning.
 ## 15. Map experience
 
 One of the most important systems on the platform — the living intelligence surface of the
-neighbourhood. Must feel alive (markers pulse and react to activity), immersive (fills the viewport,
+neyborhuud. Must feel alive (markers pulse and react to activity), immersive (fills the viewport,
 not boxed inside a page), intelligent (layers communicate risk/density/events), community-aware
 (markers feel local, not generic).
 
@@ -222,9 +222,9 @@ real option — not Mapbox).
 
 ## 16. Sentinel AI interface
 
-The ambient intelligence layer of the neighbourhood — must feel calm and observant (never robotic or
+The ambient intelligence layer of the neyborhuud — must feel calm and observant (never robotic or
 alarming), ambient (present without demanding attention), trustworthy (data presented clearly, never
-sensationalized). Appears as *"an ambient intelligence layer inside the neighbourhood — not a
+sensationalized). Appears as *"an ambient intelligence layer inside the neyborhuud — not a
 dashboard."*
 
 **Visual language:** floating glass panels (`.mod-card-elevated` + `backdrop-blur`), soft glow

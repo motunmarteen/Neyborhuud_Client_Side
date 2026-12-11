@@ -342,7 +342,7 @@ body {
 .type-title      { font-size: var(--text-title);      line-height: 1.25; letter-spacing: -0.01em; }
 .type-display    { font-size: var(--text-display);    line-height: 1.15; letter-spacing: -0.02em; }
 
-/* Doodle pattern at 4% opacity — adds neighbourhood texture without competing with content */
+/* Doodle pattern at 4% opacity — adds neyborhuud texture without competing with content */
 body::before {
   content: '';
   position: fixed;
@@ -9364,7 +9364,7 @@ article.feed-card--emergency {
    .nh-pin__ripple    expanding ring: live safety pins, and any pin that just arrived (M-08)
    .nh-pin__tag       navy pill under a pin (price, name, "3 going")
    .nh-pin__count     small bubble on the corner (how many in this spot)
-   .nh-pin--person    a neighbour's photo or initials; --me is you (green); --champion is gold with a crown
+   .nh-pin--person    a neybor's photo or initials; --me is you (green); --champion is gold with a crown
    .nh-orb            the Sentinel orb; data-mood rings and pulses green / amber / red */
 .nh-pin {
   --ring: transparent;
@@ -9615,7 +9615,7 @@ html .animate-spin {
   top: calc(var(--safe-top, 0px) + var(--app-topnav-height) + 6.5rem);
 }
 
-/* M-11 area pulses (mockup): soft green circles that grow and fade where neighbours are
+/* M-11 area pulses (mockup): soft green circles that grow and fade where neybors are
    active. Under every pin (z-index 0), never tappable. Calm view stops the motion and
    leaves a still, faint dot (the resting style below). */
 .nh-area-pulse {

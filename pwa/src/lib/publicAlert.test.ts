@@ -9,9 +9,9 @@ const live = (o: Partial<LiveAlert>): LiveAlert => ({
 });
 
 describe('shared safety alerts (share safely)', () => {
-  it('says plainly whether neighbours confirmed it', () => {
+  it('says plainly whether neybors confirmed it', () => {
     expect(statusWords(live({})).badge).toBe('⚠️ Unconfirmed');
-    expect(statusWords(live({ status: 'confirmed', confirmCount: 3, nearbyCount: 2 })).line).toBe('Confirmed by neighbours (5)');
+    expect(statusWords(live({ status: 'confirmed', confirmCount: 3, nearbyCount: 2 })).line).toBe('Confirmed by neybors (5)');
     expect(statusWords(live({ status: 'disputed', disputeCount: 4 })).tone).toBe('red');
   });
   it('shows age and area', () => {

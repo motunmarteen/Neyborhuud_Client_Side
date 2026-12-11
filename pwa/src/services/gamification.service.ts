@@ -123,7 +123,7 @@ export const gamificationService = {
   },
 
   /**
-   * Pin your own post to the top of the neighbourhood feed.
+   * Pin your own post to the top of the neyborhuud feed.
    */
   async pinPost(postId: string, days: 1 | 7) {
     return await apiClient.post<{ deducted: number; days: number; pinnedUntil: string }>(

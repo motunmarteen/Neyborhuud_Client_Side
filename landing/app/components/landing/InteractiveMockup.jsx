@@ -106,7 +106,7 @@ export function InteractiveMockup() {
             </div>
             <div>
               <div style={{ fontWeight: 800, fontSize: "0.95rem", color: "white" }}>Victoria Island, Lagos</div>
-              <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.7rem", fontWeight: 500 }}>1,240 verified neighbors</div>
+              <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.7rem", fontWeight: 500 }}>1,240 verified neybors</div>
             </div>
           </div>
           <div style={{ display: "flex", gap: "12px" }}>

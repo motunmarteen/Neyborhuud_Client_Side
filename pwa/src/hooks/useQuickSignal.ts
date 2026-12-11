@@ -46,7 +46,7 @@ export const QUICK_SIGNALS: SignalPreset[] = [
   // 3. WASTE & WATER PULSE
   { id: 'w_lawma', group: 'water_waste', emoji: '🚚', label: 'Waste Truck Is Here!', short: 'Waste truck', sub: 'Bring out your waste bins now before they leave', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Waste (PSP) Truck Arrived' },
   { id: 'w_running', group: 'water_waste', emoji: '💧', label: 'Borehole / Public Water Running', short: 'Water running', sub: 'Estate water is pumping, open your intake valves', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Borehole / Water Supply Active' },
-  { id: 'w_tanker', group: 'water_waste', emoji: '🚛', label: 'Water Tanker Supply Available', short: 'Water tanker', sub: 'Clean water delivery truck available in neighborhood', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Water Tanker In Area' },
+  { id: 'w_tanker', group: 'water_waste', emoji: '🚛', label: 'Water Tanker Supply Available', short: 'Water tanker', sub: 'Clean water delivery truck available in neyborhuud', severity: 'low', type: 'fyi', category: 'infrastructure', defaultTitle: 'Water Tanker In Area' },
 
   // 4. ROADS & TRAFFIC
   { id: 't_clear', group: 'traffic', emoji: '🟢', label: 'Road Clear (Free Flow)', short: 'Road clear', sub: 'Smooth transit with zero hold-up', severity: 'low', type: 'fyi', category: 'traffic', defaultTitle: 'Road Clear / Traffic Moving' },
@@ -56,7 +56,7 @@ export const QUICK_SIGNALS: SignalPreset[] = [
 
   // 5. SAFETY & ESTATE GATE
   { id: 's_gate', group: 'safety', emoji: '🚧', label: 'Estate Gate Locked / Curfew', short: 'Gate locked', sub: 'Estate gate restricted or closed early', severity: 'medium', type: 'fyi', category: 'safety', defaultTitle: 'Estate Gate Access Locked' },
-  { id: 's_patrol', group: 'safety', emoji: '🛡️', label: 'Huud Watch Patrol Active', short: 'Watch patrol', sub: 'Vetted neighborhood security actively on duty', severity: 'low', type: 'fyi', category: 'safety', defaultTitle: 'Huud Watch Patrol Active' },
+  { id: 's_patrol', group: 'safety', emoji: '🛡️', label: 'Huud Watch Patrol Active', short: 'Watch patrol', sub: 'Vetted neyborhuud security actively on duty', severity: 'low', type: 'fyi', category: 'safety', defaultTitle: 'Huud Watch Patrol Active' },
   { id: 's_suspicious', group: 'safety', emoji: '👀', label: 'Suspicious Movement', short: 'Suspicious movement', sub: 'Unidentified prowler or loitering vehicle', severity: 'high', type: 'incident', category: 'safety', defaultTitle: 'Suspicious Activity Reported' },
   { id: 's_disturbance', group: 'safety', emoji: '⚠️', label: 'Security Disturbance', short: 'Trouble / disturbance', sub: 'Urgent dispute or threat requiring watch', severity: 'critical', type: 'incident', category: 'safety', defaultTitle: 'Urgent Security Incident' },
   { id: 's_hazard', group: 'safety', emoji: '🔥', label: 'Fire / Hazard Threat', short: 'Fire or hazard', sub: 'Open fire, fallen pole, or road hazard', severity: 'critical', type: 'incident', category: 'safety', defaultTitle: 'Fire / Physical Hazard Alert' },
@@ -96,7 +96,7 @@ export function useQuickSignal() {
     async (preset: SignalPreset): Promise<boolean> => {
       setSubmittingId(preset.id);
       try {
-        // Real GPS only: a safety signal pinned to a made-up location would send neighbours to the wrong place.
+        // Real GPS only: a safety signal pinned to a made-up location would send neybors to the wrong place.
         let lat: number | null = null;
         let lng: number | null = null;
         try {
@@ -109,7 +109,7 @@ export function useQuickSignal() {
           // handled below
         }
         if (lat === null || lng === null) {
-          nhToast.error('Location needed', 'Turn on location so neighbours know where this is happening.');
+          nhToast.error('Location needed', 'Turn on location so neybors know where this is happening.');
           return false;
         }
 
@@ -142,7 +142,7 @@ export function useQuickSignal() {
         }
 
         // Confirm only what the server accepted.
-        nhToast.signal({ emoji: preset.emoji, title: 'Well done! Your neighbours will see it', signalLabel: preset.label, locationName, coinsEarned: 0 });
+        nhToast.signal({ emoji: preset.emoji, title: 'Well done! Your neybors will see it', signalLabel: preset.label, locationName, coinsEarned: 0 });
         queryClient.invalidateQueries({ queryKey: ['feed'] });
         queryClient.invalidateQueries({ queryKey: ['radar'] });
         queryClient.invalidateQueries({ queryKey: ['gamification-stats'] });

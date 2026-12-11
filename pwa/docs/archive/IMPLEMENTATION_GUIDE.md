@@ -235,7 +235,7 @@ Fields:
 - Venue (text)
 - Capacity (number, optional)
 - Is Free toggle (if false, show Ticket Price field)
-- Visibility (select: public / private / neighborhood)
+- Visibility (select: public / private / neyborhuud)
 - Cover image upload (file input, max 10 MB, shows preview)
 - Tags (dynamic tag input)
 

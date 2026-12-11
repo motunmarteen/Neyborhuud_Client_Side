@@ -17,7 +17,7 @@ import { RedirectTo } from '@/components/navigation/RedirectTo';
 
 const SECTIONS: { kind: ShopItem['kind']; title: string; note: string }[] = [
   { kind: 'map_skin', title: 'Map skins', note: 'Changes how your map home looks, only on your phone.' },
-  { kind: 'frame', title: 'Profile frames', note: 'A ring around your photo that neighbours see.' },
+  { kind: 'frame', title: 'Profile frames', note: 'A ring around your photo that neybors see.' },
 ];
 
 /** While HuudCredit is for earning only (lib/creditSpend), old links go back to Rewards. */
@@ -130,7 +130,7 @@ function ShopPageOpen() {
 
             <section aria-labelledby="more-h" className="flex flex-col gap-2">
               <h2 id="more-h" className="px-1 font-heading text-lg font-extrabold text-navy">
-                For your neighbours
+                For your neybors
               </h2>
               <ul className="divide-y divide-line overflow-hidden rounded-[22px] bg-white shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
                 {data.items
@@ -143,7 +143,7 @@ function ShopPageOpen() {
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="text-sm font-bold text-navy">{i.name}</span>
                         <span className="text-xs font-semibold text-muted">
-                          {i.kind === 'shoutout' ? 'Open a neighbour’s profile and tap “Give a shout-out”.' : i.description}
+                          {i.kind === 'shoutout' ? 'Open a neybor’s profile and tap “Give a shout-out”.' : i.description}
                         </span>
                       </span>
                       {i.href ? (

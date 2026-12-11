@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Joining now happens on the live map (owner 2026-10-18): the short "Join your neighbours"
+ * Joining now happens on the live map (owner 2026-10-18): the short "Join your neybors"
  * sheet on /huud. This address stays so old links and shared invites still work; it passes
  * the invite code along (?ref=, ?invite=, ?referral= or ?code=).
  */

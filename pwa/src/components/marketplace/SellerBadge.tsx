@@ -4,8 +4,8 @@
  * SellerBadge
  *
  * Shows a seller's trust tier on a listing so buyers can judge risk at a glance:
- *   - "New Seller"     — verified but few/no neighbour vouches (capped listings)
- *   - "Vouched Seller" — 3+ neighbours have staked their reputation on them
+ *   - "New Seller"     — verified but few/no neybor vouches (capped listings)
+ *   - "Vouched Seller" — 3+ neybors have staked their reputation on them
  *
  * With `showProgress`, an unvouched seller also sees how many more vouches
  * unlock the trusted tier — motivating the vouch loop. Fails silent (renders

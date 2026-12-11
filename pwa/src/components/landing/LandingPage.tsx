@@ -90,7 +90,7 @@ export function LandingPage() {
             </motion.h1>
             
             <motion.p variants={itemVariants} className="text-editorial" style={{ fontSize: "1.25rem", color: "var(--text-muted)", marginBottom: "48px", lineHeight: "1.7", maxWidth: "480px" }}>
-              NeyborHuud is a verified neighborhood ecosystem. Connect with verified residents, buy and sell locally, and experience zero-lag safety alerts. Built for reality.
+              NeyborHuud is a verified neyborhuud ecosystem. Connect with verified residents, buy and sell locally, and experience zero-lag safety alerts. Built for reality.
             </motion.p>
             
             <motion.div variants={itemVariants} style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
@@ -140,7 +140,7 @@ export function LandingPage() {
               </motion.h2>
               
               <motion.p variants={itemVariants} className="text-editorial" style={{ fontSize: "1.2rem", color: "var(--text-muted)", lineHeight: "1.8", marginBottom: "32px" }}>
-                Sentinel AI scans community feeds, pins incidents, verifies reports, and secures Safe Trip routes. It converts raw neighborhood telemetry into active, lifesaving safety loops.
+                Sentinel AI scans community feeds, pins incidents, verifies reports, and secures Safe Trip routes. It converts raw neyborhuud telemetry into active, lifesaving safety loops.
               </motion.p>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
@@ -171,7 +171,7 @@ export function LandingPage() {
               A Day in the <span style={{ color: "var(--primary)" }}>Huud.</span>
             </h2>
             <p className="text-editorial" style={{ fontSize: "1.2rem", color: "var(--text-muted)" }}>
-              NeyborHuud is the operational glue of your physical block. Here is how it keeps your neighborhood synchronized, secure, and scam-free from morning to midnight.
+              NeyborHuud is the operational glue of your physical block. Here is how it keeps your neyborhuud synchronized, secure, and scam-free from morning to midnight.
             </p>
           </div>
 
@@ -237,17 +237,17 @@ export function LandingPage() {
             <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
               <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", border: "1px solid rgba(255,255,255,0.15)", padding: "6px 16px", borderRadius: "99px", marginBottom: "32px", fontSize: "0.8rem", fontWeight: 700, background: "rgba(255,255,255,0.05)" }}>
                 <span style={{ color: "var(--primary)" }}>★</span>
-                <span style={{ letterSpacing: "0.05em" }}>NEIGHBOR COINS</span>
+                <span style={{ letterSpacing: "0.05em" }}>NEYBOR COINS</span>
               </div>
               <h2 className="text-display-large" style={{ marginBottom: "32px", fontSize: "clamp(2.5rem, 5vw, 4rem)", lineHeight: 1 }}>Gamification.</h2>
               <p className="text-editorial" style={{ fontSize: "1.2rem", color: "rgba(255,255,255,0.7)", marginBottom: "48px", lineHeight: "1.8" }}>
-                Good behavior is the currency of the neighborhood. Help check routes, report municipal blockages, vouch for verified users, and earn HuudCredit for helping.
+                Good behavior is the currency of the neyborhuud. Help check routes, report municipal blockages, vouch for verified users, and earn HuudCredit for helping.
               </p>
               
               <motion.div whileHover={{ scale: 1.01 }} style={{ background: "rgba(255,255,255,0.02)", padding: "40px", borderRadius: "2rem", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(20px)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "32px", flexWrap: "wrap", gap: "16px" }}>
                   <div>
-                    <div style={{ color: "rgba(255,255,255,0.4)", fontWeight: 700, fontSize: "0.85rem", marginBottom: "8px" }}>Elite Neighbor Trust Score</div>
+                    <div style={{ color: "rgba(255,255,255,0.4)", fontWeight: 700, fontSize: "0.85rem", marginBottom: "8px" }}>Elite Neybor Trust Score</div>
                     <div className="text-display-large" style={{ lineHeight: 0.8, fontSize: "3.5rem", color: "white" }}>98<span style={{ fontSize: "1.2rem", color: "rgba(255,255,255,0.4)", fontWeight: 500 }}>/100</span></div>
                   </div>
                   <div style={{ background: "rgba(0,184,46, 0.15)", color: "var(--primary)", border: "1px solid rgba(0,184,46, 0.3)", padding: "8px 20px", borderRadius: "99px", fontWeight: 800, fontSize: "0.8rem", letterSpacing: "0.05em" }}>ELITE GUARDIAN STATUS</div>
@@ -274,7 +274,7 @@ export function LandingPage() {
             Enter the <br/> <span className="text-display-outline-primary">Huud.</span>
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-editorial" style={{ fontSize: "1.25rem", color: "var(--text-muted)", marginBottom: "48px", maxWidth: "540px", marginInline: "auto", lineHeight: 1.6 }}>
-            Claim your street address today. Connect with verified neighbors, transact safely, and build local resilience.
+            Claim your street address today. Connect with verified neybors, transact safely, and build local resilience.
           </motion.p>
           <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
             <motion.button onClick={() => window.location.href = getAppUrl("/signup")} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-glass-primary shadow-premium" style={{ fontSize: "1.1rem", padding: "24px 48px" }}>
@@ -292,7 +292,7 @@ export function LandingPage() {
               <div style={{ fontWeight: 900, fontSize: "2rem", color: "var(--primary)", letterSpacing: "-0.04em", marginBottom: "24px" }}>
                 NeyborHuud.
               </div>
-              <p className="text-editorial" style={{ color: "var(--text-muted)", lineHeight: "1.6", fontSize: "1.1rem" }}>The Operating System for Your Neighborhood.</p>
+              <p className="text-editorial" style={{ color: "var(--text-muted)", lineHeight: "1.6", fontSize: "1.1rem" }}>The Operating System for Your Neyborhuud.</p>
             </div>
             
             <div>

@@ -212,7 +212,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
           callType,
           conversationId,
           callerInfo: {
-            name: (user as any).name || user.username || 'A neighbor',
+            name: (user as any).name || user.username || 'A neybor',
             avatar: user.avatarUrl || (user as any).avatar,
             huud: (user as any).primaryCommunityName || 'Your Huud',
             trustScore: user.trustScore || 850,
@@ -384,7 +384,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       setActiveCall({
         callId: data.callId,
         targetUserId: data.callerId,
-        targetInfo: data.callerInfo || { name: 'A neighbor' },
+        targetInfo: data.callerInfo || { name: 'A neybor' },
         callType: data.callType || 'audio',
         isCaller: false,
         conversationId: data.conversationId,

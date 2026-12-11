@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * Huud Watch (owner 2026-11-29): neighbours who volunteer to keep an eye on their street. The
+ * Huud Watch (owner 2026-11-29): neybors who volunteer to keep an eye on their street. The
  * server already supported joining, the roster and leaving, but the app only showed a count, so
  * nobody could join. Joining needs a verified home: by NIPOST location/postcode, or (new) by two
- * verified neighbours vouching. Members see call signs and names only, never home addresses.
+ * verified neybors vouching. Members see call signs and names only, never home addresses.
  */
 
 import { useState } from 'react';
@@ -31,7 +31,7 @@ const RADII = [
 function memberName(m: WatchMember): string {
   const u = typeof m.userId === 'object' ? m.userId : null;
   const name = u ? `${u.firstName ?? ''} ${(u.lastName ?? '').slice(0, 1)}${u.lastName ? '.' : ''}`.trim() : '';
-  return m.callSign ? `${m.callSign}${name ? ` · ${name}` : ''}` : name || 'Neighbour';
+  return m.callSign ? `${m.callSign}${name ? ` · ${name}` : ''}` : name || 'Neybor';
 }
 
 function position(): Promise<{ latitude: number; longitude: number } | null> {
@@ -66,7 +66,7 @@ function VouchRow({ r, onDone }: { r: VouchRequest; onDone: () => void }) {
     <li className="flex flex-col gap-2 border-b border-line/60 py-3 last:border-0">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-bold text-navy">{r.person?.name ?? 'A neighbour'}</p>
+          <p className="truncate text-[15px] font-bold text-navy">{r.person?.name ?? 'A neybor'}</p>
           <p className="text-[13px] text-muted">
             {r.vouches} of {r.needed} vouches{r.person?.username ? ` · @${r.person.username}` : ''}
           </p>
@@ -166,7 +166,7 @@ export default function HuudWatchPage() {
         <section className={CARD}>
           <h1 className="font-heading text-[20px] font-extrabold text-navy">Huud Watch</h1>
           <p className="mt-1 text-[14px] leading-relaxed text-muted">
-            Neighbours who keep an eye on the street and help each other. Members see call signs and names,
+            Neybors who keep an eye on the street and help each other. Members see call signs and names,
             never home addresses. In danger yourself? Use SOS.
           </p>
           {roster.data ? (
@@ -230,7 +230,7 @@ export default function HuudWatchPage() {
                 {req && req.status === 'open' ? (
                   <>
                     <p className="mt-1 text-[14px] text-muted">
-                      Waiting for neighbours: {req.vouches} of {req.needed} have vouched. Verified neighbours in your community see your request.
+                      Waiting for neybors: {req.vouches} of {req.needed} have vouched. Verified neybors in your community see your request.
                     </p>
                     <Button size="sm" variant="secondary" className="mt-2" loading={busy === 'cancel'} onClick={() => void run('cancel', () => huudWatchService.cancelVouch())}>
                       Cancel request
@@ -239,10 +239,10 @@ export default function HuudWatchPage() {
                 ) : (
                   <>
                     <p className="mt-1 text-[14px] text-muted">
-                      Ask neighbours to vouch. Two verified neighbours in your community (or one Level 5 neighbour) is enough.
+                      Ask neybors to vouch. Two verified neybors in your community (or one Level 5 neybor) is enough.
                     </p>
-                    <Button size="sm" variant="soft" className="mt-2" loading={busy === 'ask'} onClick={() => void run('ask', () => huudWatchService.askVouch(), 'Request sent to verified neighbours')}>
-                      Ask neighbours to vouch
+                    <Button size="sm" variant="soft" className="mt-2" loading={busy === 'ask'} onClick={() => void run('ask', () => huudWatchService.askVouch(), 'Request sent to verified neybors')}>
+                      Ask neybors to vouch
                     </Button>
                   </>
                 )}
@@ -309,7 +309,7 @@ export default function HuudWatchPage() {
 
         {requests.data?.canVouch && requests.data.requests.length > 0 ? (
           <section className={CARD}>
-            <h2 className="font-heading text-base font-extrabold text-navy">Neighbours asking you to vouch</h2>
+            <h2 className="font-heading text-base font-extrabold text-navy">Neybors asking you to vouch</h2>
             <ul className="mt-1">
               {requests.data.requests.map((r) => (
                 <VouchRow key={r.id} r={r} onDone={refresh} />

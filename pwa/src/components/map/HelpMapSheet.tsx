@@ -3,7 +3,7 @@
 /**
  * "Help map Nigeria" (M-18, owner 2026-10-16: "fill in, plus help map Nigeria"). Where
  * OpenStreetMap has no building outlines, the 3D map draws stand-in buildings along the
- * roads. This sheet invites neighbours to add the real ones to OpenStreetMap (free, open to
+ * roads. This sheet invites neybors to add the real ones to OpenStreetMap (free, open to
  * everyone); NeyborHuud's map picks them up when its map data next updates.
  */
 

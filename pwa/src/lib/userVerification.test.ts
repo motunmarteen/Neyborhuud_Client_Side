@@ -9,7 +9,7 @@ describe('userVerification legacy wrappers', () => {
       firstName: 'Ada',
       lastName: 'Okafor',
       avatarUrl: 'https://example.com/a.jpg',
-      bio: 'Neighbour in Surulere',
+      bio: 'Neybor in Surulere',
       assignedCommunityId: 'c1',
       location: { latitude: 6.5, longitude: 3.3 },
       trustScore: 320,
@@ -26,7 +26,7 @@ describe('userVerification legacy wrappers', () => {
       firstName: 'Ada',
       lastName: 'Okafor',
       avatarUrl: 'https://example.com/a.jpg',
-      bio: 'Neighbour in Surulere',
+      bio: 'Neybor in Surulere',
       assignedCommunityId: 'c1',
     };
     expect(getVerificationDisplayStatus(input)).toBe('progress');

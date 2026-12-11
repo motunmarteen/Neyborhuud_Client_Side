@@ -29,7 +29,7 @@ export async function votePoll(postId: string, optionIndex: number) {
   return data<{ poll: PollView }>(await apiClient.post(`/polls/${postId}/vote`, { optionIndex })).poll;
 }
 
-/** Plain-words error from the server (e.g. "Only neighbours in this area can vote on this poll."). */
+/** Plain-words error from the server (e.g. "Only neybors in this area can vote on this poll."). */
 export function apiMessage(e: unknown, fallback: string): string {
   const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
   return typeof msg === 'string' && msg.trim() ? msg : fallback;

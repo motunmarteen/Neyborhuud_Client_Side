@@ -51,7 +51,7 @@ The same report flow NeyborHuud already has, with an **Election** type:
 - **Evidence:** photo or video. Faces of bystanders aren't blurred automatically in this first
   version, so the app reminds people to film the incident, not voters.
 - **Anonymous option** (rule 6). Only verified accounts can report, as today.
-- **Neighbours confirm or dispute** (already built). A report shows "Confirmed by 3 neighbours" or
+- **Neybors confirm or dispute** (already built). A report shows "Confirmed by 3 neybors" or
   "Disputed".
 - **Moderators:** a review queue for election reports. Anything that names or accuses a party or
   candidate goes to review before it's shown.
@@ -59,8 +59,8 @@ The same report flow NeyborHuud already has, with an **Election** type:
 ### C. Election-day safety map and "avoid" alerts
 - An **Election** layer on My Huud: reports near you, with polling units that have confirmed
   violence shown as **areas to avoid**. Locations are shown approximately, the same as other reports.
-- **Avoid alert:** when 2+ neighbours confirm violence or ballot snatching near you, people within
-  about 2 km get a push alert: "Avoid <area>: neighbours report fighting near a polling unit. Stay
+- **Avoid alert:** when 2+ neybors confirm violence or ballot snatching near you, people within
+  about 2 km get a push alert: "Avoid <area>: neybors report fighting near a polling unit. Stay
   safe." It never says who did it.
 
 ### D. "I have voted, I'm safe"
@@ -71,7 +71,7 @@ The same report flow NeyborHuud already has, with an **Election** type:
 
 ### E. "Is it true?" election rumour check
 - Paste or type a claim ("They've moved the election", "INEC said you can vote without a PVC").
-- Ask Huud first checks INEC's own news and NeyborHuud's labelled claims. Neighbours can add "I saw
+- Ask Huud first checks INEC's own news and NeyborHuud's labelled claims. Neybors can add "I saw
   this" or "This is false". Moderators label a claim **Confirmed**, **False** or **Not known yet**,
   with a link to the source.
 - Labelled claims show in the hub so the same rumour gets one clear answer.

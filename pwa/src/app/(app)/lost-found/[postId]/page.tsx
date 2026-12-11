@@ -5,7 +5,7 @@
  * - the person who posted: their private detail next to each claim, Accept / Reject,
  *   the handover once a claim is accepted, Close post (refunds any pledge)
  * - anyone else: "It's mine" (found item) or "I have it / I saw it" (lost item),
- *   then the state of their claim; once returned, neighbours can flag a suspicious return
+ *   then the state of their claim; once returned, neybors can flag a suspicious return
  */
 
 import { useCardActions } from '@/hooks/useCardActions';

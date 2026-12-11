@@ -1,5 +1,5 @@
 /**
- * Huud Watch (neighbourhood watch volunteers) and neighbour vouching for a home address
+ * Huud Watch (neyborhuud watch volunteers) and neybor vouching for a home address
  * (owner 2026-11-29). Server: NeyborHuud-ServerSide/src/modules/geo/geo.routes.ts.
  */
 import apiClient from '@/lib/api-client';

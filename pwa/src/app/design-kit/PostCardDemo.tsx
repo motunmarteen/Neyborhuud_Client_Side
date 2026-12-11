@@ -64,9 +64,9 @@ SAMPLES.splice(
 );
 
 const SHARE_OPTIONS = [
-  { key: 'repost', label: 'Repost', sub: 'Share it to your neighbours as it is', icon: Repeat2 },
+  { key: 'repost', label: 'Repost', sub: 'Share it to your neybors as it is', icon: Repeat2 },
   { key: 'quote', label: 'Repost with comment', sub: 'Add your own words on top', icon: PenLine },
-  { key: 'chat', label: 'Send in a chat', sub: 'To a neighbour or a group', icon: Send },
+  { key: 'chat', label: 'Send in a chat', sub: 'To a neybor or a group', icon: Send },
   { key: 'whatsapp', label: 'WhatsApp', sub: 'Share the link outside NeyborHuud', icon: MessageCircle },
   { key: 'copy', label: 'Copy link', sub: 'Paste it anywhere', icon: Copy },
 ];

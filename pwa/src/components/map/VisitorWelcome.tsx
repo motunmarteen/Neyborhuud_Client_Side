@@ -2,7 +2,7 @@
 
 /**
  * Map home card for visitors (mockup: "First-time visitor: look around, no sign-up wall").
- * Real numbers only: the neighbour count comes from the server and is left out when zero.
+ * Real numbers only: the neybor count comes from the server and is left out when zero.
  */
 
 import Link from 'next/link';
@@ -36,11 +36,11 @@ export function VisitorWelcome({ area, lga, neighbours, joinHref, onTour, onShow
       </div>
       {area && neighbours > 0 ? (
         <p className="text-sm font-bold text-navy">
-          {neighbours.toLocaleString('en-NG')} {neighbours === 1 ? 'neighbour' : 'neighbours'}{' '}
+          {neighbours.toLocaleString('en-NG')} {neighbours === 1 ? 'neybor' : 'neybors'}{' '}
           <span className="font-semibold text-muted">already in {lga ?? area}</span>
         </p>
       ) : area ? (
-        <p className="text-sm font-semibold text-muted">Be one of the first neighbours in {lga ?? area}.</p>
+        <p className="text-sm font-semibold text-muted">Be one of the first neybors in {lga ?? area}.</p>
       ) : null}
       {!area && onShowMyArea ? (
         <button

@@ -117,7 +117,7 @@ export function FeedBcActionRibbon() {
           {DEMO_MODE ? (
             <div className="mt-2 flex items-center gap-1 text-[10px] font-bold text-[#0E8A3E]">
               <Users size={12} />
-              <span>48 Verified Neighbors</span>
+              <span>48 Verified Neybors</span>
             </div>
           ) : null}
         </Link>
@@ -134,7 +134,7 @@ export function FeedBcActionRibbon() {
             </span>
             <Eli5Tooltip
               term="Zero-Escrow"
-              explanation="Pay your neighbor directly face-to-face only after you inspect and like what you are buying."
+              explanation="Pay your neybor directly face-to-face only after you inspect and like what you are buying."
             />
           </div>
 

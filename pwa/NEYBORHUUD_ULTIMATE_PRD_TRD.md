@@ -12,7 +12,7 @@
 ## 1. 🚀 Strategic Foundation
 
 ### 1.1 Executive Summary
-NeyborHuud is not just an application; it is a digital infrastructure for the modern African neighborhood. In a landscape where social cohesion is often fragmented by rapid urbanization and infrastructure gaps, NeyborHuud serves as the glue that binds local communities together. It is a comprehensive ecosystem designed to handle everything from personal safety to local commerce, gig work, and community governance.
+NeyborHuud is not just an application; it is a digital infrastructure for the modern African neyborhuud. In a landscape where social cohesion is often fragmented by rapid urbanization and infrastructure gaps, NeyborHuud serves as the glue that binds local communities together. It is a comprehensive ecosystem designed to handle everything from personal safety to local commerce, gig work, and community governance.
 
 The platform integrates several critical technical and social pillars:
 1.  **Safety & Vigilance:** Real-time, AI-powered security monitoring and peer-to-peer guardian networks (Sentinel AI).
@@ -26,25 +26,25 @@ By leveraging advanced technologies like GSP-boundary validation (PostGIS), Goog
 The Nigerian urban environment presents unique challenges that global social networks fail to address.
 
 #### 1.2.1 The Security Gap
-Traditional security measures in many Nigerian neighborhoods are either reactive or non-existent. Residents rely on informal WhatsApp groups or physical sirens, which lack structured data, real-time geolocation, and automated escalation logic. When "One Chance" (kidnapping/robbery) or localized unrest occurs, there is no centralized system to broadcast alerts instantly to the immediate vicinity.
+Traditional security measures in many Nigerian neyborhuuds are either reactive or non-existent. Residents rely on informal WhatsApp groups or physical sirens, which lack structured data, real-time geolocation, and automated escalation logic. When "One Chance" (kidnapping/robbery) or localized unrest occurs, there is no centralized system to broadcast alerts instantly to the immediate vicinity.
 *   **The Problem:** Response times are measured in minutes or hours, rather than seconds.
 *   **The Impact:** Loss of life, property, and a constant state of anxiety for residents.
 
 #### 1.2.2 The Trust Deficit in Commerce
-E-commerce in Nigeria suffers from a significant trust barrier. "Pay on delivery" is a response to this, but it introduces risks for sellers. Local marketplaces like Jiji or Facebook Marketplace often lack the geographic specificity to make local transactions truly convenient. Residents often don't know that their next-door neighbor is a world-class plumber or a baker, leading to wasted economic potential.
+E-commerce in Nigeria suffers from a significant trust barrier. "Pay on delivery" is a response to this, but it introduces risks for sellers. Local marketplaces like Jiji or Facebook Marketplace often lack the geographic specificity to make local transactions truly convenient. Residents often don't know that their next-door neybor is a world-class plumber or a baker, leading to wasted economic potential.
 *   **The Problem:** High transaction friction due to fear of scams.
 *   **The Impact:** Local businesses remain local and obscure, while residents pay more for distant services.
 
 #### 1.2.3 The Digital Noise Problem
 Global platforms like Facebook and X (formerly Twitter) are designed for global reach, which often results in "noise" for local users. A user in Lagos is more bothered by a local water shortage or a security threat in their street than a global trending topic. Hyperlocal relevance is currently missing in the digital social landscape.
 *   **The Problem:** Information overload with low local utility.
-*   **The Impact:** Users miss critical neighborhood news buried under global trends.
+*   **The Impact:** Users miss critical neyborhuud news buried under global trends.
 
 ### 1.3 Vision & Strategic Goals
-NeyborHuud’s North Star is to become the **Operating System for the Neighborhood**.
+NeyborHuud’s North Star is to become the **Operating System for the Neyborhuud**.
 
 *   **Goal 1: Zero-Lag Safety Reporting.** Reduce the time from "Incident Detected" to "Guardians Notified" to less than 2 seconds, regardless of network conditions.
-*   **Goal 2: 100% Verified Identity.** Implement a multi-layered verification system (NIN, BVN, Community Vetting) to ensure every "Neighbor" is who they say they are, creating a high-trust digital environment.
+*   **Goal 2: 100% Verified Identity.** Implement a multi-layered verification system (NIN, BVN, Community Vetting) to ensure every "Neybor" is who they say they are, creating a high-trust digital environment.
 *   **Goal 3: Hyper-Efficient Local Discovery.** Ensure that 90% of user needs (services, products, news) can be met within a 5km radius of their primary location.
 *   **Goal 4: Resilient Infrastructure.** Build a system that performs flawlessly on 2G/3G networks, acknowledging the reality of Nigerian telecommunications.
 *   **Goal 5: Financial Inclusion.** Empower local artisans with digital wallets and escrow services that bridge the gap between "Street Hustle" and "Formal Economy."
@@ -53,7 +53,7 @@ NeyborHuud’s North Star is to become the **Operating System for the Neighborho
 
 ## 2. 👥 User Personas & Psychology
 
-The success of NeyborHuud depends on understanding the diverse demographics of a typical Nigerian neighborhood. We have identified 7 core personas that represent the primary user segments.
+The success of NeyborHuud depends on understanding the diverse demographics of a typical Nigerian neyborhuud. We have identified 7 core personas that represent the primary user segments.
 
 ### 2.1 Persona 1: "Mrs. Ngozi - The Protective Matriarch"
 *   **Age:** 48
@@ -66,7 +66,7 @@ The success of NeyborHuud depends on understanding the diverse demographics of a
     *   Primary user of the **Safe Trip Check**.
     *   Has designated her husband and elder son as **Guardians**.
     *   Uses **Gossip Locale** to stay informed about community issues like "Estate gate closing early" or "PHCN transformer repairs".
-    *   Vouches for other neighbors she knows personally to help them reach **Tier 3 Trust Level**.
+    *   Vouches for other neybors she knows personally to help them reach **Tier 3 Trust Level**.
 
 ### 2.2 Persona 2: "Tunde - The Side-Hustle Graduate"
 *   **Age:** 26
@@ -99,11 +99,11 @@ The success of NeyborHuud depends on understanding the diverse demographics of a
 *   **Occupation:** Student / Content Creator
 *   **Tech Literacy:** Very High
 *   **Motivations:** Social connection, safety, convenience.
-*   **Pain Points:** Feeling isolated in a new neighborhood. Worried about safety during late-night study sessions or returning from the library. Always looking for cheap student deals.
+*   **Pain Points:** Feeling isolated in a new neyborhuud. Worried about safety during late-night study sessions or returning from the library. Always looking for cheap student deals.
 *   **NeyborHuud Usage:**
     *   Uses the **Hyperlocal Feed** to find other students in the area for study groups.
     *   Uses the **SOS Panic Button** as a safety net during night walks.
-    *   Participates in **Gamification** to earn badges and climb the neighborhood leaderboard, showing off her "Social Influencer" badge.
+    *   Participates in **Gamification** to earn badges and climb the neyborhuud leaderboard, showing off her "Social Influencer" badge.
 
 ### 2.5 Persona 5: "Baba Jide - The Retired Elder"
 *   **Age:** 72
@@ -115,7 +115,7 @@ The success of NeyborHuud depends on understanding the diverse demographics of a
 *   **NeyborHuud Usage:**
     *   Primary contributor to the **Cultural Wisdom** threads in the Gossip Locale.
     *   Uses the **Voice Note** feature (in Yoruba) to communicate instead of typing.
-    *   Acts as a "Traditional Validator" for neighbors seeking Tier 3 status.
+    *   Acts as a "Traditional Validator" for neybors seeking Tier 3 status.
 
 ### 2.6 User Psychology & Engagement Hooks
 The NeyborHuud "Engagement Engine" is built on several core psychological drivers:
@@ -123,11 +123,11 @@ The NeyborHuud "Engagement Engine" is built on several core psychological driver
 1.  **The Hook Model (Trigger, Action, Variable Reward, Investment):**
     *   **Trigger:** A localized safety alert or a need for a local service.
     *   **Action:** Opening the app to check the threat level or browse services.
-    *   **Variable Reward:** Seeing a neighbor's helpful comment, getting a discount from a local shop, or seeing an SOS resolved successfully.
+    *   **Variable Reward:** Seeing a neybor's helpful comment, getting a discount from a local shop, or seeing an SOS resolved successfully.
     *   **Investment:** Every Vouch, Vouch, and Reputation point earned increases the "switching cost" for the user.
 2.  **Maslow’s Hierarchy of Needs:** We address the foundational "Safety" need before moving up to "Belonging" (Community Social) and "Esteem" (Leaderboards/Reputation).
 3.  **The "Village Square" Effect:** By restricting content to physical proximity, we create a sense of geographical intimacy. Users feel a stronger emotional bond to a post about a street lamp on their road than a viral video from halfway across the world.
-4.  **Altruistic Reward (The Guardian Psychology):** Being a Guardian provides a sense of purpose and social status. The "I helped save a neighbor" feeling is a powerful driver of long-term retention.
+4.  **Altruistic Reward (The Guardian Psychology):** Being a Guardian provides a sense of purpose and social status. The "I helped save a neybor" feeling is a powerful driver of long-term retention.
 
 ---
 
@@ -148,7 +148,7 @@ To accelerate growth and minimize infrastructure costs (SMS), NeyborHuud employs
     *   Backend creates a high-priority `EmergencyEvent`.
     *   RabbitMQ fires `alert.process`.
     *   Push notifications sent to **5 Linked Guardians**.
-3.  **Surround Alert (T+2s):** Users within 500m get a pulse notification: "Neighborhood Watch Alert: Help needed nearby."
+3.  **Surround Alert (T+2s):** Users within 500m get a pulse notification: "Neyborhuud Watch Alert: Help needed nearby."
 4.  **Location Stream:** Mobile client starts streaming GPS every 5s to the `SafetyGateway`.
 5.  **Resolution:** Event is marked `RESOLVED`. An audit log is generated including the path taken and responders' actions.
 
@@ -157,7 +157,7 @@ To accelerate growth and minimize infrastructure costs (SMS), NeyborHuud employs
 2.  **Discovery:** Buyer filters by radius (1km, 5km).
 3.  **Communication:** In-app chat facilitates negotiation.
 4.  **Escrow Funding:** Buyer pays. Payment service holds funds.
-5.  **Handoff:** Parties meet at a "Safe Hub" or neighbor's house.
+5.  **Handoff:** Parties meet at a "Safe Hub" or neybor's house.
 6.  **Release:** Buyer clicks "Confirmed," funds move to Seller's Wallet.
 
 ### 3.4 Safe Trip Check-In (STC) Flow
@@ -166,29 +166,29 @@ To accelerate growth and minimize infrastructure costs (SMS), NeyborHuud employs
 3.  **Confirmation:** User must tap "I am Safe" on the lock screen.
 4.  **Escalation:** If missed + 5 min delay -> Automatic notification to Guardians + Sentinel AI monitoring.
 
-### 3.5 🎒 Neighborhood Guide for Kids (The "Family-First" Feature Explanations)
+### 3.5 🎒 Neyborhuud Guide for Kids (The "Family-First" Feature Explanations)
 To ensure every stakeholder—from kids to grandparents—understands how NeyborHuud works, we use these simplified "10-Year-Old" analogies:
 
 #### 🐕 Sentinel AI: The Super-Smart Guard Dog
-Imagine a super-smart guard dog that lives inside the app. It reads the neighborhood news board in milliseconds. If it hears something dangerous (like "fire" or "thief"), it barks loudly to warn everyone! It also talks to a "Big Brain" (Google Gemini) to figure out how big the danger is and turns the map **RED** to keep you safe.
+Imagine a super-smart guard dog that lives inside the app. It reads the neyborhuud news board in milliseconds. If it hears something dangerous (like "fire" or "thief"), it barks loudly to warn everyone! It also talks to a "Big Brain" (Google Gemini) to figure out how big the danger is and turns the map **RED** to keep you safe.
 
-#### 🏫 TrustOS: The Neighborhood Report Card
-Imagine if everyone had a "Kindness Score." When you show your ID or help a neighbor, your score goes **UP**. If someone tries to be a bully or lie, their score goes **DOWN**. A high score tells everyone, "This person is a Great Neighbor!"
+#### 🏫 TrustOS: The Neyborhuud Report Card
+Imagine if everyone had a "Kindness Score." When you show your ID or help a neybor, your score goes **UP**. If someone tries to be a bully or lie, their score goes **DOWN**. A high score tells everyone, "This person is a Great Neybor!"
 
 #### 📌 Hyperlocal Feed: The Magic News Board
-Instead of seeing news from another country, this board only shows what's happening on **your street**. If a neighbor is selling fresh cookies 2 houses down, or a street lamp is broken, you’ll see it here instantly. It ignores the "noise" from far away and keeps things local.
+Instead of seeing news from another country, this board only shows what's happening on **your street**. If a neybor is selling fresh cookies 2 houses down, or a street lamp is broken, you’ll see it here instantly. It ignores the "noise" from far away and keeps things local.
 
-#### 💎 Marketplace & Escrow: The Safe Neighborhood Witness
-Selling a bike to a neighbor? The app acts as a "Social Witness." The buyer and seller agree on the deal in the app. The app keeps a record of the deal so nobody can change their mind later. Once the bike is handed over and everything is perfect, the app records that the deal is finished. It’s like having a trusted neighbor watch the swap to make sure everyone is honest!
+#### 💎 Marketplace & Escrow: The Safe Neyborhuud Witness
+Selling a bike to a neybor? The app acts as a "Social Witness." The buyer and seller agree on the deal in the app. The app keeps a record of the deal so nobody can change their mind later. Once the bike is handed over and everything is perfect, the app records that the deal is finished. It’s like having a trusted neybor watch the swap to make sure everyone is honest!
 
 #### ⭐ HuudCoin: The "Happy Star" Coins
-Earn coins like you earn stars in class! You get them for being a great neighbor, completing your profile, or helping others. You can use these stars to make your posts stand out or "boost" your local business.
+Earn coins like you earn stars in class! You get them for being a great neybor, completing your profile, or helping others. You can use these stars to make your posts stand out or "boost" your local business.
 
 #### 🧵 Safe Trip: The Invisible Safety String
 Imagine an invisible string tied to your family’s hand while you walk. Every few minutes, the app asks, "Are you okay?" If you tap "Yes!", the string stays loose. If you don't answer, the app "pulls the string" and shows your family exactly where you are.
 
-#### 🧹 Jobs & Gigs: The Neighborhood Chore Board
-Need help washing a car or fixing a computer? Put it on the board! Neighbors can help each other out and earn money or coins. It’s neighbors helping neighbors, just like the old days.
+#### 🧹 Jobs & Gigs: The Neyborhuud Chore Board
+Need help washing a car or fixing a computer? Put it on the board! Neybors can help each other out and earn money or coins. It’s neybors helping neybors, just like the old days.
 
 ---
 
@@ -197,7 +197,7 @@ Need help washing a car or fixing a computer? Put it on the board! Neighbors can
 ## 4. 🛠️ Feature Breakdown & Complex Business Logic
 
 ### 4.1 Sentinel AI (Threat Analysis Engine)
-> **Kid-Friendly:** Like a super-smart guard dog that reads the neighborhood news board and barks if it finds danger.
+> **Kid-Friendly:** Like a super-smart guard dog that reads the neyborhuud news board and barks if it finds danger.
 
 The Sentinel AI is a distributed service that monitors text, audio, and spatial signals.
 
@@ -211,7 +211,7 @@ Using Google Gemini LLM, it evaluates "Contextual Threat":
 A specialized dictionary maintained by community elders that helps the AI understand Nigerian nuance (e.g., "Enter with your load", "Dem don come").
 
 ### 4.2 TrustOS & the Reputation Algorithm
-> **Kid-Friendly:** A "Kindness Score" (Report Card) for neighbors. High scores mean you are super trustworthy!
+> **Kid-Friendly:** A "Kindness Score" (Report Card) for neybors. High scores mean you are super trustworthy!
 
 Reputation is a floating integer between 0 and 1,000.
 *   **Positive Gains:** NIN (+200), BVN (+150), Email (+50), Helpful Vouch (+20), Successful Sale (+10).
@@ -237,7 +237,7 @@ NeyborHuud utilizes a hybrid RBAC (Role-Based Access Control) and Reputation-Bas
 | :--- | :--- | :--- | :--- |
 | **Citizen (Tier 1 - "Newbie")** | Email verified user. | View public feeds, read-only marketplace, basic SOS. | No photo uploads, no marketplace selling. |
 | **Citizen (Tier 2 - "Validated")** | NIN/BVN verified. | Tier 1 + Feed posting, Gossip, basic buying. | 5 posts/day limit, 3 gossip limit. |
-| **Citizen (Tier 3 - "Neighbor")** | Community Vouched. | Tier 2 + Sell items, Apply for gigs, Vouch for others. | Requires 3 Level 3 vouchers from 500m radius. |
+| **Citizen (Tier 3 - "Neybor")** | Community Vouched. | Tier 2 + Sell items, Apply for gigs, Vouch for others. | Requires 3 Level 3 vouchers from 500m radius. |
 | **Guardian** | Personal safety contact. | Emergency location access, SOS escalation. | Access only during ACTIVE user-triggered SOS. |
 | **Merchant** | Verified artisan/business. | Digital storefront, Escrow withdrawals, Listing boosts. | Must maintain Trust Score > 75. |
 | **Community Admin** | Local moderator. | Pin FYI Bulletins, Moderate Feed, Vouch review. | Geographically locked to assigned Ward/LGA. |
@@ -325,14 +325,14 @@ NeyborHuud utilizes a hybrid RBAC (Role-Based Access Control) and Reputation-Bas
 *   **Tables:** `listings`, `categories`, `inventory_log`.
 
 #### 6.4.2 Escrow & Payment Service (Port 3017)
-> **Kid-Friendly:** A trusted "Social Witness" who watches a trade between neighbors to make sure everyone is honest about their handshake deals.
+> **Kid-Friendly:** A trusted "Social Witness" who watches a trade between neybors to make sure everyone is honest about their handshake deals.
 
 *   **Role:** Secure transaction settlement via **Social Escrow**.
 *   **Logic:** Implements a three-party lock (Buyer, Seller, Platform). Instead of holding cash, it manages the *Social Commitment* and *Reputation Risk*. Funds are "paid" directly between peers, and the platform "Witnesses" the release via Delivery Confirmation Tokens.
 *   **Integrations:** Paystack, Flutterwave, and internal HuudCoin ledger.
 
 #### 6.4.3 Jobs & Gigs Service (Port 3010)
-> **Kid-Friendly:** A "Chore Board" where neighbors help each other with tasks like washing cars or fixing computers.
+> **Kid-Friendly:** A "Chore Board" where neybors help each other with tasks like washing cars or fixing computers.
 
 *   **Role:** Connecting local laborers with tasks.
 *   **Logic:** Milestone-based payment releases. Supports "Urgent Gigs" (e.g., "I need a plumber NOW").
@@ -344,7 +344,7 @@ NeyborHuud utilizes a hybrid RBAC (Role-Based Access Control) and Reputation-Bas
 *   **Channels:** Firebase (Push), Termii (SMS), Nodemailer (Email), Voice Calls (Twilio/Infobip).
 
 #### 6.5.2 Gamification & Rewards (Port 3012)
-> **Kid-Friendly:** Earn "Happy Star Coins" (HuudCoins) for being a great neighbor!
+> **Kid-Friendly:** Earn "Happy Star Coins" (HuudCoins) for being a great neybor!
 
 *   **Role:** Incentivizing positive behavior.
 *   **Logic:** Calculates badge awards and HuudCoin minting events based on Trust-Level milestones.
@@ -469,7 +469,7 @@ NeyborHuud utilizes a hybrid RBAC (Role-Based Access Control) and Reputation-Bas
 ### 10.7 Messaging & Real-Time Service (`messaging-service:3004`)
 
 #### 17.1.1 POST `/api/v1/messages/send`
-*   **Description:** Send an encrypted message to a neighbor.
+*   **Description:** Send an encrypted message to a neybor.
 *   **Logic:**
     1. Check if both users are in the same community or have a transaction history.
     2. Scan content with Sentinel AI for harassment.
@@ -510,7 +510,7 @@ NeyborHuud utilizes a hybrid RBAC (Role-Based Access Control) and Reputation-Bas
 ### 10.13 Referral & Growth Service (`referral-service:3014`)
 
 #### 23.1.1 POST `/api/v1/referrals/redeem`
-*   **Description:** Redeem a referral code from a neighbor.
+*   **Description:** Redeem a referral code from a neybor.
 *   **Logic:** Validates the code; grants 10 HuudCoins to the referrer and 5 to the referee once the referee reaches Tier 2.
 
 ### 10.14 Advertising & Boosting Service (`ad-service:3012`)
@@ -530,7 +530,7 @@ NeyborHuud utilizes a polyglot persistence strategy with PostgreSQL (Primary), R
 #### 11.1.1 `users` Table (Identity Service)
 *   `id` (UUID, PK)
 *   `email` (TEXT, UNIQUE) - Primary authentication key for bootstrapping.
-*   `username` (TEXT, UNIQUE) - Public identifier and neighborhood handle.
+*   `username` (TEXT, UNIQUE) - Public identifier and neyborhuud handle.
 *   `password_hash` (TEXT) - Argon2id hashing.
 *   `display_name` (VARCHAR)
 *   `phone_number` (VARCHAR, Optional) - Captured during "Complete Profile" phase.
@@ -554,7 +554,7 @@ NeyborHuud utilizes a polyglot persistence strategy with PostgreSQL (Primary), R
 *   `user_id` (UUID, FK)
 *   `change_amount` (INT) - Points added or removed.
 *   `reason` (VARCHAR) - e.g., "Verified NIN", "False Alert Penalty".
-*   `vouched_by` (UUID, FK, Optional) - Link to the neighbor who vouched.
+*   `vouched_by` (UUID, FK, Optional) - Link to the neybor who vouched.
 
 ---
 
@@ -581,7 +581,7 @@ NeyborHuud utilizes a polyglot persistence strategy with PostgreSQL (Primary), R
 
 ### 13.1 Micro-Interactions
 *   **The Haptic Pulse:** During an active SOS, the phone vibrates in a rhythmic heartbeat pattern to give the user physical feedback that the system is tracking them.
-*   **The Proximity Glow:** On the feed, posts from neighbors within 500m have a subtle "Glow" border to catch the user's eye.
+*   **The Proximity Glow:** On the feed, posts from neybors within 500m have a subtle "Glow" border to catch the user's eye.
 *   **The Trust Badge Evolution:** Icons that visually grow from a "Seedling" to a "Baobab Tree" as the user's Trust Score increases.
 
 ### 13.2 "Offline-First" Resilience
@@ -652,7 +652,7 @@ S-AI evaluates every text interaction (posts, comments, private messages) using 
     *   **Action:** Immediate `403 FORBIDDEN` response. Post is not saved to the database. User's Trust Score is docked by 10 points.
 2.  **Tier 2: Contextual Sentiment Pass (Soft Moderation)**
     *   **Logic:** Transformer-based analysis of the sentence structure. It distinguishes between a threat ("I will kill you") and a colloquialism ("This food is a killer").
-    *   **Action:** If sentiment score is below -0.8, the post is flagged for "Neighborhood Arbiter" (Tier 3 user) review.
+    *   **Action:** If sentiment score is below -0.8, the post is flagged for "Neyborhuud Arbiter" (Tier 3 user) review.
 3.  **Tier 3: Cultural/Slang Normalization**
     *   **Logic:** Mapping Nigerian Pidgin and local dialects (Yoruba, Igbo, Hausa) to semantic intent.
     *   **Example Map:**
@@ -681,7 +681,7 @@ Where:
 *   $B$: Baseline score (Default 50).
 *   $V_{n}$: NIN Verification Bonus (+150).
 *   $V_{b}$: BVN/Face Match Bonus (+150).
-*   $W_{v}$: Weighted Vouch Value (Neighbor of Tier 3 gives +25).
+*   $W_{v}$: Weighted Vouch Value (Neybor of Tier 3 gives +25).
 *   $D(t)$: Time-based decay function $e^{-kt}$ where $k$ is the inactivity constant.
 
 ### 19.2 The \"Cascading Penalty\" Logic
@@ -713,7 +713,7 @@ A "Circle" progresses through these states:
 ### 20.2 Default & Recovery Logic
 *   **The Freeze:** If a member defaults after taking their "Hand" (payout), their wallet is frozen across ALL services.
 *   **The Recovery:** Any funds entering the user's wallet (e.g., from secondary marketplace sales) are automatically diverted to the Ajo pool until the debt is cleared.
-*   **Social Pressure:** The other members of the Circle (all verified neighbors) are notified. In the physical world, they represent the ultimate debt collection mechanism.
+*   **Social Pressure:** The other members of the Circle (all verified neybors) are notified. In the physical world, they represent the ultimate debt collection mechanism.
 
 ---
 
@@ -810,7 +810,7 @@ NeyborHuud utilizes a polyglot persistence strategy, primarily leveraging Postgr
 | Column | Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
 | `user_id` | UUID | FK -> `users` | The subscriber |
-| `contact_id` | UUID | FK -> `users` | The trusted neighbor |
+| `contact_id` | UUID | FK -> `users` | The trusted neybor |
 | `relationship` | VARCHAR(20) | NULLABLE | e.g., "Family", "Leader" |
 
 ### 23.3 Marketplace & Gigs Service (`marketplace.`)
@@ -862,7 +862,7 @@ NeyborHuud utilizes a polyglot persistence strategy, primarily leveraging Postgr
     - Nearest 5 "Guardians" get High-Priority push/SMS.
     - Sentinel AI starts recording & analyzing audio.
 3. **Phase 2 (Proximity):** 
-    - All `Tier 3` Neighbors within 500m get a "Community Alert" notification.
+    - All `Tier 3` Neybors within 500m get a "Community Alert" notification.
 4. **Phase 3 (Official):** 
     - LGA Security Dashboard flashes red for the specific Ward.
     - Incident Hub creates an immutable audit trail.
@@ -871,7 +871,7 @@ NeyborHuud utilizes a polyglot persistence strategy, primarily leveraging Postgr
 1. **Claim:** Buyer clicks "Dispute" on an Escrow-locked order.
 2. **Freeze:** `EscrowService` moves funds from `LOCKED` to `DISPUTED`.
 3. **Evidence:** Both parties have 2 hours to upload photos/videos of the item/service.
-4. **Arbiter Assignment:** System picks a Tier 3 neighbor with the highest "Resolution Score" in the same Ward.
+4. **Arbiter Assignment:** System picks a Tier 3 neybor with the highest "Resolution Score" in the same Ward.
 5. **Verdict:** Arbiter clicks "Refund" or "Release."
     - If Arbiter is biased (detected by pattern analysis), their Trust Score is docked.
 
@@ -999,7 +999,7 @@ If a user is part of a "Trust Cluster" (e.g., a family with high scores), their 
 
 ### 31.2 Impact Metrics (The "Huud Effect")
 *   **Financial Inclusion:** Onboarding 500,000 previously "Invisible" artisans into the digital trust economy.
-*   **Community Safety:** Reduction in response time for medical/security emergencies by 65% via neighbor-first alerting.
+*   **Community Safety:** Reduction in response time for medical/security emergencies by 65% via neybor-first alerting.
 
 ---
 
@@ -1012,7 +1012,7 @@ To further illustrate the platform's depth, this appendix provides five hyper-de
 *   **Trigger:** Ade notices he is being followed. He reaches into his pocket and executes the **5-tap power button sequence**.
 *   **App Response:** The phone vibrates once (Haptic Pulse) to confirm receipt. The screen remains off (Blackout Mode).
 *   **Backend Logic:** `safety-service` creates a high-priority incident. `sentinel-ai` begins transcription of the ambient audio.
-*   **Result:** Ade's 5 Guardians receive a "Priority-1" alert with his real-time GPS coordinates. A nearby Community Leader (Tier 3) is also alerted via the "Neighbor Wave" protocol. Ade reaches home safely; the incident is resolved and logged in the `Audit Hub`.
+*   **Result:** Ade's 5 Guardians receive a "Priority-1" alert with his real-time GPS coordinates. A nearby Community Leader (Tier 3) is also alerted via the "Neybor Wave" protocol. Ade reaches home safely; the incident is resolved and logged in the `Audit Hub`.
 
 ### Case Study 2: The "Marketplace Dispute" over a Defective Appliance
 *   **Users:** Funke (Buyer) and Tobi (Seller).
@@ -1036,15 +1036,15 @@ To further illustrate the platform's depth, this appendix provides five hyper-de
 
 ### Case Study 5: The "Community Hero" Achievement
 *   **User:** Segun (Tier 2), a local plumber.
-*   **Event:** Segun receives an alert that a neighbor 200m away has an active SOS.
+*   **Event:** Segun receives an alert that a neybor 200m away has an active SOS.
 *   **Action:** Segun arrives on-site and helps scare off a group of vandals.
-*   **Reward:** The victim clicks "Commend Neighbor." Segun receives +50 Trust Points and the "Guardian of the Ward" badge, qualifying him for Tier 3 Merchant status.
+*   **Reward:** The victim clicks "Commend Neybor." Segun receives +50 Trust Points and the "Guardian of the Ward" badge, qualifying him for Tier 3 Merchant status.
 
 ---
 
 ## 34. 🔚 Conclusion & Final Commitment
 
-NeyborHuud is the final solution for the "Neighborhood Trust Gap." By merging traditional cultural values with cutting-edge AI and microservice architecture, we have created a platform that is secure by design, community-driven by nature, and infinitely scalable.
+NeyborHuud is the final solution for the "Neyborhuud Trust Gap." By merging traditional cultural values with cutting-edge AI and microservice architecture, we have created a platform that is secure by design, community-driven by nature, and infinitely scalable.
 
 This **ULTIMATE PRD/TRD** (v1.0.0-PROX) constitutes the complete, non-negotiable technical and product specification for the project. Every line of code written must align with the security, performance, and cultural benchmarks established herein.
 

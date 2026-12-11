@@ -300,7 +300,7 @@ export default function ProfilePage() {
     }
     if (vouchStatus?.withinRange === false) {
       toast.error('You live too far apart — vouching requires homes within 500m', {
-        description: 'NeyborHuud is hyperlocal. You can only vouch for genuine neighbours nearby.',
+        description: 'NeyborHuud is hyperlocal. You can only vouch for genuine neybors nearby.',
       });
       return;
     }
@@ -732,7 +732,7 @@ export default function ProfilePage() {
                 <h1 className="flex items-center gap-1 font-heading text-xl font-extrabold leading-tight text-navy">
                   <span className="truncate">{displayName}</span>
                   {profileCommunityVerified ? (
-                    <span className="material-symbols-outlined shrink-0 text-[19px] text-brand-green-dark" style={{ fontVariationSettings: "'FILL' 1" }} aria-label="Verified neighbour">verified</span>
+                    <span className="material-symbols-outlined shrink-0 text-[19px] text-brand-green-dark" style={{ fontVariationSettings: "'FILL' 1" }} aria-label="Verified neybor">verified</span>
                   ) : null}
                 </h1>
                 <p className="truncate text-[13px] text-muted">@{profile.username}</p>
@@ -985,7 +985,7 @@ export default function ProfilePage() {
                       }
                       if (vouchStatus?.withinRange === false) {
                         toast.error(`You are ${vouchStatus.distanceMeters}m away — vouching requires you to be within 500m`, {
-                          description: 'NeyborHuud is hyperlocal. You can only vouch for genuine neighbours nearby.',
+                          description: 'NeyborHuud is hyperlocal. You can only vouch for genuine neybors nearby.',
                         });
                         return;
                       }
@@ -1171,7 +1171,7 @@ export default function ProfilePage() {
                   </div>
                   <p className="text-[14px] font-extrabold text-gray-800 leading-tight">
                     {verificationProgress.tier === 'none'
-                      ? 'Start earning your neighbour verification tiers'
+                      ? 'Start earning your neybor verification tiers'
                       : `${verificationTierMeta.emoji} ${verificationTierMeta.label} · ${verificationTierMeta.description}`}
                   </p>
                   {verificationProgress.nextTier ? (
@@ -1660,7 +1660,7 @@ export default function ProfilePage() {
         <div className="flex flex-col gap-1 pb-2">
           {[
             !isBlocked && !isBlockedByThem && currentUser
-              ? { icon: 'handshake', label: vouchStatus?.hasVouched ? 'Remove your vouch' : 'Vouch for this neighbour', on: () => { setMoreOpen(false); handleVouchClick(); } }
+              ? { icon: 'handshake', label: vouchStatus?.hasVouched ? 'Remove your vouch' : 'Vouch for this neybor', on: () => { setMoreOpen(false); handleVouchClick(); } }
               : null,
             currentUser && !isBlocked && !CREDIT_SPEND_PAUSED ? { icon: 'toll', label: 'Send a tip', on: () => { setMoreOpen(false); setShowTipModal(true); } } : null,
             { icon: 'share', label: 'Share profile', on: () => { setMoreOpen(false); void handleShareProfile(); } },
@@ -1734,7 +1734,7 @@ export default function ProfilePage() {
             displayName:
               profile.firstName && profile.lastName
                 ? `${profile.firstName} ${profile.lastName}`
-                : profile.firstName ?? profile.username ?? 'Neighbour',
+                : profile.firstName ?? profile.username ?? 'Neybor',
             username: profile.username,
             avatarUrl: profile.profilePicture || profile.avatarUrl || undefined,
             trustScore: trustScore,

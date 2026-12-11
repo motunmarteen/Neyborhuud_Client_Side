@@ -1041,7 +1041,7 @@ export default ChatActionMenu;
  *    features where being "shareable" would defeat their purpose; Wellness
  *    Check-ins and Geofences are personal, ongoing configurations rather
  *    than a one-off thing to forward into a conversation; a Sentinel
- *    red-zone alert is a neighbourhood-wide advisory already broadcast to
+ *    red-zone alert is a neyborhuud-wide advisory already broadcast to
  *    everyone it's relevant to — forwarding it manually into a chat adds
  *    nothing a screenshot/link wouldn't already do, and risks looking like
  *    a personalized alert when it isn't.

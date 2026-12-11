@@ -294,7 +294,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
     setHelpMapHiddenAt(key);
   };
 
-  // M-11: where neighbours are active now (busy areas, never people or homes).
+  // M-11: where neybors are active now (busy areas, never people or homes).
   useAreaPulses(map);
   // M-14: last week's 👑 Area Champions, at the centre of their area.
   const [champion, setChampion] = useState<AreaChampion | null>(null);
@@ -500,7 +500,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
         label: `AREA CHAMPION OF THE WEEK · ${c.lga.toUpperCase()}`,
         headline: `👑 ${c.isMe ? 'I am' : `${c.name} is`} ${c.lga}'s Area Champion this week`,
         rows: [
-          { icon: '⭐', text: `${c.impact.toLocaleString('en-NG')} Impact from helping neighbours` },
+          { icon: '⭐', text: `${c.impact.toLocaleString('en-NG')} Impact from helping neybors` },
           { icon: '🤝🏾', text: 'Confirmed reports, help, deals, returns' },
           { icon: '🏘️', text: 'Looking out for each other, street by street' },
         ],
@@ -516,7 +516,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
     add(counts.light_water, '💡', (n) => `${n} light & water ${n === 1 ? 'update' : 'updates'}`);
     add(counts.market, '🛒', (n) => `${n} ${n === 1 ? 'thing' : 'things'} for sale near you`);
     add(counts.events, '🎉', (n) => `${n} ${n === 1 ? 'event' : 'events'} coming up`);
-    add(counts.help, '🙋🏾', (n) => `${n} ${n === 1 ? 'neighbour' : 'neighbours'} asking for help`);
+    add(counts.help, '🙋🏾', (n) => `${n} ${n === 1 ? 'neybor' : 'neybors'} asking for help`);
     add(counts.work, '💼', (n) => `${n} jobs and services nearby`);
     if (!rows.length) rows.push({ icon: '🏘️', text: 'Quiet street today. Be the first to post' });
     return {

@@ -298,7 +298,7 @@ const DEMO_INITIAL_MESSAGES: Record<string, ChatMessage[]> = {
       _id: 'msg-demo-1',
       conversationId: 'demo-neighbor',
       senderId: 'demo-fatima',
-      content: 'Good morning neighbor! 👋 Just wanted to confirm that the estate security gate has received your visitor pass for 2pm.',
+      content: 'Good morning neybor! 👋 Just wanted to confirm that the estate security gate has received your visitor pass for 2pm.',
       type: 'text',
       createdAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
       delivered: true,
@@ -1305,7 +1305,7 @@ export default function ConversationPage() {
             </button>
             <button
               type="button"
-              onClick={() => toast.success('Daylight notification test: Verified neighbor!')}
+              onClick={() => toast.success('Daylight notification test: Verified neybor!')}
               className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700 active:scale-95 transition-transform cursor-pointer"
             >
               <Sparkles size={11} /> Test Toast

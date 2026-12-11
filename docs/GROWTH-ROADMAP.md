@@ -2,14 +2,14 @@
 
 Ideas parked on 9 October 2026 to work through later. Sparked by how fast the Lagos Life game spread (launched 1 October 2026; it claimed 5 million players within days, not independently verified).
 
-**Goal:** make NeyborHuud something people open every day, that their neighbours need, and that they naturally invite others to join.
+**Goal:** make NeyborHuud something people open every day, that their neybors need, and that they naturally invite others to join.
 
-**Positioning:** *the operating system for your neighbourhood.* Safety brings people in, everyday usefulness makes them stay, and community participation spreads it.
+**Positioning:** *the operating system for your neyborhuud.* Safety brings people in, everyday usefulness makes them stay, and community participation spreads it.
 
 Three outcomes to design around:
 - **Protect:** people, families and streets.
-- **Connect:** neighbours, groups and local services.
-- **Improve:** neighbourhood life and local opportunity.
+- **Connect:** neybors, groups and local services.
+- **Improve:** neyborhuud life and local opportunity.
 
 > Agree priorities, pilot budget and success metrics with the owner before committing engineering time.
 
@@ -31,7 +31,7 @@ Three outcomes to design around:
 **Where we are:** `pwa/src/lib/i18n.tsx` already supports `en`, `pcm` (Pidgin), `yo`, `ig` and `ha`, but only about 50 phrases each, used on 5 screens. Most text is written directly in the components (about 465 screen files), and server messages, notifications, emails and SMS are all in generic international English.
 
 Steps:
-- [ ] **Language guide** (`docs/LANGUAGE.md`): the words and expressions NeyborHuud uses. Warm, direct, respectful, familiar Nigerian phrasing ("Your Huud", "neighbours", "estate", "gate man", "light don come"), naira formatting (₦), Nigerian place names and examples (Lekki, Ikeja, Yaba, Surulere, Abuja, Port Harcourt). What to avoid: stiff corporate English, Americanisms ("apartment", "zip code", "cell phone"), jokes in serious moments.
+- [ ] **Language guide** (`docs/LANGUAGE.md`): the words and expressions NeyborHuud uses. Warm, direct, respectful, familiar Nigerian phrasing ("Your Huud", "neybors", "estate", "gate man", "light don come"), naira formatting (₦), Nigerian place names and examples (Lekki, Ikeja, Yaba, Surulere, Abuja, Port Harcourt). What to avoid: stiff corporate English, Americanisms ("apartment", "zip code", "cell phone"), jokes in serious moments.
 - [ ] **Safety copy stays crystal clear.** SOS, kidnapping, emergency and payment screens use short, plain English first, with no slang. Slang must never slow someone down in an emergency.
 - [ ] **Rewrite the English (`en`) copy** screen by screen in Nigerian English: onboarding, feed, chat, marketplace, safety, profile, settings, errors, empty states and toasts.
 - [ ] **Server-side messages:** error messages, push notifications, emails and SMS (Termii) in the same voice.
@@ -44,14 +44,14 @@ Steps:
 
 ## 2. Feature ideas
 
-### Huud Live: the pulse of every neighbourhood (high priority)
-Your Huud shows what is happening around you right now: road closures, flooding, power and water outages, verified safety advisories, lost and found, missing pets, events, new businesses and resident updates confirmed by neighbours.
+### Huud Live: the pulse of every neyborhuud (high priority)
+Your Huud shows what is happening around you right now: road closures, flooding, power and water outages, verified safety advisories, lost and found, missing pets, events, new businesses and resident updates confirmed by neybors.
 - Reports carry a clear status: unverified → corroborated → verified → resolved.
 - Sensitive safety reports must never become an uncontrolled rumour feed.
 - *Already have:* incident reports with witness, confirm and dispute, plus automatic status updates.
 
 ### Street Radar: a map that's useful every day
-A live neighbourhood layer: road hazards, flooding, blocked routes, clinics, pharmacies, artisans, notices, events, and safety advisories with time and confidence.
+A live neyborhuud layer: road hazards, flooding, blocked routes, clinics, pharmacies, artisans, notices, events, and safety advisories with time and confidence.
 - Shareable, time-sensitive map links for WhatsApp groups.
 - Exact incident locations, vulnerable people's movements and sensitive security details stay restricted.
 
@@ -66,7 +66,7 @@ Street, estate, compound, residents' association and interest groups, each with 
 - *Missing:* issue tracker, structured announcements, emergency contact tree.
 
 ### Huud Market: useful beyond safety
-Find plumbers, electricians, cleaners and mechanics; discover nearby shops and food vendors; local jobs; recommendations from trusted neighbours; legitimate items for sale.
+Find plumbers, electricians, cleaners and mechanics; discover nearby shops and food vendors; local jobs; recommendations from trusted neybors; legitimate items for sale.
 - *Already have:* marketplace with escrow, services, jobs, and blocking of prohibited items and scams.
 
 ### Huud Guardian: family safety as a daily habit
@@ -81,9 +81,9 @@ Seven-day improvement challenges, clean-up campaigns, tracking unresolved infras
 - Never reward manufactured incidents or exposing private information.
 
 ### Huud Impact: visible progression
-Proposed levels: **Neighbour** → **Contributor** → **Trusted Contributor** → **Community Champion**.
+Proposed levels: **Neybor** → **Contributor** → **Trusted Contributor** → **Community Champion**.
 - Users can see why recognition was earned and appeal mistakes.
-- Neighbourhood milestones: first 25 residents, first 10 businesses, first completed project, first 100 confirmed helpful contributions, a month of steady participation.
+- Neyborhuud milestones: first 25 residents, first 10 businesses, first completed project, first 100 confirmed helpful contributions, a month of steady participation.
 - *Already have:* HuudCredit, streaks, badge catalogue.
 
 **Strategic priority:** Huud Circles connected to Huud Live. A new resident should immediately find their estate, an announcement from a recognised admin, a nearby road update, a recommended local service, an upcoming meeting and a way to help. Never fabricate activity: an empty area shows useful public information and an honest invitation to set up the community.
@@ -93,22 +93,22 @@ Proposed levels: **Neighbour** → **Contributor** → **Trusted Contributor** �
 ## 3. Growth mechanisms
 
 - [ ] **Fix referral rewards (real gap).** Coins currently go to the inviter the moment someone signs up with their code (`auth.controller.ts` → `applyReferralRewards`), which invites fake-account farming. Pay out only once the invitee does something real (verified address or first useful contribution).
-- [ ] **Neighbourhood Launch Kit.** A guided "set up your estate" flow for chairmen, organisers and residents' associations: create a Circle, set rules, invite residents, publish first announcements. Shareable link plus a printable **QR code** for gates, noticeboards and meetings.
-- [ ] **Neighbourhood Pulse Card.** A shareable, privacy-safe summary from real data only: issues resolved, upcoming events, new local services, verified advisories. Never fabricated stats or sensational crime.
-- [ ] **Neighbour invites.** Simple personal links; measure activated invitees, not registrations.
+- [ ] **Neyborhuud Launch Kit.** A guided "set up your estate" flow for chairmen, organisers and residents' associations: create a Circle, set rules, invite residents, publish first announcements. Shareable link plus a printable **QR code** for gates, noticeboards and meetings.
+- [ ] **Neyborhuud Pulse Card.** A shareable, privacy-safe summary from real data only: issues resolved, upcoming events, new local services, verified advisories. Never fabricated stats or sensational crime.
+- [ ] **Neybor invites.** Simple personal links; measure activated invitees, not registrations.
 - [ ] **Community Ambassador programme.** A few trusted representatives per pilot area, with training, moderation tools and a support channel. They are not security authorities.
 - [ ] **Local business loop.** Business profiles, legitimate offers and recommendations; businesses invite customers. A sustainable revenue path that never puts core safety behind a paywall.
-- [ ] **Honest empty-neighbourhood screen.** Since demo content was removed (correctly), empty areas need a useful first view.
+- [ ] **Honest empty-neyborhuud screen.** Since demo content was removed (correctly), empty areas need a useful first view.
 
 ---
 
 ## 4. Product experience
 
-- **First session:** understand the value, find or set up your neighbourhood, browse, and join a Circle before being hit with permissions.
-- **Home screen:** neighbourhood summary, relevant updates, quick SOS, your Circles. Emergency stays prominent without making the whole screen alarming.
+- **First session:** understand the value, find or set up your neyborhuud, browse, and join a Circle before being hit with permissions.
+- **Home screen:** neyborhuud summary, relevant updates, quick SOS, your Circles. Emergency stays prominent without making the whole screen alarming.
 - **Speed:** fast on ordinary Nigerian networks and modest phones (image delivery work already done; continue with maps, caching and low-data mode).
 - **Sentinel AI with a defined job:** classify reports, spot duplicates and stale information, summarise activity, route to human review. It never labels anyone a criminal or confirms an emergency on its own.
-- **Notifications worth getting:** relevant, time-sensitive, per-neighbourhood, with category controls, quiet hours and frequency limits.
+- **Notifications worth getting:** relevant, time-sensitive, per-neyborhuud, with category controls, quiet hours and frequency limits.
 - **Privacy as a feature:** careful location permissions, protection for children and vulnerable people, restricted sensitive incident details, live trip locations only for authorised guardians.
 - **Tech:** build on the current Next.js, Node/Express and MongoDB stack; use Redis and BullMQ for notifications, digests, report processing and moderation queues. Test SOS, location, moderation, rate limits, audit logs and abuse prevention before scaling acquisition.
 
@@ -119,9 +119,9 @@ Proposed levels: **Neighbour** → **Contributor** → **Trusted Contributor** �
 | Days | Phase | Work | Deliverable |
 |---|---|---|---|
 | 1–14 | Audit and foundation | Audit features, journeys and security; find onboarding drop-off; turn Your Huud into a useful local feed; improve Circle creation and admin; add activation, retention and referral analytics; recruit 5–10 community organisers | Prioritised backlog and working pilot |
-| 15–30 | One-neighbourhood pilot | Real residents and organisers; Circles and announcements; test Street Radar verification; onboard local businesses; test invites and the Pulse Card; interview those who stay, leave or never finish onboarding | Evidence of repeat use and why |
-| 31–60 | Retention and referrals | Huud Impact and milestones; better notifications; ambassadors in more areas; find which invite sources produce active residents; events, digests and issue tracking | A repeatable way to activate and keep neighbourhoods |
-| 61–90 | Expand what works | Neighbouring streets and estates with active organisers; business partnerships; real impact stories with consent; stronger moderation and incident handling; invest in channels that retain | A measured expansion playbook |
+| 15–30 | One-neyborhuud pilot | Real residents and organisers; Circles and announcements; test Street Radar verification; onboard local businesses; test invites and the Pulse Card; interview those who stay, leave or never finish onboarding | Evidence of repeat use and why |
+| 31–60 | Retention and referrals | Huud Impact and milestones; better notifications; ambassadors in more areas; find which invite sources produce active residents; events, digests and issue tracking | A repeatable way to activate and keep neyborhuuds |
+| 61–90 | Expand what works | Neyboring streets and estates with active organisers; business partnerships; real impact stories with consent; stronger moderation and incident handling; invest in channels that retain | A measured expansion playbook |
 
 These are milestones to test, not guarantees. Expand only on pilot results.
 
@@ -133,7 +133,7 @@ These are milestones to test, not guarantees. Expand only on pilot results.
 |---|---|
 | Activation rate | New users reaching a meaningful first outcome |
 | Day 1, 7 and 30 retention | Whether it stays useful |
-| Weekly active residents per neighbourhood | Whether each community is alive |
+| Weekly active residents per neyborhuud | Whether each community is alive |
 | Invitation conversion | Whether users bring others in |
 | Organic acquisition share | Growth without paid ads |
 | Useful contributions per active resident | Real community value |
@@ -152,16 +152,16 @@ Pilot hypotheses (to test, not benchmarks): 40% of sign-ups complete a meaningfu
 - Buy downloads or fake engagement.
 - Turn safety reports into viral content (panic, defamation, real-world danger).
 - Put core emergency features behind a subscription.
-- Expand across Lagos before single neighbourhoods work.
+- Expand across Lagos before single neyborhuuds work.
 - Add AI everywhere just as a label.
 
 ---
 
 ## 8. Suggested first build after the server is back
 
-"Neighbourhood Launch" sprint, roughly 1–2 weeks:
+"Neyborhuud Launch" sprint, roughly 1–2 weeks:
 1. Referral rewards paid on real activity, not signup.
 2. Set-up-your-estate flow with invite link and QR code.
-3. Honest empty-neighbourhood screen.
+3. Honest empty-neyborhuud screen.
 4. Activation, retention and invite-conversion tracking.
 5. Nigerian language: language guide plus rewritten greetings, onboarding and home-screen text (see section 1).

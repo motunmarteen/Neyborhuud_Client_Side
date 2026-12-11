@@ -218,7 +218,7 @@ async function reverseGeocodeGoogle(lat: number, lng: number): Promise<LocationA
         }
     }
 
-    const effectiveNeighborhood = street || neighborhood || lga || 'Local Neighborhood';
+    const effectiveNeighborhood = street || neighborhood || lga || 'Local Neyborhuud';
     const cleanFormatted =
         result.formatted_address ||
         [street || neighborhood, lga, state].filter(Boolean).join(', ');

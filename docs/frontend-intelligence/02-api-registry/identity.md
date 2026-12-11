@@ -13,7 +13,7 @@
 | PATCH | `/profile` | `protect` | `updateProfile` | |
 | POST | `/data-access` | `protect` | `requestDataAccess` | |
 | POST | `/onboarding/survey` | `protect` | `submitWelcomeSurvey` | Labeled "Growth & Onboarding (Phase 10)" in source |
-| GET | `/wrapped` | `protect` | `getNeighborWrapped` | "Neighbor Wrapped" — presumably a Spotify-Wrapped-style yearly summary; not traced further this pass |
+| GET | `/wrapped` | `protect` | `getNeighborWrapped` | "Neybor Wrapped" — presumably a Spotify-Wrapped-style yearly summary; not traced further this pass |
 | POST | `/recovery/request` | **public, no auth** | `requestCommunityRecovery` | Account-recovery request — explicitly public by comment |
 | POST | `/recovery/approve` | `protect` | `approveRecovery` | Community-vote quorum recovery — see finding below, "Admins/Elders" in the source comment is not a platform-role gate |
 

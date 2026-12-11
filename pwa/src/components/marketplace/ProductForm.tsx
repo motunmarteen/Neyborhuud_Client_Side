@@ -351,7 +351,7 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
           </p>
         ) : (
           <div className="flex items-center justify-between gap-3 rounded-2xl bg-red-soft px-4 py-3">
-            <p className="text-[13px] font-semibold text-[#B42318]">Set your home area first, so neighbours can find your item.</p>
+            <p className="text-[13px] font-semibold text-[#B42318]">Set your home area first, so neybors can find your item.</p>
             <Link href="/settings/location" className="shrink-0 rounded-full bg-brand-red px-4 py-2 text-[13px] font-bold text-white">
               Set area
             </Link>

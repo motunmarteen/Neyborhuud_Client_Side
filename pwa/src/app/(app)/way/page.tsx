@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Way Finder (owner 2026-10-19): "How do I get to Agege from Isolo?", answered by neighbours.
+ * Way Finder (owner 2026-10-19): "How do I get to Agege from Isolo?", answered by neybors.
  * Search a trip, see the routes riders shared (several per trip), the riders' picks for
  * fastest and fastest in traffic, and the steps. Riders say "This worked" / "Didn't work" and
  * vote; the author earns HuudCredit when two different riders confirm. No route yet? Ask riders

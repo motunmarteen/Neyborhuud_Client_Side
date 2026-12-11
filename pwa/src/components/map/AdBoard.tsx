@@ -1,7 +1,7 @@
 /**
  * Map ads (owner, 2026-10-12): the billboard drawing and the sponsored-pin drawing.
  * The same markup is used on the map (as an HTML string for a MapLibre marker) and in the
- * booking preview (as React), so what a business designs is what neighbours see.
+ * booking preview (as React), so what a business designs is what neybors see.
  * Every ad is labelled "Ad".
  */
 

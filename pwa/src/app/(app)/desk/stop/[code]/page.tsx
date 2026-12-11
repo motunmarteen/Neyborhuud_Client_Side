@@ -38,13 +38,13 @@ export default function DeskStopPage() {
         {done ? (
           <>
             <h1 className="font-heading text-xl font-extrabold text-navy">Alerts stopped</h1>
-            <p className="text-[15px] text-navy">{done} won&apos;t get SOS texts any more. Thank you for helping your neighbours.</p>
+            <p className="text-[15px] text-navy">{done} won&apos;t get SOS texts any more. Thank you for helping your neybors.</p>
           </>
         ) : (
           <>
             <h1 className="font-heading text-xl font-extrabold text-navy">Stop SOS alerts?</h1>
             <p className="text-[15px] leading-relaxed text-navy">
-              This number will stop getting texts when someone near you presses SOS. A neighbour can ask you to join again later.
+              This number will stop getting texts when someone near you presses SOS. A neybor can ask you to join again later.
             </p>
             <Button variant="danger" fullWidth loading={busy} onClick={() => void stop()}>
               Stop alerts

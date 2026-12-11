@@ -1,6 +1,6 @@
 # NeyborHuud Landing Page
 
-A beautiful "Coming Soon" landing page for NeyborHuud - a community-driven neighborhood platform.
+A beautiful "Coming Soon" landing page for NeyborHuud - a community-driven neyborhuud platform.
 
 ## Getting Started
 

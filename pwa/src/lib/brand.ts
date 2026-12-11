@@ -3,7 +3,7 @@
  * - BRAND_NAME: prose, metadata, buttons, legal (NeyborHuud)
  * - BRAND_LOGO_WORDMARK: visual logotype only, always lowercase (neyborhuud)
  *
- * Use "Huud" (not neyborhuud) for the user's neighborhood / community area.
+ * Use "Huud" (not neyborhuud) for the user's neyborhuud / community area.
  */
 
 /** Official product name in UI copy, App Store, metadata, and legal text. */

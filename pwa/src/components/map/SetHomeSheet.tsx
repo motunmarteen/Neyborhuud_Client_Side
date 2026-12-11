@@ -2,7 +2,7 @@
 
 /**
  * "Where's your home?" for a member who has no home area yet (owner 2026-12-08). A few early
- * accounts were saved before their home area was, so they saw "No neighbours here yet" and no
+ * accounts were saved before their home area was, so they saw "No neybors here yet" and no
  * local news. Shown on My Huud when they open the app; "Later" hides it until the next visit.
  * Same choices as joining: use my location, or State, local government and area from a list.
  */
@@ -91,7 +91,7 @@ export function SetHomeSheet({ open, onLater, onSaved }: { open: boolean; onLate
     <AppBottomSheet open={open} onClose={onLater} title="Where’s your home?" showClose={false}>
       <div className="flex flex-col gap-3 pb-2">
         <p className="text-sm text-navy">
-          Choose your home area so you see your neighbours, local news and safety alerts. Others only ever see your area, never your exact spot.
+          Choose your home area so you see your neybors, local news and safety alerts. Others only ever see your area, never your exact spot.
         </p>
         <button
           type="button"

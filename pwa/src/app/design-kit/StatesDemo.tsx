@@ -10,7 +10,7 @@ export function StatesDemo() {
       <EmptyState
         icon="🛒"
         title="Nothing for sale here yet"
-        description="Be the first to sell something to your neighbours."
+        description="Be the first to sell something to your neybors."
         action={{ label: 'Sell something', onClick: () => {} }}
       />
       <div className="rounded-[22px] bg-white">

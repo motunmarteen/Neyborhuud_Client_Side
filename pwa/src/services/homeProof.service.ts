@@ -35,6 +35,6 @@ export const LEVEL_NAMES: Record<number, string> = {
   1: 'Checked once by location',
   2: 'Confirmed at home on several nights',
   3: 'Utility bill checked',
-  4: 'Vouched for by neighbours',
+  4: 'Vouched for by neybors',
   5: 'Confirmed by your estate',
 };

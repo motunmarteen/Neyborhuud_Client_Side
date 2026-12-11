@@ -40,7 +40,7 @@ When in doubt, go one level calmer.
 6. **Say what will happen next and when**, especially for money: "Your money is held safely until you confirm you've received the item."
 7. **No blame in errors.** "The network is weak. Try again." not "Invalid request."
 8. **Use Nigerian reality:** naira (₦), estates, gate man, landlord, light, generator, go-slow, danfo, okada, keke, Lagos, Abuja and PH place names.
-9. **Never use Americanisms:** apartment → flat or house; zip code; cell phone → phone; vacation → holiday; gas (fuel) → fuel or petrol; neighbor → neighbour.
+9. **Never use Americanisms:** apartment → flat or house; zip code; cell phone → phone; vacation → holiday; gas (fuel) → fuel or petrol; neybor → neybor.
 10. **Sentence case for buttons and titles:** "Make a post", not "Make A Post".
 
 ---
@@ -51,12 +51,12 @@ Standard Nigerian English that everyone understands. These are fine to use:
 
 | Word | Meaning | Example in the app |
 |---|---|---|
-| well done | greeting for someone working or doing good | "Well done! Your report helped 12 neighbours." |
-| sorry | sympathy | "Sorry about your loss. Your neighbours have been told." |
+| well done | greeting for someone working or doing good | "Well done! Your report helped 12 neybors." |
+| sorry | sympathy | "Sorry about your loss. Your neybors have been told." |
 | light | electricity | "Power is back on Yaba." / "No light on our street" |
 | go-slow | traffic jam | "Go-slow on Third Mainland Bridge" |
 | danfo, okada, keke | bus, motorbike taxi, tricycle | "I'm getting in a car, keke or okada" |
-| area, street, estate | neighbourhood | "Your area" |
+| area, street, estate | neyborhuud | "Your area" |
 | my people | family, friends | "Tell your people you've arrived." |
 
 **Never use in the app:** Pidgin (wetin, dey, don, abeg, una, wahala, oya, "see am", "price am", "how far"), slang that changes every year, insults, ethnic jokes, religious assumptions, scam slang (yahoo, maga, "format"), anything mocking poverty.
@@ -78,7 +78,7 @@ Never "Good night" as a greeting: in Nigeria it means goodbye, said when someone
 - Day: "What is happening around you today?"
 - Night: "Anything happening around you tonight?"
 - Empty feed: "No one has posted in your area yet. Be the first."
-- Posted: "Your post is live. Your neighbours can see it now."
+- Posted: "Your post is live. Your neybors can see it now."
 
 ### Weather (Nigerian weather, not snow)
 - Rain: "It's raining in Lekki. Stay dry."
@@ -95,7 +95,7 @@ Never "Good night" as a greeting: in Nigeria it means goodbye, said when someone
 - Sold: "Sold! Well done."
 
 ### Chat
-- Empty inbox: "No chats yet. Say hello to a neighbour."
+- Empty inbox: "No chats yet. Say hello to a neybor."
 - Arrived safely: "Have you arrived? Tell your people you're home."
 
 ### Errors
@@ -105,7 +105,7 @@ Never "Good night" as a greeting: in Nigeria it means goodbye, said when someone
 
 ### Safety (level 1, always plain)
 - SOS: "SOS sent. Your guardians and nearby responders have your location."
-- Report: "Report received. We'll let you know when neighbours confirm it."
+- Report: "Report received. We'll let you know when neybors confirm it."
 - Kidnapping alert: plain English only; no expressions at all.
 
 ---

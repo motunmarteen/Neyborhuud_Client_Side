@@ -105,8 +105,8 @@ export default function FollowingPage() {
           <ProfileConnectionsEmpty
             icon="sync_alt"
             title="You follow nobody yet"
-            description="Follow neighbours to see their posts first."
-            action={<Link href="/friendship">Find neighbours to follow</Link>}
+            description="Follow neybors to see their posts first."
+            action={<Link href="/friendship">Find neybors to follow</Link>}
           />
         ) : (
           <ProfileConnectionsEmpty

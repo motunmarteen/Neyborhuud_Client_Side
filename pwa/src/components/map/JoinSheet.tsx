@@ -2,7 +2,7 @@
 
 /**
  * Join NeyborHuud on the live map (owner 2026-10-18: "short sheet, email for now"; mockup
- * "Join your neighbours"). Replaces the old /signup page, which had its own flat map.
+ * "Join your neybors"). Replaces the old /signup page, which had its own flat map.
  *
  *   0. Where do you live now? Two big buttons, "In Nigeria" and "Outside Nigeria" (owner
  *      2026-12-04: people abroad could not find a street with a pin). The country we detect only
@@ -49,7 +49,7 @@ type Props = {
 };
 
 function suggestName(first: string): string {
-  const base = first.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14) || 'neighbour';
+  const base = first.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14) || 'neybor';
   return `${base.length < 3 ? `${base}nh` : base}${Math.floor(100 + Math.random() * 900)}`;
 }
 
@@ -447,7 +447,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <section ref={sheetRef} aria-labelledby="join-street-h" className="flex flex-col gap-3">
           {header('join-street-h', 'Where’s your home?', () => setStep('where'))}
           <p className="text-sm text-navy">
-            Move the map until the pin sits on your street. Only you see this exact spot; neighbours only see your area.
+            Move the map until the pin sits on your street. Only you see this exact spot; neybors only see your area.
             {/* The main button already says "Choose from a list" when the map is far out. */}
             {listFirst ? null : (
               <>
@@ -511,7 +511,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <div>
           <p className="text-[13px] font-bold text-brand-green-dark">Join free · step 2 of 2</p>
           <h2 id="join-you-h" className="font-heading text-xl font-black text-navy">
-            {abroad ? `Follow home${homeLga ? ` in ${homeLga}` : ''}` : `Join your neighbours${homeLga ? ` in ${homeLga}` : ''}`}
+            {abroad ? `Follow home${homeLga ? ` in ${homeLga}` : ''}` : `Join your neybors${homeLga ? ` in ${homeLga}` : ''}`}
           </h2>
         </div>
         <button type="button" onClick={() => setStep(picked ? 'list' : 'street')} className="min-h-10 whitespace-nowrap rounded-full bg-background px-3 text-sm font-bold text-navy">
@@ -580,7 +580,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       <details open={!!invite} className="text-sm">
         <summary className="cursor-pointer font-bold text-navy">Invite code {invite ? `· ${invite}` : '(optional)'}</summary>
         <input className={`${INPUT} mt-2`} value={invite} onChange={(e) => setInvite(e.target.value.trim())} placeholder="A friend's @name" autoCapitalize="none" />
-        <p className="mt-1 text-xs font-semibold text-muted">You both get 50 HuudCredit once you help a neighbour or finish a deal.</p>
+        <p className="mt-1 text-xs font-semibold text-muted">You both get 50 HuudCredit once you help a neybor or finish a deal.</p>
       </details>
 
       <label className="flex items-start gap-3 text-sm text-navy">

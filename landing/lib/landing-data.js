@@ -16,7 +16,7 @@ export const howItWorks = [
     icon: "person_add",
   },
   {
-    title: "Pin your neighbourhood",
+    title: "Pin your neyborhuud",
     detail:
       "GPS verification assigns you to the right state, LGA, and ward-style community. Content, commerce, and safety signals stay where they matter — on your street.",
     icon: "location_on",
@@ -55,7 +55,7 @@ export const feedExplainers = [
     name: "GossipLocale",
     accent: "primary",
     what:
-      "The human layer — questions, gist, cultural context, and neighbourhood voice. Built for discussion, not for scrolling the whole internet.",
+      "The human layer — questions, gist, cultural context, and neyborhuud voice. Built for discussion, not for scrolling the whole internet.",
     backend:
       "Threaded comments, anonymous posting where enabled, tags, and discussion types so moderators can reason about content.",
     inApp: "Think of it as the village square: expressive, local, and fast-moving.",
@@ -135,7 +135,7 @@ export const platformModules = [
 export const glossary = [
   {
     term: "Huud",
-    def: "Your neighbourhood operating layer — the people, feeds, and safety graph around where you actually live.",
+    def: "Your neyborhuud operating layer — the people, feeds, and safety graph around where you actually live.",
   },
   {
     term: "Sentinel",
@@ -151,7 +151,7 @@ export const glossary = [
   },
   {
     term: "Trust score / verification",
-    def: "Progressive assurance so neighbours, buyers, and gig posters can see who completed which real-world checks — reducing scams in local commerce.",
+    def: "Progressive assurance so neybors, buyers, and gig posters can see who completed which real-world checks — reducing scams in local commerce.",
   },
   {
     term: "Drill mode (SOS)",
@@ -198,7 +198,7 @@ export const faqItems = [
   },
   {
     q: "Can I use marketplace & jobs safely?",
-    a: "Transactions inherit your trust graph: verification tiers, neighbour proximity, and reporting flows designed for high-scam categories in informal commerce.",
+    a: "Transactions inherit your trust graph: verification tiers, neybor proximity, and reporting flows designed for high-scam categories in informal commerce.",
   },
   {
     q: "Where do I manage notifications?",

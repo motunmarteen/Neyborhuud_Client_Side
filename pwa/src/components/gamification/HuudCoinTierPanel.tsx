@@ -45,7 +45,7 @@ const TIERS = [
       'Analytics dashboard',
       'Promoted profile',
     ],
-    howToEarn: 'Be consistently active — post FYIs, help neighbours, complete jobs',
+    howToEarn: 'Be consistently active — post FYIs, help neybors, complete jobs',
   },
   {
     id: 'platinum' as const,

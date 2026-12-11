@@ -47,7 +47,7 @@ function WorkHubContent() {
             <div className="min-w-0 flex-1">
               <h1 className="font-heading text-[17px] font-black leading-snug text-navy">Work near you</h1>
               <p className="mt-0.5 text-[13px] font-semibold leading-relaxed text-muted">
-                {tab === "hiring" ? "Jobs and small gigs from people and businesses in your area." : "Plumbers, tailors, mechanics and more, with reviews from neighbours."}
+                {tab === "hiring" ? "Jobs and small gigs from people and businesses in your area." : "Plumbers, tailors, mechanics and more, with reviews from neybors."}
               </p>
               <div className="mt-3 flex">
                 <Link

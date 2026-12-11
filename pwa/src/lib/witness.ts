@@ -1,7 +1,7 @@
 /**
  * "Someone else needs help" (Sentinel merge 3, owner 2026-11-30). The witness side of the one emergency
  * door: SOS is for you, this is for someone else. Each kind maps to the server's emergency record, the
- * neighbour alert type, first-aid lessons, and whether neighbours are told by default.
+ * neybor alert type, first-aid lessons, and whether neybors are told by default.
  */
 
 import type { EmergencyType } from '@/services/safety.service';
@@ -16,7 +16,7 @@ export const WITNESS_KINDS: {
   type: EmergencyType;
   postType: PostType;
   lessons: string[];
-  /** Neighbours nearby are in danger too, so "Tell neighbours" starts on. */
+  /** Neybors nearby are in danger too, so "Tell neybors" starts on. */
   tellByDefault: boolean;
 }[] = [
   { id: 'fire', icon: '🔥', label: 'Fire', type: 'fire', postType: 'fire', lessons: ['fire-escape', 'burns'], tellByDefault: true },
@@ -30,10 +30,10 @@ export const WITNESS_KINDS: {
 
 export const witnessKind = (id: WitnessKind) => WITNESS_KINDS.find((k) => k.id === id)!;
 
-/** Server report severity → neighbour alert severity (the post has no "high"). */
+/** Server report severity → neybor alert severity (the post has no "high"). */
 export const postSeverity = (s: 'high' | 'critical'): 'medium' | 'critical' => (s === 'critical' ? 'critical' : 'medium');
 
-/** Neighbour alert title and body from what the witness chose and typed. */
+/** Neybor alert title and body from what the witness chose and typed. */
 export function witnessPost(kind: WitnessKind, note: string, place?: string): { title: string; body: string } {
   const k = witnessKind(kind);
   const where = place?.trim() ? ` near ${place.trim()}` : ' nearby';

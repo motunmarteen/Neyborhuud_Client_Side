@@ -28,7 +28,7 @@
 ## Known issues found while building this registry
 
 - Confirms `connections.md`'s earlier note: **Follow is a real, separate one-directional
-  relationship system**, distinct from Connections (mutual request/accept) and geo's Neighbors
+  relationship system**, distinct from Connections (mutual request/accept) and geo's Neybors
   (passive, location-derived). Three genuinely different relationship primitives in this backend.
 - Block/unblock sharing this mount rather than living under `safety.md` (where a "block" feature
   might be expected, alongside report/safety tooling) is a mild surprise worth remembering for the

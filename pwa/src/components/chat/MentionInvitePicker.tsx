@@ -39,7 +39,7 @@ export function MentionInvitePicker({ query, excludeIds, onPick }: MentionInvite
     return list
       .map((u) => ({
         id: (u._id ?? u.id) as string,
-        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neighbour',
+        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neybor',
         username: u.username as string | undefined,
         avatarUrl: (u.avatarUrl ?? u.profilePicture ?? null) as string | null,
       }))

@@ -1,6 +1,6 @@
 # 🏘️ NeyborHuud PWA
 
-A hyperlocal social network connecting neighbors and communities. Built with Next.js 16, React 19, and TypeScript.
+A hyperlocal social network connecting neybors and communities. Built with Next.js 16, React 19, and TypeScript.
 
 ## ✨ Features
 
@@ -8,7 +8,7 @@ A hyperlocal social network connecting neighbors and communities. Built with Nex
 - 📝 **Content Management** - Posts, comments, likes, shares with infinite scrolling
 - 💬 **Real-time Chat** - Direct messages and group conversations with Socket.IO
 - 🎮 **Events** - Create, discover, and attend local events
-- 💼 **Jobs** - Post jobs and apply for opportunities in your neighborhood
+- 💼 **Jobs** - Post jobs and apply for opportunities in your neyborhuud
 - 🛒 **Marketplace** - Buy and sell items locally
 - 🔍 **Global Search** - Search users, posts, events, jobs, and more
 - 🔔 **Notifications** - Real-time notifications with unread counts

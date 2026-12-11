@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * People (Chats → Find neighbours): neighbours in your area, who you follow and who follows you.
+ * People (Chats → Find neybors): neybors in your area, who you follow and who follows you.
  * No map of homes (owner 2026-10-18: strangers are never shown on a map; friends only, opt-in, on
  * My Huud), and the server no longer sends anyone's location here.
  */
@@ -81,7 +81,7 @@ function People() {
       if (off) await followService.unfollowUser(id);
       else await followService.followUser(id);
     },
-    // The neighbours list is left as it is, so the row you just tapped does not jump away.
+    // The neybors list is left as it is, so the row you just tapped does not jump away.
     onSuccess: () => qc.invalidateQueries({ queryKey: ['following', me] }),
     onError: () => {
       toast.error(t('people.followFailed'));

@@ -149,7 +149,7 @@ function LostFoundHub() {
           description={
             search
               ? 'Try adjusting your search terms or filter tags.'
-              : 'Help your neighborhood! Did you lose or find keys, documents, a pet, or an electronic device?'
+              : 'Help your neyborhuud! Did you lose or find keys, documents, a pet, or an electronic device?'
           }
           action={
             <Button variant="primary" onClick={() => setSheetOpen(true)} leftIcon={<Plus className="h-4 w-4" />}>

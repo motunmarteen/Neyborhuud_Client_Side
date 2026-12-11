@@ -82,7 +82,7 @@ export function createToyWorldLayer({ lite = false }: { lite?: boolean } = {}): 
   const shadowMat = new THREE.MeshBasicMaterial({ color: '#1D2433', transparent: true, opacity: 0.13, depthWrite: false });
   const windowMat = new THREE.MeshLambertMaterial({ color: '#2B3A55', emissive: '#000000' });
   const doorMat = new THREE.MeshLambertMaterial({ color: '#7A5233' });
-  // Windows where neighbours report no light: never lit (owner report 2026-12-02).
+  // Windows where neybors report no light: never lit (owner report 2026-12-02).
   const unlitMat = new THREE.MeshLambertMaterial({ color: '#1F2A3F', emissive: '#000000' });
   let outages: OutageZone[] = [];
 

@@ -2,7 +2,7 @@
 
 /**
  * "Before you go" (Ride Shield part 5, owner 2026-11-30): your route with live traffic, the time it takes
- * now, slow stretches, what neighbours reported along the way, a leave-by time, and at night a safer route.
+ * now, slow stretches, what neybors reported along the way, a leave-by time, and at night a safer route.
  * Live traffic comes from TomTom through a shared daily and monthly budget; when it rests, the time is an
  * estimate and the reports still show.
  */
@@ -105,7 +105,7 @@ export default function BeforeYouGoPage() {
       <div className="flex flex-col gap-4">
         <section className={CARD}>
           <h1 className="font-heading text-[20px] font-extrabold text-navy">Before you go</h1>
-          <p className="mt-1 text-[14px] text-muted">Traffic on your way right now, and what neighbours reported along it.</p>
+          <p className="mt-1 text-[14px] text-muted">Traffic on your way right now, and what neybors reported along it.</p>
 
           <div className="mt-3 flex gap-2">
             <input

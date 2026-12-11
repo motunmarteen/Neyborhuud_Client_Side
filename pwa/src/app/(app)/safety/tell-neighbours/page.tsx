@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Tell neighbours (Sentinel merge 4, owner 2026-11-30): one composer for "Happening now" alerts and lasting
+ * Tell neybors (Sentinel merge 4, owner 2026-11-30): one composer for "Happening now" alerts and lasting
  * reports. ?mode=report opens on "Report it".
  */
 
@@ -27,7 +27,7 @@ export default function TellNeighboursPage() {
     <AppBrowseLayout maxWidth="680">
       <div className="flex flex-col gap-4">
         <section className="rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]">
-          <h1 className="font-heading text-[20px] font-extrabold text-navy">Tell neighbours</h1>
+          <h1 className="font-heading text-[20px] font-extrabold text-navy">Tell neybors</h1>
           <p className="mt-1 text-[14px] text-muted">
             Is it happening to you? Use{' '}
             <Link href="/sos" className="font-bold text-[#B42318] underline">SOS</Link>. Someone needs help?{' '}

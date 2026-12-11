@@ -6,7 +6,7 @@ import { newsService } from '@/services/news.service';
 
 const FALLBACK_HEADLINES = [
   'Latest stories from your Huud',
-  'Nigeria & neighbourhood news',
+  'Nigeria & neyborhuud news',
   'Open Local News for full coverage',
 ];
 

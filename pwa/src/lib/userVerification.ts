@@ -36,7 +36,7 @@ export function extractUserVerificationInput(
   return extractVerificationIdentityInput(source);
 }
 
-/** Gold tier or above — community-trusted neighbour */
+/** Gold tier or above — community-trusted neybor */
 export function isCommunityVerified(input: VerificationIdentityInput): boolean {
   const tier = getVerificationTier(input);
   return ['gold', 'diamond', 'platinum'].includes(tier);

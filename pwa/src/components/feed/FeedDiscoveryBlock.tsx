@@ -336,14 +336,14 @@ export function CategoryCoverCard({
   );
 }
 
-/* ── People / Neighbor Follow Card ── */
+/* ── People / Neybor Follow Card ── */
 function NeighborFollowCard({ user, currentUserId }: { user: User; currentUserId: string | null }) {
   const userId = user.id || (user as any)._id;
   const isOwnProfile = currentUserId === userId;
   const { isFollowing, toggleFollow, isPending } = useFollow(userId, { enabled: !isOwnProfile && !!currentUserId });
   const displayName = user.firstName && user.lastName
     ? `${user.firstName} ${user.lastName}`
-    : user.firstName || user.username || "Neighbor";
+    : user.firstName || user.username || "Neybor";
   const userInitial = displayName[0]?.toUpperCase() || "U";
 
   return (
@@ -402,7 +402,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
           <CategoryCoverCard
             imageSrc="/illustration_marketplace.png"
             title="Local Market"
-            subtitle="Trade with neighbors"
+            subtitle="Trade with neybors"
             buttonLabel="Shop Now"
             buttonHref="/marketplace"
             gradient="linear-gradient(135deg, #1a4a28 0%, #0d8a3e 50%, #00B82E 100%)"
@@ -553,7 +553,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
           <CategoryCoverCard
             imageSrc="/illustration_help.png"
             title="Community Help"
-            subtitle="Support neighbors"
+            subtitle="Support neybors"
             buttonLabel="View Requests"
             buttonHref="/help-request"
             gradient="linear-gradient(135deg, #4a1a1a 0%, #8a2a2a 50%, #cc3333 100%)"
@@ -571,7 +571,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
                 </span>
               }
               title={req.content?.slice(0, 60) || "Help needed"}
-              subtitle={req.author?.name || "Neighbor"}
+              subtitle={req.author?.name || "Neybor"}
               statDot="#E5484D"
               statText={formatTimeAgo(req.createdAt)}
             />
@@ -669,7 +669,7 @@ export function FeedDiscoveryBlock({ item, userLocation, currentUserId }: FeedDi
         <div className="horizontal-carousel items-start">
           <CategoryCoverCard
             imageSrc="/illustration_community_alert.png"
-            title="Your Neighbors"
+            title="Your Neybors"
             subtitle="Connect Locally"
             buttonLabel="View All"
             buttonHref="/huud"

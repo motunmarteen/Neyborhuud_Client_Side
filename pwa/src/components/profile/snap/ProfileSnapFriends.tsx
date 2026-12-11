@@ -54,7 +54,7 @@ export function ProfileSnapFriends({
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-extrabold text-gray-800">
-                Find neighbours to follow
+                Find neybors to follow
               </p>
               <p className="text-xs font-semibold text-gray-400 mt-0.5">Discover active locals around you</p>
             </div>
@@ -86,7 +86,7 @@ export function ProfileSnapFriends({
         ) : (
           <p className="text-sm font-medium text-gray-400 mt-2">
             {isOwnProfile
-              ? 'Follow neighbours to see them here.'
+              ? 'Follow neybors to see them here.'
               : `@${username} has no followers yet.`}
           </p>
         )}

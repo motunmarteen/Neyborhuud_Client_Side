@@ -203,7 +203,7 @@ export default function HuudEconomyOverviewPage() {
               Huud Score
             </Link>
             <Link href="/huud" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>
-              Tip a neighbour
+              Tip a neybor
             </Link>
             {ADS_PAUSED ? null : (
               <Link href="/feed" className="mod-chip rounded-xl py-2.5 text-center text-xs font-semibold no-underline" style={{ color: 'var(--neu-text-muted)' }}>

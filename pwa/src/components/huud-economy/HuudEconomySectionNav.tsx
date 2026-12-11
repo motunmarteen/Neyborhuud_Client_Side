@@ -10,7 +10,7 @@ import {
 export function HuudEconomyHero() {
   return (
     <p className="px-1 text-[15px] leading-relaxed text-muted">
-      Your Huud Score, your HuudCredit and how much neighbours trust you.
+      Your Huud Score, your HuudCredit and how much neybors trust you.
     </p>
   );
 }

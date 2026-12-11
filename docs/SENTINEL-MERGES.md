@@ -48,13 +48,13 @@ New: the Sentinel home has the SOS hold button and, right under it, "Someone els
 - You → SOS as today. After it starts you can add what kind (medical, fire, robbery, accident).
 - Someone else → a short witness screen: what is it (fire, medical, crash, robbery, kidnapping,
   flood, other), where (your location, editable), call 112 button, first-aid lesson for that
-  kind, and "Tell neighbours now" (on by default for fire, flood, robbery, kidnapping).
+  kind, and "Tell neybors now" (on by default for fire, flood, robbery, kidnapping).
   It records the emergency (same server record as Report emergency) and, if chosen, posts a
   "Happening now" alert (section 4).
 
 `/safety/emergency` opens the witness screen; your past reports stay visible there.
 
-## 4. "Tell neighbours" (community alert + incident report + watch alert)
+## 4. "Tell neybors" (community alert + incident report + watch alert)
 
 Today: three composers that all tell the area something.
 

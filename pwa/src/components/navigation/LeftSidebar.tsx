@@ -238,7 +238,7 @@ function SidebarContent({
             <span suppressHydrationWarning className="inline-flex items-center gap-1 font-bold text-[#0E8A3E]">
               <MapPin size={11} />
               <span suppressHydrationWarning className="truncate max-w-[110px]">
-                {huudName !== 'your neighborhood' && huudName ? huudName : 'Your area'}
+                {huudName !== 'your neyborhuud' && huudName ? huudName : 'Your area'}
               </span>
             </span>
 

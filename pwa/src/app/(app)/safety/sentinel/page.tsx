@@ -32,7 +32,7 @@ const SCAN_AREAS = [
   {
     icon: 'gavel',
     title: 'Trust & reports',
-    body: 'Counts reports from neighbours, so people reported again and again stand out.',
+    body: 'Counts reports from neybors, so people reported again and again stand out.',
   },
 ] as const;
 

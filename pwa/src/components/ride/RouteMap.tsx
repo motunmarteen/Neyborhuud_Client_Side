@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Before you go" map (Ride Shield part 5): your route in green, slow stretches as red dots, neighbours'
+ * "Before you go" map (Ride Shield part 5): your route in green, slow stretches as red dots, neybors'
  * reports as warning markers, and at night the safer route as a dashed line.
  */
 

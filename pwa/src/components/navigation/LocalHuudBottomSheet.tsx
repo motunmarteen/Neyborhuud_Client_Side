@@ -35,7 +35,7 @@ export function LocalHuudBottomSheet({ open, onClose }: LocalHuudBottomSheetProp
           Community services
         </h2>
         <p className="m-0 mt-1 text-xs leading-snug text-[var(--neu-text-muted)]">
-          Tap a service in your neighbourhood
+          Tap a service in your neyborhuud
         </p>
       </header>
 

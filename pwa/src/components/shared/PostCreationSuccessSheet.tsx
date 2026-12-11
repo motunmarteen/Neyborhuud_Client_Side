@@ -14,7 +14,7 @@ interface CrossPromo {
 
 const CROSS_PROMOS: Record<ContentType, CrossPromo[]> = {
   job: [
-    { icon: 'campaign', label: 'Share to feed', description: 'Let neighbours know about this opening', href: '/feed' },
+    { icon: 'campaign', label: 'Share to feed', description: 'Let neybors know about this opening', href: '/feed' },
     { icon: 'event', label: 'Host a hiring event', description: 'Meet candidates in person', href: '/events/create' },
     { icon: 'rocket_launch', label: 'Boost this job', description: 'Reach more people with HuudCredit', href: '/huud-economy/wallet?tab=spends' },
   ],

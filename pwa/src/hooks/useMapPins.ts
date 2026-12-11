@@ -4,7 +4,7 @@
  * Live pins on a MapLibre map (tracker M-07). Fetches the pins for the area on screen when
  * the map stops moving, and keeps the markers in step (adds, updates, removes only what
  * changed). Each pin is a real button with a spoken label. `sample` shows given pins instead
- * of fetching (the public design kit, which has no signed-in neighbour to ask for).
+ * of fetching (the public design kit, which has no signed-in neybor to ask for).
  *
  * Live (M-08): with `live`, the map tells the server which area is on screen ("map:watch");
  * when something new is saved there the server sends "map:changed" (no content), the pins
@@ -22,7 +22,7 @@ export type MapPinsStatus = 'idle' | 'loading' | 'ready' | 'zoom-in' | 'error';
 type Options = {
   sample?: MapPin[];
   onOpen?: (pin: MapPin) => void;
-  /** Refresh at once when neighbours post something new in the area on screen (M-08). */
+  /** Refresh at once when neybors post something new in the area on screen (M-08). */
   live?: boolean;
   /** Draw only this kind (null = all). Everything is still fetched, so counts and the area's
    *  mood stay true, and a live safety alert is always drawn. */

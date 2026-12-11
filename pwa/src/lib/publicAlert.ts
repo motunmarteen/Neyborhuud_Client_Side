@@ -45,12 +45,12 @@ export function areaName(a: { lga: string | null; state: string | null }): strin
 export function statusWords(a: LiveAlert): { badge: string; line: string; tone: 'green' | 'amber' | 'red' } {
   if (a.status === 'confirmed') {
     const n = a.confirmCount + a.nearbyCount;
-    return { badge: '✅ Confirmed', line: n > 0 ? `Confirmed by neighbours (${n})` : 'Confirmed by neighbours', tone: 'green' };
+    return { badge: '✅ Confirmed', line: n > 0 ? `Confirmed by neybors (${n})` : 'Confirmed by neybors', tone: 'green' };
   }
   if (a.status === 'disputed') {
-    return { badge: '❗ Disputed', line: `Neighbours dispute this report (${a.disputeCount})`, tone: 'red' };
+    return { badge: '❗ Disputed', line: `Neybors dispute this report (${a.disputeCount})`, tone: 'red' };
   }
-  return { badge: '⚠️ Unconfirmed', line: 'Not confirmed by neighbours yet', tone: 'amber' };
+  return { badge: '⚠️ Unconfirmed', line: 'Not confirmed by neybors yet', tone: 'amber' };
 }
 
 /** "12 min ago", "3 h ago", "2 days ago". */

@@ -65,7 +65,7 @@ export function StandingCard({ standing }: { standing: Standing }) {
       {open ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-navy">
-            Impact grows when neighbours confirm you did something useful. It is separate from your HuudCredit balance.
+            Impact grows when neybors confirm you did something useful. It is separate from your HuudCredit balance.
           </p>
           <ul className="flex flex-col gap-1.5">
             {IMPACT_WAYS.map((w) => (
@@ -97,7 +97,7 @@ export function StandingCard({ standing }: { standing: Standing }) {
             })}
           </ol>
           <p className="text-xs font-semibold text-muted">
-            A verified account a week old is at least a Neighbour. Members who joined before the new levels keep what they could already do.
+            A verified account a week old is at least a Neybor. Members who joined before the new levels keep what they could already do.
           </p>
         </div>
       ) : null}

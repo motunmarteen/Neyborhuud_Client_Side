@@ -4,9 +4,9 @@
  * Alerts (Sentinel merge 7, owner 2026-11-30): the one screen for everything that needs your eyes.
  * Before, this was spread over /alert, the Alerts tab of the safety dashboard and the SOS Circle tab.
  *   1. For you: people you guard who pressed SOS, and how your people are.
- *   2. Happening now near you: live neighbour alerts (they expire in hours).
- *   3. Reports near you: lasting reports neighbours confirm.
- * Plus the 112 card and a way to tell neighbours.
+ *   2. Happening now near you: live neybor alerts (they expire in hours).
+ *   3. Reports near you: lasting reports neybors confirm.
+ * Plus the 112 card and a way to tell neybors.
  */
 
 import Link from 'next/link';
@@ -101,7 +101,7 @@ export default function AlertsPage() {
               <p className="mt-1 text-[14px] text-muted">For you first, then what is happening near you.</p>
             </div>
             <Link href="/safety/tell-neighbours" className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#B3261E] px-4 text-[13px] font-bold text-white no-underline">
-              Tell neighbours
+              Tell neybors
             </Link>
           </div>
         </section>

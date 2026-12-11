@@ -2,7 +2,7 @@
 
 /**
  * Huud of the Week (Phase 7, G-08): one theme for everyone, each area working towards the
- * goal together. Counts only outcomes neighbours confirmed. Areas that make it are recorded
+ * goal together. Counts only outcomes neybors confirmed. Areas that make it are recorded
  * and every verified helper there gets HuudCredit on Monday.
  */
 
@@ -45,7 +45,7 @@ export function HuudWeekCard() {
           <p className="text-sm font-bold text-navy">
             {done ? `🎉 ${area.lga} did it! ` : ''}
             {Math.min(progress, goal)} of {goal} in {area.lga}
-            {people ? ` · ${people} ${people === 1 ? 'neighbour' : 'neighbours'} helping` : ''}
+            {people ? ` · ${people} ${people === 1 ? 'neybor' : 'neybors'} helping` : ''}
           </p>
           <p className="text-xs font-semibold text-muted">
             If {area.lga} reaches {goal} by Sunday night, everyone verified who helped gets {reward} HuudCredit.
@@ -53,7 +53,7 @@ export function HuudWeekCard() {
           </p>
         </div>
       ) : (
-        <p className="text-sm text-navy">Set your home area to join in with your neighbours.</p>
+        <p className="text-sm text-navy">Set your home area to join in with your neybors.</p>
       )}
       {lastWeek?.done ? (
         <p className="rounded-2xl bg-amber-soft px-3 py-2 text-xs font-bold text-navy">

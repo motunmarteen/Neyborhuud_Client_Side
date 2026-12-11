@@ -27,12 +27,12 @@ function postPreview(post: Post) {
 
 function authorName(post: Post) {
   const a = post.author;
-  if (!a) return 'Neighbour';
+  if (!a) return 'Neybor';
   if ('name' in a && a.name) return a.name;
   const first = 'firstName' in a ? a.firstName : '';
   const last = 'lastName' in a ? a.lastName : '';
   const full = [first, last].filter(Boolean).join(' ');
-  return full || a.username || 'Neighbour';
+  return full || a.username || 'Neybor';
 }
 
 function authorAvatar(post: Post) {

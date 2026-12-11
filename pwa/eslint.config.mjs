@@ -9,7 +9,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 // array, so instead of adding our own `plugins: { "jsx-a11y": ... }` block
 // (which collides), we find Next's own jsx-a11y config object and merge the
 // rest of the recommended ruleset into ITS rules, as warnings. This app is
-// Nigerian-neighborhood-facing with a wide device/assistive-tech range, so
+// Nigerian-neyborhuud-facing with a wide device/assistive-tech range, so
 // keyboard/label/role coverage beyond Next's defaults is worth having, but
 // starting as errors would block on ~40 rules across the whole codebase at
 // once — tighten individual rules to "error" incrementally later.

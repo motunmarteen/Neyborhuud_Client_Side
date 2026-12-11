@@ -116,7 +116,7 @@ export default function MyListingsPage() {
         <EmptyState
           icon="🛍️"
           title="You are not selling anything yet"
-          description="List something you no longer need. Neighbours nearby will see it."
+          description="List something you no longer need. Neybors nearby will see it."
           action={{ label: "Sell an item", href: "/marketplace/create" }}
         />
       ) : (

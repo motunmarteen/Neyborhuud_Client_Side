@@ -5,7 +5,7 @@
 ### 1. **Real-Time Updates**
 - ✅ Live feed updates using WebSocket/Socket.IO
 - ✅ Real-time like/comment/share notifications
-- ✅ New post notifications from neighbors
+- ✅ New post notifications from neybors
 - ✅ Live engagement counters (likes, comments, views)
 
 ### 2. **Enhanced User Interactions**
@@ -86,7 +86,7 @@
 - **Query Parameters:**
   - `page` (number, default: 1): Page number
   - `limit` (number, default: 20): Items per page
-  - `filter` (string, optional): "all" | "friends" | "neighborhood"
+  - `filter` (string, optional): "all" | "friends" | "neyborhuud"
 - **Functionality:**
   - Returns posts based on visibility filter
   - Supports pagination
@@ -346,7 +346,7 @@
   - `limit` (number, default: 50)
 - **Functionality:**
   - Finds users within radius
-  - Useful for "nearby neighbors" feature
+  - Useful for "nearby neybors" feature
 - **Response:** `User[]`
 
 #### 27. **GET `/api/v1/geo/nearby/events`**

@@ -35,13 +35,13 @@ export function ChampionSheet({ champion: c, onClose, onShare, isMember, joinHre
             </div>
           </div>
           <p className="text-sm text-navy">
-            {c.isMe ? 'You' : 'They'} helped neighbours the most in {c.lga} last week: reports neighbours confirmed, help given,
+            {c.isMe ? 'You' : 'They'} helped neybors the most in {c.lga} last week: reports neybors confirmed, help given,
             deals finished and lost items returned. The crown stays on the map until Sunday night.
           </p>
           <div className="flex flex-col gap-1 rounded-2xl border border-line p-3">
             <p className="text-sm font-bold text-navy">How to become a champion</p>
             <p className="text-xs font-semibold text-muted">
-              Every Monday the verified neighbour with the most Impact in each area that week (at least 25) gets the crown. Likes
+              Every Monday the verified neybor with the most Impact in each area that week (at least 25) gets the crown. Likes
               and posts don&apos;t count; HuudCredit can&apos;t buy it.
             </p>
           </div>

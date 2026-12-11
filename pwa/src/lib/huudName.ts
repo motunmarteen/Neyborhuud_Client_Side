@@ -27,7 +27,7 @@ function fromCommunity(community?: StoredCommunity | null): string | null {
   return null;
 }
 
-/** Best-effort Huud / neighborhood label for sidebar, welcome sheets, and setup flows. */
+/** Best-effort Huud / neyborhuud label for sidebar, welcome sheets, and setup flows. */
 export function resolveHuudDisplayName(
   user?: HuudNameUser | null,
   community?: StoredCommunity | null,

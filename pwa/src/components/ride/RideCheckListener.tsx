@@ -68,7 +68,7 @@ export function RideCheckListener() {
           : undefined,
       });
     };
-    // Ride Shield part 5: traffic ahead, a faster way, or a neighbour's report ahead on the route.
+    // Ride Shield part 5: traffic ahead, a faster way, or a neybor's report ahead on the route.
     const onTraffic = (p: { title?: string; message?: string; kind?: string }) => {
       toast(p.title ?? 'On your route', { id: `ride-traffic-${p.kind ?? 'x'}`, description: p.message, duration: 15_000 });
     };

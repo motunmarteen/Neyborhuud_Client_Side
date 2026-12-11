@@ -186,7 +186,7 @@ export default function EventShareSheet({ open, onClose, eventId, fallback }: Ev
               Share event
             </h3>
             <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--neu-text-muted)" }}>
-              Invite neighbors via link or apps. Shared links open your public event page in the browser.
+              Invite neybors via link or apps. Shared links open your public event page in the browser.
             </p>
           </div>
           <button

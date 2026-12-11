@@ -77,7 +77,7 @@ No explicit "not done" markers found beyond marketplace payment gaps noted above
 
 ---
 
-## 5. Communities / Neighborhoods — ✅ Live
+## 5. Communities / Neyborhuuds — ✅ Live
 
 Pages: `/communities`, `/communities/join[/code]`, `/neighborhood`. Matches [[backend §17: Geo/Communities]] and [[backend §18: Hub Communities]].
 

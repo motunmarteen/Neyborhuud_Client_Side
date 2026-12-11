@@ -683,7 +683,7 @@ visual layer** — not a set of independently-hardcoded weather states.
   rain/32 snow; `compact`: 14/18; `mini`: 10/14) and positions are deterministic pseudo-random
   (index-based modulo arithmetic, memoized) — reproducible layout, not re-randomized every render.
 - **Text content** — personalized greeting (`getGreeting`) and an expressive, weather-aware line
-  (`getExpressiveWeatherLine`) that references the user's own neighborhood name (via
+  (`getExpressiveWeatherLine`) that references the user's own neyborhuud name (via
   `useHuudDisplayName`), colored using the theme's `textColor` so it stays legible against whichever
   sky is currently showing. An optional 3-day forecast can also display here. A `WeatherText`
   sub-component auto-detects text overflow and marquees the condition text when it doesn't fit.

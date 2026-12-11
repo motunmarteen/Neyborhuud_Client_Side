@@ -4,8 +4,8 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { DoodleBackground } from './components/DoodleBackground';
 
 export const metadata = {
-  title: "NeyborHuud - The Operating System for Your Neighborhood",
-  description: "Join a verified community built for real-time safety, local commerce, and neighbors helping neighbors.",
+  title: "NeyborHuud - The Operating System for Your Neyborhuud",
+  description: "Join a verified community built for real-time safety, local commerce, and neybors helping neybors.",
 };
 
 export default function RootLayout({ children }) {

@@ -134,7 +134,7 @@
     **Source**: 03-api-page-matrix/safety-sos-emergency.md (page notes + Cross-cluster note #7)
     **Status**: Open
 
-16. **What**: The neighborhood-emergency ring state on `FloatingSosButton` (community emergency exists nearby) and the user's own active-personal-SOS ring state are combined via plain OR into the identical `--live` CSS class with no other visual differentiation — tapping does the same thing (`/sos`) either way, which is unhelpful for the community-emergency case since `/sos` has no community-emergency content.
+16. **What**: The neyborhuud-emergency ring state on `FloatingSosButton` (community emergency exists nearby) and the user's own active-personal-SOS ring state are combined via plain OR into the identical `--live` CSS class with no other visual differentiation — tapping does the same thing (`/sos`) either way, which is unhelpful for the community-emergency case since `/sos` has no community-emergency content.
     **Where**: `pwa/src/components/sentinel/FloatingSosButton.tsx`, `useNeighborhoodEmergency()`
     **Severity**: High
     **Source**: safety-journeys.md (Community emergency journey, Gap #2)

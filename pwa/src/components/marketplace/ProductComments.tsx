@@ -128,7 +128,7 @@ export function ProductComments({ productId, currentUserId, embedded }: ProductC
             </button>
           </div>
           <div className="flex items-center justify-between px-1 text-[11px] text-[var(--neu-text-muted)]">
-            <span>Be respectful — sellers and neighbors are reading.</span>
+            <span>Be respectful — sellers and neybors are reading.</span>
             <span className="tabular-nums">{commentBody.length}/1000</span>
           </div>
         </form>

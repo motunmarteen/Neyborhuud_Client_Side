@@ -9,7 +9,7 @@
  *
  * Rationale: the user already told us where they are during onboarding. Asking
  * the browser for geolocation again on every create-form is intrusive, fails on
- * "denied" permission, and is unnecessary — their neighbourhood doesn't change
+ * "denied" permission, and is unnecessary — their neyborhuud doesn't change
  * per listing. Live GPS is reserved for true safety features (SOS, live
  * tracking, trips) where real-time position matters.
  *

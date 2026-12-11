@@ -132,7 +132,7 @@ export function SentinelBottomSheet() {
                <span className="material-symbols-outlined text-[#6B9FFF] text-[32px]">psychology</span>
                <div className="flex flex-col">
                  <span className="font-bold text-[13px]">Threat Scanning</span>
-                 <span className="text-[10px] text-white/70">AI active in your neighborhood</span>
+                 <span className="text-[10px] text-white/70">AI active in your neyborhuud</span>
                </div>
             </div>
             <span className="material-symbols-outlined text-white/50">chevron_right</span>

@@ -258,7 +258,7 @@ else, every page hand-builds its own state markup.**
 - **`BrowseEmptyState.tsx`** (`components/layout/`) -- the closest thing to a real shared
   empty-state component. Props: `icon`, `title`, `description`, `action`. Genuinely reused
   across **27 files** -- but exclusively within the "browse"-style list pages (communities,
-  events, fyi, gist, help-request, jobs, marketplace, neighborhood, saved, sentinel
+  events, fyi, gist, help-request, jobs, marketplace, neyborhuud, saved, sentinel
   dashboard panels, work). It is not used by feed, chat, or the core marketplace product
   grid empty states, which build their own inline "No results" markup instead (confirmed:
   18 files contain raw "No ... found" / "Nothing here" / "No results" strings outside the

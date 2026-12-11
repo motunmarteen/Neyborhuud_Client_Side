@@ -167,7 +167,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
     ],
   },
   {
-    title: 'Your neighbourhood',
+    title: 'Your neyborhuud',
     sections: [
       {
         id: 'emergency-report',
@@ -188,15 +188,15 @@ const GROUPS: { title: string; sections: Section[] }[] = [
         id: 'community-emergency',
         icon: '📣',
         title: 'Community emergency posts',
-        what: 'Warn your neighbours fast about a danger in the area: a fire, flood, collapsed building, road attack.',
+        what: 'Warn your neybors fast about a danger in the area: a fire, flood, collapsed building, road attack.',
         steps: [
           'Post the emergency with how serious it is and where. It goes to the Feed and the map for people nearby.',
-          'Neighbours tap “I’m nearby” or confirm it. Once enough of them confirm, it is marked community confirmed.',
+          'Neybors tap “I’m nearby” or confirm it. Once enough of them confirm, it is marked community confirmed.',
           'It disappears by itself: after 6 hours (low), 12 hours (medium) or 24 hours (critical).',
         ],
         know: [
           'You can post up to 3 an hour, to stop panic spam.',
-          'You earn 15 HuudCredit only after neighbours confirm your report, never just for posting.',
+          'You earn 15 HuudCredit only after neybors confirm your report, never just for posting.',
         ],
         open: { href: '/community-emergency', label: 'Open community emergencies' },
       },
@@ -204,13 +204,13 @@ const GROUPS: { title: string; sections: Section[] }[] = [
         id: 'incident-reports',
         icon: '📋',
         title: 'Incident reports',
-        what: 'Report something that happened in your area (crime, fire, flood, accident, broken pipe, missing person) so neighbours know.',
+        what: 'Report something that happened in your area (crime, fire, flood, accident, broken pipe, missing person) so neybors know.',
         steps: [
           'Describe what happened, when and where. Add photos if you have them. You can report without showing your name.',
-          'Neighbours mark “I saw it”, confirm or dispute it. 3 confirmations with no disputes (or 10 confirmations) make it community confirmed.',
+          'Neybors mark “I saw it”, confirm or dispute it. 3 confirmations with no disputes (or 10 confirmations) make it community confirmed.',
           'Follow updates until it is resolved or closed.',
         ],
-        know: ['Anonymous reports never show your name to other neighbours.'],
+        know: ['Anonymous reports never show your name to other neybors.'],
         open: { href: '/incident-reports', label: 'Open incident reports' },
       },
       {
@@ -229,7 +229,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
       {
         id: 'sentinel-watch',
         icon: '👁️',
-        title: 'How Sentinel watches the neighbourhood',
+        title: 'How Sentinel watches the neyborhuud',
         what: 'Sentinel looks over public posts, listings and comments for signs of danger in an area. It watches places, not people.',
         steps: [
           'It looks for danger words (for example robbery, gunshots, kidnap) and checks if other people in the same area mentioned the same thing in the last 30 minutes.',
@@ -250,11 +250,11 @@ const GROUPS: { title: string; sections: Section[] }[] = [
         what: 'One box on the Sentinel tab for searching and asking questions about your area.',
         steps: [
           'Type a name, word or #tag and results show as you type. No AI is used for this.',
-          'Ask a question (“Is light on?”, “Any go-slow?”, “Plumber near me”) and press enter. Sentinel reads the latest reports from neighbours within about 2 km of you, plus nearby services, and answers in a few sentences with its sources.',
+          'Ask a question (“Is light on?”, “Any go-slow?”, “Plumber near me”) and press enter. Sentinel reads the latest reports from neybors within about 2 km of you, plus nearby services, and answers in a few sentences with its sources.',
           'Under the answer you see the posts, people and places it found.',
         ],
         know: [
-          'Sentinel only knows what neighbours have reported. If nobody reported anything, it says so. It never tells you “all clear” or “light is on” without reports.',
+          'Sentinel only knows what neybors have reported. If nobody reported anything, it says so. It never tells you “all clear” or “light is on” without reports.',
           'Ask Huud cannot contact anyone. In danger, use SOS.',
           'It needs your location to answer about your area.',
         ],
@@ -268,7 +268,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
         steps: [
           'Your live location goes to your guardians only during an SOS, a trip, live tracking or a check-in that escalates. Anywhere else, it is shared only when you choose to add it (to a status or a post).',
           'Pins and activity on the map are approximate (about a street block), never someone’s house.',
-          'Safety reports never earn cash. HuudCredit for an emergency post comes only after neighbours confirm it.',
+          'Safety reports never earn cash. HuudCredit for an emergency post comes only after neybors confirm it.',
           'No tool pretends that police or emergency services have been told when they have not.',
         ],
       },

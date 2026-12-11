@@ -5,7 +5,7 @@ import { contentService } from '@/services/content.service';
 import apiClient from '@/lib/api-client';
 
 /**
- * Polls the neighborhood emergency feed every 60 seconds.
+ * Polls the neyborhuud emergency feed every 60 seconds.
  * Returns true when at least one active emergency post exists in the user's area.
  * Used to light up the SOS ring on BottomNav without constant pulsing.
  */

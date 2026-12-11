@@ -85,7 +85,7 @@ function MyAds() {
             <Skeleton className="h-28 w-full rounded-[22px]" />
           </>
         ) : mine.data.length === 0 ? (
-          <EmptyState icon="🪧" title="No ads yet" description="Put your business on the map where your neighbours live." action={{ label: 'Book an ad', href: '/ads/new' }} />
+          <EmptyState icon="🪧" title="No ads yet" description="Put your business on the map where your neybors live." action={{ label: 'Book an ad', href: '/ads/new' }} />
         ) : (
           <ul className="flex flex-col gap-3">
             {mine.data.map((ad) => (

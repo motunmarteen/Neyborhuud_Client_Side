@@ -22,7 +22,7 @@ export function SheetDemo() {
         open={open}
         onClose={() => setOpen(false)}
         title="What is happening?"
-        description="Pick what you want to tell your neighbours about."
+        description="Pick what you want to tell your neybors about."
         footer={
           <Button fullWidth disabled={!reason} onClick={() => setOpen(false)}>
             {reason ? `Post: ${reason}` : 'Pick one to continue'}

@@ -56,7 +56,7 @@ export function QuestsCard() {
             ))}
           </ul>
           <p className="px-1 text-xs font-semibold text-muted">
-            Finish all 5 for {welcome.reward} HuudCredit and the 🌿 Neighbour level. Ticks appear by themselves when you have done each one.
+            Finish all 5 for {welcome.reward} HuudCredit and the 🌿 Neybor level. Ticks appear by themselves when you have done each one.
           </p>
         </section>
       ) : null}

@@ -84,7 +84,7 @@ Every feature and screen in the app (taken from the code on 10 October 2026: `pw
 | Inbox with All / Chats / Groups tabs | `/friendship?tab=dms`, `ChatsStream` | Chats tab |
 | Conversation (voice notes, swipe to reply, edit, delete, forward, reactions, calls, live location, SOS share, trip share, polls, product, event, job and post shares, deals and escrow) | `/chat/[id]` | Chats → conversation |
 | Communities (list, detail, join by code) | `/communities/*` | Chats → Groups tab, and Everything → Communities |
-| Connect: near me, following, followers | `/friendship` tabs | Chats → "Find neighbours" |
+| Connect: near me, following, followers | `/friendship` tabs | Chats → "Find neybors" |
 
 ## 6. Me (tap your photo)
 
@@ -152,7 +152,7 @@ Redirects only: `/chat`, `/messages`, `/gossip`, `/popular`, `/premium`, `/gamif
 | `/explore` | Gist tab |
 | `/feed` | Gist tab |
 | `/feed/media-preview` | Opens from posts (unchanged) |
-| `/friendship` | Chats tab (inbox, find neighbours) |
+| `/friendship` | Chats tab (inbox, find neybors) |
 | `/fyi` | Gist → FYI / Light & water layer |
 | `/gamification` | Redirect only: no screen |
 | `/gamification/wallet` | Redirect only: no screen |

@@ -5,7 +5,7 @@
  * someone near them presses SOS and no family member answers within 30 seconds.
  *
  * A desk only gets alerts after (1) the desk agrees from the link we text it, and (2) a Level 5
- * neighbour from the same area, or the NeyborHuud team, approves it. Both rules live on the server.
+ * neybor from the same area, or the NeyborHuud team, approves it. Both rules live on the server.
  */
 
 import { useState } from 'react';
@@ -256,7 +256,7 @@ export default function SecurityDesksPage() {
           </div>
         </div>
         <p className="rounded-2xl bg-background p-3 text-[13px] leading-relaxed text-muted">
-          We&apos;ll text the number a link. The desk must agree before it gets any alert, and a Level 5 neighbour from your area
+          We&apos;ll text the number a link. The desk must agree before it gets any alert, and a Level 5 neybor from your area
           approves it. The desk can stop alerts any time.
         </p>
         <Button type="submit" fullWidth loading={saving} disabled={name.trim().length < 3 || phone.replace(/\D/g, '').length < 10 || !spot}>

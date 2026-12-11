@@ -87,7 +87,7 @@ So the actual inbox / conversation list UI is **not** at `/chat` or `/messages` 
 
 ## Page: `/friendship` (REAL — the actual "Connect hub" / chat inbox / follow/followers/near-me hub)
 **File(s):** `pwa/src/app/(app)/friendship/page.tsx`
-**Purpose:** Tabbed hub with 4 tabs: `chats` (default — unified DM+community inbox via `ChatsStream`), `near_me` (registered-home neighbours, NOT live GPS), `following`, `followers`. Also renders a collapsible map (`ConnectMap`) on the 3 spatial tabs. Legacy `?tab=dms|direct|communities|groups|map` query params are normalized into the 4 current tab ids.
+**Purpose:** Tabbed hub with 4 tabs: `chats` (default — unified DM+community inbox via `ChatsStream`), `near_me` (registered-home neybors, NOT live GPS), `following`, `followers`. Also renders a collapsible map (`ConnectMap`) on the 3 spatial tabs. Legacy `?tab=dms|direct|communities|groups|map` query params are normalized into the 4 current tab ids.
 
 | API Called | Method | Via Service/Hook | Registry Match | Notes |
 |---|---|---|---|---|

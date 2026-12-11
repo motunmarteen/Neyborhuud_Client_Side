@@ -36,14 +36,14 @@ const WAYS_TO_EARN: { icon: string; title: string; detail: string; amount: strin
   { icon: '💼', title: 'Post a job', detail: 'Up to 2 a day', amount: '10' },
   { icon: '🛍️', title: 'List an item for sale', detail: 'Up to 3 a day', amount: '10' },
   { icon: '🤝🏾', title: 'Finish a marketplace deal', detail: 'Buyer and seller, up to 5 a day', amount: '10' },
-  { icon: '🙋🏾', title: 'Help a neighbour who asked', detail: 'When they confirm you helped', amount: '5' },
-  { icon: '🚨', title: 'Report something neighbours confirm', detail: 'Paid only after they confirm it, never for posting', amount: '15' },
-  { icon: '✅', title: 'Confirm a report that turns out true', detail: 'When enough neighbours confirm it, up to 10 a day', amount: '2' },
-  { icon: '👋🏾', title: 'Invite a neighbour who becomes active', detail: 'When they help someone or finish a deal; they get 50 too', amount: '50' },
+  { icon: '🙋🏾', title: 'Help a neybor who asked', detail: 'When they confirm you helped', amount: '5' },
+  { icon: '🚨', title: 'Report something neybors confirm', detail: 'Paid only after they confirm it, never for posting', amount: '15' },
+  { icon: '✅', title: 'Confirm a report that turns out true', detail: 'When enough neybors confirm it, up to 10 a day', amount: '2' },
+  { icon: '👋🏾', title: 'Invite a neybor who becomes active', detail: 'When they help someone or finish a deal; they get 50 too', amount: '50' },
   { icon: '🚑', title: 'Respond to an SOS', detail: 'When the person confirms you helped', amount: '30' },
   { icon: '🔎', title: 'Return a lost item', detail: 'After the owner confirms with the code', amount: '50' },
   { icon: '🙌🏾', title: 'Help someone find their item', detail: 'When they thank you for the tip', amount: '10' },
-  { icon: '📊', title: 'Post a poll 10 neighbours vote on', detail: 'Once a day', amount: '2' },
+  { icon: '📊', title: 'Post a poll 10 neybors vote on', detail: 'Once a day', amount: '2' },
   { icon: '👤', title: 'Complete your profile', detail: 'Once', amount: '100' },
   { icon: '✉️', title: 'Verify your email', detail: 'Once', amount: '10' },
 ];
@@ -116,7 +116,7 @@ export default function RewardsPage() {
             ))}
           </ul>
           <p className="px-1 text-xs font-semibold text-muted">
-            HuudCredit rewards helping your neighbours, not noise: posts, comments and likes don&apos;t pay. It cannot be changed to naira.
+            HuudCredit rewards helping your neybors, not noise: posts, comments and likes don&apos;t pay. It cannot be changed to naira.
             {CREDIT_SPEND_PAUSED ? ' For now it is for earning only. Your balance is safe, and ways to use it will come later.' : null}
           </p>
         </section>

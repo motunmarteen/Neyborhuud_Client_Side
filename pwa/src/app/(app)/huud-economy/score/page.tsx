@@ -569,7 +569,7 @@ export default function HuudScorePage() {
                     </span>
                   </div>
                   <p className="mb-4 text-xs text-[var(--neu-text-muted)]">
-                    Verified neighbours who have staked their reputation on you.
+                    Verified neybors who have staked their reputation on you.
                   </p>
 
                   {myVouches.isLoading ? (
@@ -601,7 +601,7 @@ export default function HuudScorePage() {
                     <BrowseEmptyState
                       icon="handshake"
                       title="No vouches yet"
-                      description="Build connections and earn trust — neighbours at Tree tier can vouch for you."
+                      description="Build connections and earn trust — neybors at Tree tier can vouch for you."
                       filledIcon
                     />
                   )}
@@ -614,12 +614,12 @@ export default function HuudScorePage() {
                       </span>
                       <p className={`text-xs font-semibold ${privileges.canVouch ? "text-primary" : "text-[var(--neu-text-muted)]"}`}>
                         {privileges.canVouch
-                          ? `You can vouch for up to ${privileges.maxOutgoingVouches} neighbours`
+                          ? `You can vouch for up to ${privileges.maxOutgoingVouches} neybors`
                           : "Reach 🌳 Tree tier (300 pts) to vouch for others"}
                       </p>
                     </div>
                     {privileges.canVouch && (
-                      <p className="mt-1 text-xs text-[var(--neu-text-muted)]">Visit a neighbour&apos;s profile to vouch for them.</p>
+                      <p className="mt-1 text-xs text-[var(--neu-text-muted)]">Visit a neybor&apos;s profile to vouch for them.</p>
                     )}
                   </div>
                 </section>

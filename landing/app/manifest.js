@@ -1,5 +1,5 @@
 const description =
-  "NeyborHuud: hyperlocal safety, FYI bulletins, Sentinel SOS, and neighbourhood commerce.";
+  "NeyborHuud: hyperlocal safety, FYI bulletins, Sentinel SOS, and neyborhuud commerce.";
 
 /** @returns {import('next').MetadataRoute.Manifest} */
 export default function manifest() {

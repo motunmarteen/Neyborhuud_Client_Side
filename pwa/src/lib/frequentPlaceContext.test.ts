@@ -19,11 +19,11 @@ const sample: FeedPlaceContext = {
 };
 
 describe("frequentPlaceContext", () => {
-  it("formats near-work line with neighborhood", () => {
+  it("formats near-work line with neyborhuud", () => {
     expect(formatPlaceContextLine(sample)).toBe("Near Work · Idimu");
   });
 
-  it("falls back to LGA when neighborhood missing", () => {
+  it("falls back to LGA when neyborhuud missing", () => {
     expect(
       formatPlaceContextLine({ ...sample, neighborhood: undefined }),
     ).toBe("Near Work · Alimosho");

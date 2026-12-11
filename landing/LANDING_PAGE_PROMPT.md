@@ -1,6 +1,6 @@
 # NeyborHuud Landing Page - AI Implementation Prompt
 
-> **Context for AI Assistants:** You are building the official marketing landing page for NeyborHuud, the "Operating System for the Neighborhood". This document outlines the exact implementation plan, design system, and rules you must follow when generating code for this repository.
+> **Context for AI Assistants:** You are building the official marketing landing page for NeyborHuud, the "Operating System for the Neyborhuud". This document outlines the exact implementation plan, design system, and rules you must follow when generating code for this repository.
 
 ## 1. Product Overview
 NeyborHuud is a hyperlocal safety-driven social platform combining realtime event mapping, AI-assisted local awareness (Sentinel AI), community commerce, and hyper-local communication. 
@@ -11,12 +11,12 @@ NeyborHuud is a hyperlocal safety-driven social platform combining realtime even
 You must build a single-page marketing structure in Next.js/React that walks users through the problem, the solution, trust elements, and the CTA.
 
 ### Required Sections (in order):
-1. **Hero Section:** Headline: "The Operating System for Your Neighborhood." Must include the CTA linking to `https://app.neyborhuud.com/`. Use interactive mockups/floating notifications to show the app in action (e.g., Safe Trip Check-in).
+1. **Hero Section:** Headline: "The Operating System for Your Neyborhuud." Must include the CTA linking to `https://app.neyborhuud.com/`. Use interactive mockups/floating notifications to show the app in action (e.g., Safe Trip Check-in).
 2. **The Problem:** Agitate pain points—slow emergency response, fear of online scams, and missing out on local news due to digital noise.
 3. **The 4 Pillars:** 
    - *Zero-Lag Safety* (Sentinel AI)
    - *Hyperlocal Feed* (Cascading Radius)
-   - *Marketplace* (Verified Neighbor Trading)
+   - *Marketplace* (Verified Neybor Trading)
    - *100% Verified Trust* (TrustOS with NIN/BVN)
 4. **Use Cases (Personas):** Show how it works for Parents (safety), Hustlers (gigs/marketplace), and everyone (staying informed).
 5. **The Fortress (Security):** Highlight NDPR compliance, local data residency, and TrustOS logic to build trust.

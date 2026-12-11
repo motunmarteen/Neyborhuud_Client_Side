@@ -19,7 +19,7 @@ const SOS_PREP_ACTIONS: SentinelFeature[] = [
     icon: 'security',
     label: 'Estate security',
     tagline: 'Your gate or vigilante gets a text if family doesn’t answer.',
-    howTo: 'Add the desk’s number. They agree by text, and a trusted neighbour approves it.',
+    howTo: 'Add the desk’s number. They agree by text, and a trusted neybor approves it.',
     href: '/safety/security-desks',
     accent: 'blue',
     tab: 'network',

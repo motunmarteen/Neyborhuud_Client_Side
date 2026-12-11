@@ -18,6 +18,6 @@
   `follow.md` module (Follow/Unfollow, mounted at `/api/v1/follow`) and `geo.md`'s `/neighbors`
   (home-location-based discovery). Three distinct relationship concepts now confirmed in this
   backend: **Connections** (mutual, request/accept), **Follow** (one-directional, presumably
-  Instagram-style), and **Neighbors** (passive, location-derived, no relationship state). The
+  Instagram-style), and **Neybors** (passive, location-derived, no relationship state). The
   frontend rebuild's product/feature-mapping step needs to keep these three clearly distinct in the
   UI rather than conflating them into one "people" concept.

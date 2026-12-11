@@ -313,7 +313,7 @@ export default function EditEventPage() {
                 className="w-full rounded-2xl border border-transparent bg-background px-4 py-3 text-base text-navy placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/25 sm:text-[15px]"
               >
                 <option value="public">Public</option>
-                <option value="neighborhood">Neighborhood Only</option>
+                <option value="neighborhood">Neyborhuud Only</option>
                 <option value="private">Private</option>
               </select>
             </div>

@@ -5,7 +5,7 @@
  * - Owner: shows the 4-digit code; only show it with the item in your hand.
  * - Finder: types the code to finish the return.
  * - After the return: the finder sees the reward (held 72 hours, then paid) or why there
- *   is none; the owner can thank one neighbour whose tip helped (+10 HuudCredit).
+ *   is none; the owner can thank one neybor whose tip helped (+10 HuudCredit).
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -54,7 +54,7 @@ export default function HandoverPage() {
     void load();
   }, [load]);
 
-  // Find a neighbour to thank (owner, after the return).
+  // Find a neybor to thank (owner, after the return).
   useEffect(() => {
     const q = helperQuery.trim();
     if (q.length < 2) {
@@ -214,12 +214,12 @@ export default function HandoverPage() {
               <div className="mt-3 rounded-2xl bg-background p-3">
                 {reward.status === 'held' ? (
                   <p className="text-sm text-navy">
-                    🪙 <b>{total} HuudCredit</b> is on its way{reward.releaseAt ? ` (${when(reward.releaseAt)})` : ''}, with your <b>Honest Neighbour</b> badge. It waits 3 days so neighbours can check the return.
+                    🪙 <b>{total} HuudCredit</b> is on its way{reward.releaseAt ? ` (${when(reward.releaseAt)})` : ''}, with your <b>Honest Neybor</b> badge. It waits 3 days so neybors can check the return.
                   </p>
                 ) : reward.status === 'paid' ? (
-                  <p className="text-sm text-navy">🪙 <b>{total} HuudCredit</b> paid. You&apos;re an <b>Honest Neighbour</b> 🔎</p>
+                  <p className="text-sm text-navy">🪙 <b>{total} HuudCredit</b> paid. You&apos;re an <b>Honest Neybor</b> 🔎</p>
                 ) : reward.status === 'review' ? (
-                  <p className="text-sm text-navy">A neighbour asked us to check this return. Your reward waits until a moderator looks at it.</p>
+                  <p className="text-sm text-navy">A neybor asked us to check this return. Your reward waits until a moderator looks at it.</p>
                 ) : reward.status === 'blocked' ? (
                   <div className="text-sm text-navy">
                     <p>Thank you for returning it. This return doesn&apos;t earn a reward because:</p>
@@ -238,12 +238,12 @@ export default function HandoverPage() {
                 <p className="mt-3 text-sm text-muted">You thanked a helper. 🙏🏾</p>
               ) : (
                 <div className="mt-3 flex flex-col gap-2">
-                  <p className="text-sm font-bold text-navy">Did a neighbour&apos;s tip help? Thank them (+10 HuudCredit)</p>
+                  <p className="text-sm font-bold text-navy">Did a neybor&apos;s tip help? Thank them (+10 HuudCredit)</p>
                   <input
                     value={helperQuery}
                     onChange={(e) => setHelperQuery(e.target.value)}
                     placeholder="Search their name or @username"
-                    aria-label="Search the neighbour to thank"
+                    aria-label="Search the neybor to thank"
                     className="min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-[15px] text-navy outline-none placeholder:text-faint focus:border-primary"
                   />
                   {people.map((p) => (

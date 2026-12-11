@@ -252,7 +252,7 @@ export function ProductDetails({
                   </button>
                 </div>
                 <p className="mt-1 text-[11px] text-amber-200/80 leading-relaxed">
-                  NeyborHuud holds no funds (₦0.00). Transactions and deliveries are handled directly between neighbors. Stalled deals route to the Huud Watch roster for local mediation.
+                  NeyborHuud holds no funds (₦0.00). Transactions and deliveries are handled directly between neybors. Stalled deals route to the Huud Watch roster for local mediation.
                 </p>
               </div>
 
@@ -419,7 +419,7 @@ export function ProductDetails({
               </div>
 
               <p className="text-xs text-slate-300 mb-4">
-                Help protect our neighborhood. Reports are immediately flagged to community safety moderators and the Huud Watch roster.
+                Help protect our neyborhuud. Reports are immediately flagged to community safety moderators and the Huud Watch roster.
               </p>
 
               <form onSubmit={handleReportSubmit} className="space-y-4">

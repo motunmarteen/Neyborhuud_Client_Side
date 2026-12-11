@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Where neighbours say the light is off (owner report 2026-12-02): asks the server for "No light"
+ * Where neybors say the light is off (owner report 2026-12-02): asks the server for "No light"
  * areas around the map view and hands them to the 3D houses, whose windows stay dark there at night.
  * Only at street zoom (where the houses show), when the map stops moving, and every 3 minutes.
  */

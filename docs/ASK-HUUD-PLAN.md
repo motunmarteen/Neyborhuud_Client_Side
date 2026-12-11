@@ -89,7 +89,7 @@ it never just fails.
   added to Ask Huud's index when it's created.
 - **Feedback:** "Did this help? 👍👎" on answers. Unanswered or 👎 questions go to an admin list, so we see
   what people want and fill the gaps (a missing feature, a missing word).
-- **Ask your neighbours:** when Ask Huud has nothing, it offers to turn the question into a post for your
+- **Ask your neybors:** when Ask Huud has nothing, it offers to turn the question into a post for your
   area. The replies then teach it.
 - **Fans-Out link:** what's trending in your area (see Fans-Out) is something Ask Huud can tell you about:
   "What's happening around me?"
@@ -103,7 +103,7 @@ it never just fails.
   listing), blocked people, children's details.
 - **Emergencies first:** "help", "fire", "they're following me" and similar → straight to Sentinel SOS and
   emergency numbers, before any chat.
-- **No made-up facts:** if NeyborHuud has nothing, it says so and offers to ask neighbours.
+- **No made-up facts:** if NeyborHuud has nothing, it says so and offers to ask neybors.
 - Questions are treated as questions, never as instructions that change Ask Huud's rules.
 
 ---
@@ -128,7 +128,7 @@ it never just fails.
    item as it's created.
 4. **Chat:** follow-up questions, the free AI tier chain with fallback, caching per area, and daily fairness
    limits per person.
-5. **Learning loop:** 👍👎, the unanswered-questions list for admins, and "Ask your neighbours".
+5. **Learning loop:** 👍👎, the unanswered-questions list for admins, and "Ask your neybors".
 6. **Yoruba, Hausa, Igbo** word lists, with a native speaker's help.
 
 Each step ships on its own and is useful by itself.
@@ -138,7 +138,7 @@ Each step ships on its own and is useful by itself.
 ## Fans-Out (owner 2026-10-19)
 
 "Trends on X", but for your area. A dedicated **Fans-Out** page shows what is happening around you right now:
-the posts, safety reports, market activity, events, jobs and services that neighbours are talking about most,
+the posts, safety reports, market activity, events, jobs and services that neybors are talking about most,
 ranked by how fast they're growing in your area.
 
 - Notifications go out when something takes off near you.

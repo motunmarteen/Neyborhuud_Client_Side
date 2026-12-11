@@ -8,7 +8,7 @@
  *  - Your places back home (home area + up to 10, such as "Mum's house"): is the light on, safety
  *    alerts today, how busy the area is. Alerts for these places reach you as they happen.
  *  - Family: one tap "Are you okay?" to people who chose you as a guardian; you hear when they answer.
- *  - Help from afar: ask neighbours back home, share news.
+ *  - Help from afar: ask neybors back home, share news.
  *
  * Being abroad is private (owner, same day): nothing here is shown to anyone else.
  */
@@ -351,7 +351,7 @@ export default function BackHomePage() {
             <li>
               <Link href="/feed?compose=help_request" className="flex min-h-12 items-center gap-3 rounded-2xl bg-background px-3 text-[15px] font-bold text-navy">
                 <span aria-hidden>🙋</span>
-                <span className="flex-1">Ask neighbours back home for help</span>
+                <span className="flex-1">Ask neybors back home for help</span>
                 <span aria-hidden className="text-muted">›</span>
               </Link>
             </li>
@@ -365,7 +365,7 @@ export default function BackHomePage() {
             <li>
               <Link href="/feed" className="flex min-h-12 items-center gap-3 rounded-2xl bg-background px-3 text-[15px] font-bold text-navy">
                 <span aria-hidden>📰</span>
-                <span className="flex-1">Read what neighbours are saying</span>
+                <span className="flex-1">Read what neybors are saying</span>
                 <span aria-hidden className="text-muted">›</span>
               </Link>
             </li>
@@ -377,7 +377,7 @@ export default function BackHomePage() {
             <p className="text-[14px] font-bold text-navy">Needs you in Nigeria</p>
             <p className="mt-1 text-[13px] text-muted">
               Some things only work for people on the ground: Ride Shield, light and road reports, Huud Watch, confirming an alert, &quot;I&apos;m nearby&quot;, proving your home and
-              vouching for a neighbour. They open again when you&apos;re back.
+              vouching for a neybor. They open again when you&apos;re back.
             </p>
           </section>
         ) : null}

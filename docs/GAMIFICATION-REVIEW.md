@@ -50,10 +50,10 @@ Trust stays, but as a **verification tick** (✅ verified, 🏠 address verified
 
 | Level | Name | Roughly | What it unlocks |
 |---|---|---|---|
-| 1 | 🌱 **New Neighbour** | Joined | See and post |
-| 2 | 🌿 **Neighbour** | First week, verified | Sell in the market, vote in polls |
+| 1 | 🌱 **New Neybor** | Joined | See and post |
+| 2 | 🌿 **Neybor** | First week, verified | Sell in the market, vote in polls |
 | 3 | 🤝 **Helper** | ~1 month active | Confirm reports (your confirmation counts more) |
-| 4 | 🏅 **Trusted Neighbour** | ~3 months, vouched | Create events, verified-seller badge |
+| 4 | 🏅 **Trusted Neybor** | ~3 months, vouched | Create events, verified-seller badge |
 | 5 | 🌳 **Community Pillar** (renamed from Area Champion, owner 2026-10-18) | ~6 months | Moderate local reports, start community challenges |
 | 6 | 🌲 **Huud Elder (Baobab)** | 1 year+, top of area | Run for Area Champion of the Week, special map marker |
 
@@ -63,7 +63,7 @@ Every level is reachable in months, not years. Each level **gives a new power**,
 
 | Action | Impact | Coins | When it pays |
 |---|---|---|---|
-| Safety report | 30 | 20 | **Only after 2+ neighbours confirm it**; nothing if disputed |
+| Safety report | 30 | 20 | **Only after 2+ neybors confirm it**; nothing if disputed |
 | Confirm someone's report correctly | 5 | 2 | When the report is later verified |
 | Light / road / FYI signal | 10 | 5 | After 1 confirmation |
 | Helped someone (help request closed as "helped") | 25 | 15 | When the person marks you as their helper |
@@ -71,8 +71,8 @@ Every level is reachable in months, not years. Each level **gives a new power**,
 | Completed marketplace deal (both sides) | 15 | 10 | On delivery confirmation |
 | Event hosted (5+ attended) | 30 | 20 | After the event |
 | Job filled / service completed with 4★+ | 20 | 15 | After the rating |
-| Neighbour invited **who becomes active** | 20 | 50 | After their first verified post or deal |
-| Post that neighbours found useful | 5 | 2 | At 5 "useful" reactions (max 3 a day) |
+| Neybor invited **who becomes active** | 20 | 50 | After their first verified post or deal |
+| Post that neybors found useful | 5 | 2 | At 5 "useful" reactions (max 3 a day) |
 | Daily check-in (opening Today's Pulse) | — | 2 | Daily; streak bonuses below |
 
 **Removed:** coins for likes, follows, raw posts and comments, and the "Always Online" and "Prolific Poster" style badges.
@@ -83,15 +83,15 @@ Every level is reachable in months, not years. Each level **gives a new power**,
   - **Map skins**: Detty December lights, Eyo Festival sky, Independence Day green-white-green, Rainy Season.
   - **Profile frames and your marker on the map.**
   - **Shout-outs**: thank a helper publicly with 50 coins.
-  - **Tip a neighbour.**
+  - **Tip a neybor.**
 - **For sellers and organisers:** boost a listing, pin a post or event, feature a service (these already exist).
 - **Later, with partners and anti-fraud checks:** **airtime and data** (very motivating in Nigeria) and **discounts at local businesses** on NeyborHuud. Only for verified users at Level 3+, with monthly limits, and checked with a lawyer first. Cash-like rewards attract fraud, and prize draws can count as lotteries under Nigerian regulation.
 
 ### Rule 5: Badges people are proud to share (50 → 16)
 
-Firsts: **Founding Neighbour** (first 25 in a street), **First Helper**, **First Sale**, **Event Host**.
+Firsts: **Founding Neybor** (first 25 in a street), **First Helper**, **First Sale**, **Event Host**.
 Safety: **Street Guardian** (5 verified reports), **SOS Responder**, **Light Watch** (20 confirmed light updates).
-Community: **Good Neighbour** (helped 5), **Community Hero** (helped 25), **Trusted Seller** (10 deals at 4.5★), **Local Employer**.
+Community: **Good Neybor** (helped 5), **Community Hero** (helped 25), **Trusted Seller** (10 deals at 4.5★), **Local Employer**.
 Growth: **Ambassador** (5 active invites), **Area Builder** (25 active invites).
 Rare: **Area Champion of the Week**, **Huud Elder**, **NeyborHuud OG** (first 10,000 users).
 
@@ -103,11 +103,11 @@ Every badge has a **share card** with the sky-and-map scene.
 
 | Lagos Life mechanic | NeyborHuud version (real, positive) |
 |---|---|
-| "@Franka is Governor this week" | **Area Champion of the Week**: the neighbour with the most Impact in each area that week. Their face appears on their area's map with a crown, and a share card is made for them automatically. |
-| Weekly law ("Minimum wage raise is law this week") | **Huud of the Week challenge** for all of Lagos: "Light Watch Week", "Clean Gutter Saturday", "Welcome a New Neighbour Week". It shows in the Pulse ribbon; areas that hit the goal get a badge on their map. |
-| 400 homes, sea plots (claim your place) | **Founding Neighbour**: the first 25 people in each street get a permanent badge and their name on the street's founder list. Limited slots create urgency and invites ("Only 6 founder spots left on Adeyemi Street"). |
-| Nepo vs Lapo identity | **Area pride**: Somolu vs Bariga vs Yaba. Weekly **Most Helpful Huud in Lagos** ranking by verified help, resolved reports and active neighbours. Shareable: "Somolu is #3 in Lagos this week 🔥". |
-| Live counters ("91k online") | "312 neighbours in Somolu · 38 active now" on the map and in every share card. |
+| "@Franka is Governor this week" | **Area Champion of the Week**: the neybor with the most Impact in each area that week. Their face appears on their area's map with a crown, and a share card is made for them automatically. |
+| Weekly law ("Minimum wage raise is law this week") | **Huud of the Week challenge** for all of Lagos: "Light Watch Week", "Clean Gutter Saturday", "Welcome a New Neybor Week". It shows in the Pulse ribbon; areas that hit the goal get a badge on their map. |
+| 400 homes, sea plots (claim your place) | **Founding Neybor**: the first 25 people in each street get a permanent badge and their name on the street's founder list. Limited slots create urgency and invites ("Only 6 founder spots left on Adeyemi Street"). |
+| Nepo vs Lapo identity | **Area pride**: Somolu vs Bariga vs Yaba. Weekly **Most Helpful Huud in Lagos** ranking by verified help, resolved reports and active neybors. Shareable: "Somolu is #3 in Lagos this week 🔥". |
+| Live counters ("91k online") | "312 neybors in Somolu · 38 active now" on the map and in every share card. |
 | Billboards (ads) | **Local business boards** on the map: verified businesses buy a sign on their real location. A revenue line that fits the map. |
 
 ### Share moments (made automatically, one tap to post)
@@ -129,7 +129,7 @@ Safety reports are never made into public share cards.
 
 ## 5. Leaderboards
 
-- **My area this week** (default): top 10 neighbours in your area, weekly reset, so new people can win.
+- **My area this week** (default): top 10 neybors in your area, weekly reset, so new people can win.
 - **Lagos areas this week**: area vs area.
 - **Friends**: people you follow.
 - No national individual leaderboard (it only rewards a handful of power users).
@@ -138,7 +138,7 @@ Safety reports are never made into public share cards.
 
 ## 6. Protection against abuse
 
-- Coins for safety and help only after confirmation by **different, verified** neighbours; confirmers who repeatedly back false reports lose confirmation weight.
+- Coins for safety and help only after confirmation by **different, verified** neybors; confirmers who repeatedly back false reports lose confirmation weight.
 - Referral rewards only after the invitee's **first verified action**; detect device and phone overlap; cap at 10 a month.
 - Daily caps stay; the −1,000 penalty for upheld abuse stays.
 - Cash-like rewards (airtime, vouchers) only for Level 3+, verified phone, monthly limit, manual review of unusual patterns.
@@ -161,8 +161,8 @@ Adds ideas from a parallel ChatGPT review and from the product owner, with the d
 
 | New way | How it works | Pays |
 |---|---|---|
-| **Welcome quest** | 5 first steps: add a guardian, confirm a light update, finish the safety checklist, set your home area, invite one neighbour | 🪙100 total, plus 🌱 → 🌿 level-up |
-| **Daily quests** | 3 rotating useful tasks a day (confirm an update, answer a neighbour's question, rate a deal) | 🪙10 each, 🪙20 bonus for all 3 |
+| **Welcome quest** | 5 first steps: add a guardian, confirm a light update, finish the safety checklist, set your home area, invite one neybor | 🪙100 total, plus 🌱 → 🌿 level-up |
+| **Daily quests** | 3 rotating useful tasks a day (confirm an update, answer a neybor's question, rate a deal) | 🪙10 each, 🪙20 bonus for all 3 |
 | **Weekly challenge** | Huud of the Week (see section 4) | Impact and coins on completion |
 | **Sponsored missions** | A local business funds a task (e.g. "Try Mama Bisi's akara and rate it honestly", "Attend the free health check"), clearly labelled; never buys positive reviews | Sponsor pays NeyborHuud; part goes to users as coins |
 | **Contributor programme** | Monthly cash share of ad revenue for verified people whose contributions genuinely help (see 8.4) | Naira, through licensed payouts |
@@ -171,9 +171,9 @@ Adds ideas from a parallel ChatGPT review and from the product owner, with the d
 
 - **🪧 Billboards on the map (the big one).** Businesses (and people, for events or birthdays) buy a billboard standing at a real place on the map. Everyone scrolling the map nearby sees it, in the same illustrated style, by day and lit up at night. Slots are limited per area, which keeps prices meaningful. Ads are clearly labelled "Ad" and moderated (no scams, no prohibited items: the listing-safety rules already block these). Billboards can be bought with **HuudCredit or naira**; naira purchases give businesses a direct reason to buy credits, which gives HuudCredit real value.
 - **📣 Other ads:** sponsored pin on the map, sponsored card in Gist, featured service, boosted event.
-- **🎂 Birthday and celebration boards:** a neighbour pays to put "Happy birthday Mama Tunde!" on the street billboard for a day.
+- **🎂 Birthday and celebration boards:** a neybor pays to put "Happy birthday Mama Tunde!" on the street billboard for a day.
 - **🏗️ Community projects:** put coins toward verified local projects (gutter clearing, solar gate lights, first-aid kits). Sponsors can match. Progress and results are shown on the map.
-- **🎁 Gifting:** send HuudCredit to a neighbour (see 8.3).
+- **🎁 Gifting:** send HuudCredit to a neybor (see 8.3).
 - Plus everything in section 3, Rule 4 (map skins, frames, shout-outs, boosts).
 
 ### 8.3 Transfers and trading: decision
@@ -187,7 +187,7 @@ Adds ideas from a parallel ChatGPT review and from the product owner, with the d
 Like X's creator revenue sharing and TikTok's creator rewards, but built for a community safety platform:
 
 - **Who qualifies:** Level 3+ (Helper), verified identity (the existing KYC), active for 60+ days, no upheld abuse reports.
-- **What counts:** *useful* contribution only: confirmed reports, light and road updates that neighbours relied on, help given, Sentinel answers improved by your corrections, events hosted, good marketplace and service ratings, engagement on genuinely useful posts.
+- **What counts:** *useful* contribution only: confirmed reports, light and road updates that neybors relied on, help given, Sentinel answers improved by your corrections, events hosted, good marketplace and service ratings, engagement on genuinely useful posts.
 - **What never counts:** safety alerts, SOS, crime reports or anything that rewards fear. A safety platform must never pay people for alarming content.
 - **How it pays:** each month a fixed share of ad and billboard revenue goes into a **Contributor Pool**. It is split by verified Impact, paid in **naira** to a verified bank account through a licensed payout partner, with a minimum payout (e.g. ₦5,000) and tax withholding as required. Contributors can also choose to take it as HuudCredit at a bonus rate.
 - **Why naira, not "HC you can sell":** paying out directly from real revenue is the same model as X and TikTok, is easier to keep legal, and can't be gamed by people trading coins.
@@ -210,7 +210,7 @@ Track: earned vs spent per week, % of users who spend, billboard occupancy, frau
 
 1. **Server:** two meters (Impact separate from coins), new earning table with "pay on confirmation", referral-on-activation, 6-level ladder, area leaderboards.
 2. **Share cards:** level-up, badge, Area Champion, "Today in Somolu", area ranking.
-3. **Founding Neighbour** slots per street and the weekly **Area Champion**.
+3. **Founding Neybor** slots per street and the weekly **Area Champion**.
 4. **Huud of the Week** challenges (admin-set weekly theme, shown in Pulse).
 5. **Coin shop:** map skins, frames, shout-outs.
 6. **Later:** airtime and data and local-business rewards with partners, after legal and anti-fraud checks.

@@ -10,7 +10,7 @@ const PHASES = [
     time: "08:00 AM",
     title: "Morning Hustle & Local Commerce",
     subtitle: "Secure Local Commerce",
-    desc: "Tunde needs to sell his Honda generator. Instead of risking scams on open marketplaces or paying expensive dispatch riders, he lists it on NeyborHuud. An immediate neighbor, Fatima, agrees the price in chat and pays Tunde directly. Tunde confirms receipt. Trust established, transaction cleared—all within 300 meters.",
+    desc: "Tunde needs to sell his Honda generator. Instead of risking scams on open marketplaces or paying expensive dispatch riders, he lists it on NeyborHuud. An immediate neybor, Fatima, agrees the price in chat and pays Tunde directly. Tunde confirms receipt. Trust established, transaction cleared—all within 300 meters.",
     color: "#FFAC1C", // warm morning gold
     icon: <Sun size={24} color="#FFAC1C" />,
     mockup: {
@@ -25,7 +25,7 @@ const PHASES = [
     time: "02:00 PM",
     title: "Afternoon Grid & Traffic Updates",
     subtitle: "Noise-Free Local Awareness",
-    desc: "A fallen utility tree blocks a critical junction on Adeola Odeku St, taking down power lines. Within seconds, a verified neighbor flags it on the map. Sentinel AI validates the report and automatically broadcasts a high-priority alert to neighbors within a 500m radius. No noisy WhatsApp spams, just real-time, actionable local intelligence.",
+    desc: "A fallen utility tree blocks a critical junction on Adeola Odeku St, taking down power lines. Within seconds, a verified neybor flags it on the map. Sentinel AI validates the report and automatically broadcasts a high-priority alert to neybors within a 500m radius. No noisy WhatsApp spams, just real-time, actionable local intelligence.",
     color: "#FF5E13", // bright afternoon orange
     icon: <SunDim size={24} color="#FF5E13" />,
     mockup: {
@@ -40,7 +40,7 @@ const PHASES = [
     time: "10:00 PM",
     title: "Night Patrol & Safe Trip Check-in",
     subtitle: "Zero-Lag Community Safety",
-    desc: "Ngozi is heading home from Lekki. She activates her Safe Trip Check-in. As she moves, Sentinel AI monitors her route telemetry. If she detours or takes abnormally long, her co-signed 'Verified Guardians' are instantly alerted with her coordinates. Neighbors become true first responders, keeping the community safe when seconds count.",
+    desc: "Ngozi is heading home from Lekki. She activates her Safe Trip Check-in. As she moves, Sentinel AI monitors her route telemetry. If she detours or takes abnormally long, her co-signed 'Verified Guardians' are instantly alerted with her coordinates. Neybors become true first responders, keeping the community safe when seconds count.",
     color: "#6C5DD3", // cool night purple
     icon: <Moon size={24} color="#6C5DD3" />,
     mockup: {

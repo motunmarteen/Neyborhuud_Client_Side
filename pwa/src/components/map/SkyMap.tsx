@@ -114,7 +114,7 @@ export function SkyMap({ center, zoom, hour, label, className = '', onReady, onS
   const look = wx ? weatherLook(wx) : NO_WEATHER;
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapObj, setMapObj] = useState<maplibregl.Map | null>(null);
-  // Houses stay dark where neighbours report no light (2026-12-02).
+  // Houses stay dark where neybors report no light (2026-12-02).
   usePowerOutages(mapObj);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

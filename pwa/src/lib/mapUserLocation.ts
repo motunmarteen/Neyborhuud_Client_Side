@@ -59,7 +59,7 @@ export function extractUserMapCoords(user: MapUserLike): { lat: number; lng: num
 /**
  * Registered-HOME coordinates for the Connect map.
  * Prioritises `primaryLocation` (the location the user declared at signup) and
- * deliberately ignores `currentLocation`/live GPS — we plot where a neighbour
+ * deliberately ignores `currentLocation`/live GPS — we plot where a neybor
  * says they live, not where their phone currently is.
  */
 export function extractUserHomeCoords(user: MapUserLike): { lat: number; lng: number } | null {

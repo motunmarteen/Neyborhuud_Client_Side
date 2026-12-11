@@ -150,7 +150,7 @@ export function CoinSpendModal({
                 <strong>
                   {((selectedOption?.coins ?? 0) - walletCoins).toLocaleString()} more
                 </strong>{" "}
-                HuudCredit. Earn them by participating in your neighbourhood!
+                HuudCredit. Earn them by participating in your neyborhuud!
               </p>
             )}
 

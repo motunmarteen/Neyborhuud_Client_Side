@@ -38,7 +38,7 @@ export default function AdsHubPage() {
           </div>
           <h1 className="font-heading text-xl font-extrabold text-navy">Put your business on the map</h1>
           <p className="text-sm text-muted">
-            Neighbours see your ad on the map where they live. Every ad is checked by our team before it goes live, and is marked
+            Neybors see your ad on the map where they live. Every ad is checked by our team before it goes live, and is marked
             &ldquo;Ad&rdquo;.
           </p>
           <div className="flex w-full flex-col gap-2 sm:flex-row">

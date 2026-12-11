@@ -54,7 +54,7 @@ export default function DeskLinkPage() {
   if (q.isError || !q.data) {
     return (
       <AppBrowseLayout>
-        <ErrorState title="This link isn't valid" description="Ask the neighbour who listed you to add the desk again." />
+        <ErrorState title="This link isn't valid" description="Ask the neybor who listed you to add the desk again." />
       </AppBrowseLayout>
     );
   }
@@ -71,13 +71,13 @@ export default function DeskLinkPage() {
         <h1 className="font-heading text-xl font-extrabold leading-tight text-navy">{d.name}</h1>
         <p className="text-[13px] font-semibold text-muted">{[d.kindLabel, d.lga, d.state].filter(Boolean).join(' · ')}</p>
         <p className="text-[15px] leading-relaxed text-navy">
-          A neighbour listed this number on NeyborHuud. If you agree, when someone within {radius} of you presses SOS and their family
+          A neybor listed this number on NeyborHuud. If you agree, when someone within {radius} of you presses SOS and their family
           hasn&apos;t answered in 30 seconds, we&apos;ll text this number their first name and where they are, so you can go and help.
         </p>
         <ul className="list-disc space-y-1 pl-5 text-[14px] text-muted">
           <li>It&apos;s free. We never call you or send adverts.</li>
           <li>Every alert has a link to stop alerts at any time.</li>
-          <li>We only start after a trusted neighbour in your area approves this desk.</li>
+          <li>We only start after a trusted neybor in your area approves this desk.</li>
         </ul>
 
         {now === 'rejected' ? (
@@ -85,7 +85,7 @@ export default function DeskLinkPage() {
         ) : on ? (
           <>
             <p className="rounded-2xl bg-green-soft p-3 text-[14px] font-bold text-brand-green-dark">
-              {now === 'active' ? '✓ You get SOS alerts from your area.' : '✓ Thank you. Alerts start once a neighbour in your area approves this desk.'}
+              {now === 'active' ? '✓ You get SOS alerts from your area.' : '✓ Thank you. Alerts start once a neybor in your area approves this desk.'}
             </p>
             <Button variant="secondary" fullWidth loading={busy === 'stop'} onClick={() => void act('stop')}>
               Stop alerts

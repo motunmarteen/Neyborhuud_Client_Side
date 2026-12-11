@@ -112,7 +112,7 @@ export default function RideLinkPage() {
           <Link href="/signup" className="font-bold text-brand-green-dark">
             NeyborHuud
           </Link>
-          , free neighbourhood safety for Nigeria.
+          , free neyborhuud safety for Nigeria.
         </p>
       </div>
     </AppBrowseLayout>

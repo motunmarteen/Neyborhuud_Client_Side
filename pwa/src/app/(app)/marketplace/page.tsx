@@ -149,7 +149,7 @@ function MarketplacePageInner() {
         <EmptyState
           icon="🛍️"
           title={selectedCategory !== "All" ? `Nothing in ${selectedCategory} yet` : "Nothing for sale here yet"}
-          description="Be the first to sell something to your neighbours."
+          description="Be the first to sell something to your neybors."
           action={{ label: "Sell an item", href: "/marketplace/create" }}
         />
       )}

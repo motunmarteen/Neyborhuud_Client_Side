@@ -45,21 +45,21 @@
 
 **NeyborHuud is not a traditional social media application.**
 
-It is a **hyperlocal safety-driven social platform** that layers realtime community events, incidents, conversations, alerts, and neighbourhood intelligence over the physical world.
+It is a **hyperlocal safety-driven social platform** that layers realtime community events, incidents, conversations, alerts, and neyborhuud intelligence over the physical world.
 
 The product combines:
 - Hyperlocal social networking
 - Realtime event mapping
 - Safety awareness systems
 - Community intelligence
-- Neighbourhood communication
+- Neyborhuud communication
 - AI-assisted local awareness (Sentinel AI)
 - Marketplace & community commerce
 - Immersive map interactions
 
 The platform must emotionally feel like:
 
-> *"A living digital neighbourhood layered over the real world."*
+> *"A living digital neyborhuud layered over the real world."*
 
 ---
 
@@ -68,7 +68,7 @@ The platform must emotionally feel like:
 ### What the experience MUST feel
 | Quality | Meaning |
 |---|---|
-| **Immersive** | Users feel inside the neighbourhood, not looking at a dashboard |
+| **Immersive** | Users feel inside the neyborhuud, not looking at a dashboard |
 | **Spatial** | UI elements exist in layers and depth, not on a flat page |
 | **Calm** | Never visually overwhelming — clarity before decoration |
 | **Intelligent** | The interface anticipates actions and surfaces relevant context |
@@ -531,17 +531,17 @@ All navigation must preserve **spatial continuity**. Users should feel like they
 
 ## 16. Feed System
 
-The feed must feel **structured, intelligent, and neighbourhood-aware** — never chaotic.
+The feed must feel **structured, intelligent, and neyborhuud-aware** — never chaotic.
 
 ### Feed types
 
 #### FYI Feed
-Purpose: utility updates, local announcements, road alerts, safety information, neighbourhood notices.
+Purpose: utility updates, local announcements, road alerts, safety information, neyborhuud notices.
 Tone: clean, informational, lightweight. Cards use minimal visual weight.
 Accent: `brand-blue`
 
 #### GossipLocale Feed
-Purpose: local gist, discussions, social content, neighbourhood conversations.
+Purpose: local gist, discussions, social content, neyborhuud conversations.
 Tone: energetic, expressive, socially engaging.
 Accent: `primary`
 
@@ -561,7 +561,7 @@ Accent: `brand-green-dark`
 
 ## 17. Map Experience
 
-The map is one of the **most important systems** on the platform. It is the living intelligence surface of the neighbourhood.
+The map is one of the **most important systems** on the platform. It is the living intelligence surface of the neyborhuud.
 
 ### The map must feel
 - Alive — markers pulse and react to activity
@@ -601,7 +601,7 @@ The map is one of the **most important systems** on the platform. It is the livi
 
 ## 18. Sentinel AI Interface
 
-Sentinel AI is the ambient intelligence layer of the neighbourhood.
+Sentinel AI is the ambient intelligence layer of the neyborhuud.
 
 ### It must feel
 - Calm and observant — not robotic or alarming
@@ -616,7 +616,7 @@ Sentinel AI is the ambient intelligence layer of the neighbourhood.
 - Contextual awareness indicators
 
 ### Sentinel must appear as
-> *An ambient intelligence layer inside the neighbourhood — not a dashboard.*
+> *An ambient intelligence layer inside the neyborhuud — not a dashboard.*
 
 ### Interactions
 - Swipe cards to dismiss or act

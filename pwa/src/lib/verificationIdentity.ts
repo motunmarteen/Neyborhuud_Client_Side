@@ -132,7 +132,7 @@ export const VERIFICATION_TIER_META: Record<VerificationTier, VerificationTierMe
     emoji: '🥉',
     color: '#CD7F32',
     colorClass: 'verification-tier--bronze',
-    description: 'Email verified neighbour.',
+    description: 'Email verified neybor.',
   },
   silver: {
     tier: 'silver',
@@ -148,7 +148,7 @@ export const VERIFICATION_TIER_META: Record<VerificationTier, VerificationTierMe
     emoji: '🥇',
     color: '#00B82E',
     colorClass: 'verification-tier--gold',
-    description: 'Community-trusted neighbour.',
+    description: 'Community-trusted neybor.',
   },
   diamond: {
     tier: 'diamond',

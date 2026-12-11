@@ -236,7 +236,7 @@ function NewAd() {
                 value={body}
                 maxLength={p.feedBodyMax ?? 280}
                 onChange={(e) => setBody(e.target.value)}
-                placeholder="Fresh fabrics just arrived. 10% off this week for neighbours!"
+                placeholder="Fresh fabrics just arrived. 10% off this week for neybors!"
               />
               <span className="text-xs text-muted">
                 {body.length}/{p.feedBodyMax ?? 280}

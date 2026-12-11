@@ -426,9 +426,9 @@ function XFeedInner() {
                         : false;
             if (turnedOn) {
                 const THANKS: Record<string, { emoji: string; title: string; sub: string }> = {
-                    confirm: { emoji: '✅', title: 'Thank you! Neighbours will know it is true', sub: 'Your confirmation helps the alert reach more people.' },
-                    dispute: { emoji: '🔍', title: 'Thank you for checking', sub: 'If more neighbours say not true, the alert gets marked.' },
-                    safe: { emoji: '🙋🏾', title: 'Glad you are safe', sub: 'Neighbours can see you marked yourself safe.' },
+                    confirm: { emoji: '✅', title: 'Thank you! Neybors will know it is true', sub: 'Your confirmation helps the alert reach more people.' },
+                    dispute: { emoji: '🔍', title: 'Thank you for checking', sub: 'If more neybors say not true, the alert gets marked.' },
+                    safe: { emoji: '🙋🏾', title: 'Glad you are safe', sub: 'Neybors can see you marked yourself safe.' },
                     nearby: { emoji: '📍', title: 'Thank you for looking out', sub: 'Only go closer if it is safe for you.' },
                 };
                 nhToast.thanks(THANKS[action]);

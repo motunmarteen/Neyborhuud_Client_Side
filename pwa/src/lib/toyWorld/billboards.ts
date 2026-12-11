@@ -3,7 +3,7 @@
  *
  * Each map billboard ad stands at its real spot as a board on two posts, drawn from the same
  * content as the 2D board (colour, "Ad" chip, title, line), so what a business designs is
- * still what neighbours see. The board turns to face the viewer and keeps about the 2D
+ * still what neybors see. The board turns to face the viewer and keeps about the 2D
  * board's size on screen at any zoom, so it stays readable. The face is self-lit (bright by
  * night too) and two lamps on top switch on after dusk.
  *

@@ -10,9 +10,9 @@ import { apiMessage, createPoll, POLL_DURATIONS } from '@/lib/pollsApi';
 
 /**
  * 🗳️ Create a poll. Rules come from the server (owner decisions 2026-10-10):
- * 2–4 options, open 1 hour to 7 days, only verified neighbours in your area vote,
+ * 2–4 options, open 1 hour to 7 days, only verified neybors in your area vote,
  * one vote each (changeable until it closes). No HuudCredit for voting; you get
- * 2 HuudCredit once 10 neighbours have voted.
+ * 2 HuudCredit once 10 neybors have voted.
  */
 export function CreatePollSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const queryClient = useQueryClient();
@@ -37,7 +37,7 @@ export function CreatePollSheet({ open, onClose }: { open: boolean; onClose: () 
     setBusy(true);
     try {
       await createPoll({ question: question.trim(), options: cleaned, durationHours: hours });
-      nhToast.thanks({ emoji: '📊', title: 'Your poll is live', sub: 'Neighbours in your area can vote now.' });
+      nhToast.thanks({ emoji: '📊', title: 'Your poll is live', sub: 'Neybors in your area can vote now.' });
       queryClient.invalidateQueries({ queryKey: ['feed'] });
       reset();
       onClose();
@@ -52,8 +52,8 @@ export function CreatePollSheet({ open, onClose }: { open: boolean; onClose: () 
     <AppBottomSheet
       open={open}
       onClose={onClose}
-      title="Ask your neighbours"
-      description="Only verified neighbours in your area can vote."
+      title="Ask your neybors"
+      description="Only verified neybors in your area can vote."
       footer={
         <Button fullWidth loading={busy} disabled={!ready} onClick={submit}>
           Post poll
@@ -117,7 +117,7 @@ export function CreatePollSheet({ open, onClose }: { open: boolean; onClose: () 
         </fieldset>
 
         <p className="rounded-2xl bg-background px-4 py-3 text-xs text-muted">
-          Everyone gets one vote and can change it until the poll closes. You earn 🪙 2 HuudCredit once 10 neighbours have voted.
+          Everyone gets one vote and can change it until the poll closes. You earn 🪙 2 HuudCredit once 10 neybors have voted.
         </p>
       </div>
     </AppBottomSheet>

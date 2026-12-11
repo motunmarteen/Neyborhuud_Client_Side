@@ -19,7 +19,7 @@ import { isNativePlatform } from '@/lib/platform';
 
 /** Coins only when the server says it really paid them (it pays once per share, within a daily limit). */
 function thankForSharing(coins: number) {
-  nhToast.thanks({ emoji: '↗️', title: 'Thank you for sharing', sub: 'More neighbours fit join because of you.', coins });
+  nhToast.thanks({ emoji: '↗️', title: 'Thank you for sharing', sub: 'More neybors fit join because of you.', coins });
 }
 
 // ─── Platform definitions ──────────────────────────────────────────────────
@@ -151,9 +151,9 @@ export function alertShareStatus(post: { contentType?: string | null; verificati
 }
 
 const ALERT_PREFIX: Record<AlertShareStatus, string> = {
-  confirmed: '✅ Confirmed by neighbours · ',
+  confirmed: '✅ Confirmed by neybors · ',
   unconfirmed: '⚠️ UNCONFIRMED · ',
-  disputed: '❗ DISPUTED by neighbours · ',
+  disputed: '❗ DISPUTED by neybors · ',
 };
 
 interface ShareModalProps {
@@ -283,7 +283,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
         {!goAhead ? (
           <div className="flex flex-col gap-3 px-5 pb-6 pt-2">
             <p className="text-lg font-black text-navy">
-              {alert === 'disputed' ? 'Neighbours dispute this alert' : 'Neighbours have not confirmed this yet'}
+              {alert === 'disputed' ? 'Neybors dispute this alert' : 'Neybors have not confirmed this yet'}
             </p>
             <p className="text-sm font-semibold text-muted">
               {alert === 'disputed'
@@ -292,7 +292,7 @@ export default function ShareModal({ postId, postContent, onClose, alert }: Shar
               If you share it, it will be marked {alert === 'disputed' ? 'Disputed' : 'Unconfirmed'}, and the link will
               always show how it stands, including when it has ended.
             </p>
-            <p className="text-xs font-semibold text-muted">No HuudCredit for sharing alerts until neighbours confirm them.</p>
+            <p className="text-xs font-semibold text-muted">No HuudCredit for sharing alerts until neybors confirm them.</p>
             <button
               type="button"
               onClick={() => setGoAhead(true)}

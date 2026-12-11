@@ -88,7 +88,7 @@ export default function PageClient() {
         {alert.status !== 'confirmed' ? (
           <p className="rounded-2xl bg-amber-soft p-3 text-sm font-semibold text-navy">
             {alert.status === 'disputed'
-              ? 'Neighbours who were there say this may not be true. Please check before you act or forward it.'
+              ? 'Neybors who were there say this may not be true. Please check before you act or forward it.'
               : 'This has not been confirmed yet. Please check before you act or forward it.'}
           </p>
         ) : null}

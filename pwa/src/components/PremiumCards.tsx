@@ -57,7 +57,7 @@ const TIERS = [
       "Analytics dashboard",
       "Promoted profile",
     ],
-    howToEarn: "Be consistently active — post FYIs, help neighbours, complete jobs",
+    howToEarn: "Be consistently active — post FYIs, help neybors, complete jobs",
   },
   {
     id: "platinum" as const,
@@ -118,7 +118,7 @@ export function PremiumCards({ currentTier }: Props) {
           <p className="text-[var(--neu-text-muted)] text-sm mt-1 leading-relaxed">
             NeyborHuud is free for everyone. Your tier badge is automatically upgraded as you
             accumulate HuudCredit through platform activity — no payment, no subscription.
-            Stay active, help your neighbours, and watch your tier grow.
+            Stay active, help your neybors, and watch your tier grow.
           </p>
         </div>
       </div>

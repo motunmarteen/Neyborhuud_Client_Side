@@ -22,7 +22,7 @@ export default function CreateEventPage() {
   return (
       <GlassFormPage
         title="Create event"
-        subtitle="Share what’s happening in your neighborhood."
+        subtitle="Share what’s happening in your neyborhuud."
         onClose={() => router.back()}
       >
         <CreateEventForm />

@@ -172,7 +172,7 @@ export function BoostModal({
               You need{" "}
               <strong>{selected.coins - walletCoins} more HuudCredit</strong> to
               boost for {selected.label.toLowerCase()}. Earn coins by posting,
-              commenting, completing jobs, and helping neighbours.
+              commenting, completing jobs, and helping neybors.
             </p>
           )}
 

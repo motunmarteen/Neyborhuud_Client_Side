@@ -207,7 +207,7 @@ export default function SosHelpPage() {
             </button>
           </div>
           <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-navy">{sosHelpScript(v)}</p>
-          <p className="mt-2 text-[13px] text-muted">If 112 doesn&apos;t answer, call the security desks below or a neighbour close to them.</p>
+          <p className="mt-2 text-[13px] text-muted">If 112 doesn&apos;t answer, call the security desks below or a neybor close to them.</p>
         </section>
       ) : null}
 

@@ -42,7 +42,7 @@ export function SocialProofBadge() {
       </div>
       <p className="text-sm text-white/75 font-medium">
         <span className="text-white font-bold">{formatCount(stats.userCount)}</span>{' '}
-        neighbours already in your Huud
+        neybors already in your Huud
       </p>
     </div>
   );

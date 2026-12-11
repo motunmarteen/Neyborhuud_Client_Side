@@ -90,7 +90,7 @@ function HelpRequestPageInner() {
           <BrowseEmptyState
             icon="volunteer_activism"
             title="No help requests yet"
-            description="Ask your neighbours for support or check back soon."
+            description="Ask your neybors for support or check back soon."
             action={
               <LocalHuudHubPrimaryAction
                 label="Post request"

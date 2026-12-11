@@ -15,7 +15,7 @@ describe('HuudPassportCard', () => {
     state: 'Lagos',
     maskedPostcode: 'LA 01 *** ** 09',
     addressProofLevel: 4,
-    addressProofLevelName: 'Neighbor Attested (Trust Graph)',
+    addressProofLevelName: 'Neybor Attested (Trust Graph)',
     residenceTenureMonths: 14,
     trustScore: 480,
     verificationDate: '2026-10-01T12:00:00Z',
@@ -41,7 +41,7 @@ describe('HuudPassportCard', () => {
     render(<HuudPassportCard passport={samplePassport} />);
 
     expect(screen.getByText('L4 Verified')).toBeDefined();
-    expect(screen.getByText('Neighbor Attested (Trust Graph)')).toBeDefined();
+    expect(screen.getByText('Neybor Attested (Trust Graph)')).toBeDefined();
     expect(screen.getByText(/1 yr, 2 mos/)).toBeDefined();
     expect(screen.getByText(/480 Pts/)).toBeDefined();
   });

@@ -45,9 +45,9 @@ export function InteractiveCards() {
 
   const getRadiusDetails = (rad) => {
     switch (rad) {
-      case 100: return { count: 18, desc: "Immediate street neighbors" };
+      case 100: return { count: 18, desc: "Immediate street neybors" };
       case 500: return { count: 310, desc: "Local block & marketplace radius" };
-      case 1000: return { count: 1240, desc: "Full neighborhood perimeter" };
+      case 1000: return { count: 1240, desc: "Full neyborhuud perimeter" };
       default: return { count: 310, desc: "Local block & marketplace radius" };
     }
   };
@@ -64,7 +64,7 @@ export function InteractiveCards() {
           </div>
           <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>HuudCoins Hub</h3>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            Earn coins for submitting verified road updates, safety alerts, or helping neighbors. Redeem for local marketplace boosts.
+            Earn coins for submitting verified road updates, safety alerts, or helping neybors. Redeem for local marketplace boosts.
           </p>
         </div>
 
@@ -139,7 +139,7 @@ export function InteractiveCards() {
           </div>
           <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>Hyperlocal Vouching</h3>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            Real identities, verified by NIN/BVN and co-signed by neighbors. Vouching helps build a bulletproof local web of trust.
+            Real identities, verified by NIN/BVN and co-signed by neybors. Vouching helps build a bulletproof local web of trust.
           </p>
         </div>
 
@@ -162,7 +162,7 @@ export function InteractiveCards() {
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "0.65rem", color: "var(--text-muted)" }}>Vouched by {vouches} neighbors</span>
+            <span style={{ fontSize: "0.65rem", color: "var(--text-muted)" }}>Vouched by {vouches} neybors</span>
             <button 
               onClick={() => {
                 if (!vouched) {
@@ -197,7 +197,7 @@ export function InteractiveCards() {
           </div>
           <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>Perimeter Control</h3>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            Expand or shrink your feed to see what is happening. Keep it ultra-local within 100m, or check the whole neighborhood up to 1km.
+            Expand or shrink your feed to see what is happening. Keep it ultra-local within 100m, or check the whole neyborhuud up to 1km.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export function InteractiveCards() {
           <div style={{ display: "flex", justifyItems: "center", justifyContent: "space-between", alignItems: "center", background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", padding: "12px 16px", borderRadius: "12px" }}>
             <div>
               <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--text-main)" }}>
-                {getRadiusDetails(cardRadius).count} Neighbors
+                {getRadiusDetails(cardRadius).count} Neybors
               </div>
               <div style={{ fontSize: "0.65rem", color: "var(--text-muted)" }}>
                 {getRadiusDetails(cardRadius).desc}
@@ -246,9 +246,9 @@ export function InteractiveCards() {
             <Store size={14} color="var(--brand-blue)" />
             <span style={{ fontSize: "0.75rem", fontWeight: 800, color: "var(--brand-blue)", letterSpacing: "0.05em", uppercase: "true" }}>DEAL TRACKER</span>
           </div>
-          <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>Trade With Verified Neighbors</h3>
+          <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>Trade With Verified Neybors</h3>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            Buying a generator or hiring a local plumber? Track the deal step by step in-chat with a verified, trust-scored neighbor.
+            Buying a generator or hiring a local plumber? Track the deal step by step in-chat with a verified, trust-scored neybor.
           </p>
         </div>
 
@@ -317,7 +317,7 @@ export function InteractiveCards() {
           </div>
           <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "8px" }}>Community Intel</h3>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            Stay updated with real-time neighborhood intelligence. No clutter, no noise, just pure localized facts.
+            Stay updated with real-time neyborhuud intelligence. No clutter, no noise, just pure localized facts.
           </p>
         </div>
 

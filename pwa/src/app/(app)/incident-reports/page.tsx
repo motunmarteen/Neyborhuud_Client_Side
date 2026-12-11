@@ -1,6 +1,6 @@
 /**
  * Incident Report Page
- * Community neighborhood incident reporting — fire, crime, flood, accidents, etc.
+ * Community neyborhuud incident reporting — fire, crime, flood, accidents, etc.
  */
 
 'use client';
@@ -298,7 +298,7 @@ function IncidentReportsInner() {
       <div className="mb-4">
         <SentinelHowItWorks guide="incident-reports">
           Report something that happened near you: crime, fire, flood, a broken pipe, a missing
-          person. You can report without showing your name. Neighbours mark &ldquo;I saw it&rdquo;,
+          person. You can report without showing your name. Neybors mark &ldquo;I saw it&rdquo;,
           confirm or dispute it; 3 confirmations with no disputes (or 10 confirmations) make it
           community confirmed. In danger right now? Use SOS.
         </SentinelHowItWorks>
@@ -306,7 +306,7 @@ function IncidentReportsInner() {
       {showCreate ? (
         <div className="mod-card mb-4 rounded-2xl p-4">
           <h2 className="mb-4 text-base font-bold" style={{ color: 'var(--neu-text)' }}>
-            Tell neighbours
+            Tell neybors
           </h2>
           <TellNeighbours
             initialMode="report"

@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Community projects (Phase 7, G-14): neighbours put HuudCredit towards a verified local
+ * Community projects (Phase 7, G-14): neybors put HuudCredit towards a verified local
  * project (gutter clearing, solar gate lights, first-aid kits). A sponsor may match what
- * neighbours give. If a project is cancelled, everyone gets their HuudCredit back.
+ * neybors give. If a project is cancelled, everyone gets their HuudCredit back.
  */
 
 import { useState } from 'react';
@@ -41,7 +41,7 @@ function ProjectCard({ p, onBack }: { p: Project; onBack: (p: Project) => void }
           <div className="h-full rounded-full bg-brand-green-dark" style={{ width: `${pct}%` }} />
         </div>
         <p className="text-sm font-bold text-navy">
-          🪙 {p.total.toLocaleString('en-NG')} of {p.goal.toLocaleString('en-NG')} · {p.backers} {p.backers === 1 ? 'neighbour' : 'neighbours'}
+          🪙 {p.total.toLocaleString('en-NG')} of {p.goal.toLocaleString('en-NG')} · {p.backers} {p.backers === 1 ? 'neybor' : 'neybors'}
         </p>
         {p.sponsor && !ADS_PAUSED ? (
           <p className="text-xs font-semibold text-[#A86F0A]">

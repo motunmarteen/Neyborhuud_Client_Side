@@ -446,15 +446,15 @@ function EmergencyBlock({ post, onAction }: { post: Post; onAction?: (a: Emergen
       <div className="flex flex-wrap items-center gap-1.5">
         {sev ? <Chip tone={sev.tone}>{sev.label}</Chip> : null}
         {post.emergencyType ? <Chip>{cap(post.emergencyType)}</Chip> : null}
-        {post.verificationStatus === 'community_confirmed' ? <Chip tone="green" icon="✓">Neighbours confirmed</Chip> : null}
+        {post.verificationStatus === 'community_confirmed' ? <Chip tone="green" icon="✓">Neybors confirmed</Chip> : null}
       </div>
       {away ? (
         <p className="rounded-2xl bg-background px-3 py-2 text-xs font-bold text-muted">
-          You&apos;re away from Nigeria, so &quot;It&apos;s true&quot; and &quot;I&apos;m nearby&quot; are for neighbours on the ground. You can still share it or comment.
+          You&apos;re away from Nigeria, so &quot;It&apos;s true&quot; and &quot;I&apos;m nearby&quot; are for neybors on the ground. You can still share it or comment.
         </p>
       ) : (
       <>
-      <p className="text-xs font-bold text-muted">Are you around there? Help your neighbours know what is happening.</p>
+      <p className="text-xs font-bold text-muted">Are you around there? Help your neybors know what is happening.</p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={fire('confirm')} aria-pressed={cd === 'confirm'} className={btn(cd === 'confirm')}>✓ It&apos;s true</button>
         <button type="button" onClick={fire('dispute')} aria-pressed={cd === 'dispute'} className={btn(cd === 'dispute')}>✗ Not true</button>
@@ -493,7 +493,7 @@ function quotedSummary(post: Post, kind: PostKind): string | null {
 
 function QuotedPost({ post, onOpen }: { post: Post; onOpen?: () => void }) {
   const a = post.author as PostAuthor;
-  const name = [a?.firstName, a?.lastName].filter(Boolean).join(' ') || a?.name || a?.username || 'Neighbour';
+  const name = [a?.firstName, a?.lastName].filter(Boolean).join(' ') || a?.name || a?.username || 'Neybor';
   const kind = getPostKind(post);
   const badge = KIND_BADGE[kind];
   const summary = quotedSummary(post, kind);
@@ -683,7 +683,7 @@ export function PostCard({
   const [expanded, setExpanded] = useState(false);
 
   const author = post.author as PostAuthor & { location?: { lga?: string } };
-  const name = [author?.firstName, author?.lastName].filter(Boolean).join(' ') || author?.name || author?.username || 'Neighbour';
+  const name = [author?.firstName, author?.lastName].filter(Boolean).join(' ') || author?.name || author?.username || 'Neybor';
   const username = author?.username;
   const isAnonymous = !author?.id || author.id === 'anonymous';
   const avatar = resolveUserAvatarUrl(author);
@@ -750,7 +750,7 @@ export function PostCard({
 
   return (
     <article
-      aria-label={`${kindLine ? kindLine.label + ' from' : 'Post from'} ${isAnonymous ? 'a neighbour' : name}`}
+      aria-label={`${kindLine ? kindLine.label + ' from' : 'Post from'} ${isAnonymous ? 'a neybor' : name}`}
       onClick={handleCardClick}
       className={`w-full cursor-pointer rounded-2xl bg-white px-3 pb-1.5 pt-3 shadow-[0_1px_3px_rgba(29,36,51,0.08)] ring-1 ring-[rgba(29,36,51,0.06)] transition-colors hover:bg-[#FBFCFD] ${
         isEmergency ? 'ring-[#C2353A]/30' : ''
@@ -796,7 +796,7 @@ export function PostCard({
           <header className="flex min-w-0 items-start gap-1">
             <p className="flex min-w-0 flex-1 items-center gap-x-1 whitespace-nowrap text-[15px] leading-5">
               {isAnonymous || !username ? (
-                <span className="min-w-0 truncate font-extrabold text-navy">{isAnonymous ? 'A neighbour' : name}</span>
+                <span className="min-w-0 truncate font-extrabold text-navy">{isAnonymous ? 'A neybor' : name}</span>
               ) : (
                 <Link href={`/profile/${username}`} onClick={(e) => e.stopPropagation()} className="min-w-0 max-w-[70%] shrink-0 truncate font-extrabold text-navy hover:underline">
                   {name}

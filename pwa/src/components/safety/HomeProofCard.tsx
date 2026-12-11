@@ -80,7 +80,7 @@ export function HomeProofCard({ onChanged }: { onChanged?: () => void }) {
       <h2 id="home-proof-h" className="font-heading text-base font-extrabold text-navy">Prove your home</h2>
       <p className="mt-1 text-[14px] text-muted">
         Your home proof: <strong className="text-navy">{LEVEL_NAMES[data.level] ?? LEVEL_NAMES[0]}</strong>. A stronger proof helps
-        neighbours trust you. Nobody ever sees your exact address.
+        neybors trust you. Nobody ever sees your exact address.
       </p>
       {!data.hasHome ? (
         <p className="mt-3 rounded-2xl bg-amber-soft p-3 text-[14px] text-navy">

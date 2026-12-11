@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * On a profile (Phase 7): the badges this neighbour earned (the new 16, then Legacy ones from
+ * On a profile (Phase 7): the badges this neybor earned (the new 16, then Legacy ones from
  * before) and the public thank-yous (shout-outs) others gave them. Visitors to someone else's
  * profile can give a shout-out (50 HuudCredit); the owner can hide any shout-out.
  */
@@ -114,7 +114,7 @@ export function ProfileRecognition({
                 <p className="text-sm text-gray-800">“{s.message}”</p>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-gray-500">
-                    {s.from?.name ?? 'A neighbour'} · {new Date(s.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}
+                    {s.from?.name ?? 'A neybor'} · {new Date(s.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}
                   </p>
                   {isOwnProfile ? (
                     <button type="button" onClick={() => hide.mutate(s.id)} className="text-xs font-bold text-gray-500 underline">
@@ -127,7 +127,7 @@ export function ProfileRecognition({
           </ul>
         ) : (
           <p className="text-xs font-semibold text-gray-500">
-            {isOwnProfile ? 'When a neighbour thanks you publicly, it shows here.' : `No shout-outs for ${firstName} yet.`}
+            {isOwnProfile ? 'When a neybor thanks you publicly, it shows here.' : `No shout-outs for ${firstName} yet.`}
           </p>
         )}
       </div>

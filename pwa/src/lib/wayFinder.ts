@@ -1,7 +1,7 @@
 import apiClient from '@/lib/api-client';
 
 /**
- * Way Finder (owner 2026-10-19): routes neighbours share ("At Isolo, board a danfo to Oshodi…"),
+ * Way Finder (owner 2026-10-19): routes neybors share ("At Isolo, board a danfo to Oshodi…"),
  * confirmed by riders; votes for fastest and fastest in traffic. Server: /api/v1/way.
  */
 

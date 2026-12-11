@@ -136,7 +136,7 @@ function ensureLamps(map: maplibregl.Map) {
 const LAMP_CLASSES: maplibregl.FilterSpecification = ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'minor', 'trunk'], true, false];
 let lampOutages: Array<{ lat: number; lng: number; radiusM: number }> = [];
 
-/** Street lamps go dark where neighbours report no light (owner report 2026-12-02). */
+/** Street lamps go dark where neybors report no light (owner report 2026-12-02). */
 export function setLampOutages(map: maplibregl.Map, zones: Array<{ lat: number; lng: number; radiusM: number }>) {
   lampOutages = zones;
   if (!map.getLayer('street-lamps')) return;

@@ -368,7 +368,7 @@ context-aware search + a personalized collapsible map header on the people tabs.
   and NOT the synced `geoLocation` (which prefers `currentLocation`).
 
 ### The three location fields (clarified from backend code)
-- **`primaryLocation`** = HOME / registered neighborhood. Set at signup; stable;
+- **`primaryLocation`** = HOME / registered neyborhuud. Set at signup; stable;
   drives the feed. ✅ THIS is what all Connect people-maps use.
 - **`currentLocation`** = LIVE GPS position. Throttled writes (15 min / 400m move).
   ❌ Not used for Connect maps — we are not tracking live position.
@@ -380,9 +380,9 @@ context-aware search + a personalized collapsible map header on the people tabs.
 - Near me / Following / Followers all plot by **registered home**.
 - ⚠️ CONSEQUENCE ACCEPTED: this CHANGES "Near me" from "near my live GPS" to
   "registered home near my home (and not followed)." Intentional — more correct
-  for a neighborhood app. New backend nearby query must filter on home location
+  for a neyborhuud app. New backend nearby query must filter on home location
   (lga/state or primaryLocation distance), NOT the live `geoLocation` index.
-- This is privacy-safe: self-declared neighborhood, already used app-wide, no
+- This is privacy-safe: self-declared neyborhuud, already used app-wide, no
   real-time tracking. No `showLocation`/browser-geolocation needed for these pins.
 - "This is NeyborHuud, we all see ourselves" — every registered user is plottable
   by their declared location.

@@ -112,7 +112,7 @@ export function ShareTodaySheet({ open, onClose, card, link, title: titleProp, t
           </button>
         </div>
         <p className="text-center text-xs font-semibold text-muted">
-          When a neighbour joins with your link and becomes active, you both get HuudCredit.
+          When a neybor joins with your link and becomes active, you both get HuudCredit.
         </p>
       </div>
     </AppBottomSheet>

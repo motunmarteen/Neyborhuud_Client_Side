@@ -26,7 +26,7 @@ export type ToyWorldLayer = maplibregl.CustomLayerInterface & {
   setBillboards: (list: ToyBillboard[]) => void;
   /** The 3D billboard under a point in the map canvas (CSS px), if any. */
   pickBillboard: (point: { x: number; y: number }) => string | null;
-  /** Areas where neighbours say the light is off: windows there stay dark at night. */
+  /** Areas where neybors say the light is off: windows there stay dark at night. */
   setOutages: (zones: OutageZone[]) => void;
 };
 

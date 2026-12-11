@@ -54,7 +54,7 @@ export function IncognitoInviteSheet({ open, onClose, conversationId, invitee }:
     return list
       .map((u) => ({
         id: u._id ?? u.id,
-        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neighbour',
+        name: [u.firstName, u.lastName].filter(Boolean).join(' ') || u.username || 'Neybor',
         avatarUrl: u.avatarUrl ?? u.profilePicture ?? null,
       }))
       .filter((p) => !q || p.name.toLowerCase().includes(q));

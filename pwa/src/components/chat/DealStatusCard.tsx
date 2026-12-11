@@ -218,7 +218,7 @@ export function DealStatusCard({
             <span>🛡️</span> Zero-Escrow Peer-to-Peer
           </p>
           <p className="mt-0.5 text-amber-900/90 text-[10px]">
-            NeyborHuud holds no funds (₦0.00). Transactions and payments are strictly between neighbors at their own risk. Contested deals route to local Huud Watch / Elders for community mediation.
+            NeyborHuud holds no funds (₦0.00). Transactions and payments are strictly between neybors at their own risk. Contested deals route to local Huud Watch / Elders for community mediation.
           </p>
         </div>
 

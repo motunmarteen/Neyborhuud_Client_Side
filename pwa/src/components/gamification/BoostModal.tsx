@@ -35,10 +35,10 @@ const TYPE_META: Record<BoostType, { icon: string; color: string; gradient: stri
 
 const PERKS: Record<BoostType, string[]> = {
   job:     ["🔝 Top of job search results", "📢 Notified to nearby job seekers", "⭐ Featured badge on listing"],
-  service: ["🔝 Priority in service search", "📣 Promoted to neighbours nearby", "⭐ Featured badge on profile"],
-  event:   ["🗓️ Highlighted on community calendar", "📣 Alert sent to neighbours", "⭐ Featured badge on event"],
+  service: ["🔝 Priority in service search", "📣 Promoted to neybors nearby", "⭐ Featured badge on profile"],
+  event:   ["🗓️ Highlighted on community calendar", "📣 Alert sent to neybors", "⭐ Featured badge on event"],
   listing: ["🔝 Top of marketplace feed", "📢 Notified to nearby buyers", "⭐ Boosted badge on listing"],
-  post:    ["📌 Pinned at top of community feed", "👀 Higher visibility to neighbours", "🔔 Boosted engagement"],
+  post:    ["📌 Pinned at top of community feed", "👀 Higher visibility to neybors", "🔔 Boosted engagement"],
 };
 
 export function BoostModal({

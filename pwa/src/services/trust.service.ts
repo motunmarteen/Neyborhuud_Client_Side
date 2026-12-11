@@ -58,7 +58,7 @@ export const TRUST_EVENT_META: Record<
   helpful_vote_received:  { label: "Helpful Vote Received",    icon: "thumb_up",          positive: true  },
   emergency_reported:     { label: "Emergency Reported",       icon: "emergency",         positive: true  },
   vouch_received:         { label: "Vouch Received",           icon: "handshake",         positive: true  },
-  vouch_given:            { label: "Vouched a Neighbour",      icon: "group_add",         positive: true  },
+  vouch_given:            { label: "Vouched a Neybor",      icon: "group_add",         positive: true  },
   vouch_revoked:          { label: "Vouch Revoked",            icon: "heart_broken",      positive: false },
   vouch_lost:             { label: "Vouch Lost",               icon: "person_remove",     positive: false },
   streak_milestone:       { label: "Streak Milestone",         icon: "local_fire_department", positive: true  },

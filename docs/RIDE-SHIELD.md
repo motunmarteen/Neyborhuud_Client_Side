@@ -58,7 +58,7 @@ report naming a plate is the same legal risk as plate history, so it waits for t
 ## Part 5: Before you go (needs a routing service with traffic)
 
 Before you move, see your route with traffic colours, the time it will take, and what is on the road:
-crashes, flooding, go-slow, checkpoints, robbery reports, protests (from neighbours' reports and
+crashes, flooding, go-slow, checkpoints, robbery reports, protests (from neybors' reports and
 Road Watch). A leave-by reminder, and at night a safer-route option.
 
 Traffic data, cheapest first: a free tier from a traffic provider (TomTom, HERE or Mapbox), plus our
@@ -69,7 +69,7 @@ Built 2026-12-01 with TomTom (owner's choice). Spending rules (owner: minimise c
 only on request, once at ride start, and adaptive in-trip checks (10 → 20 → 30 min, rides only, moving, more
 than 10 min left); shared answers by ~500 m cells and 10-minute windows; one call gives delay, slow stretches
 and one alternative; monthly 45,000 and daily 2,000 budgets (in-trip slows at 70%, stops at 90%, free estimate
-at 100%); 10 checks per person a day; 12 per trip; owner emailed at 80%. Neighbours' reports ahead are free.
+at 100%); 10 checks per person a day; 12 per trip; owner emailed at 80%. Neybors' reports ahead are free.
 
 ## Part 6: Road Watch
 

@@ -104,7 +104,7 @@ function Phase3TestViews() {
               </div>
               <div>
                 <h2 className="text-sm font-extrabold text-slate-900">1. WebRTC Calling Studio</h2>
-                <p className="text-xs text-slate-500">Free, no-airtime calling between verified estate neighbors</p>
+                <p className="text-xs text-slate-500">Free, no-airtime calling between verified estate neybors</p>
               </div>
             </div>
             <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200">

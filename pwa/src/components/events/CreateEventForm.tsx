@@ -254,7 +254,7 @@ export default function CreateEventForm() {
           className={glassField}
         >
           <option value="public">Public</option>
-          <option value="neighborhood">Neighborhood only</option>
+          <option value="neighborhood">Neyborhuud only</option>
           <option value="private">Private</option>
         </select>
       </div>

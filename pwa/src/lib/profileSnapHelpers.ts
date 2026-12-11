@@ -94,7 +94,7 @@ export function resolveProfileDisplayName(
 ): string {
   const personalName = resolveProfilePersonalName(source, username);
   const handle = (username ?? source?.username ?? '').trim();
-  return personalName || handle || 'Neighbour';
+  return personalName || handle || 'Neybor';
 }
 
 export function formatProfileBirthday(dateOfBirth?: string | null): string | null {

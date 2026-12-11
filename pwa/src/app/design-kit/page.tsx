@@ -94,7 +94,7 @@ export default function DesignKitPage() {
           <p className="font-heading text-3xl font-black">What is happening on your street?</p>
           <p className="mt-2 font-heading text-xl font-extrabold">Ọjà Ìbàdàn · Nnọọ · Sannu ɓ ɗ ƙ</p>
           <p className="mt-2 text-[15px] leading-relaxed">
-            Power is back on Adeola Odeku. Two neighbours confirmed it, and you earned <strong>5 HuudCredit</strong>{' '}
+            Power is back on Adeola Odeku. Two neybors confirmed it, and you earned <strong>5 HuudCredit</strong>{' '}
             for the update. Gate fee: <strong>₦2,500</strong>.
           </p>
           <p className="mt-1 text-sm text-muted">Secondary text looks like this.</p>
@@ -162,7 +162,7 @@ export default function DesignKitPage() {
           <SkyDemo />
         </Section>
 
-        <Section id="livepins" title="Live pins (M-07)" note="What is happening around you, in seven layers you can switch on and off. A pin shows the area (about one street block), never an exact spot; several things in one block share a pin with a count. Fresh safety reports ripple. These are sample pins; in the app they come live from your neighbours.">
+        <Section id="livepins" title="Live pins (M-07)" note="What is happening around you, in seven layers you can switch on and off. A pin shows the area (about one street block), never an exact spot; several things in one block share a pin with a count. Fresh safety reports ripple. These are sample pins; in the app they come live from your neybors.">
           <LivePinsDemo />
         </Section>
 
@@ -173,7 +173,7 @@ export default function DesignKitPage() {
         <Section id="bottombar" title="Bottom bar (F-07)" note="My Huud · Feed · ➕ · Chats · Sentinel. It is live at the bottom of this page: tap ➕ for quick signals and create, hold Sentinel for a silent SOS.">
           <ul className="flex flex-col gap-1.5 text-sm text-navy">
             <li>🏠 <b>My Huud</b> — your area (the map home in Phase 3)</li>
-            <li>📰 <b>Feed</b> — everything neighbours post, under the same live sky</li>
+            <li>📰 <b>Feed</b> — everything neybors post, under the same live sky</li>
             <li>➕ <b>Create</b> — one-tap signals, or post, sell, event, job, help…</li>
             <li>💬 <b>Chats</b> — messages and groups</li>
             <li>🛡️ <b>Sentinel</b> — all the safety tools. Press and hold for a silent SOS. (Ask Huud is the 🔍 in the top bar.)</li>

@@ -9,7 +9,7 @@
  * controls — detection itself (the deterministic keyword-tier threat score
  * and the platform-wide red-zone trigger threshold) stays exactly the same
  * for every user in an LGA. A real threat is never hidden from some
- * neighbors and shown to others depending on a personal setting. What these
+ * neybors and shown to others depending on a personal setting. What these
  * controls change is only which of those already-triggered, identically-
  * scored advisories actually get delivered to YOU.
  *
@@ -221,20 +221,20 @@ export default function SentinelSettingsPage() {
             </button>
           </section>
 
-          {/* Nearby SOS (owner 2026-11-27): both off by default; a neighbour is told only when both are on. */}
+          {/* Nearby SOS (owner 2026-11-27): both off by default; a neybor is told only when both are on. */}
           <section className="mod-card space-y-3 rounded-2xl p-4" aria-labelledby="nearby-h">
             <div>
-              <p id="nearby-h" className="text-[13px] font-bold text-brand-blue">Nearby neighbours</p>
+              <p id="nearby-h" className="text-[13px] font-bold text-brand-blue">Nearby neybors</p>
               <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--neu-text-muted)' }}>
-                The closest help is often a neighbour. Both of these are off unless you turn them on. Neighbours only
+                The closest help is often a neybor. Both of these are off unless you turn them on. Neybors only
                 ever see a rough area (about 200 m) and how far away it is, never your name, exact spot or phone.
-                A silent SOS never goes to neighbours.
+                A silent SOS never goes to neybors.
               </p>
             </div>
             {(
               [
-                ['Alert me when a neighbour near me needs help', 'Within about 500 m, only from people who also said yes.', nearbyHelper, (v: boolean) => { setNearbyHelper(v); void save({ nearbyHelper: v }); }],
-                ['Let my SOS alert nearby neighbours', 'Only neighbours who said yes to helping. Your guardians are always alerted.', nearbyAlertMine, (v: boolean) => { setNearbyAlertMine(v); void save({ nearbyAlertMine: v }); }],
+                ['Alert me when a neybor near me needs help', 'Within about 500 m, only from people who also said yes.', nearbyHelper, (v: boolean) => { setNearbyHelper(v); void save({ nearbyHelper: v }); }],
+                ['Let my SOS alert nearby neybors', 'Only neybors who said yes to helping. Your guardians are always alerted.', nearbyAlertMine, (v: boolean) => { setNearbyAlertMine(v); void save({ nearbyAlertMine: v }); }],
               ] as const
             ).map(([label, sub, on, set]) => (
               <div key={label} className="flex items-center justify-between gap-3">
