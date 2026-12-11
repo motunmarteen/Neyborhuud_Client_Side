@@ -780,8 +780,10 @@ export function PostCard({
         </div>
       ) : null}
 
-      <div className="flex gap-3">
-        {/* Avatar column */}
+      {/* Avatar, name and what the post is on one row; the post itself starts under the avatar and
+          uses the full width (owner 2026-12-11: no long empty strip down the side). */}
+      <div className="flex items-center gap-3">
+        {/* Avatar */}
         <div className="shrink-0">
           {isAnonymous || !username ? (
             avatarEl
@@ -792,7 +794,7 @@ export function PostCard({
           )}
         </div>
 
-        {/* Content column */}
+        {/* Name line */}
         <div className="min-w-0 flex-1">
           <header className="flex min-w-0 items-start gap-1">
             <p className="flex min-w-0 flex-1 items-center gap-x-1 whitespace-nowrap text-[15px] leading-5">
@@ -863,6 +865,12 @@ export function PostCard({
               ) : null}
             </p>
           ) : null}
+        </div>
+      </div>
+
+      {/* The post: full width, under the avatar */}
+      <div className="mt-2 min-w-0">
+        <div>
 
           {text ? (
             <div className="mt-1">
