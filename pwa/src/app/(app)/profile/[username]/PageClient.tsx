@@ -178,6 +178,19 @@ export default function ProfilePage() {
   const profile = profileData?.data;
   const profileUserId = (profile as { id?: string } | undefined)?.id;
 
+  // Usernames this person used before, shown under the handle so people know who they are dealing
+  // with (owner 2026-12-11). The server leaves this empty for accounts that keep it private.
+  const { data: pastUsernames = [] } = useQuery({
+    queryKey: ['pastUsernames', profileUserId],
+    queryFn: async () => {
+      const res = await apiClient.get<{ pastUsernames?: string[] }>(`/profile/users/${profileUserId}/username-timeline`);
+      const list = (res as { data?: { pastUsernames?: string[] } })?.data?.pastUsernames;
+      return Array.isArray(list) ? list.filter(Boolean) : [];
+    },
+    enabled: !!profileUserId,
+    staleTime: 10 * 60_000,
+  });
+
   const { data: verificationApiData } = useQuery({
     queryKey: ['userVerification', profileUserId],
     queryFn: () => gamificationService.getUserVerification(profileUserId!),
@@ -735,6 +748,12 @@ export default function ProfilePage() {
                   <VerifiedTick username={profile.username} size={19} />
                 </h1>
                 <p className="truncate text-[13px] text-muted">@{profile.username}</p>
+                {pastUsernames.length ? (
+                  <p className="truncate text-[12px] text-muted" title={pastUsernames.map((u) => `@${u}`).join(', ')}>
+                    Previously {pastUsernames.slice(0, 3).map((u) => `@${u}`).join(', ')}
+                    {pastUsernames.length > 3 ? ` and ${pastUsernames.length - 3} more` : ''}
+                  </p>
+                ) : null}
                 <p className="mt-0.5 truncate text-[13px] text-muted">
                   {[locationLabel, `Joined ${joinedLabel}`].filter(Boolean).join(' · ')}
                 </p>
