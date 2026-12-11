@@ -373,7 +373,7 @@ Plus the panels and pop-ups that belong to these screens (post window, SOS sheet
 - [x] AH-4 Chat: follow-ups, free AI tiers with fallback (Gemini, Groq, OpenRouter, Cloudflare), caching per area, fair daily limits (40 AI answers per person per day) (2026-11-11)
 - [ ] AH-5 Learning loop: 👍👎, unanswered-questions list for admins, "Ask your neybors"
 - [ ] AH-6 Yoruba, Hausa, Igbo word lists (native speaker)
-- [ ] FO-1 Fans-Out: area trends page + notifications (spec after Ask Huud)
+- [x] FO-1 Fans-Out: area trends page + notifications. Built 2026-12-11: /fans-out and /fans-out/[id], home map ticker, Feed tab, sidebar, Ask Huud tile; server refreshes every area every 5 min; take-off alerts (max 3 a day, 90 min apart, none 10pm-7am) and a 7:30am round-up; Settings switch "Fans-Out"
 
 - [x] 2026-10-17 (owner) **How it works for everything in Sentinel**: new guide `/safety/how-it-works` (16 sections: SOS, Panic PIN, Live Tracking, Fake Call, Safe Trips, check-ins, safe zones, guardians, Circle and status, emergency report, community emergency, incident reports, recap, how Sentinel watches, Ask Sentinel, what Sentinel never does), checked against today's code; every safety screen's How it works box links to its section; boxes added to Community emergency and Incident reports; links from the Sentinel tab and the hub. Corrected: Sentinel page said it reads chats (it never does), Live Tracking said agencies are alerted (they are not), Trips now states the 3-miss silent SOS
 - [x] 2026-10-17 Ask Sentinel honesty (server 6692a39, deployed): "no reports" is never turned into "clear road", "power stable" or "calm"; no Lagos default area; no claims that DisCo / Huud Watch were notified
