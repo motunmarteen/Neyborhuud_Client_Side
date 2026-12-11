@@ -38,7 +38,6 @@ import {
   Repeat2,
   Share2,
   Sticker,
-  ThumbsUp,
   UserCheck,
   UserPlus,
   Users,
@@ -90,6 +89,7 @@ export type PostCardProps = {
   onRepost?: (next: boolean) => void | Promise<unknown>;
   /** Reply with one of your avatar stickers. */
   onSticker?: () => void;
+  /** @deprecated FYI posts use the heart Like now (owner 2026-12-11); kept so callers compile. */
   onHelpful?: () => void | Promise<unknown>;
   onMenu?: () => void;
   onCardClick?: () => void;
@@ -609,12 +609,12 @@ function BarButton({
       disabled={busy}
       aria-label={count ? `${label}, ${count}` : label}
       aria-pressed={on}
-      className={`group -my-1 inline-flex min-h-10 items-center gap-1 rounded-full pr-2 text-[13px] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 ${
+      className={`group -my-1 inline-flex min-h-10 items-center gap-1 rounded-full text-[13px] tabular-nums ${count ? 'pr-1.5' : ''} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 ${
         on ? `${TONE[tone].on} font-bold` : 'text-muted'
       } ${TONE[tone].hover.split(' ')[0]}`}
     >
       <span
-        className={`grid h-9 w-9 place-items-center rounded-full transition-transform ${TONE[tone].hover.split(' ').slice(1).join(' ')} ${
+        className={`grid h-8 w-8 place-items-center rounded-full transition-transform ${TONE[tone].hover.split(' ').slice(1).join(' ')} ${
           pop ? 'motion-safe:scale-125' : ''
         }`}
       >
@@ -669,7 +669,6 @@ export function PostCard({
   onSave,
   onRepost,
   onSticker,
-  onHelpful,
   onMenu,
   onCardClick,
   onPrimaryAction,
@@ -702,12 +701,10 @@ export function PostCard({
   const kindLine = KIND_LINE[kind];
   const primary = primaryFor(kind, post);
   const isEmergency = kind === 'emergency';
-  const helpfulKind = (kind === 'fyi' || kind === 'lost_found') && !!onHelpful;
   const poll = (post.metadata?.poll as PostPoll | undefined) ?? null;
 
   // Instant on-card state (owner 2026-12-02: likes and reposts did not visibly change).
   const like = useToggle(!!post.isLiked, Number(post.likes) || 0);
-  const helpful = useToggle(!!post.isHelpful, Number(post.helpfulCount) || 0);
   const repost = useToggle(!!post.isShared, Number(post.shares) || 0);
   const save = useToggle(!!post.isSaved, 0);
 
@@ -923,42 +920,32 @@ export function PostCard({
             </div>
           ) : null}
 
-          {/* Street block only (~110 m), like the map pins; never for anonymous posts. */}
-          {mapLink && !isAnonymous ? (
-            <a
-              href={mapLink}
-              onClick={(e) => e.stopPropagation()}
-              className="mt-2 inline-flex min-h-8 items-center gap-1 rounded-full bg-green-soft px-3 text-xs font-extrabold text-brand-green-dark"
-            >
-              📍 See on map
-            </a>
-          ) : null}
-
-          {/* Action bar: reply, repost, like (or helpful), sticker, save, share */}
-          <footer className="mt-1.5 flex max-w-[420px] items-center justify-between -ml-2">
-            <BarButton label="Comment" count={Number(post.comments) || 0} tone="blue" onClick={onComment} icon={() => <MessageCircle size={18} aria-hidden />} />
-            {onRepost ? (
-              <BarButton
-                label={repost.on ? 'Undo repost' : 'Repost'}
-                count={repost.count}
-                on={repost.on}
-                tone="green"
-                busy={repost.busy}
-                onClick={() => void repost.flip((next) => onRepost(next), "Couldn't repost. Try again.")}
-                icon={() => <Repeat2 size={19} aria-hidden />}
-              />
+          {/* One row (owner 2026-12-11): "See on map" on the left, facing the reaction icons on the right.
+              Every post, FYI included, has the same heart Like, which is saved on the server. */}
+          <footer className="mt-1.5 flex items-center gap-1">
+            {/* Street block only (~110 m), like the map pins; never for anonymous posts. */}
+            {mapLink && !isAnonymous ? (
+              <a
+                href={mapLink}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex min-h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-green-soft px-2.5 text-xs font-extrabold text-brand-green-dark"
+              >
+                📍 See on map
+              </a>
             ) : null}
-            {helpfulKind ? (
-              <BarButton
-                label={helpful.on ? 'Marked helpful' : 'Helpful'}
-                count={helpful.count}
-                on={helpful.on}
-                tone="green"
-                busy={helpful.busy}
-                onClick={() => (helpful.on ? toast.info('You marked this helpful.') : void helpful.flip(() => onHelpful?.(), "Couldn't save that. Try again."))}
-                icon={(on) => <ThumbsUp size={18} className={on ? 'fill-current' : ''} aria-hidden />}
-              />
-            ) : (
+            <div className="-mr-1 ml-auto flex min-w-0 items-center">
+              <BarButton label="Comment" count={Number(post.comments) || 0} tone="blue" onClick={onComment} icon={() => <MessageCircle size={18} aria-hidden />} />
+              {onRepost ? (
+                <BarButton
+                  label={repost.on ? 'Undo repost' : 'Repost'}
+                  count={repost.count}
+                  on={repost.on}
+                  tone="green"
+                  busy={repost.busy}
+                  onClick={() => void repost.flip((next) => onRepost(next), "Couldn't repost. Try again.")}
+                  icon={() => <Repeat2 size={19} aria-hidden />}
+                />
+              ) : null}
               <BarButton
                 label={like.on ? 'Liked' : 'Like'}
                 count={like.count}
@@ -968,19 +955,19 @@ export function PostCard({
                 onClick={() => void like.flip((next) => onLike(next), "Couldn't like that. Try again.")}
                 icon={(on) => <Heart size={18} className={on ? 'fill-current' : ''} aria-hidden />}
               />
-            )}
-            {onSticker ? (
-              <BarButton label="Reply with a sticker" tone="blue" onClick={onSticker} icon={() => <Sticker size={18} aria-hidden />} />
-            ) : null}
-            <BarButton
-              label={save.on ? 'Saved' : 'Save'}
-              on={save.on}
-              tone="green"
-              busy={save.busy}
-              onClick={() => void save.flip((next) => onSave(next), "Couldn't save that. Try again.")}
-              icon={(on) => <Bookmark size={18} className={on ? 'fill-current' : ''} aria-hidden />}
-            />
-            <BarButton label="Share" tone="blue" onClick={onShare} icon={() => <Share2 size={17} aria-hidden />} />
+              {onSticker ? (
+                <BarButton label="Reply with a sticker" tone="blue" onClick={onSticker} icon={() => <Sticker size={18} aria-hidden />} />
+              ) : null}
+              <BarButton
+                label={save.on ? 'Saved' : 'Save'}
+                on={save.on}
+                tone="green"
+                busy={save.busy}
+                onClick={() => void save.flip((next) => onSave(next), "Couldn't save that. Try again.")}
+                icon={(on) => <Bookmark size={18} className={on ? 'fill-current' : ''} aria-hidden />}
+              />
+              <BarButton label="Share" tone="blue" onClick={onShare} icon={() => <Share2 size={17} aria-hidden />} />
+            </div>
           </footer>
         </div>
       </div>

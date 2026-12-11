@@ -38,6 +38,10 @@ export function AddFrequentPlaceSheet({ onClose, onSaved, initialCoords, initial
   const [gpsError, setGpsError] = useState<"denied" | "failed" | null>(null);
   const add = useAddFrequentPlace();
 
+  // Owner 2026-12-11: never save a GPS place until the reading is within about 150 m (a rough
+  // reading can put your office on the next street). A spot picked on the map is always allowed.
+  const gpsTooRough = source === "gps" && (accuracy == null || accuracy > ROUGH_M);
+
   async function detectHere() {
     setDetecting(true);
     setGpsError(null);
@@ -70,7 +74,7 @@ export function AddFrequentPlaceSheet({ onClose, onSaved, initialCoords, initial
   }, [autoGps]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function handleSave() {
-    if (!coords) return;
+    if (!coords || gpsTooRough) return;
     add.mutate(
       { kind, label: label.trim() || kindMeta(kind).label, latitude: coords.lat, longitude: coords.lng },
       {
@@ -122,9 +126,13 @@ export function AddFrequentPlaceSheet({ onClose, onSaved, initialCoords, initial
 
         {/* Where it is: GPS first (best when you are standing there), or the map pin. */}
         {source === "gps" && coords ? (
-          accuracy != null && accuracy > ROUGH_M ? (
-            <div className="rounded-2xl bg-amber-soft p-3 text-[13px] text-amber-ink">
-              Your phone&apos;s location is rough (about {accuracy} m). Step outside or near a window, wait a moment, then try again.
+          gpsTooRough ? (
+            <div role="status" className="rounded-2xl bg-amber-soft p-3 text-[13px] text-amber-ink">
+              <p className="font-bold">Not accurate enough to save yet{accuracy != null ? ` (about ${accuracy} m)` : ""}.</p>
+              <p className="mt-0.5">
+                It needs to be within {ROUGH_M} m. Step outside or near a window, wait a moment, then tap “Try my GPS again”.
+                Or pick the spot on the map instead.
+              </p>
             </div>
           ) : (
             <p className="rounded-2xl bg-green-soft p-3 text-[13px] text-brand-green-dark">
@@ -148,7 +156,7 @@ export function AddFrequentPlaceSheet({ onClose, onSaved, initialCoords, initial
           onClick={() => void detectHere()}
           disabled={detecting}
           className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-[15px] font-bold disabled:opacity-60 ${
-            source === "gps" && !(accuracy != null && accuracy > ROUGH_M) ? "border border-line bg-white text-navy" : "bg-navy text-white"
+            source === "gps" && !gpsTooRough ? "border border-line bg-white text-navy" : "bg-navy text-white"
           }`}
         >
           <span aria-hidden className={`material-symbols-outlined text-[18px] ${detecting ? "animate-spin motion-reduce:animate-none" : ""}`}>
@@ -175,7 +183,7 @@ export function AddFrequentPlaceSheet({ onClose, onSaved, initialCoords, initial
         <button
           type="button"
           onClick={handleSave}
-          disabled={!coords || add.isPending}
+          disabled={!coords || gpsTooRough || add.isPending}
           className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
         >
           {add.isPending ? "Saving…" : "Save place"}

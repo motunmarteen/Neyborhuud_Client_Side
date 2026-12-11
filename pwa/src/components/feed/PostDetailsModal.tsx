@@ -12,15 +12,10 @@ import {
   Info,
   Edit3,
   CheckCircle2,
-  HelpCircle,
-  XCircle,
   CheckSquare,
   Pin,
-  History,
   MessageSquare,
   X,
-  ArrowLeftRight,
-  ArrowRight,
 } from 'lucide-react';
 import { usePost } from '@/hooks/usePosts';
 import { CommentItem } from './CommentItem';
@@ -52,12 +47,8 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
     const [editHistory, setEditHistory] = useState<Array<{ _id: string; title?: string; body: string; editReason?: string; versionNumber: number; createdAt: string }>>([]);
     const [historyLoading, setHistoryLoading] = useState(false);
     const [statusUpdating, setStatusUpdating] = useState(false);
-    const [rsvpLoading, setRsvpLoading] = useState(false);
     const [receiptLoading, setReceiptLoading] = useState(false);
     const [pinLoading, setPinLoading] = useState(false);
-    const [showStatusHistory, setShowStatusHistory] = useState(false);
-    const [statusHistory, setStatusHistory] = useState<Array<{ previousStatus: string; newStatus: string; changedBy: any; changedAt: string }>>([]);
-    const [statusHistoryLoading, setStatusHistoryLoading] = useState(false);
 
     const currentUserId = typeof window !== 'undefined' ? localStorage.getItem('neyborhuud_user_id') : null;
 
@@ -297,66 +288,9 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                     </div>
                                 )}
 
-                                {/* Request Endorsement (visible on FYI posts) */}
-                                {details.content.contentType === 'fyi' && (
-                                    <div className="mb-3">
-                                        <button
-                                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-primary/10 text-primary border border-emerald-500/20 hover:bg-primary/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                                            onClick={async () => {
-                                                try {
-                                                    await fyiService.endorseBulletin(
-                                                        details.content.id,
-                                                        'Endorsed by community member',
-                                                        'Community Member'
-                                                    );
-                                                    queryClient.invalidateQueries({ queryKey: ['post', postId] });
-                                                    queryClient.invalidateQueries({ queryKey: ['posts'] });
-                                                    toast.success('Endorsement submitted successfully!');
-                                                } catch {
-                                                    toast.error('Failed to submit endorsement. Please try again.');
-                                                }
-                                            }}
-                                        >
-                                            <CheckCircle2 size={16} />
-                                            Request Endorsement
-                                        </button>
-                                    </div>
-                                )}
-
-                                {/* FYI Action Buttons: RSVP, Receipt, Pin/Unpin */}
+                                {/* FYI actions: receipt and pin (endorsement, RSVP and status history removed, owner 2026-12-11) */}
                                 {details.content.contentType === 'fyi' && (
                                     <div className="mb-3 flex flex-wrap gap-2">
-                                        {/* RSVP — for community announcements/events */}
-                                        {(details.content.fyiSubtype === 'community_announcement' || details.content.fyiSubtype === 'local_news') && (
-                                            <div className="flex gap-1.5">
-                                                {(['going', 'maybe', 'declined'] as const).map((rsvpStatus) => (
-                                                    <button
-                                                        key={rsvpStatus}
-                                                        disabled={rsvpLoading}
-                                                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 ${
-                                                            rsvpStatus === 'going' ? 'bg-primary/10 text-primary border-primary/20 hover:bg-primary/20' :
-                                                            rsvpStatus === 'maybe' ? 'bg-primary/10 text-brand-green-dark border-yellow-500/20 hover:bg-primary/20' :
-                                                            'bg-brand-red/10 text-brand-red border-brand-red/20 hover:bg-brand-red/20'
-                                                        }`}
-                                                        onClick={async () => {
-                                                            setRsvpLoading(true);
-                                                            try {
-                                                                await fyiService.rsvpToBulletin(details.content.id, rsvpStatus);
-                                                                queryClient.invalidateQueries({ queryKey: ['post', postId] });
-                                                            } catch {
-                                                                toast.error('Failed to RSVP. Please try again.');
-                                                            } finally {
-                                                                setRsvpLoading(false);
-                                                            }
-                                                        }}
-                                                    >
-                                                        {rsvpStatus === 'going' ? <CheckCircle2 size={14} /> : rsvpStatus === 'maybe' ? <HelpCircle size={14} /> : <XCircle size={14} />}
-                                                        {rsvpStatus.charAt(0).toUpperCase() + rsvpStatus.slice(1)}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        )}
-
                                         {/* Receipt Confirmation — for safety notices */}
                                         {details.content.fyiSubtype === 'safety_notice' && (
                                             <button
@@ -411,28 +345,6 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                             </button>
                                         )}
 
-                                        {/* View Status History */}
-                                        {details.content.contentType === 'fyi' && (
-                                            <button
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-surface/10 text-muted border border-black/[0.08]/20 hover:bg-brand-surface/20 transition-colors"
-                                                onClick={async () => {
-                                                    setShowStatusHistory(true);
-                                                    setStatusHistoryLoading(true);
-                                                    try {
-                                                        const res = await fyiService.getStatusHistory(details.content.id);
-                                                        const data = (res as any)?.data ?? res;
-                                                        setStatusHistory(data?.history || data?.data?.history || []);
-                                                    } catch {
-                                                        setStatusHistory([]);
-                                                    } finally {
-                                                        setStatusHistoryLoading(false);
-                                                    }
-                                                }}
-                                            >
-                                                <History size={14} />
-                                                Status History
-                                            </button>
-                                        )}
                                     </div>
                                 )}
 
@@ -510,51 +422,6 @@ export const PostDetailsModal: React.FC<PostDetailsModalProps> = ({ postId, isOp
                                                 Reason: {version.editReason}
                                             </p>
                                         )}
-                                    </div>
-                                ))
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* Status History Modal */}
-            {showStatusHistory && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(29,36,51,0.38)] p-4" onClick={() => setShowStatusHistory(false)}>
-                    <div className="bg-white shadow-[0_20px_50px_rgba(29,36,51,0.18)] rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3">
-                            <h3 className="font-bold text-base text-navy">Status History</h3>
-                            <button onClick={() => setShowStatusHistory(false)} className="btn-ghost w-8 h-8 flex items-center justify-center rounded-xl">
-                                <X size={18} className="text-muted" />
-                            </button>
-                        </div>
-                        <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                            {statusHistoryLoading ? (
-                                <div className="flex items-center justify-center py-8">
-                                    <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
-                                </div>
-                            ) : statusHistory.length === 0 ? (
-                                <p className="text-center py-8 text-sm text-muted">No status changes recorded</p>
-                            ) : (
-                                statusHistory.map((entry, idx) => (
-                                    <div key={idx} className="neu-card-sm rounded-xl p-3 flex items-center gap-3">
-                                        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center">
-                                            <ArrowLeftRight size={16} className="text-brand-blue" />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-center gap-1.5 text-xs">
-                                                <span className="px-1.5 py-0.5 rounded bg-background font-medium text-muted">
-                                                    {entry.previousStatus}
-                                                </span>
-                                                <ArrowRight size={12} className="text-muted" />
-                                                <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary font-medium">
-                                                    {entry.newStatus}
-                                                </span>
-                                            </div>
-                                            <div className="text-[11px] mt-1 text-muted">
-                                                by {entry.changedBy?.name || entry.changedBy?.firstName || 'Unknown'} &middot; {new Date(entry.changedAt).toLocaleString()}
-                                            </div>
-                                        </div>
                                     </div>
                                 ))
                             )}

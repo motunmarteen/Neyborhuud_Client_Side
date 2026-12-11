@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 /**
  * Vertical swipes that start on an element and may end anywhere (owner, 2026-10-15):
- * on the map's card, up opens the Feed and down hides the card; on the Feed, pulling down
- * from the top goes back to the map. Returns an onPointerDown handler for the element.
+ * on the map's card, up opens the Feed and down hides the card. Returns an onPointerDown handler for the element.
  * Taps still work: they do not move far enough to count.
  */
 export function useVerticalSwipes(minPx: number, handlers: { onUp?: () => void; onDown?: () => void }) {

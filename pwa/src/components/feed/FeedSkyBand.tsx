@@ -4,7 +4,7 @@
  * Top of the Feed, as in the agreed mockup ("the same live sky continues at the top of
  * Gist", now the Feed, owner 2026-10-15): the real sky for the person's area (same as the
  * My Huud map), the palm / acacia horizon, rain when it is really raining, the title and a
- * real weather line. Swipe down on it (or tap "Map") to go back to the map.
+ * real weather line. Tap "Map" to go back to the map; pulling down refreshes the Feed.
  *
  * The big hero, radar, greeting and Pulse live on My Huud now; the Feed is for posts.
  */
@@ -45,7 +45,7 @@ export function FeedSkyBand() {
   const words = wx ? WEATHER_WORDS[wx] : null;
   const weatherLine = started ? [words ? `${words.icon} ${words.label}` : null, area?.lga ?? null].filter(Boolean).join(' · ') : '';
 
-  // Pulling down from the top of the Feed (this sky included) goes back to the map: see feed/page.tsx.
+  // Pulling down from the top of the Feed (this sky included) refreshes it: see FeedPullToRefresh.
 
   return (
     <section

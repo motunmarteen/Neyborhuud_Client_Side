@@ -26,6 +26,7 @@ export function useCardActions() {
     void qc.invalidateQueries({ queryKey: ['fyi'] });
     void qc.invalidateQueries({ queryKey: ['userPosts'] });
     void qc.invalidateQueries({ queryKey: ['savedPosts'] });
+    void qc.invalidateQueries({ queryKey: ['post'] }); // an open post page
   };
   return {
     like: async (post: Post, next?: boolean) => {

@@ -53,7 +53,7 @@ import { FeedSkyBand } from '@/components/feed/FeedSkyBand';
 import { FeedComposer, FeedTabs } from '@/components/feed/FeedTabs';
 import { useFeedAds } from '@/hooks/useFeedAds';
 import { placeFeedAds } from '@/lib/feedAds';
-import { useVerticalSwipes } from '@/hooks/useSwipe';
+import { FeedPullToRefresh } from '@/components/feed/FeedPullToRefresh';
 import { ADS_PAUSED } from '@/lib/adsPaused';
 
 function XFeedInner() {
@@ -275,8 +275,11 @@ function XFeedInner() {
         [mergedFeed, discoveryPools, discoveryEnabled],
     );
 
-    // Pull down from the top of the Feed (like pull-to-refresh) goes back to the map (owner, 2026-10-15).
-    const onFeedPull = useVerticalSwipes(90, { onDown: () => router.push('/huud') });
+    // Pull down from the top of the Feed refreshes it, with the logo (owner, 2026-12-11; it used to open the map).
+    const refreshFeed = useCallback(async () => {
+        if (newPosts.fresh.length) showNewPosts(false);
+        await refetchFeed();
+    }, [newPosts.fresh.length, showNewPosts, refetchFeed]);
 
     // Sponsored cards (2026-10-15): never next to a safety / emergency post.
     const { ads: feedAds, hide: hideFeedAd } = useFeedAds(currentAuthUser);
@@ -475,16 +478,14 @@ function XFeedInner() {
                 {/* Main scroll area — FeedSkyHero takes the whole top of the screen */}
                 <main
                   ref={mainRef}
-                  onPointerDown={(e) => {
-                    if ((mainRef.current?.scrollTop ?? 0) <= 2) onFeedPull(e);
-                  }}
-                  className="feed-scroll-main feed-scroll-main--sky-feed min-h-0 flex-1 overflow-y-auto scroll-smooth !pt-0 relative"
+                  className="feed-scroll-main overscroll-y-contain feed-scroll-main--sky-feed min-h-0 flex-1 overflow-y-auto scroll-smooth !pt-0 relative"
                   style={{ paddingTop: 0 }}
                 >
                     {/* Floating Island Capsule Nav — Floats directly on top of the Sky Hero */}
                     <div className="sticky top-[calc(var(--safe-top)+0.5rem)] sm:top-[calc(var(--safe-top)+0.75rem)] z-40 w-full pointer-events-none mb-[-56px] sm:mb-[-62px]">
                       <TopNav />
                     </div>
+                    <FeedPullToRefresh scrollRef={mainRef} onRefresh={refreshFeed} />
                     <NewPostsPill posts={newPosts.fresh} onShow={() => showNewPosts(true)} />
 
                     <div className="feed-page-scroll flex flex-col pb-[var(--app-scroll-bottom)] relative">

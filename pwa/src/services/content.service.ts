@@ -48,11 +48,9 @@ function normalizeFeedItem(item: any): Post {
         authorRaw?._id ??
         authorRaw?.id ??
         "";
-  const fullName = [authorRaw?.firstName, authorRaw?.lastName]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
-  const name = authorRaw?.name ?? (fullName || authorRaw?.username || "");
+  // Surname, Middle (other) name, First name (owner 2026-12-11); the stored "name" is only a fallback.
+  const fullName = personName(authorRaw);
+  const name = fullName || authorRaw?.name || authorRaw?.username || "";
   const verificationInput = extractVerificationIdentityInput(authorRaw as Record<string, unknown>);
   const verificationTier =
     (authorRaw?.verificationTier as Post["author"]["verificationTier"]) ??
@@ -73,6 +71,7 @@ function normalizeFeedItem(item: any): Post {
           identityVerified: authorRaw?.identityVerified,
           trustScore: authorRaw?.trustScore,
           firstName: authorRaw?.firstName,
+          middleName: authorRaw?.middleName,
           lastName: authorRaw?.lastName,
           phoneNumber: authorRaw?.phoneNumber,
           bio: authorRaw?.bio,

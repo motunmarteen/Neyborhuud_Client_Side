@@ -108,6 +108,7 @@ export interface PostAuthor {
   identityVerified?: boolean;
   trustScore?: number | null;
   firstName?: string | null;
+  middleName?: string | null;
   lastName?: string | null;
   phoneNumber?: string | null;
   points?: number | null;
