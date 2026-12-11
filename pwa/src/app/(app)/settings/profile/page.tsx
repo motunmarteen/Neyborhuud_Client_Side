@@ -40,6 +40,7 @@ export default function EditProfilePage() {
   const { user, mounted, updateProfile, uploadProfilePicture } = useClientAuthUser();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
+  const [middleName, setMiddleName] = useState('');
   const [bio, setBio] = useState('');
   const [gender, setGender] = useState('');
   const [birthday, setBirthday] = useState('');
@@ -54,6 +55,7 @@ export default function EditProfilePage() {
     if (!user || ready) return;
     setFirstName(user.firstName ?? '');
     setLastName(user.lastName ?? '');
+    setMiddleName((user as { middleName?: string }).middleName ?? '');
     setBio((user as { bio?: string }).bio ?? '');
     setGender((user as { gender?: string }).gender ?? '');
     const dob = (user as { dateOfBirth?: string }).dateOfBirth;
@@ -100,6 +102,7 @@ export default function EditProfilePage() {
       await updateProfile({
         firstName: firstName.trim(),
         lastName: lastName.trim() || undefined,
+        middleName: middleName.trim(),
         bio: bio.trim(),
         ...(gender ? { gender } : {}),
         ...(birthday ? { dateOfBirth: new Date(birthday).toISOString() } : {}),
@@ -142,16 +145,21 @@ export default function EditProfilePage() {
           <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={pickPhoto} />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        {/* Names in the order Nigerian forms use: Surname, Middle name, First name (owner 2026-12-11). */}
+        <div className="space-y-3">
+          <div>
+            <label htmlFor="pf-last" className={glassLabel}>Surname</label>
+            <input id="pf-last" className={glassField} value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={40} />
+            {lastError ? <p role="alert" className="mt-1 text-[13px] font-bold text-brand-red">{lastError}</p> : null}
+          </div>
+          <div>
+            <label htmlFor="pf-middle" className={glassLabel}>Middle name <span className="font-normal text-muted">(optional)</span></label>
+            <input id="pf-middle" className={glassField} value={middleName} onChange={(e) => setMiddleName(e.target.value)} autoComplete="additional-name" maxLength={40} />
+          </div>
           <div>
             <label htmlFor="pf-first" className={glassLabel}>First name</label>
             <input id="pf-first" className={glassField} value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={40} />
             {nameError ? <p role="alert" className="mt-1 text-[13px] font-bold text-brand-red">{nameError}</p> : null}
-          </div>
-          <div>
-            <label htmlFor="pf-last" className={glassLabel}>Last name</label>
-            <input id="pf-last" className={glassField} value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={40} />
-            {lastError ? <p role="alert" className="mt-1 text-[13px] font-bold text-brand-red">{lastError}</p> : null}
           </div>
         </div>
 
