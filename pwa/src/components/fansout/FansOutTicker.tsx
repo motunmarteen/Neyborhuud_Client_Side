@@ -26,19 +26,18 @@ export function FansOutTickerView({ trends, area }: { trends: FansTrend[]; area?
     <Link
       href="/fans-out"
       aria-label={`Fans-Out: trending in ${area ?? 'your area'}: ${trends.map((x) => x.title).join(', ')}`}
-      className="flex min-h-11 items-center gap-2.5 overflow-hidden rounded-2xl bg-[#16203a] px-2.5 text-white shadow-[0_4px_14px_rgba(22,32,58,0.25)]"
+      // Same shape as the Ask Huud row above it on the map card.
+      className="flex min-h-10 items-center gap-2.5 overflow-hidden rounded-full bg-background px-2 text-[15px] transition-colors hover:bg-[#E9EDF3]"
     >
-      <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[11px] font-extrabold">
-        <span className="fo-live-dot" aria-hidden /> Fans-Out
+      <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[16px]" style={{ background: c.tint }}>
+        {t.emoji}
       </span>
       <span key={t.id} className="fo-tick-in flex min-w-0 flex-1 items-center gap-1.5" aria-hidden>
-        <span>{t.emoji}</span>
-        <span className="truncate text-[14px] font-extrabold">{t.title}</span>
-        <span className="shrink-0 text-[12px] font-bold" style={{ color: c.from }}>
-          {t.people} {t.people === 1 ? 'neybor' : 'neybors'}
-        </span>
+        <span className="shrink-0 text-[12px] font-extrabold text-brand-green-dark">Trending</span>
+        <span className="truncate font-bold text-navy">{t.title}</span>
+        <span className="shrink-0 text-[12px] font-semibold text-muted">· {t.people} {t.people === 1 ? 'neybor' : 'neybors'}</span>
       </span>
-      <span aria-hidden className="shrink-0 text-[16px] text-white/70">›</span>
+      <span className="fo-live-dot mr-2 shrink-0" aria-hidden />
     </Link>
   );
 }

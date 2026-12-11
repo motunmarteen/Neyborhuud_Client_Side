@@ -157,6 +157,18 @@ self.addEventListener("push", function (event) {
     options.actions = [{ action: "view", title: type === "fans_out_digest" ? "See all trends" : "See the trend" }];
   }
 
+  // Safety trends (robbery, fire, crash…) come day AND night (owner 2026-12-11): they stay on
+  // screen until seen, buzz harder, and are never folded into an everyday trend.
+  if (type === "fans_out_safety") {
+    if (notifData.image) options.image = notifData.image;
+    options.tag = "fans_out_safety_" + (notifData.trendId || "x");
+    options.renotify = true;
+    options.requireInteraction = true;
+    options.silent = false;
+    options.vibrate = [200, 100, 200, 100, 200];
+    options.actions = [{ action: "view", title: "See what is happening" }];
+  }
+
   // SOS rings like a call (owner 2026-11-27): one notification per SOS (same tag, so "ring again"
   // replaces it and buzzes again), a long call-like vibration, and two buttons. The SOS person
   // never gets this: these go to their guardians only.

@@ -2,15 +2,17 @@
 
 /**
  * Design kit: Fans-Out with SAMPLE trends (not real people or posts), to check the screens on a
- * phone. ?view=list (default), detail, empty, ticker.
+ * phone. ?view=list (default), detail, empty, ticker, place (the save-a-place sheet).
  */
 
 import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
-import { FansOutScreen } from '@/components/fansout/FansOutScreen';
+import { Suspense, useState } from 'react';
+import { FansOutScreen, categoriesOf } from '@/components/fansout/FansOutScreen';
+import { FansToolbar } from '@/components/fansout/FansOutParts';
+import { AddFrequentPlaceSheet } from '@/components/location/AddFrequentPlaceSheet';
 import { TrendDetailScreen } from '@/components/fansout/TrendDetailScreen';
 import { FansOutTickerView } from '@/components/fansout/FansOutTicker';
-import type { FansOutView, FansPreview, FansTrend } from '@/services/fansout.service';
+import type { FansCategory, FansOutView, FansPreview, FansTrend } from '@/services/fansout.service';
 
 const iso = (minAgo: number) => new Date(Date.now() - minAgo * 60_000).toISOString();
 const pv = (id: string, name: string, text: string, min: number, likes = 4, comments = 2, image: string | null = null): FansPreview => ({
@@ -54,13 +56,25 @@ const TRENDS: FansTrend[] = [
 const VIEW: FansOutView = {
   areas: [
     { key: 'wuse', area: 'Wuse', state: 'FCT' },
-    { key: 'garki', area: 'Garki', state: 'FCT' },
-    { key: 'ikeja', area: 'Ikeja', state: 'Lagos' },
+    { key: 'garki', area: 'Garki', state: 'FCT', place: 'Work' },
+    { key: 'maitama', area: 'Maitama', state: 'FCT', place: 'School' },
   ],
+  savedPlaces: 2,
   area: { key: 'wuse', area: 'Wuse', state: 'FCT' },
   updatedAt: iso(2),
   trends: TRENDS,
 };
+
+function ListPreview() {
+  const [cat, setCat] = useState<FansCategory | 'all'>('all');
+  const { present, counts } = categoriesOf(VIEW);
+  return (
+    <div className="flex flex-col gap-3">
+      <FansToolbar areas={VIEW.areas} current="wuse" onPick={() => undefined} present={present} counts={counts} value={cat} onChange={setCat} />
+      <FansOutScreen data={VIEW} category={cat} showAlertsCard onTurnOnAlerts={() => undefined} />
+    </div>
+  );
+}
 
 function Preview() {
   const view = useSearchParams().get('view') ?? 'list';
@@ -81,15 +95,17 @@ function Preview() {
             }}
             onShare={() => undefined}
           />
+        ) : view === 'place' ? (
+          <AddFrequentPlaceSheet onClose={() => undefined} />
         ) : view === 'empty' ? (
-          <FansOutScreen data={{ ...VIEW, trends: [] }} />
+          <FansOutScreen data={{ ...VIEW, trends: [], savedPlaces: 0 }} />
         ) : view === 'ticker' ? (
           <div className="flex flex-col gap-3 rounded-[24px] bg-white p-4">
             <p className="text-[18px] font-extrabold text-navy">Good afternoon, Amaka</p>
             <FansOutTickerView trends={TRENDS.slice(0, 3)} area="Wuse" />
           </div>
         ) : (
-          <FansOutScreen data={VIEW} showAlertsCard onTurnOnAlerts={() => undefined} onPickArea={() => undefined} />
+          <ListPreview />
         )}
       </div>
     </main>

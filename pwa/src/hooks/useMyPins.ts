@@ -10,6 +10,9 @@
  *    the map is open; until we know where you are, it stands at your home (owner 2026-10-18:
  *    "I should also appear as avatar on the map"). The map never asks for location by itself: it starts when
  *    you tap "Me", or straight away if you already allowed location for NeyborHuud.
+ *  - 💼 🎒 🏋🏾 … your saved places (work, school, gym…; owner 2026-12-11), also on your own phone
+ *    only. Together with home they would map someone's day, so nobody else ever sees them.
+ *    Tapping one opens My places.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,6 +20,9 @@ import * as maplibregl from 'maplibre-gl';
 import { mapPinHtml, personPinHtml } from '@/components/map/Pins';
 
 type LatLng = { lat: number; lng: number };
+export type MyPlacePin = { id: string; kind: string; label: string; lat: number; lng: number };
+
+export const PLACE_EMOJI: Record<string, string> = { work: '💼', school: '🎒', gym: '🏋🏾', worship: '🛐', family: '👪', chill: '☕', other: '📍' };
 
 /** The pin's own markup carries its label for screen readers. */
 function pinMarker(html: string, z: string) {
@@ -26,7 +32,10 @@ function pinMarker(html: string, z: string) {
   return el;
 }
 
-export function useMyPins(map: maplibregl.Map | null, { home, name, avatarUrl }: { home: LatLng | null; name: string; avatarUrl?: string }) {
+export function useMyPins(
+  map: maplibregl.Map | null,
+  { home, name, avatarUrl, places = [], onPlace }: { home: LatLng | null; name: string; avatarUrl?: string; places?: MyPlacePin[]; onPlace?: (p: MyPlacePin) => void },
+) {
   const [here, setHere] = useState<LatLng | null>(null);
   const watchId = useRef<number | null>(null);
 
@@ -66,6 +75,26 @@ export function useMyPins(map: maplibregl.Map | null, { home, name, avatarUrl }:
       marker.remove();
     };
   }, [map, home?.lat, home?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Saved places: one small pin each, only on this phone.
+  const placesKey = places.map((p) => `${p.id}:${p.lat}:${p.lng}:${p.kind}:${p.label}`).join('|');
+  const onPlaceRef = useRef(onPlace);
+  useEffect(() => {
+    onPlaceRef.current = onPlace;
+  }, [onPlace]);
+  useEffect(() => {
+    if (!map || !places.length) return;
+    const markers = places.map((p) => {
+      const el = pinMarker(mapPinHtml({ emoji: PLACE_EMOJI[p.kind] ?? '📍', label: `${p.label}. Only you see this`, ring: 'green', size: 'sm' }), '2');
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onPlaceRef.current?.(p);
+      });
+      return new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
+    });
+    return () => markers.forEach((m) => m.remove());
+  }, [map, placesKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const meMarker = useRef<maplibregl.Marker | null>(null);
   const at = here ?? home;

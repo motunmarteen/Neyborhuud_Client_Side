@@ -2,20 +2,23 @@
 
 /**
  * Fans-Out (owner 2026-10-19, built 2026-12-11): "trends", but for your area. Ranked by how fast
- * neybors are posting and replying about each thing. Refreshes every minute while open; phone
- * alerts bring it to people who don't have the app open.
+ * neybors are posting and replying about each thing. Your areas (home, work and other saved
+ * places) are tabs; kinds are one chip row, like the other list pages. Refreshes every minute
+ * while open; phone alerts bring it to people who don't have the app open.
  */
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
-import { FansOutScreen } from '@/components/fansout/FansOutScreen';
-import { fansOutService } from '@/services/fansout.service';
+import { FansOutScreen, categoriesOf } from '@/components/fansout/FansOutScreen';
+import { FansToolbar } from '@/components/fansout/FansOutParts';
+import { fansOutService, type FansCategory } from '@/services/fansout.service';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 
 export default function FansOutPage() {
   const [area, setArea] = useState<string | undefined>(undefined);
+  const [cat, setCat] = useState<FansCategory | 'all'>('all');
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['fans-out', area ?? 'home'],
     queryFn: () => fansOutService.view(area),
@@ -36,15 +39,32 @@ export default function FansOutPage() {
       setBusy(false);
     }
   };
+  const { present, counts } = categoriesOf(data);
 
   return (
-    <AppBrowseLayout maxWidth="680">
+    <AppBrowseLayout
+      maxWidth="680"
+      header={
+        <FansToolbar
+          areas={data?.areas ?? []}
+          current={data?.area?.key}
+          onPick={(a) => {
+            setArea(a);
+            setCat('all');
+          }}
+          present={present}
+          counts={counts}
+          value={cat}
+          onChange={setCat}
+        />
+      }
+    >
       <FansOutScreen
         data={data ?? null}
+        category={cat}
         loading={isLoading}
         error={isError}
         onRetry={() => void refetch()}
-        onPickArea={(a) => setArea(a)}
         showAlertsCard={push.permission !== 'unsupported' && !push.pushReady}
         onTurnOnAlerts={() => void turnOn()}
         alertsBusy={busy}

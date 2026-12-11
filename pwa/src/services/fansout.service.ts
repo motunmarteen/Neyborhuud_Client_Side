@@ -36,13 +36,16 @@ export type FansTrend = {
   previews: FansPreview[];
 };
 
-export type FansArea = { key: string; area: string; state: string | null };
+/** One of your areas; `place` says why it's yours: Home, Work, School… (only you see it). */
+export type FansArea = { key: string; area: string; state: string | null; place?: string | null };
 
 export type FansOutView = {
   areas: FansArea[];
   area: FansArea | null;
   updatedAt: string | null;
   trends: FansTrend[];
+  /** How many places (work, school…) you saved besides home. */
+  savedPlaces?: number;
 };
 
 export type FansTrendView = {
@@ -54,5 +57,7 @@ export type FansTrendView = {
 export const fansOutService = {
   view: async (area?: string) => (await apiClient.get<FansOutView>('/fans-out', { params: area ? { area } : undefined })).data as FansOutView,
   top: async () => (await apiClient.get<{ area: FansArea | null; trends: FansTrend[] }>('/fans-out/top')).data as { area: FansArea | null; trends: FansTrend[] },
+  /** Switch Fans-Out alerts on or off for one saved place. */
+  setPlaceAlerts: async (placeId: string, on: boolean) => (await apiClient.patch(`/auth/locations/frequent/${encodeURIComponent(placeId)}`, { fansOut: on })).data,
   trend: async (id: string) => (await apiClient.get<FansTrendView>(`/fans-out/${encodeURIComponent(id)}`)).data as FansTrendView,
 };

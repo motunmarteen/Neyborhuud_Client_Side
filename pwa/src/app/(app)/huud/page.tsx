@@ -39,7 +39,9 @@ import { AppBottomSheet } from '@/components/ui/AppBottomSheet';
 import { useAuth } from '@/hooks/useAuth';
 import { useMapPins } from '@/hooks/useMapPins';
 import { useMapAds } from '@/hooks/useMapAds';
-import { useMyPins } from '@/hooks/useMyPins';
+import { useMyPins, type MyPlacePin } from '@/hooks/useMyPins';
+import { useMyPlaces } from '@/hooks/useFrequentPlaces';
+import { AddFrequentPlaceSheet } from '@/components/location/AddFrequentPlaceSheet';
 import { useAreaPulses } from '@/hooks/useAreaPulses';
 import { useAreaChampions, type AreaChampion } from '@/hooks/useAreaChampions';
 import { ChampionSheet } from '@/components/map/ChampionSheet';
@@ -212,7 +214,26 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
       ? avatarPortraitUrl(`/avatar/${myId}/portrait.png?v=${encodeURIComponent(myAvatar.avatar.updatedAt ?? '')}`)
       : undefined;
   const [portraitBroken, setPortraitBroken] = useState(false);
-  const { showHere } = useMyPins(map, { home, name: firstName ?? 'You', avatarUrl: portraitBroken ? undefined : myPortrait });
+  // Saved places (work, school, gym…) on your own map only (owner 2026-12-11); Fans-Out uses them.
+  const { data: myPlacesData } = useMyPlaces(Boolean(user));
+  const placePins = useMemo<MyPlacePin[]>(
+    () =>
+      (myPlacesData?.frequentPlaces ?? [])
+        .map((p) => ({ id: p.id, kind: p.kind, label: p.label, lat: p.lat ?? p.latitude, lng: p.lng ?? p.longitude }))
+        .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng)),
+    [myPlacesData],
+  );
+  const { showHere } = useMyPins(map, {
+    home,
+    name: firstName ?? 'You',
+    avatarUrl: portraitBroken ? undefined : myPortrait,
+    places: placePins,
+    onPlace: () => router.push('/settings/places'),
+  });
+  // "Save a place" from the map menu: move the map so the pin sits on the place, then save.
+  const [pickingPlace, setPickingPlace] = useState(false);
+  const [placeAt, setPlaceAt] = useState<{ lat: number; lng: number } | null>(null);
+  const [placeByGps, setPlaceByGps] = useState(false);
   // Visitors (not signed in, owner 2026-10-17): the map with a welcome card instead of the
   // member card; "Join free" keeps the sharer's invite code from the link.
   const visitor = !user;
@@ -633,6 +654,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
               { key: 'calm', role: 'menuitemcheckbox', checked: calm, icon: calm ? 'play_circle' : 'self_improvement', label: calm ? t('map.menu.live') : t('map.menu.calm'), run: () => setSaveData(!calm) },
               { key: 'tour', role: 'menuitem', icon: 'explore', label: t('map.menu.tour'), run: () => tour.start() },
               { key: 'sound', role: 'menuitemcheckbox', checked: soundOn, icon: soundOn ? 'volume_up' : 'volume_off', label: soundOn ? t('map.menu.soundOn') : t('map.menu.soundOff'), run: () => toggleSound() },
+              ...(user ? [{ key: 'place', role: 'menuitem', icon: 'add_location_alt', label: t('map.menu.savePlace'), run: () => setPickingPlace(true) }] : []),
               ...(helpMapShown
                 ? [{ key: 'helpmap', role: 'menuitem', icon: 'edit_location_alt', label: t('home.helpMap'), run: () => setHelpMapOpen(true) }]
                 : []),
@@ -647,7 +669,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
                 disabled={it.disabled}
                 onClick={() => {
                   // The tour spotlights parts of the map, so the stack steps aside for it.
-                  if (it.key === 'tour' || it.key === 'helpmap') setMenuOpen(false);
+                  if (it.key === 'tour' || it.key === 'helpmap' || it.key === 'place') setMenuOpen(false);
                   it.run();
                 }}
                 className="nh-map-fab-pop grid h-14 w-14 place-items-center rounded-full bg-white shadow-[0_4px_14px_rgba(29,36,51,0.3)] transition-colors hover:bg-background disabled:opacity-60"
@@ -885,6 +907,57 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           setShareOpen(true);
         }}
       />
+      {pickingPlace ? (
+        <>
+          {/* The spot being saved: a pin fixed at the centre of the map. */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-full">
+            <span className="block text-[40px] leading-none drop-shadow-[0_4px_6px_rgba(29,36,51,0.35)]">📍</span>
+          </div>
+          <div
+            className="absolute inset-x-3 z-30 mx-auto max-w-xl rounded-[22px] bg-white p-4 shadow-[0_4px_14px_rgba(29,36,51,0.3)]"
+            // Near the top, so the SOS button and map buttons at the bottom stay clear (and SOS reachable).
+            style={{ top: 'calc(var(--app-topnav-height) + var(--safe-top, 0px) + 0.5rem)' }}
+          >
+            <p className="text-[15px] font-extrabold text-navy">{t('map.place.pickTitle')}</p>
+            <p className="mt-0.5 text-[13px] font-semibold text-muted">{t('map.place.pickHint')}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setPickingPlace(false);
+                setPlaceByGps(true);
+              }}
+              className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-background px-3 text-[13px] font-bold text-navy"
+            >
+              <span aria-hidden className="material-symbols-outlined text-[16px]">my_location</span>
+              {t('map.place.useGps')}
+            </button>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setPickingPlace(false)}
+                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
+              >
+                {t('map.place.cancel')}
+              </button>
+              <button
+                type="button"
+                disabled={!map}
+                onClick={() => {
+                  if (!map) return;
+                  const c = map.getCenter();
+                  setPlaceAt({ lat: c.lat, lng: c.lng });
+                  setPickingPlace(false);
+                }}
+                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-60"
+              >
+                {t('map.place.saveHere')}
+              </button>
+            </div>
+          </div>
+        </>
+      ) : null}
+      {placeAt ? <AddFrequentPlaceSheet initialCoords={placeAt} onClose={() => setPlaceAt(null)} /> : null}
+      {placeByGps ? <AddFrequentPlaceSheet autoGps onClose={() => setPlaceByGps(false)} /> : null}
       <HelpMapSheet
         open={helpMapOpen}
         onClose={() => {

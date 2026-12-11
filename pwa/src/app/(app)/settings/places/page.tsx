@@ -1,117 +1,143 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+/**
+ * My places (restyled 2026-12-11): your home and the places you go often. Only you see them.
+ * Each saved place has its own Fans-Out switch; safety alerts reach every place that is on.
+ * `?add=work` (from the Fans-Out nudge) opens the save sheet on Work.
+ */
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AppBrowseLayout } from "@/components/layout/AppBrowseLayout";
-import { useMyPlaces, useRemoveFrequentPlace } from "@/hooks/useFrequentPlaces";
+import { useMyPlaces, usePlaceAlerts, useRemoveFrequentPlace } from "@/hooks/useFrequentPlaces";
 import { AddFrequentPlaceSheet } from "@/components/location/AddFrequentPlaceSheet";
-import { kindMeta } from "@/lib/frequentPlaces";
+import { FREQUENT_PLACE_KINDS, kindMeta, type FrequentPlaceKind } from "@/lib/frequentPlaces";
+import { PLACE_EMOJI } from "@/hooks/useMyPins";
+
+const CARD = "rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(29,36,51,0.06)]";
 
 export default function MyPlacesPage() {
-  const router = useRouter();
   const { data, isLoading, refetch } = useMyPlaces();
   const remove = useRemoveFrequentPlace();
-  const [adding, setAdding] = useState(false);
+  const alerts = usePlaceAlerts();
+  const [adding, setAdding] = useState<FrequentPlaceKind | null>(null);
+
+  useEffect(() => {
+    const kind = new URLSearchParams(window.location.search).get("add");
+    if (kind && FREQUENT_PLACE_KINDS.some((k) => k.id === kind)) setAdding(kind as FrequentPlaceKind);
+  }, []);
 
   const home = data?.home;
   const places = data?.frequentPlaces ?? [];
 
   return (
     <AppBrowseLayout
+      maxWidth="680"
       header={
-        <p className="px-1 text-[15px] leading-relaxed text-muted">Your home and the spots you go often, so news nearby reaches you.</p>
+        <div className={CARD}>
+          <h1 className="text-[20px] font-extrabold text-navy">My places</h1>
+          <p className="mt-1 text-[14px] font-semibold text-muted">
+            Your home and the places you go often. Fans-Out tells you what is trending near them. 🔒 Only you see your places.
+          </p>
+        </div>
       }
     >
-      <div className="mx-auto max-w-lg space-y-5 py-6">
-        <section className="neumorphic rounded-2xl p-5">
-          <div className="mb-3 flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary">home</span>
-            <h2 className="font-heading text-base font-extrabold text-navy">Home</h2>
-          </div>
-          {isLoading ? (
-            <div className="h-12 animate-pulse rounded-xl bg-charcoal/5" />
-          ) : (
-            <>
-              <p className="font-semibold text-charcoal">
-                {home?.formattedAddress ?? home?.lga ?? "Not set yet"}
-              </p>
-              <p className="mt-1 text-xs text-charcoal/50">
-                {[home?.neighborhood, home?.lga, home?.state].filter(Boolean).join(" · ") ||
-                  "Your Huud home address"}
-              </p>
-              <Link
-                href="/verify-location"
-                className="mt-3 inline-flex text-xs font-semibold text-brand-blue"
-              >
-                Update home manually →
+      <div className="flex flex-col gap-3 pb-4">
+        <section className={CARD}>
+          <div className="flex items-start gap-3">
+            <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-soft text-[22px]">🏠</span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[15px] font-extrabold text-navy">Home</h2>
+              {isLoading ? (
+                <div className="mt-1 h-4 w-2/3 animate-pulse rounded bg-background" />
+              ) : (
+                <p className="truncate text-[13px] font-semibold text-muted">
+                  {home?.formattedAddress ?? ([home?.neighborhood, home?.lga, home?.state].filter(Boolean).join(", ") || "Not set yet")}
+                </p>
+              )}
+              <Link href="/verify-location" className="mt-1 inline-flex text-[13px] font-bold text-primary">
+                Change home
               </Link>
-            </>
-          )}
+            </div>
+          </div>
         </section>
 
-        <section className="neumorphic rounded-2xl p-5">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-blue">explore</span>
-              <h2 className="font-heading text-base font-extrabold text-navy">
-                Frequent places
-              </h2>
-            </div>
+        <section className={CARD}>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-[15px] font-extrabold text-navy">Places you go often</h2>
             <button
               type="button"
-              onClick={() => setAdding(true)}
-              className="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary"
+              onClick={() => setAdding("work")}
+              className="inline-flex min-h-9 items-center rounded-full bg-primary px-4 text-[14px] font-bold text-white"
             >
-              + Add
+              Add a place
             </button>
           </div>
-          <p className="mb-4 text-xs text-charcoal/50">
-            Work, chill spots, gym, and more. These tell the platform what&apos;s happening around you without changing home.
-          </p>
 
           {isLoading ? (
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               {[1, 2].map((i) => (
-                <div key={i} className="h-16 animate-pulse rounded-xl bg-charcoal/5" />
+                <div key={i} className="h-16 animate-pulse rounded-2xl bg-background" />
               ))}
             </div>
           ) : places.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-charcoal/15 py-8 text-center">
-              <p className="text-sm text-charcoal/60">No frequent places yet</p>
-              <button
-                type="button"
-                onClick={() => setAdding(true)}
-                className="mt-2 text-sm font-semibold text-primary"
-              >
-                Save your first place
+            <div className="rounded-2xl bg-background p-4 text-center">
+              <p className="text-[14px] font-bold text-navy">No places yet</p>
+              <p className="mt-1 text-[13px] font-semibold text-muted">
+                Add work or school to hear what is happening there. You can also save a place from the map menu.
+              </p>
+              <button type="button" onClick={() => setAdding("work")} className="mt-3 text-[14px] font-bold text-primary">
+                Add my work
               </button>
             </div>
           ) : (
-            <ul className="space-y-2">
+            <ul className="flex flex-col gap-2">
               {places.map((p) => {
                 const meta = kindMeta(p.kind);
+                const on = p.fansOut !== false;
                 return (
-                  <li
-                    key={p.id}
-                    className="flex items-start gap-3 rounded-xl border border-black/[0.06] bg-white/80 p-3"
-                  >
-                    <span className="material-symbols-outlined mt-0.5 text-primary">{meta.icon}</span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-charcoal">{p.label}</p>
-                      <p className="truncate text-xs text-charcoal/50">
-                        {p.formattedAddress ?? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}`}
-                      </p>
-                      <p className="text-[13px] text-charcoal/40">{meta.label}</p>
+                  <li key={p.id} className="rounded-2xl border border-line p-3">
+                    <div className="flex items-start gap-3">
+                      <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-background text-[20px]">
+                        {PLACE_EMOJI[p.kind] ?? "📍"}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[15px] font-bold text-navy">{p.label}</p>
+                        <p className="truncate text-[13px] font-semibold text-muted">
+                          {[meta.label, p.lga ?? p.formattedAddress].filter(Boolean).join(" · ")}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => remove.mutate(p.id)}
+                        disabled={remove.isPending}
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted hover:bg-background disabled:opacity-50"
+                        aria-label={`Remove ${p.label}`}
+                      >
+                        <span aria-hidden className="material-symbols-outlined text-[20px]">delete</span>
+                      </button>
                     </div>
                     <button
                       type="button"
-                      onClick={() => remove.mutate(p.id)}
-                      disabled={remove.isPending}
-                      className="shrink-0 rounded-lg p-2 text-white/30 hover:bg-status-danger/10 hover:text-status-danger"
-                      aria-label={`Remove ${p.label}`}
+                      role="switch"
+                      aria-checked={on}
+                      onClick={() => alerts.mutate({ id: p.id, on: !on })}
+                      className="mt-2 flex w-full items-center gap-3 rounded-xl bg-background px-3 py-2 text-left"
                     >
-                      <span className="material-symbols-outlined text-[18px]">delete</span>
+                      <span aria-hidden className="text-[18px]">🔥</span>
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="text-[13px] font-bold text-navy">Fans-Out alerts here</span>
+                        <span className="text-xs font-semibold text-muted">
+                          {on
+                            ? p.kind === "work" || p.kind === "school"
+                              ? "Trends on weekdays, 7am to 7pm. Safety any time."
+                              : "Trends in the day. Safety any time."
+                            : "Off. You get nothing about this place."}
+                        </span>
+                      </span>
+                      <span aria-hidden className={`h-6 w-11 shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-brand-green-dark" : "bg-line"}`}>
+                        <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-5" : ""}`} />
+                      </span>
                     </button>
                   </li>
                 );
@@ -120,20 +146,12 @@ export default function MyPlacesPage() {
           )}
         </section>
 
-        <Link
-          href="/settings/location"
-          className="block text-center text-xs text-charcoal/50 underline"
-        >
-          Content radius settings
+        <Link href="/settings/location" className="text-center text-[13px] font-bold text-muted underline">
+          How far around you posts come from
         </Link>
       </div>
 
-      {adding && (
-        <AddFrequentPlaceSheet
-          onClose={() => setAdding(false)}
-          onSaved={() => void refetch()}
-        />
-      )}
+      {adding ? <AddFrequentPlaceSheet initialKind={adding} onClose={() => setAdding(null)} onSaved={() => void refetch()} /> : null}
     </AppBrowseLayout>
   );
 }

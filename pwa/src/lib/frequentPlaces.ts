@@ -23,6 +23,8 @@ export type FrequentPlace = {
   lga?: string;
   state?: string;
   neighborhood?: string;
+  /** Fans-Out alerts for this place (default on). */
+  fansOut?: boolean;
   createdAt: string;
 };
 
