@@ -13,6 +13,7 @@
  * are not repeated on the card. Swipe the card up for the Feed, down for the whole map.
  */
 
+import { FansOutTicker } from '@/components/fansout/FansOutTicker';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useVerticalSwipes } from '@/hooks/useSwipe';
 import dynamic from 'next/dynamic';
@@ -798,6 +799,9 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
             </span>
             {t('ask.placeholder')}
           </Link>
+
+          {/* Fans-Out (2026-12-11): what the area is talking about, only when something is trending. */}
+          <FansOutTicker />
 
           {/* Quiet street (mockup): nothing reported yet, so the useful next steps instead. */}
           {quiet ? (

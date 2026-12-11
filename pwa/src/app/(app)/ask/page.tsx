@@ -34,6 +34,7 @@ import { askRiders } from '@/lib/wayFinder';
 import { useTranslation } from '@/lib/i18n';
 
 const EXPLORE_TILES = [
+  { href: '/fans-out', icon: '🔥', key: 'fansOut' },
   { href: '/huud', icon: '🗺️', key: 'map' },
   { href: '/marketplace', icon: '🛒', key: 'market' },
   { href: '/services', icon: '🛠️', key: 'artisans' },

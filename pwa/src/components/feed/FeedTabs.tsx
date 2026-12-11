@@ -12,6 +12,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 
 export const FEED_TABS: { id: string; label: string; type?: string; href?: string }[] = [
   { id: 'all', label: 'For you' },
+  // Fans-Out (2026-12-11): what is trending in your area, right next to For you.
+  { id: 'fans', label: '🔥 Fans-Out', href: '/fans-out' },
   { id: 'safety', label: '🛡️ Safety', type: 'emergency' },
   { id: 'fyi', label: '📢 FYI', type: 'fyi' },
   // Owner 2026-12-02: people miss Lost & Found unless it sits with Market, Events and FYI.

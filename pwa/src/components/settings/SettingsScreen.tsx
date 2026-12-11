@@ -118,6 +118,7 @@ interface NotificationSettings {
     jobs: boolean;
     safety: boolean;
     gamification: boolean;
+    fansOut: boolean;
 }
 
 interface PrivacySettings {
@@ -226,6 +227,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
         jobs: true,
         safety: true,
         gamification: true,
+        fansOut: true,
     });
 
     const [privacy, setPrivacy] = useState<PrivacySettings>({
@@ -716,6 +718,16 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
               </Section>
 
               <Section title="Topics">
+                <ToggleSwitch
+                  enabled={notifications.fansOut !== false}
+                  onChange={(val) => {
+                    const u = { ...notifications, fansOut: val };
+                    setNotifications(u);
+                    debouncedSaveNotifications(u);
+                  }}
+                  label="Fans-Out: trending in your area"
+                  description="When something takes off near you (at most 3 a day, none at night), plus a short round-up each morning"
+                />
                 <ToggleSwitch
                   enabled={notifications.follows}
                   onChange={(val) => {

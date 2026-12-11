@@ -27,6 +27,7 @@ const PREFIX_FALLBACKS: Array<[prefix: string, href: string]> = [
   ['/incident-reports', '/incident-reports'],
   ['/explore', '/huud'],
   ['/ask', '/huud'],
+  ['/fans-out', '/feed'],
   ['/sentinel', '/huud'],
   ['/lost-found', '/feed'],
   ['/notifications', '/huud'],

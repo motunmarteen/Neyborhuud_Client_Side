@@ -572,6 +572,8 @@ const en: Record<string, string> = {
     'ask.allNews': 'All news',
     'ask.tile.map': 'Map',
     'ask.tile.mapSub': 'Pins, safe zones, places',
+    'ask.tile.fansOut': 'Fans-Out',
+    'ask.tile.fansOutSub': 'What is trending in your area now',
     'ask.tile.market': 'Market',
     'ask.tile.marketSub': 'Buy and sell near you',
     'ask.tile.artisans': 'Artisans',

@@ -8,6 +8,7 @@ import {
   Smile,
   Home,
   Compass,
+  Flame,
   Users,
   Bookmark,
   ShieldAlert,
@@ -51,6 +52,7 @@ interface NavItem {
 const NAV_MAIN: NavItem[] = [
   { icon: Home, label: 'Feed', href: '/feed' },
   { icon: Compass, label: 'My Huud', href: '/huud' },
+  { icon: Flame, label: 'Fans-Out', href: '/fans-out', badge: 'LIVE', badgeColor: 'bg-emerald-100 text-emerald-800' },
   { icon: Smile, label: 'My avatar', href: '/avatar' },
   { icon: Users, label: 'Communities', href: '/communities' },
   { icon: Bookmark, label: 'Saved Posts', href: '/saved' },

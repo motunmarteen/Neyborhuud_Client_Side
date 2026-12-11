@@ -146,6 +146,17 @@ self.addEventListener("push", function (event) {
       : [{ action: "view", title: "Open" }],
   };
 
+  // Fans-Out (2026-12-11): the trend's picture shows in the notification itself (Android), so
+  // people see what is happening without opening the app. A newer Fans-Out alert replaces the
+  // older one instead of piling up.
+  if (type === "fans_out" || type === "fans_out_digest") {
+    if (notifData.image) options.image = notifData.image;
+    options.tag = type === "fans_out_digest" ? "fans_out_digest" : "fans_out";
+    options.renotify = type === "fans_out";
+    options.vibrate = [60, 40, 60];
+    options.actions = [{ action: "view", title: type === "fans_out_digest" ? "See all trends" : "See the trend" }];
+  }
+
   // SOS rings like a call (owner 2026-11-27): one notification per SOS (same tag, so "ring again"
   // replaces it and buzzes again), a long call-like vibration, and two buttons. The SOS person
   // never gets this: these go to their guardians only.
