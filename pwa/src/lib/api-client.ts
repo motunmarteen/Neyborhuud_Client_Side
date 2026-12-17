@@ -14,6 +14,7 @@ const PUBLIC_AUTH_PATHS = [
   "/auth/login",
   "/auth/register",
   "/auth/signup",
+  "/auth/create-account",
   "/auth/forgot-password",
   "/auth/reset-password",
   "/auth/verify-email",

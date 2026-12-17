@@ -31,6 +31,8 @@ import { LEGAL_LINKS } from '@/components/legal/LegalDocumentPage';
 import { GoogleJoinButton, googleSignInEnabled } from '@/components/auth/GoogleJoinButton';
 import type { AreaWelcome } from '@/hooks/useAreaWelcome';
 import { loadNetCountry } from '@/lib/netCountry';
+import { joinHint } from '@/lib/joinHint';
+import { suggestEmail } from '@/lib/emailTypo';
 import { countryName, inNigeria } from '@/lib/nigeriaOutline';
 import { NIGERIA_BOUNDS } from '@/lib/nigeriaView';
 
@@ -155,7 +157,8 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   }, [map, step]);
 
   useEffect(() => {
-    emailCheck.validate(email);
+    // Phone keyboards add a space after the email; it must not count as a mistake.
+    emailCheck.validate(email.trim());
   }, [email]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Make an @name from the first name (until they edit it themselves).
@@ -178,15 +181,8 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   const emailOk = emailCheck.status === 'valid';
   const ready = first.trim().length >= 2 && surname.trim().length >= 2 && emailOk && nameOk && policy.ok && agree && !busy;
 
-  const hint = (() => {
-    if (first.trim().length < 2) return 'Tell us your first name';
-    if (emailCheck.status === 'taken') return 'That email already has an account. Log in instead.';
-    if (!emailOk) return emailCheck.status === 'checking' ? 'Checking your email…' : 'Enter your email';
-    if (!nameOk) return nameCheck.status === 'checking' ? 'Checking your @name…' : nameCheck.errorMessage ?? 'Pick another @name';
-    if (!policy.ok) return policy.message ?? 'Make a stronger password';
-    if (!agree) return 'Agree to the rules to join';
-    return null;
-  })();
+  const hint = joinHint({ surname, first, email: emailCheck, username: nameCheck, password: policy, agree });
+  const emailFix = suggestEmail(email);
 
   const pickStreet = () => {
     // The list needs no map, so a slow map never blocks joining.
@@ -549,6 +545,15 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
         <span className="text-sm font-bold text-navy">Email</span>
         <input className={INPUT} type="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" />
       </label>
+      {emailFix ? (
+        <p className="text-sm text-navy" aria-live="polite">
+          Did you mean{' '}
+          <button type="button" onClick={() => setEmail(emailFix)} className="font-bold text-brand-green-dark underline">
+            {emailFix}
+          </button>
+          ?
+        </p>
+      ) : null}
       <div className="flex flex-col gap-1">
         <label htmlFor="join-pw" className="text-sm font-bold text-navy">
           Password
@@ -625,6 +630,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
           {hint}
         </p>
       ) : null}
+      {loginLine}
     </form>
   );
 }

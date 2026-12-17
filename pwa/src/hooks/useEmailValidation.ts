@@ -46,7 +46,7 @@ function checkTimeout(ms = 8000): AbortSignal | undefined {
     return c.signal;
 }
 
-const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/; // "+": ada@gmail has no .com, and the server refuses it
 
 export function useEmailValidation(options: UseEmailValidationOptions = {}): UseEmailValidationReturn {
     const {
@@ -135,10 +135,12 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
             return;
         }
 
+        // A slow answer about an earlier text must not decide for what is typed now.
+        let live = true;
         const timer = setTimeout(async () => {
             const available = await checkEmailAvailability(currentEmail);
             
-            // Only update if email hasn't changed
+            if (!live) return;
             setIsAvailable(available);
             if (available) {
                 setStatus('valid');
@@ -149,7 +151,10 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
             }
         }, debounceMs);
 
-        return () => clearTimeout(timer);
+        return () => {
+            live = false;
+            clearTimeout(timer);
+        };
     }, [status, currentEmail, checkAvailability, debounceMs, checkEmailAvailability]);
 
     // Reset function
@@ -249,8 +254,11 @@ export function useUsernameValidation(options: UseEmailValidationOptions = {}) {
             return;
         }
 
+        // A slow answer about an earlier text must not decide for what is typed now.
+        let live = true;
         const timer = setTimeout(async () => {
             const available = await checkUsernameAvailability(currentUsername);
+            if (!live) return;
             setIsAvailable(available);
             if (available) {
                 setStatus('valid');
@@ -261,7 +269,10 @@ export function useUsernameValidation(options: UseEmailValidationOptions = {}) {
             }
         }, debounceMs);
 
-        return () => clearTimeout(timer);
+        return () => {
+            live = false;
+            clearTimeout(timer);
+        };
     }, [status, currentUsername, checkAvailability, debounceMs, checkUsernameAvailability]);
 
     const reset = useCallback(() => {

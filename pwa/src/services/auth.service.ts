@@ -327,10 +327,15 @@ export const authService = {
       delete (sanitizedPayload.location as any).communityName;
     }
 
-    const response = await apiClient.post<RegisterResponseData>(
-      "/auth/create-account",
-      sanitizedPayload,
-    );
+    const send = () =>
+      apiClient.post<RegisterResponseData>("/auth/create-account", sanitizedPayload);
+    // No answer at all (weak network): try once more. Safe to repeat: if the first try did make
+    // the account, the server sees the same email and password and signs the person in.
+    const response = await send().catch(async (err: unknown) => {
+      if (getApiErrorStatus(err)) throw err;
+      await new Promise((r) => setTimeout(r, 1500));
+      return send();
+    });
 
     if (response.success && response.data) {
       persistLoginSession(response.data);

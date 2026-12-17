@@ -23,6 +23,7 @@ import AutoLeftSidebar from "@/components/navigation/AutoLeftSidebar";
 import { CALM_BOOT_SCRIPT } from '@/lib/calmMode';
 import { CalmMotion } from '@/components/CalmMotion';
 import { BootSplashDone, BOOT_SPLASH_HTML, BOOT_SPLASH_SCRIPT } from '@/components/BootSplash';
+import { APP_HOST_SCRIPT } from '@/lib/appHostScript';
 
 const BRAND_TITLE = `${BRAND_NAME} — Your Huud Operating System`;
 
@@ -121,6 +122,7 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} ${notoSans.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: APP_HOST_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SPLASH_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{
