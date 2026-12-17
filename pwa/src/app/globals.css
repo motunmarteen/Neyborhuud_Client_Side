@@ -8233,18 +8233,15 @@ button:focus-visible:not([class*="focus-visible"]) {
   will-change: transform;
 }
 
+/* Phones with animations off (or battery saver): still ONE line, swiped by hand. It used to stack
+   every headline into a tall block that covered the map (2026-12-17). */
 @media (prefers-reduced-motion: reduce) {
-  .feed-news-ticker__track {
-    animation: none;
-    /* Show headlines stacked instead */
-    flex-direction: column;
-    height: auto;
-    width: 100%;
-    overflow: hidden;
+  .feed-news-ticker__viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .feed-news-ticker {
-    height: auto;
-    min-height: 2rem;
+  .feed-news-ticker__viewport::-webkit-scrollbar {
+    display: none;
   }
 }
 
