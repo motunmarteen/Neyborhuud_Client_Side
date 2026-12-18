@@ -250,6 +250,16 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
     setJoinOpen(params.get('join') === '1');
     setLoginOpen(params.get('login') === '1');
   }, [params]);
+  // Lighter Join (owner 2026-12-18: people on weak data gave up before the form showed). Someone
+  // who came to join or sign in gets the form first; the map (about 1 MB plus tiles) loads only
+  // when it is needed: "Use my location", or closing the form. Once loaded it stays.
+  const cameToJoin =
+    visitor && (joinOpen || loginOpen || params.get('join') === '1' || params.get('login') === '1');
+  const [mapWanted, setMapWanted] = useState(false);
+  useEffect(() => {
+    if (!cameToJoin) setMapWanted(true);
+  }, [cameToJoin]);
+  const mapOn = mapWanted || !cameToJoin;
   /** Switch between the Join and Welcome back sheets without reloading the map. */
   const showSheet = useCallback((which: 'join' | 'login' | null) => {
     setJoinOpen(which === 'join');
@@ -352,6 +362,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
       pendingLocate.current = true;
       pendingDone.current = tell;
       setLocating(true);
+      setMapWanted(true); // the Join form holds the map back until now
       return;
     }
     setLocating(true);
@@ -625,6 +636,9 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           (owner, 2026-10-16). SkyMap's own box is position: relative, hence this wrapper.
           Compass and map credit sit top-right, under the ⚡ ribbon, not under the bottom bar. */}
       <div className="huud-map-home absolute inset-0">
+        {!mapOn ? (
+          <div aria-hidden className="h-full w-full bg-gradient-to-b from-[#9ED3F5] via-[#CBE8F8] to-[#EAF5E4]" />
+        ) : (
         <SkyMap
           center={knowsArea ? view.center : undefined}
           // Closer street view so the 3D buildings read (owner, 2026-10-16).
@@ -640,6 +654,7 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
           // Sky reaches up behind the notch and the top bar; the horizon stays just under the controls.
           skyLift={{ safeTopPlus: 60 }}
         />
+        )}
         {/* Phase 7 shop: the person's map skin (only they see it). */}
         <MapSkinOverlay skin={shopData?.equipped?.mapSkin} calm={calm} />
       </div>

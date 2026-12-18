@@ -12,7 +12,8 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import { billboardHtml, billboardLabel, boardInk, sponsoredPinHtml } from '@/components/map/AdBoard';
 import { toyLayerOf } from '@/lib/toyWorld/constants';
 import { countAd, fetchMapAds, type Ad } from '@/lib/adsApi';
@@ -129,7 +130,7 @@ export function useMapAds(mapIn: maplibregl.Map | null, { dark = 0, sample, onOp
       });
       wrap.appendChild(btn);
       // A billboard stands on the spot (posts at the bottom); a pin is centred like other pins.
-      const marker = new maplibregl.Marker({ element: wrap, anchor: ad.kind === 'billboard' ? 'bottom' : 'center' })
+      const marker = newMarker({ element: wrap, anchor: ad.kind === 'billboard' ? 'bottom' : 'center' })
         .setLngLat([ad.location.lng, ad.location.lat])
         .addTo(map);
       // Under every pin: an ad never covers a safety alert or a neybor's post.

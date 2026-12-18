@@ -7,7 +7,8 @@
  */
 
 import { useEffect } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import apiClient from '@/lib/api-client';
 import { personPinHtml } from '@/components/map/Pins';
 
@@ -84,7 +85,7 @@ export function useAreaChampions(map: maplibregl.Map | null, onOpen: (c: AreaCha
         clear();
         lastKey = key;
         markers = champions.map((c) =>
-          new maplibregl.Marker({ element: crownElement(c, onOpen), anchor: 'bottom' }).setLngLat([c.lng, c.lat]).addTo(map),
+          newMarker({ element: crownElement(c, onOpen), anchor: 'bottom' }).setLngLat([c.lng, c.lat]).addTo(map),
         );
       } catch {
         // Decoration: on failure the map simply shows no crowns.

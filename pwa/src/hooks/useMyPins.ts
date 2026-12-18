@@ -16,7 +16,8 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import { mapPinHtml, personPinHtml } from '@/components/map/Pins';
 
 type LatLng = { lat: number; lng: number };
@@ -66,7 +67,7 @@ export function useMyPins(
 
   useEffect(() => {
     if (!map || !home) return;
-    const marker = new maplibregl.Marker({
+    const marker = newMarker({
       element: pinMarker(mapPinHtml({ emoji: '🏠', label: 'Your home. Only you see this', ring: 'green', size: 'sm' }), '2'),
     })
       .setLngLat([home.lng, home.lat])
@@ -91,7 +92,7 @@ export function useMyPins(
         e.stopPropagation();
         onPlaceRef.current?.(p);
       });
-      return new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
+      return newMarker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
     });
     return () => markers.forEach((m) => m.remove());
   }, [map, placesKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -106,7 +107,7 @@ export function useMyPins(
   useEffect(() => {
     if (!map || !at) return;
     if (!meMarker.current) {
-      meMarker.current = new maplibregl.Marker({ element: pinMarker(personPinHtml({ name, me: true, avatarUrl }), '3'), anchor: 'bottom' })
+      meMarker.current = newMarker({ element: pinMarker(personPinHtml({ name, me: true, avatarUrl }), '3'), anchor: 'bottom' })
         .setLngLat([at.lng, at.lat])
         .addTo(map);
     } else {

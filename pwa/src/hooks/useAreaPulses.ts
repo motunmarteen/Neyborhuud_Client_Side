@@ -9,7 +9,8 @@
  */
 
 import { useEffect } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import apiClient from '@/lib/api-client';
 import { MAX_SPAN_DEG } from '@/lib/mapPins';
 
@@ -61,7 +62,7 @@ export function useAreaPulses(map: maplibregl.Map | null, enabled = true) {
         if (!alive) return;
         clear();
         markers = pulses.map((p, i) =>
-          new maplibregl.Marker({ element: pulseElement(p, i) }).setLngLat([p.lng, p.lat]).addTo(map),
+          newMarker({ element: pulseElement(p, i) }).setLngLat([p.lng, p.lat]).addTo(map),
         );
       } catch {
         // Pulses are decoration: on failure the map simply shows none.

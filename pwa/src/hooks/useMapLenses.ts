@@ -9,7 +9,8 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import apiClient from '@/lib/api-client';
 import { mapPinHtml, personPinHtml } from '@/components/map/Pins';
 import { avatarPortraitUrl } from '@/hooks/useAvatar';
@@ -114,7 +115,7 @@ export function useMapLenses(map: maplibregl.Map | null, on: LensKey[], onOpen: 
       clear();
       for (const r of results) {
         for (const it of r.items) {
-          markers.push(new maplibregl.Marker({ element: markerFor(r.lens, it, (x, l) => openRef.current(x, l)), anchor: 'bottom' }).setLngLat([it.lng, it.lat]).addTo(map));
+          markers.push(newMarker({ element: markerFor(r.lens, it, (x, l) => openRef.current(x, l)), anchor: 'bottom' }).setLngLat([it.lng, it.lat]).addTo(map));
         }
       }
     };

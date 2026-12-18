@@ -12,7 +12,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
+import { newMarker } from '@/lib/mapMarker';
 import { mapPinHtml } from '@/components/map/Pins';
 import socketService from '@/lib/socket';
 import { fetchMapPins, LAYER_META, MAX_SPAN_DEG, pinLabel, shortNaira, type BBox, type MapLayer, type MapPin } from '@/lib/mapPins';
@@ -190,7 +191,7 @@ export function useMapPins(map: maplibregl.Map | null, layers: MapLayer[], { sam
         openRef.current?.(markers.current.get(p.id)?.pin ?? p);
       });
       wrap.appendChild(btn);
-      const marker = new maplibregl.Marker({ element: wrap, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(map);
+      const marker = newMarker({ element: wrap, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(map);
       // Pins stay above map ads; safety pins above everything (an ad never hides an alert).
       marker.getElement().style.zIndex = p.layer === 'safety' ? '3' : '2';
       markers.current.set(p.id, { marker, html, pin: p });
