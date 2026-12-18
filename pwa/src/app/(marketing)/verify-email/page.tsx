@@ -17,6 +17,7 @@ import { AuthFlowHero } from '@/components/auth/AuthFlowHero';
 import { AuthFlowLoading } from '@/components/auth/AuthFlowLoading';
 import { useMyGamificationStats } from '@/hooks/useGamification';
 import { useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '@/hooks/useAuth';
 import {
     ArrowRight,
     Loader2,
@@ -145,6 +146,39 @@ function VerifyEmailContent() {
             setIsVerifying(false);
         }
     };
+
+    // Sign-up sends only the welcome email (owner 2026-12-18), so this step fills in the person's
+    // own email and sends a fresh code as it opens. Codes last 10 minutes: no second send within 9.
+    const { user: me } = useAuth();
+    const myEmail = (me as { email?: string } | null | undefined)?.email ?? '';
+    const [autoSent, setAutoSent] = useState(false);
+    useEffect(() => {
+        if (!emailParam && myEmail && !email) setEmail(myEmail);
+    }, [emailParam, myEmail, email]);
+    useEffect(() => {
+        if (token || autoSent || step !== 'code-entry' || !email) return;
+        if (email !== myEmail && email !== emailParam) return; // never for half-typed addresses
+        setAutoSent(true);
+        const key = `nh_verify_sent:${email.toLowerCase()}`;
+        let last = 0;
+        try {
+            last = Number(sessionStorage.getItem(key)) || 0;
+        } catch {
+            /* private mode */
+        }
+        if (Date.now() - last < 9 * 60 * 1000) return;
+        try {
+            sessionStorage.setItem(key, String(Date.now()));
+        } catch {
+            /* private mode */
+        }
+        authService
+            .resendVerificationEmail(email)
+            .then(() => setResendCooldown(60))
+            .catch((error: unknown) => {
+                if (/already verified/i.test(getApiErrorMessage(error, ''))) setStep('success');
+            });
+    }, [token, autoSent, step, email, myEmail, emailParam]);
 
     const handleResendCode = async () => {
         if (resendCooldown > 0 || isResending || !email) return;
@@ -279,7 +313,7 @@ function VerifyEmailContent() {
         >
             {step === 'code-entry' && (
                 <div className="flex flex-col gap-3">
-                    {!emailParam && (
+                    {!emailParam && !myEmail && (
                         <PremiumInput
                             label={t('auth.email')}
                             type="email"
