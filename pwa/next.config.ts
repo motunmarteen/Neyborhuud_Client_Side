@@ -110,6 +110,8 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
+  // The version this copy of the app is, for the old-copy check (lib/staleApp.ts).
+  env: { NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA || "" },
   devIndicators: {
     position: "bottom-left",
   },

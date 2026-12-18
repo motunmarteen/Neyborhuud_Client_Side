@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { BRAND_UI_VERSION } from '@/lib/brand';
 import { isPwaInstalled } from '@/lib/pwa-install';
 import { watchForChunkErrors } from '@/lib/chunkRecovery';
+import { startStaleAppCheck } from '@/lib/staleApp';
 
 const BRAND_UI_VERSION_KEY = 'neyborhuud_brand_ui_version';
 
@@ -12,6 +13,7 @@ export function AppViewport() {
     useEffect(() => {
         let stopWaiting = () => {};
         const stopChunkWatch = watchForChunkErrors();
+        if (process.env.NODE_ENV === 'production') startStaleAppCheck();
         const root = document.documentElement;
 
         const syncHeight = () => {
