@@ -79,7 +79,7 @@ export function SosTriggerCard({ sos }: SosTriggerCardProps) {
                 Silent mode
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-muted">
-                No on-screen feedback. Fires immediately — use under duress or hold the Sentinel tab at the bottom.
+                No on-screen feedback. Fires immediately — use under duress, or press and hold the red SOS button at the bottom.
               </span>
             </span>
           </label>

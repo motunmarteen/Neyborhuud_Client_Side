@@ -86,7 +86,7 @@ const GROUPS: { title: string; sections: Section[] }[] = [
         steps: [
           'Pick who is “calling” and when the phone should ring.',
           'When it rings, answer to keep up the act, or decline.',
-          'From anywhere, press and hold the Sentinel tab to jump straight to Fake Call.',
+          'Open it any time from the Sentinel tab at the bottom.',
         ],
         know: ['Nothing leaves your phone. It is private, so it does not alert anyone. Use SOS for that.'],
         open: { href: '/safety/fake-call', label: 'Open Fake Call' },

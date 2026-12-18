@@ -149,7 +149,7 @@ export function MapTour({ step, onNext, onSkip }: { step: number; onNext: () => 
             autoFocus
             className="min-h-10 flex-1 rounded-full bg-primary text-[15px] font-bold text-white"
           >
-            {last ? 'I don understand' : 'Next'}
+            {last ? 'I understand' : 'Next'}
           </button>
         </div>
       </div>

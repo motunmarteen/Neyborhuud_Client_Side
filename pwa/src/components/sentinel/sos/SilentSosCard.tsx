@@ -2,7 +2,7 @@
 
 /**
  * Silent SOS (Sentinel merge 6, owner 2026-11-30): the two silent ways shown together instead of in
- * separate places. 1) Hold the Sentinel tab or the round SOS button for about half a second. 2) Enter
+ * separate places. 1) Hold the red SOS button in the middle of the bottom bar for about 1 second. 2) Enter
  * your Panic PIN when someone forces you to unlock. Both alert guardians with nothing on screen.
  */
 
@@ -31,8 +31,8 @@ export function SilentSosCard({ className = '' }: { className?: string }) {
         <li className="flex gap-3">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-[13px] font-extrabold text-white">1</span>
           <div>
-            <p className="text-[14px] font-bold text-navy">Hold the Sentinel tab</p>
-            <p className="text-[13px] text-muted">Press and hold the Sentinel tab at the bottom, or the round SOS button, for about half a second. It sends at once, no countdown.</p>
+            <p className="text-[14px] font-bold text-navy">Hold the red SOS button</p>
+            <p className="text-[13px] text-muted">Press and hold the red SOS button in the middle of the bottom bar for about 1 second. A white ring fills while you hold. It sends at once, with no countdown.</p>
           </div>
         </li>
         <li className="flex gap-3">

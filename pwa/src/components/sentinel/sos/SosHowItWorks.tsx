@@ -3,17 +3,17 @@ const STEPS = [
   {
     icon: 'touch_app',
     title: 'Arm or trigger',
-    body: 'Set countdown & options on the Now tab, tap the red button, or hold the Sentinel tab at the bottom for a silent SOS.',
+    body: 'Tap “Press for SOS” on the Now tab: a short countdown lets you cancel a mistake. Or press and hold the red SOS button at the bottom for a silent SOS, sent at once.',
   },
   {
     icon: 'groups',
     title: 'Circle responds',
-    body: 'Guardians get your live location and can acknowledge. (Automatic emergency-services dispatch isn’t connected yet — call them yourself for real help.)',
+    body: 'Your guardians’ phones ring with your live location, and they can tap “I’m responding”. Neyborhuud does not call the police for you: call 112 for the police, fire or ambulance.',
   },
   {
     icon: 'task_alt',
     title: 'Mark safe',
-    body: 'When the danger passes, tap “I’m safe” to close the incident and save a recap in History.',
+    body: 'When the danger passes, tap “I’m safe now” (or “Done” for a silent SOS). Your guardians are told you are safe, and a recap is saved in History.',
   },
 ] as const;
 

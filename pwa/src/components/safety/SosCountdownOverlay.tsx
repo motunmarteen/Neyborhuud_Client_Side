@@ -56,8 +56,8 @@ export default function SosCountdownOverlay({
         SOS arming…
       </h2>
       <p className="mt-2 max-w-sm text-center text-sm text-muted">
-        Guardians and emergency services will be alerted when the countdown ends.
-        Tap Cancel if this was a mistake.
+        Your guardians will be alerted when the countdown ends. Tap Cancel if
+        this was a mistake. For the police, fire or ambulance, call 112.
       </p>
 
       <button
