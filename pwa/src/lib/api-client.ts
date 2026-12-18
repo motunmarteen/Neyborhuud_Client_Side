@@ -41,6 +41,9 @@ function deviceId(): string | null {
   }
 }
 
+/** Several calls can fail together when a sign-in has ended; act on it once. */
+let sessionEndHandled = false;
+
 function isPublicAuthRequest(url: string | undefined): boolean {
   if (!url) return false;
   return PUBLIC_AUTH_PATHS.some((path) => url.includes(path));
@@ -137,12 +140,16 @@ class ApiClient {
 
           if (shouldForceLogout) {
             this.clearToken();
-            
-            // Delay redirect to allow error message to show
-            if (typeof window !== "undefined") {
+            if (typeof window !== "undefined" && !sessionEndHandled) {
+              sessionEndHandled = true;
+              // On the map (where visitors join) an old, dead sign-in is just forgotten: the page
+              // reloads in place as a visitor, keeping ?join=1. Sending people to /login threw
+              // them out of the Join form a few seconds after opening it (2026-12-18).
+              const onMap = /^\/huud(\/|$)/.test(window.location.pathname);
               setTimeout(() => {
-                window.location.href = "/login";
-              }, 2000); // 2 second delay
+                if (onMap) window.location.replace(window.location.pathname + window.location.search);
+                else window.location.href = "/login";
+              }, onMap ? 300 : 2000);
             }
           } else {
             return Promise.reject(error);
