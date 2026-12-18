@@ -338,13 +338,19 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
   // A tap before the map has finished loading is remembered and run when it is ready
   // (it used to do nothing, so "Use my location" looked broken on a slow phone).
   const pendingLocate = useRef(false);
-  const locate = useCallback(() => {
+  // done (Join sheet only): told whether we found the person, so the sheet shows its own clear
+  // message instead of a toast. Buttons may pass a click event here, hence the typeof checks.
+  const pendingDone = useRef<((ok: boolean, denied?: boolean) => void) | null>(null);
+  const locate = useCallback((done?: unknown) => {
+    const tell = typeof done === 'function' ? (done as (ok: boolean, denied?: boolean) => void) : null;
     if (!('geolocation' in navigator)) {
-      nhToast.info('Could not find your location', 'Zoom in on the map to your street, or choose your area from a list.');
+      if (tell) tell(false);
+      else nhToast.info('Could not find your location', 'Zoom in on the map to your street, or choose your area from a list.');
       return;
     }
     if (!map) {
       pendingLocate.current = true;
+      pendingDone.current = tell;
       setLocating(true);
       return;
     }
@@ -358,23 +364,30 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
         // If anything interrupts the flight (the map still starting up), jump straight there.
         map.once('moveend', () => {
           if (map.getZoom() < target.zoom - 1) map.jumpTo(target);
+          tell?.(true);
         });
       },
       (err) => {
         setLocating(false);
+        if (tell) {
+          tell(false, err.code === 1);
+          return;
+        }
         // It used to fail silently, so "Use my location" looked broken (owner 2026-12-07).
         nhToast.info(
           err.code === 1 ? 'Location is off for NeyborHuud' : 'Could not find your location',
           'Zoom in on the map to your street, or choose your area from a list.',
         );
       },
-      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 5 * 60_000 },
+      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 2 * 60_000 },
     );
   }, [map, showHere]);
   useEffect(() => {
     if (map && pendingLocate.current) {
       pendingLocate.current = false;
-      locate();
+      const d = pendingDone.current;
+      pendingDone.current = null;
+      locate(d ?? undefined);
     }
   }, [map, locate]);
 

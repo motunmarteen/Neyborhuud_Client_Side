@@ -7,8 +7,9 @@
  *   0. Where do you live now? Two big buttons, "In Nigeria" and "Outside Nigeria" (owner
  *      2026-12-04: people abroad could not find a street with a pin). The country we detect only
  *      highlights one; the person always chooses.
- *   1a. In Nigeria: move the map so the pin sits on your home (only you see the exact spot),
- *       or choose from a list.
+ *   1a. In Nigeria: "How should we find your home?" Use my location, or choose from a list.
+ *       Location opens its own page: "Is this your street?" with one button (owner 2026-12-18);
+ *       if the phone can't find them, that page says so and offers the list.
  *   1b. Outside Nigeria: State, then Local Government, then LCDA or area. No map pin.
  *   2. You: surname, middle (other) name, first name, email, password; your @name is made for you (you can change it);
  *      the invite code from the link is kept.
@@ -34,19 +35,17 @@ import { loadNetCountry } from '@/lib/netCountry';
 import { joinHint } from '@/lib/joinHint';
 import { suggestEmail } from '@/lib/emailTypo';
 import { countryName, inNigeria } from '@/lib/nigeriaOutline';
-import { NIGERIA_BOUNDS } from '@/lib/nigeriaView';
 
 /** From this zoom the map shows streets clearly enough to pick a home. */
 const HOME_ZOOM = 15;
-/** Below this the map shows a whole state or more: the list is the quicker way to say where home is. */
-const TOWN_ZOOM = 11;
 
 type Props = {
   map: maplibregl.Map | null;
   area: AreaWelcome | null;
   refCode: string | null;
-  onLocate: () => void;
-  locating: boolean;
+  /** Find the person; done says whether it worked (denied = location switched off). */
+  onLocate: (done: (ok: boolean, denied?: boolean) => void) => void;
+  locating?: boolean;
   onClose: () => void;
 };
 
@@ -58,9 +57,11 @@ function suggestName(first: string): string {
 const INPUT =
   'min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-[15px] font-semibold text-navy outline-none placeholder:text-faint focus:border-primary';
 
-export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: Props) {
+export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
   const qc = useQueryClient();
-  const [step, setStep] = useState<'where' | 'street' | 'list' | 'you'>('where');
+  const [step, setStep] = useState<'where' | 'how' | 'street' | 'list' | 'you'>('where');
+  // Use my location: finding, found (confirm the street), or could not (offer the list).
+  const [find, setFind] = useState<'finding' | 'found' | 'failed' | 'denied'>('finding');
   // Home chosen from the list (State, LGA, area) instead of the map pin.
   const [picked, setPicked] = useState<{ state: string; lga: string; area: string | null; ward: boolean } | null>(null);
   const [pickState, setPickState] = useState('');
@@ -114,7 +115,6 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
       map.off('moveend', check);
     };
   }, [map]);
-  const backToNigeria = () => map?.fitBounds(NIGERIA_BOUNDS, { padding: 16, duration: 900 });
   const emailCheck = useEmailValidation({ debounceMs: 600, checkAvailability: true });
   const nameCheck = useUsernameValidation({ debounceMs: 500, checkAvailability: true });
 
@@ -184,20 +184,16 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   const hint = joinHint({ surname, first, email: emailCheck, username: nameCheck, password: policy, agree });
   const emailFix = suggestEmail(email);
 
-  const pickStreet = () => {
-    // The list needs no map, so a slow map never blocks joining.
-    if (!map) {
-      setStep('list');
-      return;
-    }
-    // Never a dead button (owner 2026-12-07: people said joining "is not possible"; the button
-    // stayed grey until they pinched in to street level, which many never did). Far out: the
-    // list. Town level: zoom in to the street for them. Street level: this is the spot.
-    if (!mapInNigeria || zoom < TOWN_ZOOM) {
-      setStep('list');
-      return;
-    }
-    if (zoom < HOME_ZOOM) {
+  // Owner 2026-12-18: "Use my location" and "This is my street" side by side confused people.
+  // Now: choose how (location or list), then a page of its own that asks "Is this your street?".
+  const findMe = () => {
+    setFind('finding');
+    setStep('street');
+    onLocate((ok, denied) => setFind(ok ? 'found' : denied ? 'denied' : 'failed'));
+  };
+  const confirmStreet = () => {
+    if (!map) return;
+    if (zoom < HOME_ZOOM - 1) {
       map.flyTo({ center: map.getCenter(), zoom: HOME_ZOOM + 0.5, essential: true });
       return;
     }
@@ -209,7 +205,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
 
   const choose = (outside: boolean) => {
     setAbroad(outside);
-    setStep(outside ? 'list' : 'street');
+    setStep(outside ? 'list' : 'how');
   };
 
   // From the list: a ward has its own point; an LCDA or "the whole LGA" uses the LGA centre.
@@ -282,7 +278,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
   // Drawn on the page body: the sheet card is animated with a transform, which would pin a
   // "fixed" element to the card instead of the screen.
   const pinPortal =
-    step === 'street' && typeof document !== 'undefined'
+    step === 'street' && find === 'found' && typeof document !== 'undefined'
       ? createPortal(
         <div
           className="pointer-events-none fixed z-20 -translate-x-1/2 -translate-y-full"
@@ -368,7 +364,7 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
     const areas = areasQ.data?.areas ?? [];
     return (
       <section aria-labelledby="join-list-h" className="flex flex-col gap-3">
-        {header('join-list-h', abroad ? 'Where’s home in Nigeria?' : 'Choose your area', () => setStep(abroad ? 'where' : 'street'))}
+        {header('join-list-h', abroad ? 'Where’s home in Nigeria?' : 'Choose your area', () => setStep(abroad ? 'where' : 'how'))}
         <p className="text-sm text-navy">
           {abroad
             ? 'Choose the place you want to follow, like where your family lives. You’ll see its news and safety alerts as they happen. Nobody will see that you live abroad.'
@@ -439,66 +435,96 @@ export function JoinSheet({ map, area, refCode, onLocate, locating, onClose }: P
     );
   }
 
+  if (step === 'how') {
+    return (
+      <section aria-labelledby="join-how-h" className="flex flex-col gap-3">
+        {header('join-how-h', 'How should we find your home?', () => setStep('where'))}
+        <button type="button" onClick={findMe} className="flex w-full items-center gap-4 rounded-[22px] border-2 border-line bg-white px-4 py-4 text-left border-primary shadow-[0_4px_14px_rgba(0,184,46,0.18)]">
+          <span aria-hidden className="text-3xl">📍</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-black text-navy">Use my location</span>
+            <span className="block text-sm text-muted">Best if you are at home now. Your phone finds your street for you.</span>
+          </span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </button>
+        <button type="button" onClick={() => setStep('list')} className="flex w-full items-center gap-4 rounded-[22px] border-2 border-line bg-white px-4 py-4 text-left">
+          <span aria-hidden className="text-3xl">📋</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-black text-navy">Choose from a list</span>
+            <span className="block text-sm text-muted">Pick your state, local government and area. Works from anywhere.</span>
+          </span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </button>
+        <p className="text-center text-xs font-semibold text-muted">Only you see your exact home. Neybors only see your area.</p>
+        {loginLine}
+      </section>
+    );
+  }
+
   if (step === 'street') {
-    const listFirst = !map || !mapInNigeria || zoom < TOWN_ZOOM;
+    const MAIN = 'inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50';
+    const SIDE = 'min-h-10 w-full rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy';
+    const toList = (
+      <button type="button" onClick={() => setStep('list')} className={find === 'found' ? SIDE : MAIN}>
+        Choose from a list {find === 'found' ? 'instead' : ''}
+      </button>
+    );
+    let title = 'Finding your street…';
+    let body: React.ReactNode = (
+      <p className="flex items-center gap-3 text-sm text-navy" aria-live="polite">
+        <span aria-hidden className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
+        If your phone asks, tap Allow. This takes a few seconds.
+      </p>
+    );
+    let actions: React.ReactNode = toList;
+    if (find === 'found' && !mapInNigeria) {
+      title = 'You are outside Nigeria right now';
+      body = <p className="text-sm text-navy">Your phone says you are not in Nigeria at the moment. Choose your home area from the list instead.</p>;
+    } else if (find === 'found') {
+      title = 'Is this your street?';
+      body = (
+        <>
+          <p className="rounded-2xl bg-green-soft px-4 py-3 text-[15px] font-bold text-navy" aria-live="polite">
+            📍 {areaName ?? 'Finding the area name…'}
+          </p>
+          <p className="text-sm text-navy">
+            The green pin shows your home. Not quite right? Drag the map until the pin sits on your home. Only you see this spot.
+          </p>
+        </>
+      );
+      actions = (
+        <>
+          <button type="button" onClick={confirmStreet} className={MAIN}>
+            {zoom < HOME_ZOOM - 1 ? 'Zoom in to my street' : 'Yes, this is my street'}
+          </button>
+          {toList}
+        </>
+      );
+    } else if (find === 'failed' || find === 'denied') {
+      title = 'We could not find you';
+      body = (
+        <p className="text-sm text-navy">
+          {find === 'denied'
+            ? 'Location is switched off for this site. No problem: choose your area from a list. It only takes a moment.'
+            : 'Your phone could not tell us where you are right now. Choose your area from a list, or try again.'}
+        </p>
+      );
+      actions = (
+        <>
+          {toList}
+          <button type="button" onClick={findMe} className={SIDE}>
+            Try again
+          </button>
+        </>
+      );
+    }
     return (
       <>
         {pinPortal}
         <section ref={sheetRef} aria-labelledby="join-street-h" className="flex flex-col gap-3">
-          {header('join-street-h', 'Where’s your home?', () => setStep('where'))}
-          <p className="text-sm text-navy">
-            Move the map until the pin sits on your street. Only you see this exact spot; neybors only see your area.
-            {/* The main button already says "Choose from a list" when the map is far out. */}
-            {listFirst ? null : (
-              <>
-                {' '}
-                <button type="button" onClick={() => setStep('list')} className="font-bold text-brand-green-dark underline">
-                  Choose from a list instead
-                </button>
-              </>
-            )}
-          </p>
-          <p className="rounded-2xl bg-green-soft px-4 py-2 text-sm font-bold text-navy" aria-live="polite">
-            📍{' '}
-            {!mapInNigeria
-              ? 'Move the map to Nigeria'
-              : zoom < HOME_ZOOM
-                ? 'Tap “Use my location”, or zoom in until the pin is on your street'
-                : areaName ?? 'Finding the area…'}
-          </p>
-          <div className="flex gap-2">
-            {mapInNigeria ? (
-              <button
-                type="button"
-                onClick={onLocate}
-                disabled={locating}
-                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy disabled:opacity-60"
-              >
-                <span aria-hidden className="material-symbols-outlined text-[20px]">
-                  my_location
-                </span>
-                {locating ? 'Finding you…' : 'Use my location'}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={backToNigeria}
-                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 text-[15px] font-bold text-navy"
-              >
-                <span aria-hidden className="material-symbols-outlined text-[20px]">
-                  public
-                </span>
-                Show Nigeria
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={pickStreet}
-              className="inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 text-[15px] font-bold text-white disabled:opacity-50"
-            >
-              {listFirst ? 'Choose from a list' : zoom < HOME_ZOOM ? 'Zoom to my street' : 'This is my street'}
-            </button>
-          </div>
+          {header('join-street-h', title, () => setStep('how'))}
+          {body}
+          <div className="flex flex-col gap-2">{actions}</div>
           {loginLine}
         </section>
       </>
