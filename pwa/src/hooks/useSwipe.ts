@@ -20,8 +20,14 @@ export function useVerticalSwipes(minPx: number, handlers: { onUp?: () => void; 
       cleanup.current?.();
       const x0 = e.clientX;
       const y0 = e.clientY;
+      // A finger that scrolled a list or form inside the element was scrolling, not swiping.
+      const scrollers: [HTMLElement, number][] = [];
+      for (let n = e.target as HTMLElement | null; n && n !== e.currentTarget.parentElement; n = n.parentElement) {
+        if (n.scrollHeight > n.clientHeight + 1) scrollers.push([n, n.scrollTop]);
+      }
       const finish = (x: number, y: number) => {
         done();
+        if (scrollers.some(([n, top]) => Math.abs(n.scrollTop - top) > 2)) return;
         const dy = y - y0;
         if (Math.abs(x - x0) >= Math.abs(dy) * 0.6) return; // sideways: not ours
         if (dy < -minPx) cbs.current.onUp?.();

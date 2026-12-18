@@ -590,9 +590,19 @@ function MapHome({ user }: { user: ReturnType<typeof useAuth>['user'] }) {
     },
     [],
   );
+  // While the Join or Welcome back sheet is open, a swipe is the person scrolling the form, never
+  // a gesture (owner 2026-12-18: swiping up to reach the lower fields opened the Feed, which sent
+  // visitors to /login, so the Join form "changed to Sign in" halfway through).
+  const sheetOpen = visitor && (joinOpen || loginOpen);
   const onSheetDown = useVerticalSwipes(SWIPE_UP_PX, {
-    onUp: () => router.push('/feed'),
-    onDown: () => setCardOpen(false),
+    onUp: () => {
+      if (sheetOpen) return;
+      if (visitor) showSheet('join'); // the Feed needs an account
+      else router.push('/feed');
+    },
+    onDown: () => {
+      if (!sheetOpen) setCardOpen(false);
+    },
   });
   const onTabDown = useVerticalSwipes(SWIPE_UP_PX, { onUp: () => setCardOpen(true) });
 
