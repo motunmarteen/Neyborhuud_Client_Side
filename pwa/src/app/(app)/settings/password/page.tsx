@@ -84,6 +84,9 @@ export default function ChangePasswordPage() {
           <PremiumInput
             label="Current password"
             type="password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             icon="key"
             placeholder="••••••••"
             value={currentPassword}
@@ -93,6 +96,9 @@ export default function ChangePasswordPage() {
             <PremiumInput
               label="New password"
               type="password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               icon="lock"
               placeholder="12+ chars, mixed case, number, symbol"
               value={newPassword}
@@ -107,6 +113,9 @@ export default function ChangePasswordPage() {
           <PremiumInput
             label="Confirm new password"
             type="password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             icon="lock"
             placeholder="••••••••"
             value={confirm}

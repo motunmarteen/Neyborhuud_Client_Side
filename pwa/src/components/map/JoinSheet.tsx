@@ -589,6 +589,9 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
             id="join-pw"
             className={`${INPUT} pr-20`}
             type={showPw ? 'text' : 'password'}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"

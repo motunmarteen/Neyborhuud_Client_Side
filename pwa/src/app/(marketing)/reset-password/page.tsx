@@ -136,6 +136,9 @@ function ResetPasswordContent() {
                     <PremiumInput
                         label={t('auth.reset.new')}
                         type="password"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         icon="lock"
                         placeholder={t('auth.reset.newHint')}
                         value={password}
@@ -149,6 +152,9 @@ function ResetPasswordContent() {
                     <PremiumInput
                         label={t('auth.reset.confirm')}
                         type="password"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         icon="lock"
                         placeholder={t('auth.reset.confirmHint')}
                         value={confirmPassword}

@@ -26,10 +26,27 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
   const [pw, setPw] = useState('');
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // After a wrong password: one tap emails a reset link (owner 2026-12-18: people retried 10+ times).
+  const [reset, setReset] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const wrongPassword = !!error && /incorrect|invalid email or password/i.test(error);
+
+  const sendReset = async () => {
+    let who = id.trim();
+    if (who.startsWith('@') && !who.slice(1).includes('@')) who = who.slice(1).trim();
+    if (!who) return;
+    setReset('sending');
+    try {
+      await apiClient.post('/auth/forgot-password', { identifier: who });
+    } catch {
+      /* same reply either way: never say whether an account exists */
+    }
+    setReset('sent');
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setReset('idle');
     let identifier = id.trim();
     if (identifier.startsWith('@') && !identifier.slice(1).includes('@')) identifier = identifier.slice(1).trim();
     try {
@@ -80,6 +97,9 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
             id="login-pw"
             className={`${INPUT} pr-20`}
             type={show ? 'text' : 'password'}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={pw}
             onChange={(e) => setPw(e.target.value)}
             autoComplete="current-password"
@@ -96,6 +116,29 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
         <p role="alert" className="rounded-2xl bg-[#FDECEC] px-4 py-2 text-sm font-bold text-[#B42318]">
           {error}
         </p>
+      ) : null}
+      {wrongPassword ? (
+        <div className="flex flex-col gap-2 rounded-2xl bg-[#EAF6EE] px-4 py-3">
+          {reset === 'sent' ? (
+            <p role="status" className="text-sm font-bold text-navy">
+              Done. If that account exists, we&apos;ve emailed it a link to choose a new password. Check your spam folder too.
+            </p>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-navy">
+                Can&apos;t remember it? We&apos;ll email you a link to choose a new password.
+              </p>
+              <button
+                type="button"
+                onClick={() => void sendReset()}
+                disabled={reset === 'sending'}
+                className="min-h-11 rounded-full bg-brand-green-dark text-[15px] font-bold text-white disabled:opacity-60"
+              >
+                {reset === 'sending' ? 'Sending…' : 'Email me a reset link'}
+              </button>
+            </>
+          )}
+        </div>
       ) : null}
       <button
         type="submit"
