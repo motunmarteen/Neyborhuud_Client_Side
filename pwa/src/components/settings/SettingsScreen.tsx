@@ -12,6 +12,7 @@ import { AppBrowseLayout } from '@/components/layout/AppBrowseLayout';
 import { chatSoundOn, playChatPop, setChatSound } from '@/lib/chatSound';
 import { isAdminUser } from '@/lib/adminAccess';
 import { EmailVerificationCard } from '@/components/auth/EmailVerificationCard';
+import { ChangeEmailSection } from '@/components/settings/ChangeEmailSection';
 import { formatProfileBirthday, getZodiacFromBirthday } from '@/lib/profileSnapHelpers';
 import { savedAccessibility, setSaveData, applyTextSize as setRootTextSize } from '@/lib/calmMode';
 import { personName } from '@/lib/personName';
@@ -800,6 +801,7 @@ export function SettingsScreen({ section }: { section: SettingsTab }) {
 
           {activeTab === 'account' ? (
             <div className="space-y-6">
+              {user?.email ? <ChangeEmailSection currentEmail={user.email} /> : null}
               <Section
                 title="Username"
                 description={

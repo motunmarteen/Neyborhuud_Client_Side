@@ -27,6 +27,8 @@ interface UseEmailValidationReturn {
     isAvailable: boolean | null;
     /** Error message if any */
     errorMessage: string | null;
+    /** false when the server says this email clearly cannot receive messages (2026-12-19) */
+    deliverable: boolean;
     /** Validate an email address */
     validate: (email: string) => void;
     /** Reset validation state */
@@ -48,6 +50,9 @@ function checkTimeout(ms = 8000): AbortSignal | undefined {
 
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/; // "+": ada@gmail has no .com, and the server refuses it
 
+export const CANNOT_RECEIVE =
+    "This email can't receive messages. Check the part after the @, like gmail.com or yahoo.com.";
+
 export function useEmailValidation(options: UseEmailValidationOptions = {}): UseEmailValidationReturn {
     const {
         debounceMs = 500,
@@ -60,6 +65,7 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
     const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [currentEmail, setCurrentEmail] = useState('');
+    const [deliverable, setDeliverable] = useState(true);
 
     // Check email availability with backend
     const checkEmailAvailability = useCallback(async (email: string) => {
@@ -71,14 +77,18 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
             
             // Handle various response formats
             if (response.success !== undefined) {
-                return response.data?.available ?? response.available ?? true;
+                return {
+                    available: (response.data?.available ?? response.available ?? true) as boolean,
+                    // Only a clear "no" from the server counts; missing means fine.
+                    deliverable: response.data?.deliverable !== false,
+                };
             }
-            return true; // Assume available if response format is unexpected
+            return { available: true, deliverable: true }; // Assume fine if the format is unexpected
         } catch (error: any) {
             console.warn('Email availability check failed:', error.message);
             // If the endpoint doesn't exist or fails, assume email is available
             // This prevents blocking signup if the check endpoint isn't implemented
-            return true;
+            return { available: true, deliverable: true };
         }
     }, []);
 
@@ -93,6 +103,7 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
     // Main validation function
     const validate = useCallback((email: string) => {
         setCurrentEmail(email);
+        setDeliverable(true);
         
         // Reset state for empty input
         if (!email || email.trim() === '') {
@@ -138,11 +149,15 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
         // A slow answer about an earlier text must not decide for what is typed now.
         let live = true;
         const timer = setTimeout(async () => {
-            const available = await checkEmailAvailability(currentEmail);
+            const { available, deliverable: canReceive } = await checkEmailAvailability(currentEmail);
             
             if (!live) return;
             setIsAvailable(available);
-            if (available) {
+            setDeliverable(canReceive);
+            if (!canReceive) {
+                setStatus('invalid');
+                setErrorMessage(CANNOT_RECEIVE);
+            } else if (available) {
                 setStatus('valid');
                 setErrorMessage(null);
             } else {
@@ -164,14 +179,16 @@ export function useEmailValidation(options: UseEmailValidationOptions = {}): Use
         setIsAvailable(null);
         setErrorMessage(null);
         setCurrentEmail('');
+        setDeliverable(true);
     }, []);
 
     return {
         status,
-        isValid: isFormatValid && (isAvailable === true || isAvailable === null),
+        isValid: isFormatValid && deliverable && (isAvailable === true || isAvailable === null),
         isFormatValid,
         isAvailable,
         errorMessage,
+        deliverable,
         validate,
         reset,
     };

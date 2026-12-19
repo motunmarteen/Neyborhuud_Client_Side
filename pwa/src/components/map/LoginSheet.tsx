@@ -14,6 +14,7 @@ import apiClient from '@/lib/api-client';
 import { getAuthErrorMessage } from '@/lib/error-handler';
 import { parseSafeNextPath } from '@/lib/authSession';
 import { useTranslation } from '@/lib/i18n';
+import { emailDomainChoices, suggestEmail, withDomain } from '@/lib/emailTypo';
 
 const INPUT =
   'min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-[15px] font-semibold text-navy outline-none placeholder:text-faint focus:border-primary';
@@ -29,6 +30,10 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
   // After a wrong password: one tap emails a reset link (owner 2026-12-18: people retried 10+ times).
   const [reset, setReset] = useState<'idle' | 'sending' | 'sent'>('idle');
   const wrongPassword = !!error && /incorrect|invalid email or password/i.test(error);
+  // "ada@gmial.com" -> "Did you mean ada@gmail.com?" (2026-12-19), as on Join.
+  const emailFix = id.includes('@') ? suggestEmail(id.replace(/^@/, '')) : null;
+  // Endings only once an @ is typed after a name: "@ada" is an @name, not an email.
+  const domainChoices = emailFix ? [] : emailDomainChoices(id, { needAt: true });
 
   const sendReset = async () => {
     let who = id.trim();
@@ -88,6 +93,29 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
           placeholder={t('auth.login.identifierHint')}
         />
       </label>
+      {domainChoices.length ? (
+        <div className="-mt-1 flex gap-2 overflow-x-auto pb-1" aria-label="Choose your email ending">
+          {domainChoices.map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => setId(withDomain(id, d))}
+              className="min-h-9 shrink-0 rounded-full border border-line bg-white px-3 text-sm font-bold text-navy"
+            >
+              @{d}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {emailFix ? (
+        <p className="text-sm text-navy" aria-live="polite">
+          Did you mean{' '}
+          <button type="button" onClick={() => setId(emailFix)} className="font-bold text-brand-green-dark underline">
+            {emailFix}
+          </button>
+          ?
+        </p>
+      ) : null}
       <div className="flex flex-col gap-1">
         <label htmlFor="login-pw" className="text-sm font-bold text-navy">
           {t('auth.password')}
@@ -126,7 +154,7 @@ export function LoginSheet({ next, onClose, onJoin }: { next: string | null; onC
           ) : (
             <>
               <p className="text-sm font-semibold text-navy">
-                Can&apos;t remember it? We&apos;ll email you a link to choose a new password.
+                Can&apos;t remember it? If your phone made up a password when you joined, it may be in your saved passwords (Google Password Manager or iPhone Passwords). Or we&apos;ll email you a link to choose a new one.
               </p>
               <button
                 type="button"

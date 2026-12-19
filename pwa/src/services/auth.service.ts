@@ -310,11 +310,45 @@ async function unlinkPushFromThisDevice(): Promise<void> {
   }
 }
 
+/** Waits until the browser says it is online again, or `maxMs` passes. */
+function waitForOnline(maxMs: number): Promise<void> {
+  if (typeof navigator === "undefined" || navigator.onLine !== false) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      window.removeEventListener("online", done);
+      clearTimeout(t);
+      resolve();
+    };
+    const t = setTimeout(done, maxMs);
+    window.addEventListener("online", done);
+  });
+}
+
+/** Retries only when the request may never have reached the app: no answer, or 502/503/504. */
+export async function withNetworkRetries<T>(
+  send: () => Promise<T>,
+  onRetry?: (attempt: number) => void,
+  waits: number[] = [1500, 4000],
+): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await send();
+    } catch (err) {
+      const status = getApiErrorStatus(err);
+      const retryable = !status || status === 502 || status === 503 || status === 504;
+      if (!retryable || attempt >= waits.length) throw err;
+      onRetry?.(attempt + 1);
+      await waitForOnline(20000);
+      await new Promise((r) => setTimeout(r, waits[attempt]));
+    }
+  }
+}
+
 export const authService = {
   /**
    * Register a new user
    */
-  async register(payload: RegisterPayload) {
+  async register(payload: RegisterPayload, onRetry?: (attempt: number) => void) {
     // ✅ Safeguard: Explicitly remove assignedCommunityId, communityId, and communityName
     // Backend handles community assignment automatically - these fields cause BSON casting errors
     const sanitizedPayload = { ...payload };
@@ -329,13 +363,11 @@ export const authService = {
 
     const send = () =>
       apiClient.post<RegisterResponseData>("/auth/create-account", sanitizedPayload);
-    // No answer at all (weak network): try once more. Safe to repeat: if the first try did make
-    // the account, the server sees the same email and password and signs the person in.
-    const response = await send().catch(async (err: unknown) => {
-      if (getApiErrorStatus(err)) throw err;
-      await new Promise((r) => setTimeout(r, 1500));
-      return send();
-    });
+    // No answer (weak network), or the server briefly not answering (502/503/504): try up to
+    // three times, waiting for the phone to be back online first (2026-12-19). Safe to repeat:
+    // if an earlier try did make the account, the server sees the same email and password and
+    // signs the person in.
+    const response = await withNetworkRetries(send, onRetry);
 
     if (response.success && response.data) {
       persistLoginSession(response.data);
@@ -353,13 +385,16 @@ export const authService = {
     options?: { deviceLocation?: { lat?: number; lng?: number } },
   ) {
     try {
-      const response = await apiClient.post<AuthSessionData>("/auth/login", {
-        identifier,
-        password,
-        ...(options?.deviceLocation && {
-          deviceLocation: options.deviceLocation,
+      // Weak network: try again, like Join (signing in twice is harmless).
+      const response = await withNetworkRetries(() =>
+        apiClient.post<AuthSessionData>("/auth/login", {
+          identifier,
+          password,
+          ...(options?.deviceLocation && {
+            deviceLocation: options.deviceLocation,
+          }),
         }),
-      });
+      );
 
       if (response.success && response.data) {
         const stored = persistLoginSession(response.data);

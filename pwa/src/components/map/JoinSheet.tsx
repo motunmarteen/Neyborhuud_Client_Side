@@ -33,7 +33,7 @@ import { GoogleJoinButton, googleSignInEnabled } from '@/components/auth/GoogleJ
 import type { AreaWelcome } from '@/hooks/useAreaWelcome';
 import { loadNetCountry } from '@/lib/netCountry';
 import { joinHint } from '@/lib/joinHint';
-import { suggestEmail } from '@/lib/emailTypo';
+import { emailDomainChoices, suggestEmail, withDomain } from '@/lib/emailTypo';
 import { countryName, inNigeria } from '@/lib/nigeriaOutline';
 
 /** From this zoom the map shows streets clearly enough to pick a home. */
@@ -88,6 +88,11 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
   const [invite, setInvite] = useState(refCode ?? '');
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Weak network: the Join request is being tried again (2026-12-19).
+  const [retrying, setRetrying] = useState(false);
+  // The phone's password manager filled in a password it made up: show it so the person can
+  // keep a copy for other phones (people who used one did not know their password).
+  const [phoneMadePw, setPhoneMadePw] = useState(false);
   // Diaspora mode (owner 2026-12-03): joining from abroad. Private, never shown to anyone else.
   const [abroad, setAbroad] = useState(false);
   const [fromCountry, setFromCountry] = useState<string | null>(null);
@@ -183,6 +188,7 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
 
   const hint = joinHint({ surname, first, email: emailCheck, username: nameCheck, password: policy, agree });
   const emailFix = suggestEmail(email);
+  const domainChoices = emailDomainChoices(email);
 
   // Owner 2026-12-18: "Use my location" and "This is my street" side by side confused people.
   // Now: choose how (location or list), then a page of its own that asks "Is this your street?".
@@ -224,6 +230,7 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
     e.preventDefault();
     if (!ready || !home) return;
     setBusy(true);
+    setRetrying(false);
     try {
       const payload: Record<string, unknown> = {
         username: username.trim(),
@@ -258,7 +265,7 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
         livesAbroad: abroad,
       };
       if (invite.trim()) payload.referralCode = invite.trim();
-      const res = await authService.register(payload as unknown as import('@/types/api').RegisterPayload);
+      const res = await authService.register(payload as unknown as import('@/types/api').RegisterPayload, () => setRetrying(true));
       if (!res.success) throw new Error(res.message || 'Could not create your account');
       await qc.invalidateQueries({ queryKey: ['currentUser'] });
       toast.success(
@@ -268,10 +275,17 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
       );
       onClose();
     } catch (err) {
-      const e2 = err as { message?: string; response?: { data?: { message?: string } } };
-      toast.error(e2.response?.data?.message || e2.message || 'Could not create your account. Please try again.');
+      const e2 = err as { message?: string; response?: { status?: number; data?: { message?: string } } };
+      const noAnswer = !e2.response || [502, 503, 504].includes(e2.response.status ?? 0);
+      toast.error(
+        noAnswer
+          ? "Your connection is too weak right now. Everything you typed is still here: tap Join free again when you have better signal."
+          : e2.response?.data?.message || e2.message || 'Could not create your account. Please try again.',
+        { duration: 8000 },
+      );
     } finally {
       setBusy(false);
+      setRetrying(false);
     }
   };
 
@@ -569,8 +583,28 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
       </label>
       <label className="flex flex-col gap-1">
         <span className="text-sm font-bold text-navy">Email</span>
-        <input className={INPUT} type="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" />
+        <input className={INPUT} type="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="you@example.com" />
       </label>
+      {/* One tap for the ending (owner 2026-12-19): fewer typos, less typing on a phone. */}
+      {!emailFix && domainChoices.length ? (
+        <div className="-mt-1 flex gap-2 overflow-x-auto pb-1" aria-label="Choose your email ending">
+          {domainChoices.map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => setEmail(withDomain(email, d))}
+              className="min-h-9 shrink-0 rounded-full border border-line bg-white px-3 text-sm font-bold text-navy"
+            >
+              @{d}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {emailCheck.deliverable === false ? (
+        <p role="alert" className="text-sm font-bold text-[#B42318]">
+          {emailCheck.errorMessage}
+        </p>
+      ) : null}
       {emailFix ? (
         <p className="text-sm text-navy" aria-live="polite">
           Did you mean{' '}
@@ -593,7 +627,19 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
             autoCorrect="off"
             spellCheck={false}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              const v = e.target.value;
+              // A whole password arriving at once, not typed: the phone suggested one.
+              const kind = (e.nativeEvent as InputEvent).inputType;
+              const filled = !kind || kind === 'insertReplacementText' || kind === 'insertFromPaste';
+              if (filled && v.length >= 12 && v.length - password.length >= 12) {
+                setPhoneMadePw(true);
+                setShowPw(true);
+              } else if (!v) {
+                setPhoneMadePw(false);
+              }
+              setPassword(v);
+            }}
             autoComplete="new-password"
             placeholder="8 or more characters"
           />
@@ -601,6 +647,11 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
             {showPw ? 'Hide' : 'Show'}
           </button>
         </div>
+        {phoneMadePw && password ? (
+          <p className="rounded-2xl bg-[#EAF6EE] px-3 py-2 text-sm text-navy" aria-live="polite">
+            Your phone made this password for you and saved it. Write it down somewhere safe as well, so you can sign in on another phone.
+          </p>
+        ) : null}
         {password ? <PasswordStrengthMeter password={password} email={email} username={username} /> : null}
       </div>
 
@@ -652,7 +703,7 @@ export function JoinSheet({ map, area, refCode, onLocate, onClose }: Props) {
       </label>
 
       <button type="submit" disabled={!ready} className="min-h-10 rounded-full bg-primary text-[15px] font-bold text-white disabled:opacity-50">
-        {busy ? 'Joining…' : 'Join free'}
+        {busy ? (retrying ? 'Weak signal, still trying…' : 'Joining…') : 'Join free'}
       </button>
       {hint ? (
         <p className="text-center text-xs font-bold text-muted" aria-live="polite">

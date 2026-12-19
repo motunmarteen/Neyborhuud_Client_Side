@@ -5,7 +5,7 @@
 export type JoinHintInput = {
   surname: string;
   first: string;
-  email: { status: string };
+  email: { status: string; deliverable?: boolean; errorMessage?: string | null };
   username: { status: string; errorMessage: string | null };
   password: { ok: boolean; message?: string | null };
   agree: boolean;
@@ -14,6 +14,7 @@ export type JoinHintInput = {
 export function joinHint(f: JoinHintInput): string | null {
   if (f.surname.trim().length < 2) return 'Enter your surname';
   if (f.first.trim().length < 2) return 'Enter your first name';
+  if (f.email.deliverable === false) return f.email.errorMessage || "This email can't receive messages.";
   if (f.email.status === 'taken') return 'That email already has an account.';
   if (f.email.status === 'checking') return 'Checking your email…';
   if (f.email.status !== 'valid') return 'Enter your email, like you@example.com';
