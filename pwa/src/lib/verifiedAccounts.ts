@@ -9,7 +9,8 @@
  * This is only the tick people see. It does not change what an account can do (that is
  * User.isVerified on the server, which is a different thing).
  */
-const VERIFIED_USERNAMES = ['drlaja', 'motunmarteen'];
+// drlaja's @name is now drlaja471 (2026-12-19); both kept so the tick follows either.
+const VERIFIED_USERNAMES = ['drlaja', 'drlaja471', 'motunmarteen'];
 
 const extra = (process.env.NEXT_PUBLIC_VERIFIED_USERNAMES ?? '')
   .split(',')
