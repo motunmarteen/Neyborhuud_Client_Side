@@ -35,6 +35,12 @@ export function CreateSheet({ open, onClose, sub: forcedSub, onSubClosed }: { op
 
   const openCreate = (type: string) => {
     onClose();
+    // Selling always uses the Market's own form (2026-12-22): a feed post marked "market" never
+    // showed on the Marketplace page, had no offers or deals, and skipped the anti-scam checks.
+    if (type === 'marketplace') {
+      router.push('/marketplace/create');
+      return;
+    }
     if (type === 'poll' || type === 'lost_found') {
       setSub(type);
       return;

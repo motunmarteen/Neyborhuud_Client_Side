@@ -17,6 +17,10 @@ import { FilterChip } from "@/components/ui/Chip";
 import { useStarted } from "@/hooks/useStarted";
 import { toKobo, fromKobo } from "@/lib/currency";
 import apiClient from "@/lib/api-client";
+import { useQueryClient } from "@tanstack/react-query";
+import { getApiErrorMessage } from "@/lib/apiErrors";
+import { isUserEmailVerified } from "@/lib/authSession";
+import { SellerEmailCheck } from "./SellerEmailCheck";
 
 interface ProductFormProps {
   product?: Product;
@@ -71,6 +75,13 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
   const [negotiable, setNegotiable] = useState(product?.negotiable ?? true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
+  // The server's own reason when it says no (2026-12-22: it used to show "check your connection").
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const qc = useQueryClient();
+  // Selling needs a confirmed email (server rule). Ask first, not after the whole form.
+  const [justVerified, setJustVerified] = useState(false);
+  const needsEmail = started && !isEditing && !!user && !justVerified && !isUserEmailVerified(user);
+  const userEmail = String((user as any)?.email ?? "");
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -123,7 +134,13 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    setSubmitError(null);
     if (!validateForm()) {
+      return;
+    }
+    if (needsEmail) {
+      setSubmitError("Confirm your email first (the box at the top), then tap List item again.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -205,7 +222,15 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
       }
     } catch (error) {
       console.error("Failed to save product:", error);
-      setErrors((prev) => ({ ...prev, images: images.length ? "Could not save. Check your connection and try again." : prev.images }));
+      const code = (error as { response?: { data?: { code?: string } } })?.response?.data?.code;
+      if (code === "VERIFICATION_REQUIRED") {
+        setJustVerified(false);
+        void qc.invalidateQueries({ queryKey: ["currentUser"] });
+        setSubmitError("Confirm your email first (the box at the top), then tap List item again.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      setSubmitError(getApiErrorMessage(error, "Could not save. Check your connection and try again."));
     }
   };
 
@@ -217,6 +242,16 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+      {needsEmail && userEmail ? (
+        <SellerEmailCheck
+          email={userEmail}
+          onVerified={() => {
+            setJustVerified(true);
+            setSubmitError(null);
+            void qc.invalidateQueries({ queryKey: ["currentUser"] });
+          }}
+        />
+      ) : null}
       {/* Photos first: buyers look at them before anything else. */}
       <div>
         <p className={glassLabel}>
@@ -367,6 +402,9 @@ export function ProductForm({ product, onSuccess, onCancel }: ProductFormProps) 
         </div>
       ) : null}
 
+      {submitError ? (
+        <p role="alert" className="rounded-2xl bg-red-soft px-4 py-3 text-[13px] font-bold text-[#B42318]">{submitError}</p>
+      ) : null}
       <div className="flex gap-3 border-t border-line/70 pt-4">
         {onCancel ? (
           <Button type="button" variant="secondary" onClick={onCancel} disabled={isPending} className="flex-1">

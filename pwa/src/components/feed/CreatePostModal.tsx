@@ -3,6 +3,7 @@
 import { useWhereabouts } from '@/hooks/useWhereabouts';
 import { countryName } from '@/lib/nigeriaOutline';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { usePostMutations } from '@/hooks/usePosts';
@@ -219,6 +220,7 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
     const { user } = useAuth();
     const awardCoins = useAwardCoins();
     const userLga = user?.location?.lga || '';
+    const routerNav = useRouter();
 
     // Step configuration
     const [formStep, setFormStep] = useState<'type_select' | 'form'>(defaultContentType ? 'form' : 'type_select');
@@ -314,6 +316,14 @@ export function CreatePostModal({ isOpen, onClose, onSuccess, focusMediaOnOpen, 
         : null;
 
     const { createPost } = usePostMutations();
+    // Picking "Marketplace" here opens the Market's own Sell form instead (2026-12-22): a feed
+    // post marked "market" never showed on the Marketplace page and skipped its anti-scam checks.
+    useEffect(() => {
+        if (isOpen && contentType === 'marketplace') {
+            onClose();
+            routerNav.push('/marketplace/create');
+        }
+    }, [isOpen, contentType, onClose, routerNav]);
 
     // Reset workflow and load settings when modal toggles open
     useEffect(() => {

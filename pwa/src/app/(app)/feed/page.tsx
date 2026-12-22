@@ -98,19 +98,28 @@ function XFeedInner() {
     useEffect(() => {
         const handler = (event: Event) => {
             const detail = (event as CustomEvent<{ focusMedia?: boolean; contentType?: ContentType }>).detail;
+            // Selling uses the Market's own form, never a feed post (2026-12-22).
+            if ((detail?.contentType as string) === 'marketplace') {
+                router.push('/marketplace/create');
+                return;
+            }
             setCreatePostFocusMedia(!!detail?.focusMedia);
             setCreatePostDefaultContentType(detail?.contentType);
             setIsCreatePostOpen(true);
         };
         window.addEventListener('open-create-post', handler);
         return () => window.removeEventListener('open-create-post', handler);
-    }, []);
+    }, [router]);
 
     // The ➕ sheet on other screens sends people here with ?compose=<type>:
     // open the create form for that type, then drop the param so Back works.
     const composeParam = searchParams.get('compose');
     useEffect(() => {
         if (!composeParam) return;
+        if (composeParam === 'marketplace') {
+            router.replace('/marketplace/create');
+            return;
+        }
         if (composeParam === 'poll' || composeParam === 'lost_found') {
             window.dispatchEvent(new CustomEvent(OPEN_CREATE_SHEET, { detail: { sub: composeParam } }));
             router.replace('/feed', { scroll: false });

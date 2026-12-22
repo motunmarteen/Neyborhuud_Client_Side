@@ -1406,7 +1406,7 @@ export default function ProfilePage() {
                     <div className="flex flex-wrap justify-center gap-2">
                       <Link href="/jobs" className="inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-4.5 py-2 text-xs font-bold hover:bg-slate-800 transition no-underline">Post a job</Link>
                       <Link href="/events" className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-line text-navy px-4.5 py-2 text-xs font-bold transition no-underline">Create event</Link>
-                      <Link href="/marketplace/sell" className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-line text-navy px-4.5 py-2 text-xs font-bold transition no-underline">Sell item</Link>
+                      <Link href="/marketplace/create" className="inline-flex items-center justify-center rounded-full bg-background hover:bg-line border border-line text-navy px-4.5 py-2 text-xs font-bold transition no-underline">Sell item</Link>
                     </div>
                   }
                 />
